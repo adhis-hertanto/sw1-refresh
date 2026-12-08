@@ -116,8 +116,7 @@ function build(root: HTMLElement, primary: HTMLElement, label: HTMLElement, grou
     cards.forEach((card, index) => {
       const item = next.items[index];
       if (!item) return;
-      card.style.left = `${item.x}px`;
-      card.style.top = `${item.y}px`;
+      card.style.transform = `translate(${item.x}px, ${item.y}px)`;
       card.style.width = `${item.width}px`;
       card.style.height = `${item.height}px`;
     });

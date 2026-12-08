@@ -35,7 +35,7 @@ const { services } = Astro.props;
         <Heading slot="title" level={2} size="heading-panel" id={titleId} class="lg:max-w-11/12">
           <Link href={href}>{service.title}</Link>
         </Heading>
-        <span slot="numeral" class="text-numeral-xl block text-grey-100">
+        <span slot="numeral" aria-hidden="true" class="text-numeral-xl block text-grey-100">
           {index + 1}
         </span>
         <Text size="body-xl" class="lg:max-w-11/12">

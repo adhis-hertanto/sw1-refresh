@@ -17,7 +17,7 @@ import { getPage, getProjects, getServices } from '@/lib/content';
 const [home, projects, services] = await Promise.all([getPage('home'), getProjects(), getServices()]);
 ---
 
-<BaseLayout>
+<BaseLayout description={home.projects.body}>
   <SplashBoot slot="head" />
   <Splash />
   <PinStage>

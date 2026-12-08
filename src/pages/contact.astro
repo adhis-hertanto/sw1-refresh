@@ -16,7 +16,7 @@ import { getPage, getSiteSettings } from '@/lib/content';
 const [contact, settings] = await Promise.all([getPage('contact'), getSiteSettings()]);
 ---
 
-<BaseLayout title="Contact">
+<BaseLayout title="Contact" description={contact.intro}>
   <Section top="page" bottom="lg">
     <Heading level={1} size="display">
       {contact.title}

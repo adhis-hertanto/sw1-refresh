@@ -12,7 +12,7 @@ import { getPage, getTeam } from '@/lib/content';
 const [studio, team] = await Promise.all([getPage('studio'), getTeam()]);
 ---
 
-<BaseLayout title="Studio">
+<BaseLayout title="Studio" description={studio.lead}>
   <PageHero title={studio.title} image={studio.hero} />
   <Overview eyebrow={studio.eyebrow} lead={studio.lead} paragraphs={[studio.sub]} />
   <TeamGrid members={team} />

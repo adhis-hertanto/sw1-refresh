@@ -62,11 +62,10 @@ const layout = exploreLayout('desktop', projects.length);
             data-explore-card
             data-index={index}
             data-title={project.title}
-            class="group/card absolute block cursor-none overflow-hidden transition-opacity duration-(--duration-fast) group-data-dragging/canvas:cursor-grabbing group-data-dim/canvas:not-data-active:opacity-28"
+            class="group/card absolute top-0 left-0 block cursor-none overflow-hidden transition-opacity duration-(--duration-fast) group-data-dragging/canvas:cursor-grabbing group-data-dim/canvas:not-data-active:opacity-28"
             style={
               item && {
-                left: `${item.x}px`,
-                top: `${item.y}px`,
+                transform: `translate(${item.x}px, ${item.y}px)`,
                 width: `${item.width}px`,
                 height: `${item.height}px`,
               }

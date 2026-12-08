@@ -41,7 +41,7 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#ffffff" />
     <title>{documentTitle}</title>
-    {description && <meta name="description" content={description} />}
+    {description && <meta name="description" content={description.replace(/<[^>]+>/g, '')} />}
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     {fonts.map((font) => (

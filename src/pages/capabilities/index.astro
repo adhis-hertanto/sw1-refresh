@@ -12,7 +12,7 @@ import { getPage, getServices } from '@/lib/content';
 const [page, services] = await Promise.all([getPage('capabilities'), getServices()]);
 ---
 
-<BaseLayout title={page.title}>
+<BaseLayout title={page.title} description={page.approach.body}>
   <PageHero title={page.title} image={page.hero} inset="deep" />
   <CapabilityStack services={services} />
   <CapabilitiesApproach approach={page.approach} methodology={page.methodology} />

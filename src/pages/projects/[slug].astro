@@ -22,7 +22,7 @@ if (!project) throw new Error(`Unknown project: ${slug}`);
 const next = await getNextProject(project.slug);
 ---
 
-<BaseLayout title={project.fullTitle}>
+<BaseLayout title={project.fullTitle} description={project.body[0] ?? project.fullTitle}>
   <ProjectHero project={project} />
   <ProjectInfo project={project} />
   <PhotoGrid project={project} />

@@ -8,12 +8,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProjectsExplore from '@/components/sections/ProjectsExplore.astro';
 import ProjectsGrid from '@/components/sections/ProjectsGrid.astro';
 import ProjectsViewToggle from '@/components/sections/ProjectsViewToggle.astro';
-import { getProjects } from '@/lib/content';
+import { getPage, getProjects } from '@/lib/content';
 
-const projects = await getProjects();
+const [projects, home] = await Promise.all([getProjects(), getPage('home')]);
 ---
 
-<BaseLayout title="Projects" footer={false}>
+<BaseLayout title="Projects" description={home.projects.body} footer={false}>
   <script is:inline slot="head">
     if (new URLSearchParams(location.search).get('view') === 'grid') {
       document.documentElement.setAttribute('data-view-grid', '');

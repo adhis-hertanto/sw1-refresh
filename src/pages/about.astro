@@ -14,7 +14,7 @@ import { getPage } from '@/lib/content';
 const about = await getPage('about');
 ---
 
-<BaseLayout title="About">
+<BaseLayout title="About" description={about.intro}>
   <PageHero title={about.title} image={about.hero} />
   <Overview eyebrow={about.storyEyebrow} lead={about.intro} paragraphs={about.story} columns={2} />
   <FounderImage image={about.founder} />
