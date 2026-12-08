@@ -1,0 +1,835 @@
+[
+  {
+    "id": 301,
+    "slug": "swami",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Swami"
+    },
+    "acf": {
+      "role": "Managing Director",
+      "bio": "A gamer, lover of 80s and 90s UK comedy TV, football fan, and closet theoretical physicist. I love how design is evolving and how the digital world is augmenting our physical reality. I crave elegance and simplicity… those who know me will see the irony (for those unsure what irony is: it’s like bronzy and goldy… only it’s made of iron).",
+      "photo": {
+        "url": "/images/studio/swami.webp",
+        "alt": "Swami"
+      }
+    }
+  },
+  {
+    "id": 302,
+    "slug": "william",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "William"
+    },
+    "acf": {
+      "role": "Director",
+      "bio": "An obsessive music junkie, fitness freak, art lover, and father of three. To blur the boundaries, work is my life, weekends are just labels, and design is my passion. I live in an old house in Kuala Lumpur with my wife, three beautiful children, three cats, and a dog.",
+      "photo": {
+        "url": "/images/studio/william.webp",
+        "alt": "William"
+      }
+    }
+  },
+  {
+    "id": 303,
+    "slug": "mazrul",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Mazrul"
+    },
+    "acf": {
+      "role": "IT Manager",
+      "bio": "Besides travelling and enjoying long walks on the beach, I love music — from classical to hip-hop — and sports, especially rugby, football, and tennis. I support the green and gold, the cherry and whites, and the reds (both rugby and football). I try to keep fit by running, but these days, HIIT is the way. My favourite saying is: “Never trust a skinny chef.”",
+      "photo": {
+        "url": "/images/studio/mazrul.webp",
+        "alt": "Mazrul"
+      }
+    }
+  },
+  {
+    "id": 304,
+    "slug": "afiey",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Afiey"
+    },
+    "acf": {
+      "role": "Creative Consultant",
+      "bio": "IDr. Afieycionada. Designologista. WOW — World of Working Woman. MOM — Ministry of Motherhood. Lady Meningioma. Lady Lymphoma. Scorpion Goonerretta. UFC Ultra. Love life. Live life to the max…!",
+      "photo": {
+        "url": "/images/studio/afiey.webp",
+        "alt": "Afiey"
+      }
+    }
+  },
+  {
+    "id": 305,
+    "slug": "christine",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Christine"
+    },
+    "acf": {
+      "role": "Head of Design",
+      "bio": "I’m a shoe-aholic who loves pretty things and staying busy. Cooking and baking are my favourite pastimes, offering invaluable bonding time with my assistant chef — my lovely daughter. I much prefer sunny days to rainy ones, as muddy roads can dirty my shoes! I graduated with a degree in Australia and inherited their coffee culture — a must-have every morning to kick-start my day.",
+      "photo": {
+        "url": "/images/studio/christine.webp",
+        "alt": "Christine"
+      }
+    }
+  },
+  {
+    "id": 306,
+    "slug": "fakhri",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Fakhri"
+    },
+    "acf": {
+      "role": "Senior Design Manager",
+      "bio": "I live in Kuala Lumpur with my adorable cat, Mika. I’m single but not available. Cooking is my second passion after interior design. An occasional gym freak, when I’m not burning the midnight oil, you’ll find me travelling or backpacking — outdoors and on the trails. Decorating my home is my favourite way to relieve stress and express my creativity.",
+      "photo": {
+        "url": "/images/studio/fakhri.webp",
+        "alt": "Fakhri"
+      }
+    }
+  },
+  {
+    "id": 307,
+    "slug": "pek-er",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Pek Er"
+    },
+    "acf": {
+      "role": "Design Manager",
+      "bio": "I’m a hustler for great design — it fuels my passion. When I’m not at the drawing board, I’m hustling on-site and working hard so that I can see more of the world!",
+      "photo": {
+        "url": "/images/studio/pek-er.webp",
+        "alt": "Pek Er"
+      }
+    }
+  },
+  {
+    "id": 308,
+    "slug": "faridah",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Faridah"
+    },
+    "acf": {
+      "role": "Resident ID",
+      "bio": "(Bio coming soon)",
+      "photo": {
+        "url": "/images/studio/faridah.webp",
+        "alt": "Faridah"
+      }
+    }
+  },
+  {
+    "id": 309,
+    "slug": "steffi",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Steffi"
+    },
+    "acf": {
+      "role": "Senior Interior Designer",
+      "bio": "I love to travel, explore new places, and experience different cultures, regions, people, and food — it all broadens my mind. I also enjoy spending time with my toy poodle, whether on daily walks or cuddling on the couch. Explore. Discover. Cuddle. That’s me!",
+      "photo": {
+        "url": "/images/studio/steffi.webp",
+        "alt": "Steffi"
+      }
+    }
+  },
+  {
+    "id": 310,
+    "slug": "allen",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Allen"
+    },
+    "acf": {
+      "role": "Studio Manager",
+      "bio": "I’m a diehard F1 fan and IT freak. I love a good movie and am passionate about design. I believe great designers are opportunists — catalysts of change and creators of experiences who understand the world around them.",
+      "photo": {
+        "url": "/images/studio/allen.webp",
+        "alt": "Allen"
+      }
+    }
+  },
+  {
+    "id": 311,
+    "slug": "aiden",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Aiden"
+    },
+    "acf": {
+      "role": "Project Designer",
+      "bio": "Dato’ Lee Chong Wei is my idol. Because of him, I started playing badminton, which has become my passion and favourite pastime. Sometimes people mistake me for him because we share the same athletic build and striking good looks! When I’m not jumping around the court playing friendly matches, you’ll find me engrossed in Japanese anime movies.",
+      "photo": {
+        "url": "/images/studio/aiden.webp",
+        "alt": "Aiden"
+      }
+    }
+  },
+  {
+    "id": 312,
+    "slug": "fahmi",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Fahmi"
+    },
+    "acf": {
+      "role": "Senior Interior Designer",
+      "bio": "“The Artisan Architect” — that’s what they call me. A proud father of three daughters, I have a deep appreciation for design, craftsmanship, and the art of fashion. Travel fuels my creativity, while my daughters remain my greatest inspiration. That’s why weekends are sacred — dedicated to quality time, style, and capturing moments that truly matter.",
+      "photo": {
+        "url": "/images/studio/fahmi.webp",
+        "alt": "Fahmi"
+      }
+    }
+  },
+  {
+    "id": 313,
+    "slug": "hanis",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Hanis"
+    },
+    "acf": {
+      "role": "Design Technical Manager",
+      "bio": "Kuala Lumpur is home to my wife and four handsome boys (yes, four sons!). When I’m not busy with daddy duties, I love immersing myself in music — its calming effect always brings happiness. Keep calm and listen to music!",
+      "photo": {
+        "url": "/images/studio/hanis.webp",
+        "alt": "Hanis"
+      }
+    }
+  },
+  {
+    "id": 314,
+    "slug": "suriani",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Suriani"
+    },
+    "acf": {
+      "role": "Senior Design Technician",
+      "bio": "I’m an independent single mom of four and a natural juggler — balancing work and family life! I love baking cookies, cakes, and pastries, and enjoy road trips, horror movies, conspiracy theories, videos, and inspirational articles. In my free time, I love creating DIY crafts and art projects with my kids.",
+      "photo": {
+        "url": "/images/studio/suriani.webp",
+        "alt": "Suriani"
+      }
+    }
+  },
+  {
+    "id": 315,
+    "slug": "shazleen",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Shazleen"
+    },
+    "acf": {
+      "role": "Senior Design Technician",
+      "bio": "I’m a mom of two cute kids with a passion for cooking and short vacations. I love helping others in need and will always do my best to offer support whenever I can.",
+      "photo": {
+        "url": "/images/studio/shazleen.webp",
+        "alt": "Shazleen"
+      }
+    }
+  },
+  {
+    "id": 316,
+    "slug": "iqmal",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Iqmal"
+    },
+    "acf": {
+      "role": "Interior Designer",
+      "bio": "I love playing football and futsal, and I’m a huge Real Madrid fan. When I’m not on the court or at the park, I’m likely managing my fantasy football team on my console. I’m single — offers via email, please! — and live with my friends in Kuala Lumpur.",
+      "photo": {
+        "url": "/images/studio/iqmal.webp",
+        "alt": "Iqmal"
+      }
+    }
+  },
+  {
+    "id": 317,
+    "slug": "nazneen",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Nazneen"
+    },
+    "acf": {
+      "role": "Graphic Design Manager",
+      "bio": "I never travel without my camera, spare batteries, and an open mind. Whether it’s discovering hidden corners of the city or exploring the mountains of Japan, I live for impromptu adventures and deep conversations over good food.",
+      "photo": {
+        "url": "/images/studio/nazneen.webp",
+        "alt": "Nazneen"
+      }
+    }
+  },
+  {
+    "id": 318,
+    "slug": "shaira",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Shaira"
+    },
+    "acf": {
+      "role": "Project Manager",
+      "bio": "I’m a petite engineer with a big heart and a project manager who wears many hats. I may look fragile on the outside, but I’m tough on the inside and not easy to break. Ask me anything about aromatherapy essential oils and I’ll offer therapy. Ask me anything about Korean dramas and I’ll give you a spoiler!",
+      "photo": {
+        "url": "/images/studio/shaira.webp",
+        "alt": "Shaira"
+      }
+    }
+  },
+  {
+    "id": 319,
+    "slug": "heng",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Heng"
+    },
+    "acf": {
+      "role": "Senior Site Supervisor",
+      "bio": "I love travelling, exploring, and construction. I admire the details and engineering skills behind quality architecture and crafted interiors. I’m a devil for the details!",
+      "photo": {
+        "url": "/images/studio/heng.webp",
+        "alt": "Heng"
+      }
+    }
+  },
+  {
+    "id": 320,
+    "slug": "pamelah",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Pamelah"
+    },
+    "acf": {
+      "role": "HR & Change Manager",
+      "bio": "People, food, travelling, shopping, baking, movies — and motherhood! I love working with people because everyone’s so uniquely different. Food is my passion, and I’ve recently discovered a love for baking (there’s always room for dessert!). When I’m not experimenting in the kitchen, you’ll find me shopping, travelling, or curled up with a good movie.",
+      "photo": {
+        "url": "/images/studio/pamelah.webp",
+        "alt": "Pamelah"
+      }
+    }
+  },
+  {
+    "id": 321,
+    "slug": "kenny",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Kenny"
+    },
+    "acf": {
+      "role": "Assistant Project Manager",
+      "bio": "In my younger days, I enjoyed a good kick-about playing football and was a big supporter of Liverpool. Now, I’ve hung up my boots and swapped them for site shoes! As a father of two adventurous kids, I spend my spare time outdoors with them — cycling, swimming, and enjoying life together.",
+      "photo": {
+        "url": "/images/studio/kenny.webp",
+        "alt": "Kenny"
+      }
+    }
+  },
+  {
+    "id": 322,
+    "slug": "alif",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Alif"
+    },
+    "acf": {
+      "role": "Project Designer",
+      "bio": "If I’m not relaxing in a coffee shop, you’ll find me zipping around town looking for blues and jazz showcases. I’m also a keen traveller who’s obsessed with Japanese culture and a minimalistic lifestyle!",
+      "photo": {
+        "url": "/images/studio/alif.webp",
+        "alt": "Alif"
+      }
+    }
+  },
+  {
+    "id": 323,
+    "slug": "cecilia",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Cecilia"
+    },
+    "acf": {
+      "role": "Project Designer",
+      "bio": "I have a funny obsession with socks — the brighter, the better! In my free time, I love to paint and take spontaneous trips with friends. I live by one simple rule: “Live life to the fullest!”",
+      "photo": {
+        "url": "/images/studio/cecilia.webp",
+        "alt": "Cecilia"
+      }
+    }
+  },
+  {
+    "id": 324,
+    "slug": "wilson",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Wilson"
+    },
+    "acf": {
+      "role": "Project Manager",
+      "bio": "I’m a plastic model enthusiast who pursues perfection in detailing. I graduated in interior design and live in a minimalist home in KL with my wife, two children, and three dogs. My life is simple — Yes & No, or Option 1 & 2 only. Enjoy the simplicity and trust yourself!",
+      "photo": {
+        "url": "/images/studio/wilson.webp",
+        "alt": "Wilson"
+      }
+    }
+  },
+  {
+    "id": 325,
+    "slug": "david",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "David"
+    },
+    "acf": {
+      "role": "Project & Site Safety Executive",
+      "bio": "I’m David — an obsessive car freak, mobile game lover, and happily single. To blur the boundaries, work is my life; weekends are for relaxing and enjoying my passion for gaming and car modification. I live in a beautiful house in Puchong with my mum, dad, sister-in-law, brother, and nephews.",
+      "photo": {
+        "url": "/images/studio/david.webp",
+        "alt": "David"
+      }
+    }
+  },
+  {
+    "id": 326,
+    "slug": "daniel",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Daniel"
+    },
+    "acf": {
+      "role": "Project Manager",
+      "bio": "I live with my wife and daughter, and we love having family adventures and planning trips whenever we can. Weekends are for spending time with family and friends. I love almost every sport, but F1, football, and rugby are my top picks. My wife and I also love to cook and explore different cuisines.",
+      "photo": {
+        "url": "/images/studio/daniel.webp",
+        "alt": "Daniel"
+      }
+    }
+  },
+  {
+    "id": 327,
+    "slug": "choon-chiok",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Choon Chiok"
+    },
+    "acf": {
+      "role": "Head of Commercial",
+      "bio": "Talk less, do more. Work hard, stay humble. I’m a simple man with a wonderful wife and two beautiful daughters — they’re my greatest achievement.",
+      "photo": {
+        "url": "/images/studio/choon-chiok.webp",
+        "alt": "Choon Chiok"
+      }
+    }
+  },
+  {
+    "id": 328,
+    "slug": "siti",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Siti"
+    },
+    "acf": {
+      "role": "Assistant Commercial Manager",
+      "bio": "I grew up and live in KL with my parents. Every weekend, I’m their personal driver, taking them wherever they want to go. During my free time, I enjoy watching TV shows, movies, and solving puzzles. I used to love extreme sports, but these days I prefer to take it easy and hang out in safer environments!",
+      "photo": {
+        "url": "/images/studio/siti.webp",
+        "alt": "Siti"
+      }
+    }
+  },
+  {
+    "id": 329,
+    "slug": "shawn",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Shawn"
+    },
+    "acf": {
+      "role": "Construction Manager",
+      "bio": "As a Sabahan living in KL with lots of interesting design details for hotels, resorts, and residential and commercial interior buildings, I’m inspired to learn more about detailing and craftsmanship. In my spare time, I love watching stand-up comedy, listening to 90s hip-hop, and working out with friends!",
+      "photo": {
+        "url": "/images/studio/shawn.webp",
+        "alt": "Shawn"
+      }
+    }
+  },
+  {
+    "id": 330,
+    "slug": "aiman",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Aiman"
+    },
+    "acf": {
+      "role": "Graphic Designer",
+      "bio": "A lover of life’s simple pleasures. I find joy in ayam gepuk, strength in the gym, and peace in Joji’s dreamy tunes. Simplicity is my art, and happiness is my masterpiece.",
+      "photo": {
+        "url": "/images/studio/aiman.webp",
+        "alt": "Aiman"
+      }
+    }
+  },
+  {
+    "id": 331,
+    "slug": "isabelle",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Isabelle"
+    },
+    "acf": {
+      "role": "Senior Business Development Executive",
+      "bio": "A cat-lover, adrenaline junkie, and jack-of-all-trades! I thrive on learning new things and taking on challenges. Most weekends you’ll find me rock climbing at Camp5 or chasing flying discs across fields both locally and abroad.",
+      "photo": {
+        "url": "/images/studio/isabelle.webp",
+        "alt": "Isabelle"
+      }
+    }
+  },
+  {
+    "id": 332,
+    "slug": "farah",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Farah"
+    },
+    "acf": {
+      "role": "Interior Designer",
+      "bio": "After a long workday, I find joy in simple things like good food and snuggling with my cats. I have an indecisive music taste — I like listening to Europe and New Jeans at the same time — but despite this, I live a traditional lifestyle: quiet, serene, and filled with weekend trips.",
+      "photo": {
+        "url": "/images/studio/farah.webp",
+        "alt": "Farah"
+      }
+    }
+  },
+  {
+    "id": 333,
+    "slug": "shanmugavel",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Shanmugavel"
+    },
+    "acf": {
+      "role": "Senior Commercial Executive",
+      "bio": "I’m the ultimate multitasker: part-time cheerleader for the team in red, full-time movie buff, and weekend warrior who loves the great outdoors (except when my team is playing — then my couch becomes my kingdom). Coffee is my life fuel; a day without it is like a movie without popcorn — just wrong!",
+      "photo": {
+        "url": "/images/studio/shanmugavel.webp",
+        "alt": "Shanmugavel"
+      }
+    }
+  },
+  {
+    "id": 334,
+    "slug": "fairus",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Fairus"
+    },
+    "acf": {
+      "role": "Logistics Officer",
+      "bio": "Born in Malacca, I’ve conquered Malaysia and am now seeking fresh turf. I tackle life with confidence, a plan, and a hefty dose of effort. Juggling work and family is my Olympic sport. Downtime? Animal Planet, history documentaries, and football fanaticism. Next stop? Maybe Bali or Singapore — gotta keep the adventure alive!",
+      "photo": {
+        "url": "/images/studio/fairus.webp",
+        "alt": "Fairus"
+      }
+    }
+  },
+  {
+    "id": 335,
+    "slug": "alia-natasha",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Alia Natasha"
+    },
+    "acf": {
+      "role": "Interior Designer",
+      "bio": "Hello! I’m a young designer who’s all about drawing, 3D modeling, music vibes, fashion — and of course, food (a non-negotiable delight). A devoted cat lover, I have two chubby, fluffy felines who are my “purrrfect” stress remedy.",
+      "photo": {
+        "url": "/images/studio/alia-natasha.webp",
+        "alt": "Alia Natasha"
+      }
+    }
+  },
+  {
+    "id": 336,
+    "slug": "caylen",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Caylen"
+    },
+    "acf": {
+      "role": "Project Designer",
+      "bio": "The introverted extrovert! I love balancing creativity with introspection and spend my free time exploring nature — hiking mountains, diving into new oceans, and living for meaningful connections. On-screen or off, I’m always crafting my next adventure.",
+      "photo": {
+        "url": "/images/studio/caylen.webp",
+        "alt": "Caylen"
+      }
+    }
+  },
+  {
+    "id": 337,
+    "slug": "assila",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Assila"
+    },
+    "acf": {
+      "role": "Commercial Executive",
+      "bio": "A concert geek with sand between her toes, I’m all about the perfect mix of sun, sea, and sound. Whether I’m rocking out in a crowd or relaxing by the ocean, I find joy in both the thrill of live music and the calming sound of waves. From coastal escapes to unforgettable gigs, I’m always chasing the best of both worlds.",
+      "photo": {
+        "url": "/images/studio/assila.webp",
+        "alt": "Assila"
+      }
+    }
+  },
+  {
+    "id": 338,
+    "slug": "mishkat",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Mishkat"
+    },
+    "acf": {
+      "role": "Interior Designer",
+      "bio": "I’m always up for spontaneous trips and unplanned adventures. Hiking, trying new extreme activities, and spending time in nature are what I enjoy most. I also love visiting museums — but when I’m not out exploring, you’ll probably find me at home reading a book or binge-watching something good.",
+      "photo": {
+        "url": "/images/studio/mishkat.webp",
+        "alt": "Mishkat"
+      }
+    }
+  },
+  {
+    "id": 339,
+    "slug": "atikah",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Atikah"
+    },
+    "acf": {
+      "role": "Senior Commercial Executive",
+      "bio": "My mood is powered by caffeine and my soul recharged by island hopping. When I’m not chained to my desk, you’ll find me in the kitchen whipping up culinary masterpieces for my nearest and dearest. These days, my superpower is falling asleep at a reasonable hour — truly living the dream!",
+      "photo": {
+        "url": "/images/studio/atikah.webp",
+        "alt": "Atikah"
+      }
+    }
+  },
+  {
+    "id": 340,
+    "slug": "shahrul",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Shahrul"
+    },
+    "acf": {
+      "role": "Resident ID",
+      "bio": "Rooted in Javanese heritage and driven by the hustle, I’m an Interior Design Inspector of Work with hands-on site experience. I connect creative vision with precise execution, paying close attention to details others might overlook. For me, it’s more than building — it’s about shaping spaces with structure, soul, and intention.",
+      "photo": {
+        "url": "/images/studio/shahrul.webp",
+        "alt": "Shahrul"
+      }
+    }
+  },
+  {
+    "id": 341,
+    "slug": "hans",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Hans"
+    },
+    "acf": {
+      "role": "Site Supervisor",
+      "bio": "Part-time mermaid and flavour chaser, full-time creator of fabulous artwork. Whether diving into the deep blue or diving into deadlines, I’m always up for a wild challenge — because you only live once.",
+      "photo": {
+        "url": "/images/studio/hans.webp",
+        "alt": "Hans"
+      }
+    }
+  },
+  {
+    "id": 342,
+    "slug": "emily",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Emily"
+    },
+    "acf": {
+      "role": "Senior Interior Designer",
+      "bio": "An introverted designer who needs a matcha latte to start the day. Not a morning person, but I make up for it with evening pilates and indoor cycling sessions — that’s when my creativity truly flows.",
+      "photo": {
+        "url": "/images/studio/emily.webp",
+        "alt": "Emily"
+      }
+    }
+  },
+  {
+    "id": 343,
+    "slug": "peter",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Peter"
+    },
+    "acf": {
+      "role": "Assistant Design Technical Manager",
+      "bio": "I’m a passionate traveler with a deep appreciation for the stunning natural beauty of the countryside and the vibrant cultures of urban cities. When I’m not exploring, I immerse myself in gaming and prioritize physical fitness through regular workouts. Recently, I’ve taken up bouldering as a hobby, enjoying the challenge it brings to both mind and body.",
+      "photo": {
+        "url": "/images/studio/peter.webp",
+        "alt": "Peter"
+      }
+    }
+  },
+  {
+    "id": 344,
+    "slug": "sathia",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Sathia"
+    },
+    "acf": {
+      "role": "Safety Supervisor",
+      "bio": "Ambitious and driven, I’m always pushing myself to grow. I live in Kuala Lumpur with my family and spend my free time chasing speed on superbikes and fast cars — ironic, I know, since I’m all about safety at work!",
+      "photo": {
+        "url": "/images/studio/sathia.webp",
+        "alt": "Sathia"
+      }
+    }
+  },
+  {
+    "id": 345,
+    "slug": "then",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Then"
+    },
+    "acf": {
+      "role": "Group Commercial Head",
+      "bio": "In my world, life is a big bowl of happiness when I’m with my family and friends. Every time I meet someone new or catch up with an old pal, it’s like adding another splash of joy to my day. I’m always filled with gratitude for all the amazing people who come into my life!",
+      "photo": {
+        "url": "/images/studio/then.webp",
+        "alt": "Then"
+      }
+    }
+  },
+  {
+    "id": 346,
+    "slug": "sherron",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Sherron"
+    },
+    "acf": {
+      "role": "Senior Finance Manager",
+      "bio": "A working mom, better known as superwoman! I have a quirky obsession with ears — hence my ever-growing earrings collection. Family holidays are sacred, so I make sure to plan a destination at the start of every year. Now all that’s left on my list is… finding a superman!",
+      "photo": {
+        "url": "/images/studio/sherron.webp",
+        "alt": "Sherron"
+      }
+    }
+  },
+  {
+    "id": 347,
+    "slug": "fatin",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Fatin"
+    },
+    "acf": {
+      "role": "Studio & FFE Manager",
+      "bio": "A sweet-toothed creative soul with a love for life’s simple joys — the rhythm of the ocean, glowing skies, comforting coffee, and inspiring art. My love for detail and beautiful things, inspired by my late Tokwan and my Mak, has turned a childhood spark into a lifelong devotion to design.",
+      "photo": {
+        "url": "/images/studio/fatin.webp",
+        "alt": "Fatin"
+      }
+    }
+  },
+  {
+    "id": 348,
+    "slug": "aliya",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Aliya"
+    },
+    "acf": {
+      "role": "Graphic Designer",
+      "bio": "A bookworm who’s usually lost in a story, doodling random stuff, or sipping tea with my Spotify playlist running in the background. I get way too excited about little things — sunsets, cute stickers, or a really good lyric. Basically, I live for small joys that make my days feel a little more gentle.",
+      "photo": {
+        "url": "/images/studio/aliya.webp",
+        "alt": "Aliya"
+      }
+    }
+  },
+  {
+    "id": 349,
+    "slug": "donny",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Donny"
+    },
+    "acf": {
+      "role": "Assistant Project Manager",
+      "bio": "Johor native with a knack for ancient vibes and chic interiors. My interior design journey has hammered home the importance of detail. Outside of work, I’m a nomad with a love for sports. I live in the moment because, let’s face it, perfection is just a myth. And if I ever ditch interiors, you’ll find me stirring up a storm in the restaurant biz!",
+      "photo": {
+        "url": "/images/studio/donny.webp",
+        "alt": "Donny"
+      }
+    }
+  }
+]

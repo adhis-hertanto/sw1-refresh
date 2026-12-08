@@ -4,11 +4,89 @@
  * Today every function reads local JSON in src/content/, which is shaped like
  * WordPress REST API responses (see WP* types in ./types.ts). To switch to the
  * client's headless WordPress, replace the `read*` helpers below with fetch calls
- * to the REST API; the mapping functions and every page stay as they are.
+ * (e.g. `fetch(`${WP_API}/wp/v2/project?per_page=100`).then((r) => r.json())`);
+ * the mapping functions and every page stay as they are.
+ *
+ * Function                    Future WordPress source
+ * --------------------------  ------------------------------------------------------
+ * getProjects / getProject    /wp/v2/project (custom post type "projects", ACF)
+ * getNextProject              derived from the ordered projects list
+ * getServices / getService    /wp/v2/service (custom post type "services", ACF)
+ * getTeam                     /wp/v2/awsm_team_member (AWSM Team plugin, ACF)
+ * getPosts / getPost          /wp/v2/posts?categories=<insights id>&_embed
+ * getJobs                     /wp/v2/job (custom post type "jobs", ACF)
+ * getPage                     /wp/v2/pages?slug=<slug> (ACF field group per page)
+ * getSiteSettings             ACF options page (e.g. /acf/v3/options/options)
+ * Gallery images (ACF)        Modula galleries where the client manages them there
  */
-import type { Media, SiteSettings, WPMediaRef, WPSettings } from './types';
+import type {
+  Certification,
+  FeatureBlock,
+  HomePage,
+  Job,
+  Media,
+  PageMap,
+  PageSlug,
+  Post,
+  Project,
+  ProjectSummary,
+  Service,
+  SiteSettings,
+  TeamMember,
+  TopicPage,
+  WPAnyPage,
+  WPBlogPost,
+  WPFeatureBlock,
+  WPJob,
+  WPMediaRef,
+  WPPage,
+  WPPageAcfMap,
+  WPProject,
+  WPService,
+  WPSettings,
+  WPTeamMember,
+  WPTopicAcf,
+} from './types';
+import jobsJson from '@/content/jobs.json';
 import mediaSizes from '@/content/media.json';
+import pagesJson from '@/content/pages.json';
+import postsJson from '@/content/posts.json';
+import projectsJson from '@/content/projects.json';
+import servicesJson from '@/content/services.json';
 import settings from '@/content/settings.json';
+import teamJson from '@/content/team.json';
+
+/* ---------------------------------------------------------------------------
+ * Read helpers: the only functions that touch the data source.
+ * ------------------------------------------------------------------------- */
+
+async function readProjects(): Promise<WPProject[]> {
+  return projectsJson as WPProject[];
+}
+
+async function readServices(): Promise<WPService[]> {
+  return servicesJson as WPService[];
+}
+
+async function readTeam(): Promise<WPTeamMember[]> {
+  return teamJson as WPTeamMember[];
+}
+
+async function readPosts(): Promise<WPBlogPost[]> {
+  return postsJson as WPBlogPost[];
+}
+
+async function readJobs(): Promise<WPJob[]> {
+  return jobsJson as WPJob[];
+}
+
+async function readPage<K extends PageSlug>(slug: K): Promise<WPPage<K> | undefined> {
+  return (pagesJson as WPAnyPage[]).find((page) => page.slug === slug) as WPPage<K> | undefined;
+}
+
+async function readSettings(): Promise<WPSettings> {
+  return settings as WPSettings;
+}
 
 /* ---------------------------------------------------------------------------
  * Media
@@ -27,12 +105,333 @@ export function toMedia(ref: WPMediaRef | null | undefined, fallbackAlt = ''): M
   return { src: ref.url, width: size.width, height: size.height, alt: ref.alt ?? fallbackAlt };
 }
 
+/** Maps a list of image references, dropping any that cannot be resolved. */
+function toMediaList(refs: WPMediaRef[]): Media[] {
+  return refs.flatMap((ref) => toMedia(ref) ?? []);
+}
+
+/* ---------------------------------------------------------------------------
+ * Projects
+ * ------------------------------------------------------------------------- */
+
+/** Extracts the inner HTML of each <p> in a WordPress rendered body. */
+function paragraphsFromHtml(html: string): string[] {
+  return Array.from(html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g), (match) => (match[1] ?? '').trim());
+}
+
+function toProjectSummary(post: WPProject): ProjectSummary {
+  return {
+    id: post.id,
+    slug: post.slug,
+    title: post.title.rendered,
+    sector: post.acf.sector,
+    year: post.acf.year,
+    thumbnail: toMedia(post.acf.thumbnail, post.acf.full_title || post.title.rendered),
+  };
+}
+
+function toProject(post: WPProject): Project {
+  const { acf } = post;
+  return {
+    ...toProjectSummary(post),
+    fullTitle: acf.full_title || post.title.rendered,
+    specs: acf.specs,
+    services: acf.services,
+    body: paragraphsFromHtml(post.content.rendered),
+    testimonial: acf.testimonial,
+    gallery: toMediaList(acf.gallery),
+  };
+}
+
+export async function getProjects(): Promise<ProjectSummary[]> {
+  return (await readProjects()).map(toProjectSummary);
+}
+
+export async function getProject(slug: string): Promise<Project | undefined> {
+  const post = (await readProjects()).find((item) => item.slug === slug);
+  return post ? toProject(post) : undefined;
+}
+
+/** The project after `slug` in list order, wrapping from the last to the first. */
+export async function getNextProject(slug: string): Promise<ProjectSummary> {
+  const projects = await getProjects();
+  const index = projects.findIndex((project) => project.slug === slug);
+  const next = projects[(index + 1) % projects.length];
+  if (index === -1 || !next) throw new Error(`Unknown project: ${slug}`);
+  return next;
+}
+
+/** Resolves project slugs (ACF relationship values) to summaries, keeping order. */
+async function resolveProjects(slugs: string[]): Promise<ProjectSummary[]> {
+  const projects = await getProjects();
+  return slugs.flatMap((slug) => projects.find((project) => project.slug === slug) ?? []);
+}
+
+/* ---------------------------------------------------------------------------
+ * Services (capabilities)
+ * ------------------------------------------------------------------------- */
+
+async function toService(post: WPService): Promise<Service> {
+  const { acf } = post;
+  return {
+    id: post.id,
+    slug: post.slug,
+    title: post.title.rendered,
+    oneLiner: acf.one_liner,
+    image: toMedia(acf.image),
+    hero: toMedia(acf.hero),
+    intro: acf.intro,
+    overview: acf.overview,
+    gallery: toMediaList(acf.gallery),
+    methodology: acf.methodology,
+    related: await resolveProjects(acf.related_projects),
+  };
+}
+
+export async function getServices(): Promise<Service[]> {
+  return Promise.all((await readServices()).map(toService));
+}
+
+export async function getService(slug: string): Promise<Service | undefined> {
+  const post = (await readServices()).find((item) => item.slug === slug);
+  return post ? toService(post) : undefined;
+}
+
+/* ---------------------------------------------------------------------------
+ * Team
+ * ------------------------------------------------------------------------- */
+
+export async function getTeam(): Promise<TeamMember[]> {
+  return (await readTeam()).map((post) => ({
+    id: post.id,
+    slug: post.slug,
+    name: post.title.rendered,
+    role: post.acf.role,
+    bio: post.acf.bio,
+    photo: toMedia(post.acf.photo, post.title.rendered),
+  }));
+}
+
+/* ---------------------------------------------------------------------------
+ * Blog posts (Insights). There is no blog yet: the list is empty.
+ * ------------------------------------------------------------------------- */
+
+function toPost(post: WPBlogPost): Post {
+  const embedded = post._embedded;
+  const featured = embedded?.['wp:featuredmedia']?.[0];
+  return {
+    id: post.id,
+    slug: post.slug,
+    title: post.title.rendered,
+    date: post.date,
+    excerpt: post.excerpt.rendered.replace(/<[^>]+>/g, '').trim(),
+    content: post.content.rendered,
+    featuredImage: featured
+      ? toMedia({
+          url: featured.source_url,
+          alt: featured.alt_text,
+          width: featured.media_details.width,
+          height: featured.media_details.height,
+        })
+      : null,
+    categories: embedded?.['wp:term']?.[0]?.map((term) => term.name) ?? [],
+  };
+}
+
+export async function getPosts(): Promise<Post[]> {
+  return (await readPosts()).map(toPost);
+}
+
+export async function getPost(slug: string): Promise<Post | undefined> {
+  const post = (await readPosts()).find((item) => item.slug === slug);
+  return post ? toPost(post) : undefined;
+}
+
+/* ---------------------------------------------------------------------------
+ * Jobs
+ * ------------------------------------------------------------------------- */
+
+export async function getJobs(): Promise<Job[]> {
+  return (await readJobs()).map((post) => ({
+    id: post.id,
+    slug: post.slug,
+    title: post.title.rendered,
+    href: post.acf.link_url,
+    linkLabel: post.acf.link_label,
+  }));
+}
+
+/* ---------------------------------------------------------------------------
+ * Pages. WordPress: /wp/v2/pages?slug=<slug>, copy in the page's ACF field group.
+ * ------------------------------------------------------------------------- */
+
+function toFeatureBlock(block: WPFeatureBlock): FeatureBlock {
+  return {
+    heading: block.heading,
+    paragraphs: block.paragraphs,
+    list: block.list,
+    closing: block.closing,
+    image: toMedia(block.image),
+  };
+}
+
+async function toTopicPage(acf: WPTopicAcf): Promise<TopicPage> {
+  return {
+    title: acf.hero_title,
+    hero: toMedia(acf.hero_image),
+    eyebrow: acf.eyebrow,
+    intro: acf.intro,
+    overview: acf.overview,
+    gallery: acf.gallery.map((ref) => toMedia(ref)),
+    features: acf.features.map(toFeatureBlock),
+    impact: acf.impact,
+    related: acf.related
+      ? {
+          eyebrow: acf.related.eyebrow,
+          heading: acf.related.heading,
+          projects: await resolveProjects(acf.related.projects),
+        }
+      : null,
+  };
+}
+
+type PageMapper<K extends PageSlug> = (acf: WPPageAcfMap[K]) => PageMap[K] | Promise<PageMap[K]>;
+
+const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
+  home: (acf): HomePage => ({
+    hero: { title: acf.hero_title, image: toMedia(acf.hero_image) },
+    projects: {
+      heading: acf.projects_heading,
+      body: acf.projects_body,
+      cta: { label: acf.projects_cta_label, href: acf.projects_cta_url },
+      images: toMediaList(acf.projects_images),
+    },
+    whoWeAre: {
+      eyebrow: acf.who_eyebrow,
+      heading: acf.who_heading,
+      cards: acf.who_cards.map((card) => ({
+        label: card.label,
+        href: card.url,
+        image: toMedia(card.image),
+      })),
+    },
+    capabilities: { eyebrow: acf.capabilities_eyebrow, heading: acf.capabilities_heading },
+  }),
+
+  about: (acf) => ({
+    title: acf.hero_title,
+    hero: toMedia(acf.hero_image),
+    storyEyebrow: acf.story_eyebrow,
+    intro: acf.intro,
+    story: acf.story,
+    founder: toMedia(acf.founder_image),
+    valuesEyebrow: acf.values_eyebrow,
+    valuesHeading: acf.values_heading,
+    values: acf.values,
+    certificationsEyebrow: acf.certifications_eyebrow,
+    certificationsHeading: acf.certifications_heading,
+    certificationsIntro: acf.certifications_intro,
+    certifications: acf.certifications.map((cert): Certification => ({
+      title: cert.title,
+      logo: toMedia(cert.logo, cert.title),
+      logoLabel: cert.logo_label,
+      points: cert.points,
+      documents: cert.documents.map((doc) => ({ label: doc.label, href: doc.url })),
+    })),
+  }),
+
+  studio: (acf) => ({
+    title: acf.hero_title,
+    hero: toMedia(acf.hero_image),
+    eyebrow: acf.eyebrow,
+    lead: acf.lead,
+    sub: acf.sub,
+  }),
+
+  contact: (acf) => ({
+    title: acf.hero_title,
+    intro: acf.intro,
+    enquiriesHeading: acf.enquiries_heading,
+    addressHeading: acf.address_heading,
+    formHeading: acf.form_heading,
+    form: {
+      fields: acf.form_fields,
+      submitLabel: acf.submit_label,
+      messages: {
+        required: acf.message_required,
+        email: acf.message_email,
+        success: { heading: acf.message_success_heading, body: acf.message_success_body },
+        error: acf.message_error,
+      },
+    },
+  }),
+
+  'join-us': (acf) => ({
+    title: acf.hero_title,
+    hero: toMedia(acf.hero_image),
+    intro: acf.intro,
+    image: toMedia(acf.intro_image),
+    culture: {
+      eyebrow: acf.culture_eyebrow,
+      heading: acf.culture_heading,
+      paragraphs: acf.culture_paragraphs,
+      gallery: toMediaList(acf.culture_gallery),
+      findHeading: acf.find_heading,
+      find: acf.find,
+    },
+    testimonials: { eyebrow: acf.testimonials_eyebrow, items: acf.testimonials },
+    social: {
+      eyebrow: acf.social_eyebrow,
+      heading: acf.social_heading,
+      handle: acf.social_handle,
+      href: acf.social_url,
+      posts: acf.social_posts.map((ref) => toMedia(ref)),
+    },
+    jobs: {
+      eyebrow: acf.jobs_eyebrow,
+      heading: acf.jobs_heading,
+      intro: acf.jobs_intro,
+      termsHeading: acf.terms_heading,
+      terms: acf.terms,
+    },
+  }),
+
+  sustainability: toTopicPage,
+  futurescape: toTopicPage,
+
+  capabilities: (acf) => ({
+    title: acf.hero_title,
+    hero: toMedia(acf.hero_image),
+    approach: {
+      eyebrow: acf.approach_eyebrow,
+      heading: acf.approach_heading,
+      body: acf.approach_body,
+    },
+    methodology: { eyebrow: acf.methodology_eyebrow, body: acf.methodology_body },
+  }),
+
+  'service-template': (acf) => ({
+    overviewEyebrow: acf.overview_eyebrow,
+    methodologyEyebrow: acf.methodology_eyebrow,
+    methodologyHeading: acf.methodology_heading,
+    relatedEyebrow: acf.related_eyebrow,
+    relatedHeading: acf.related_heading,
+  }),
+};
+
+export async function getPage<K extends PageSlug>(slug: K): Promise<PageMap[K]> {
+  const page = await readPage(slug);
+  if (!page) throw new Error(`Unknown page: ${slug}`);
+  const mapPage = pageMappers[slug] as PageMapper<K>;
+  return mapPage(page.acf as WPPageAcfMap[K]);
+}
+
 /* ---------------------------------------------------------------------------
  * Site settings (header, menu, footer). WordPress: an ACF options page.
  * ------------------------------------------------------------------------- */
 
 export async function getSiteSettings(): Promise<SiteSettings> {
-  const { acf, title } = settings as WPSettings;
+  const { acf, title } = await readSettings();
   return {
     name: title.rendered,
     email: acf.email,

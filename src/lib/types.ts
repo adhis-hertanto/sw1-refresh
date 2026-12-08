@@ -291,3 +291,245 @@ export interface WPSettings {
     socials: { label: string; network: 'linkedin' | 'instagram'; url: string | null }[];
   };
 }
+
+/** Fields every WordPress REST entity (post, page or custom post type) carries. */
+export interface WPEntity<TAcf> {
+  id: number;
+  slug: string;
+  /** Post type: "project", "service", "awsm_team_member", "job", "page". */
+  type: string;
+  title: WPRendered;
+  acf: TAcf;
+}
+
+/** A WP entity that is dated (custom post types). */
+export interface WPDatedEntity<TAcf> extends WPEntity<TAcf> {
+  date: string;
+}
+
+/** A dated WP entity with a rendered body. */
+export interface WPContentEntity<TAcf> extends WPDatedEntity<TAcf> {
+  content: WPRendered;
+}
+
+export interface WPProjectAcf {
+  sector: string;
+  year: number;
+  full_title: string;
+  specs: { label: string; value: string }[];
+  services: string[];
+  testimonial: { quote: string; attribution: string } | null;
+  gallery: WPMediaRef[];
+  thumbnail: WPMediaRef | null;
+}
+/** Custom post type "project". The body paragraphs live in content.rendered as <p> HTML. */
+export type WPProject = WPContentEntity<WPProjectAcf>;
+
+export interface WPServiceAcf {
+  one_liner: string;
+  image: WPMediaRef | null;
+  hero: WPMediaRef | null;
+  intro: string | null;
+  overview: string[];
+  gallery: WPMediaRef[];
+  methodology: string[];
+  /** Slugs of related "project" posts (ACF relationship field). */
+  related_projects: string[];
+}
+/** Custom post type "service". */
+export type WPService = WPContentEntity<WPServiceAcf>;
+
+export interface WPTeamMemberAcf {
+  role: string;
+  bio: string;
+  photo: WPMediaRef | null;
+}
+/** Custom post type "awsm_team_member" (title.rendered is the member's name). */
+export type WPTeamMember = WPDatedEntity<WPTeamMemberAcf>;
+
+export interface WPJobAcf {
+  link_url: string | null;
+  link_label: string;
+}
+/** Custom post type "job". */
+export type WPJob = WPDatedEntity<WPJobAcf>;
+
+export interface WPTerm {
+  id: number;
+  name: string;
+  slug: string;
+}
+
+export interface WPEmbeddedMedia {
+  source_url: string;
+  alt_text: string;
+  media_details: { width: number; height: number };
+}
+
+/** A blog post as returned by /wp/v2/posts?_embed. */
+export interface WPBlogPost {
+  id: number;
+  slug: string;
+  date: string;
+  title: WPRendered;
+  excerpt: WPRendered;
+  content: WPRendered;
+  categories: number[];
+  featured_media: number;
+  _embedded?: {
+    'wp:featuredmedia'?: WPEmbeddedMedia[];
+    'wp:term'?: WPTerm[][];
+  };
+}
+
+/* ---------------------------------------------------------------------------
+ * Pages: one ACF field group per page (acf of /wp/v2/pages?slug=<slug>)
+ * ------------------------------------------------------------------------- */
+
+export interface WPLinkRef {
+  label: string;
+  url: string | null;
+}
+
+export interface WPFeatureBlock {
+  heading: string;
+  paragraphs: string[];
+  list: string[];
+  closing: string | null;
+  image: WPMediaRef | null;
+}
+
+export interface WPHomeAcf {
+  hero_title: string;
+  hero_image: WPMediaRef | null;
+  projects_heading: string;
+  projects_body: string;
+  projects_cta_label: string;
+  projects_cta_url: string | null;
+  projects_images: WPMediaRef[];
+  who_eyebrow: string;
+  who_heading: string;
+  who_cards: { label: string; url: string | null; image: WPMediaRef | null }[];
+  capabilities_eyebrow: string;
+  capabilities_heading: string;
+}
+
+export interface WPAboutAcf {
+  hero_title: string;
+  hero_image: WPMediaRef | null;
+  story_eyebrow: string;
+  intro: string;
+  story: string[];
+  founder_image: WPMediaRef | null;
+  values_eyebrow: string;
+  values_heading: string;
+  values: { title: string; body: string }[];
+  certifications_eyebrow: string;
+  certifications_heading: string;
+  certifications_intro: string;
+  certifications: {
+    title: string;
+    logo: WPMediaRef | null;
+    logo_label: string;
+    points: string[];
+    documents: WPLinkRef[];
+  }[];
+}
+
+export interface WPStudioAcf {
+  hero_title: string;
+  hero_image: WPMediaRef | null;
+  eyebrow: string;
+  lead: string;
+  sub: string;
+}
+
+export interface WPContactAcf {
+  hero_title: string;
+  intro: string;
+  enquiries_heading: string;
+  address_heading: string;
+  form_heading: string;
+  form_fields: { name: string; label: string; optional: boolean }[];
+  submit_label: string;
+  message_required: string;
+  message_email: string;
+  message_success_heading: string;
+  message_success_body: string;
+  message_error: string;
+}
+
+export interface WPJoinUsAcf {
+  hero_title: string;
+  hero_image: WPMediaRef | null;
+  intro: string;
+  intro_image: WPMediaRef | null;
+  culture_eyebrow: string;
+  culture_heading: string;
+  culture_paragraphs: string[];
+  culture_gallery: WPMediaRef[];
+  find_heading: string;
+  find: string[];
+  testimonials_eyebrow: string;
+  testimonials: { quote: string; name: string; role: string }[];
+  social_eyebrow: string;
+  social_heading: string;
+  social_handle: string;
+  social_url: string | null;
+  social_posts: (WPMediaRef | null)[];
+  jobs_eyebrow: string;
+  jobs_heading: string;
+  jobs_intro: string;
+  terms_heading: string;
+  terms: string;
+}
+
+/** Shared by the Sustainability and Futurescape pages. */
+export interface WPTopicAcf {
+  hero_title: string;
+  hero_image: WPMediaRef | null;
+  eyebrow: string;
+  intro: string;
+  overview: string[];
+  gallery: (WPMediaRef | null)[];
+  features: WPFeatureBlock[];
+  impact: { eyebrow: string; heading: string; rows: { figure: string; text: string }[] } | null;
+  /** `projects` holds slugs of related "project" posts. */
+  related: { eyebrow: string; heading: string; projects: string[] } | null;
+}
+
+export interface WPCapabilitiesAcf {
+  hero_title: string;
+  hero_image: WPMediaRef | null;
+  approach_eyebrow: string;
+  approach_heading: string;
+  approach_body: string;
+  methodology_eyebrow: string;
+  methodology_body: string;
+}
+
+export interface WPServiceTemplateAcf {
+  overview_eyebrow: string;
+  methodology_eyebrow: string;
+  methodology_heading: string;
+  related_eyebrow: string;
+  related_heading: string;
+}
+
+export interface WPPageAcfMap {
+  home: WPHomeAcf;
+  about: WPAboutAcf;
+  studio: WPStudioAcf;
+  contact: WPContactAcf;
+  'join-us': WPJoinUsAcf;
+  sustainability: WPTopicAcf;
+  futurescape: WPTopicAcf;
+  capabilities: WPCapabilitiesAcf;
+  'service-template': WPServiceTemplateAcf;
+}
+
+/** A WordPress page; `acf` depends on the page slug. */
+export type WPPage<K extends PageSlug> = WPEntity<WPPageAcfMap[K]> & { slug: K };
+
+/** Any page, discriminated by slug. */
+export type WPAnyPage = { [K in PageSlug]: WPPage<K> }[PageSlug];

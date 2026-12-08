@@ -16,8 +16,7 @@ export interface ContactPayload {
 }
 
 export type ContactResult =
-  | { ok: true }
-  | { ok: false; message?: string; fieldErrors?: Partial<Record<keyof ContactPayload, string>> };
+  { ok: true } | { ok: false; message?: string; fieldErrors?: Partial<Record<keyof ContactPayload, string>> };
 
 /** Our field names mapped to the Contact Form 7 form's field names. */
 const CF7_FIELDS: Record<keyof ContactPayload, string> = {

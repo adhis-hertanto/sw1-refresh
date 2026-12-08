@@ -1,0 +1,652 @@
+[
+  {
+    "id": 101,
+    "slug": "modec-offshore-production-systems-singapore",
+    "type": "project",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "MODEC Offshore Production Systems (Singapore)"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Oil & Gas",
+      "year": 2026,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 102,
+    "slug": "islamic-bank-office",
+    "type": "project",
+    "date": "2025-01-01T00:00:00",
+    "title": {
+      "rendered": "Islamic Bank Office"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Banking / Finance",
+      "year": 2025,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 103,
+    "slug": "wall-s-magnum",
+    "type": "project",
+    "date": "2025-01-01T00:00:00",
+    "title": {
+      "rendered": "Wall’s Magnum"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Consumer / FMCG",
+      "year": 2025,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 104,
+    "slug": "foreign-embassy",
+    "type": "project",
+    "date": "2025-01-01T00:00:00",
+    "title": {
+      "rendered": "Foreign Embassy"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Corporate / Legal",
+      "year": 2025,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 105,
+    "slug": "kenvue",
+    "type": "project",
+    "date": "2024-01-01T00:00:00",
+    "title": {
+      "rendered": "Kenvue"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Pharmaceuticals / Healthcare",
+      "year": 2024,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 106,
+    "slug": "modec-execution-centre-malaysia",
+    "type": "project",
+    "date": "2024-01-01T00:00:00",
+    "title": {
+      "rendered": "MODEC Execution Centre (Malaysia)"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Oil & Gas",
+      "year": 2024,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 107,
+    "slug": "collins-aerospace",
+    "type": "project",
+    "date": "2024-01-01T00:00:00",
+    "title": {
+      "rendered": "Collins Aerospace"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Aerospace",
+      "year": 2024,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 108,
+    "slug": "endeavour",
+    "type": "project",
+    "date": "2024-01-01T00:00:00",
+    "title": {
+      "rendered": "Endeavour"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Corporate / Legal",
+      "year": 2024,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 109,
+    "slug": "rapid-manufacturing",
+    "type": "project",
+    "date": "2024-01-01T00:00:00",
+    "title": {
+      "rendered": "Rapid Manufacturing"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Manufacturing / Technology",
+      "year": 2024,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 110,
+    "slug": "execujet",
+    "type": "project",
+    "date": "2023-01-01T00:00:00",
+    "title": {
+      "rendered": "ExecuJet"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Aviation / Manufacturing",
+      "year": 2023,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 111,
+    "slug": "kimberly-clark",
+    "type": "project",
+    "date": "2023-01-01T00:00:00",
+    "title": {
+      "rendered": "Kimberly-Clark"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Pharmaceuticals / Healthcare",
+      "year": 2023,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 112,
+    "slug": "tenaga-nasional-berhad",
+    "type": "project",
+    "date": "2023-01-01T00:00:00",
+    "title": {
+      "rendered": "Tenaga Nasional Berhad"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "GLC / Institutional",
+      "year": 2023,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 113,
+    "slug": "etiqa-twins",
+    "type": "project",
+    "date": "2023-01-01T00:00:00",
+    "title": {
+      "rendered": "Etiqa Twins"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Commercial Property",
+      "year": 2023,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 114,
+    "slug": "japanese-multinational-corporation",
+    "type": "project",
+    "date": "2022-01-01T00:00:00",
+    "title": {
+      "rendered": "Japanese Multinational Corporation"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Corporate / Legal",
+      "year": 2022,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 115,
+    "slug": "esports-hub",
+    "type": "project",
+    "date": "2022-01-01T00:00:00",
+    "title": {
+      "rendered": "Esports Hub"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Public / Urban",
+      "year": 2022,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 116,
+    "slug": "unilever",
+    "type": "project",
+    "date": "2022-01-01T00:00:00",
+    "title": {
+      "rendered": "Unilever"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Consumer / FMCG",
+      "year": 2022,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 117,
+    "slug": "arup",
+    "type": "project",
+    "date": "2020-01-01T00:00:00",
+    "title": {
+      "rendered": "Arup"
+    },
+    "content": {
+      "rendered": "<p>Arup’s Kuala Lumpur office was designed in collaboration with Hassell, embodying the firm’s global ethos of creativity, sustainability, and collaboration. The office for this leading engineering and design consultancy represents a platform for innovation, where multidisciplinary teams can come together in an environment that reflects Arup’s culture and vision.</p>\n<p>The office integrates open team areas, flexible project hubs, and client collaboration zones with specialist studios and meeting suites. Informal lounges, wellness spaces, and staff amenities ensure balance, while sustainable materials and technology-enabled systems support efficiency and agility. Careful attention was given to transparency, natural light, and circulation, creating a workspace that inspires connection and innovation.</p>\n<p>The result is a high-performance, people-focused workplace that reflects Arup’s leadership in engineering and design. By uniting sustainability, identity, and collaboration, SW1 delivered an environment that not only supports daily operations but also strengthens Arup’s role as a global leader with a strong local presence.</p>"
+    },
+    "acf": {
+      "sector": "Engineering / Design",
+      "year": 2020,
+      "full_title": "Arup Kuala Lumpur Office",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Engineering / Design"
+        },
+        {
+          "label": "Client",
+          "value": "Arup Jururunding Sdn Bhd"
+        },
+        {
+          "label": "Project Title",
+          "value": "Arup Kuala Lumpur Office"
+        },
+        {
+          "label": "Location",
+          "value": "1 Powerhouse, Petaling Jaya"
+        },
+        {
+          "label": "Total Size",
+          "value": "36,500 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "September 2020"
+        },
+        {
+          "label": "Architect & ID",
+          "value": "Hassell"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
+      "testimonial": {
+        "quote": "“We love working with the team at SW1. Since day one on the project, we hit it off like old friends. Their team has a strong sensibility and appreciation for good design and knows what it takes to get the most out of our collaboration and partnership.”",
+        "attribution": "— Tamagin Blake‑Smith, Principal, HASSELL"
+      },
+      "gallery": [
+        {
+          "url": "/images/arup/01.webp",
+          "alt": "Arup Kuala Lumpur Office, image 1"
+        },
+        {
+          "url": "/images/arup/02.webp",
+          "alt": "Arup Kuala Lumpur Office, image 2"
+        },
+        {
+          "url": "/images/arup/03.webp",
+          "alt": "Arup Kuala Lumpur Office, image 3"
+        },
+        {
+          "url": "/images/arup/04.webp",
+          "alt": "Arup Kuala Lumpur Office, image 4"
+        },
+        {
+          "url": "/images/arup/05.webp",
+          "alt": "Arup Kuala Lumpur Office, image 5"
+        },
+        {
+          "url": "/images/arup/06.webp",
+          "alt": "Arup Kuala Lumpur Office, image 6"
+        },
+        {
+          "url": "/images/arup/07.webp",
+          "alt": "Arup Kuala Lumpur Office, image 7"
+        },
+        {
+          "url": "/images/arup/08.webp",
+          "alt": "Arup Kuala Lumpur Office, image 8"
+        },
+        {
+          "url": "/images/arup/09.webp",
+          "alt": "Arup Kuala Lumpur Office, image 9"
+        },
+        {
+          "url": "/images/arup/10.webp",
+          "alt": "Arup Kuala Lumpur Office, image 10"
+        },
+        {
+          "url": "/images/arup/11.webp",
+          "alt": "Arup Kuala Lumpur Office, image 11"
+        },
+        {
+          "url": "/images/arup/12.webp",
+          "alt": "Arup Kuala Lumpur Office, image 12"
+        },
+        {
+          "url": "/images/arup/13.webp",
+          "alt": "Arup Kuala Lumpur Office, image 13"
+        },
+        {
+          "url": "/images/arup/14.webp",
+          "alt": "Arup Kuala Lumpur Office, image 14"
+        },
+        {
+          "url": "/images/arup/15.webp",
+          "alt": "Arup Kuala Lumpur Office, image 15"
+        },
+        {
+          "url": "/images/arup/16.webp",
+          "alt": "Arup Kuala Lumpur Office, image 16"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/arup/01.webp",
+        "alt": "Arup Kuala Lumpur Office"
+      }
+    }
+  },
+  {
+    "id": 118,
+    "slug": "cbre-gws",
+    "type": "project",
+    "date": "2020-01-01T00:00:00",
+    "title": {
+      "rendered": "CBRE GWS"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Real Estate / Co-working",
+      "year": 2020,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 119,
+    "slug": "prudential-the-exchange",
+    "type": "project",
+    "date": "2020-01-01T00:00:00",
+    "title": {
+      "rendered": "Prudential The Exchange"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Banking / Finance",
+      "year": 2020,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 120,
+    "slug": "lfkl",
+    "type": "project",
+    "date": "2020-01-01T00:00:00",
+    "title": {
+      "rendered": "LFKL"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Education",
+      "year": 2020,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 121,
+    "slug": "prudential-hq",
+    "type": "project",
+    "date": "2019-01-01T00:00:00",
+    "title": {
+      "rendered": "Prudential HQ"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Banking / Finance",
+      "year": 2019,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 122,
+    "slug": "prudential-retail",
+    "type": "project",
+    "date": "2019-01-01T00:00:00",
+    "title": {
+      "rendered": "Prudential Retail"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Banking / Finance",
+      "year": 2019,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 123,
+    "slug": "celcom",
+    "type": "project",
+    "date": "2019-01-01T00:00:00",
+    "title": {
+      "rendered": "Celcom"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Telecommunications / Technology",
+      "year": 2019,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 124,
+    "slug": "co-working-space",
+    "type": "project",
+    "date": "2019-01-01T00:00:00",
+    "title": {
+      "rendered": "Co-working Space"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Real Estate / Co-working",
+      "year": 2019,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  },
+  {
+    "id": 125,
+    "slug": "multinational-pharmaceutical-company",
+    "type": "project",
+    "date": "2019-01-01T00:00:00",
+    "title": {
+      "rendered": "Multinational Pharmaceutical Company"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "sector": "Pharmaceuticals / Healthcare",
+      "year": 2019,
+      "full_title": "",
+      "specs": [],
+      "services": [],
+      "testimonial": null,
+      "gallery": [],
+      "thumbnail": null
+    }
+  }
+]

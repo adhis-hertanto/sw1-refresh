@@ -1,0 +1,289 @@
+[
+  {
+    "id": 201,
+    "slug": "design-build",
+    "type": "service",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Design + Build"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "one_liner": "A seamless solution — from first sketch to final handover",
+      "image": {
+        "url": "/images/capabilities/design-build.webp",
+        "alt": ""
+      },
+      "hero": {
+        "url": "/images/design-build/hero.webp",
+        "alt": ""
+      },
+      "intro": "Design + Build brings everything under one roof. With a single point of accountability, we align creative vision with construction delivery — reducing risk, increasing efficiency, and giving clients clarity.",
+      "overview": [
+        "We combine creative thinking with technical expertise to deliver workplaces that perform — without the friction of managing separate vendors. Our integrated teams work as one, balancing design intent with buildability from day one.",
+        "This approach allows for faster timelines, smoother coordination, and tighter cost control. It also means fewer surprises — and fewer compromises.",
+        "We’re not just designing how a space will look — we’re building how it works."
+      ],
+      "gallery": [
+        {
+          "url": "/images/design-build/1.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/design-build/2.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/design-build/3.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/design-build/4.webp",
+          "alt": ""
+        }
+      ],
+      "methodology": [
+        "Early collaboration between designers, project managers, and construction leads",
+        "Real-time cost and buildability checks during design",
+        "Fast-tracked timelines through phased planning",
+        "End-to-end coordination and site supervision",
+        "One partner, one contract, full visibility"
+      ],
+      "related_projects": [
+        "celcom",
+        "execujet",
+        "kimberly-clark",
+        "tenaga-nasional-berhad",
+        "arup",
+        "cbre-gws"
+      ]
+    }
+  },
+  {
+    "id": 202,
+    "slug": "interior-design",
+    "type": "service",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Interior Design"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "one_liner": "Spaces that feel as good as they function",
+      "image": {
+        "url": "/images/capabilities/interior-design.webp",
+        "alt": ""
+      },
+      "hero": null,
+      "intro": null,
+      "overview": [],
+      "gallery": [],
+      "methodology": [],
+      "related_projects": []
+    }
+  },
+  {
+    "id": 203,
+    "slug": "branded-environments",
+    "type": "service",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Branded Environments"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "one_liner": "Spaces that speak your brand — without saying a word",
+      "image": {
+        "url": "/images/capabilities/branded-environments.webp",
+        "alt": ""
+      },
+      "hero": null,
+      "intro": null,
+      "overview": [],
+      "gallery": [],
+      "methodology": [],
+      "related_projects": []
+    }
+  },
+  {
+    "id": 204,
+    "slug": "strategic-planning",
+    "type": "service",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Strategic Planning"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "one_liner": "Insight-led planning for the way work is changing",
+      "image": {
+        "url": "/images/capabilities/strategic-planning.webp",
+        "alt": ""
+      },
+      "hero": null,
+      "intro": null,
+      "overview": [],
+      "gallery": [],
+      "methodology": [],
+      "related_projects": []
+    }
+  },
+  {
+    "id": 205,
+    "slug": "pcm",
+    "type": "service",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Project & Construction Management"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "one_liner": "Expert coordination. No surprises.",
+      "image": {
+        "url": "/images/capabilities/pcm.webp",
+        "alt": ""
+      },
+      "hero": null,
+      "intro": null,
+      "overview": [],
+      "gallery": [],
+      "methodology": [],
+      "related_projects": []
+    }
+  },
+  {
+    "id": 206,
+    "slug": "change-management",
+    "type": "service",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Change Management"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "one_liner": "Helping your people embrace what’s next",
+      "image": {
+        "url": "/images/capabilities/change-management.webp",
+        "alt": ""
+      },
+      "hero": null,
+      "intro": null,
+      "overview": [],
+      "gallery": [],
+      "methodology": [],
+      "related_projects": []
+    }
+  },
+  {
+    "id": 207,
+    "slug": "design-implementation",
+    "type": "service",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Design Implementation"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "one_liner": "Where creative vision meets construction logic.",
+      "image": {
+        "url": "/images/capabilities/design-implementation.webp",
+        "alt": ""
+      },
+      "hero": null,
+      "intro": null,
+      "overview": [],
+      "gallery": [],
+      "methodology": [],
+      "related_projects": []
+    }
+  },
+  {
+    "id": 208,
+    "slug": "build",
+    "type": "service",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Build"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "one_liner": "Built right. Delivered well.",
+      "image": {
+        "url": "/images/capabilities/build.webp",
+        "alt": ""
+      },
+      "hero": null,
+      "intro": null,
+      "overview": [],
+      "gallery": [],
+      "methodology": [],
+      "related_projects": []
+    }
+  },
+  {
+    "id": 209,
+    "slug": "post-handover",
+    "type": "service",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Post-Handover"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "one_liner": "Our work doesn’t stop at handover.",
+      "image": {
+        "url": "/images/capabilities/post-handover.webp",
+        "alt": ""
+      },
+      "hero": null,
+      "intro": null,
+      "overview": [],
+      "gallery": [],
+      "methodology": [],
+      "related_projects": []
+    }
+  },
+  {
+    "id": 210,
+    "slug": "digital",
+    "type": "service",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Digital"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "acf": {
+      "one_liner": "SW1 X+ Experiential Digital Environments",
+      "image": {
+        "url": "/images/capabilities/digital.webp",
+        "alt": ""
+      },
+      "hero": null,
+      "intro": null,
+      "overview": [],
+      "gallery": [],
+      "methodology": [],
+      "related_projects": []
+    }
+  }
+]

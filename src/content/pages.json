@@ -1,0 +1,534 @@
+[
+  {
+    "id": 501,
+    "slug": "home",
+    "type": "page",
+    "title": {
+      "rendered": "Home"
+    },
+    "acf": {
+      "hero_title": "We make spaces that work the way you do",
+      "hero_image": {
+        "url": "/images/home/hero.webp",
+        "alt": ""
+      },
+      "projects_heading": "Spaces delivered with care, clarity, and experience — built for people to connect.",
+      "projects_body": "From strategy to build, we help organisations shape environments where people and performance thrive.",
+      "projects_cta_label": "View All Projects",
+      "projects_cta_url": "/projects",
+      "projects_images": [
+        {
+          "url": "/images/home/projects-1.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/home/projects-2.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/home/projects-3.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/home/projects-4.webp",
+          "alt": ""
+        }
+      ],
+      "who_eyebrow": "Who we are",
+      "who_heading": "We’re a team of thinkers, builders, strategists, and doers — brought together by purpose.",
+      "who_cards": [
+        {
+          "label": "Join us",
+          "url": "/join-us",
+          "image": {
+            "url": "/images/home/whoweare-1.webp",
+            "alt": ""
+          }
+        },
+        {
+          "label": "About",
+          "url": "/about",
+          "image": {
+            "url": "/images/home/whoweare-2.webp",
+            "alt": ""
+          }
+        },
+        {
+          "label": "Studio",
+          "url": "/studio",
+          "image": {
+            "url": "/images/home/whoweare-3.webp",
+            "alt": ""
+          }
+        },
+        {
+          "label": "Insights",
+          "url": null,
+          "image": {
+            "url": "/images/home/whoweare-4.webp",
+            "alt": ""
+          }
+        }
+      ],
+      "capabilities_eyebrow": "Capabilities",
+      "capabilities_heading": "End-to-end workplace solutions — designed for today, built for tomorrow, and executed without compromise."
+    }
+  },
+  {
+    "id": 502,
+    "slug": "about",
+    "type": "page",
+    "title": {
+      "rendered": "About"
+    },
+    "acf": {
+      "hero_title": "Design-led. Delivery-focused. People-first.",
+      "hero_image": {
+        "url": "/images/about/hero.webp",
+        "alt": ""
+      },
+      "story_eyebrow": "Our Story",
+      "intro": "We create intuitive workplaces that help people and organisations thrive — with clarity, care, and purpose. Our work is driven by insight, shaped by experience, and built to perform.",
+      "story": [
+        "SW1 began with a simple idea: to create better places to work — for everyone. It started with a vision to deliver world-class solutions guided by a set of principles — clarity, integrity, and care. From the beginning, we’ve believed that doing the right thing matters just as much as doing it well. That mindset continues to shape how we design, build, and grow.",
+        "Founded by a team with deep experience across design, construction, and strategy, we saw a need for a more integrated approach — one that balances creativity with precision, and ambition with accountability.",
+        "Over the past decade, we’ve built a methodology that genuinely reflects the needs of the modern workplace — and continues to raise the bar for what’s possible. It’s a way of working that reflects our clients’ own appetite to evolve, elevate, and lead with purpose.",
+        "We’ve grown through partnerships built on trust, shared outcomes, and mutual respect — delivering spaces that reflect who our clients are and support the people they hire, lead, and inspire.",
+        "We stay close to the detail. We listen. We lead. And most importantly — we deliver."
+      ],
+      "founder_image": {
+        "url": "/images/about/founder.webp",
+        "alt": ""
+      },
+      "values_eyebrow": "Values & Mission",
+      "values_heading": "What we believe in — and how we work",
+      "values": [
+        {
+          "title": "People-first",
+          "body": "We design for people — how they move, how they meet, how they live. Always."
+        },
+        {
+          "title": "Clarity matters",
+          "body": "In design, in communication, and in delivery. We keep things clear — at every stage."
+        },
+        {
+          "title": "Quality is the outcome of care",
+          "body": "Precision, pride, and process drive results that last."
+        },
+        {
+          "title": "Progress over ego",
+          "body": "We collaborate, adapt, and stay open to change — because we’re here to build better."
+        },
+        {
+          "title": "Purpose-led",
+          "body": "We bring rigour, thought, and meaning to every space we create."
+        },
+        {
+          "title": "Stay humble, do the work",
+          "body": "Ten years on, we’re still hungry to learn, grounded in our values, and committed to doing the right thing."
+        }
+      ],
+      "certifications_eyebrow": "",
+      "certifications_heading": "Our Commitment to Quality and Compliance",
+      "certifications_intro": "SW1 Solutions Sdn Bhd is dedicated to delivering high-quality, compliant, and reliable consulting, design, and construction solutions. Our commitment is affirmed by the following key accreditations and certifications:",
+      "certifications": [
+        {
+          "title": "Quality Management System (ISO 9001:2015)",
+          "logo": null,
+          "logo_label": "DNV",
+          "points": [
+            "We maintain an ISO 9001:2015 certified Quality Management System, accredited for the Provision of Interior Design, Interior Fit-Out, and related Construction Works.",
+            "This certification, initially obtained in July 2013, demonstrates our commitment to consistent quality standards."
+          ],
+          "documents": [
+            {
+              "label": "View Accreditation",
+              "url": null
+            }
+          ]
+        },
+        {
+          "title": "Construction Industry Development Board (CIDB) & Government Procurement",
+          "logo": null,
+          "logo_label": "CIDB Malaysia",
+          "points": [
+            "We are an actively registered contractor with the Construction Industry Development Board (CIDB) of Malaysia.",
+            "Our registration includes the highest grade, G7, for the categories of Building Construction (B), Civil Engineering Construction (CE), and Mechanical and Electrical (ME).",
+            "We also hold the Sijil Perolehan Kerja Kerajaan (SPKK), certifying our registration for government work procurement."
+          ],
+          "documents": [
+            {
+              "label": "View CIDB Accreditation",
+              "url": null
+            },
+            {
+              "label": "View SPKK Accreditation",
+              "url": null
+            }
+          ]
+        },
+        {
+          "title": "Ministry of Finance (MOF) Registration",
+          "logo": null,
+          "logo_label": "Ministry of Finance",
+          "points": [
+            "We are registered with the Kementerian Kewangan Malaysia (Ministry of Finance) for the supply of services to the Malaysian government."
+          ],
+          "documents": [
+            {
+              "label": "View Accreditation",
+              "url": null
+            }
+          ]
+        },
+        {
+          "title": "National Film Development Corporation Malaysia (FINAS) Registration",
+          "logo": null,
+          "logo_label": "FINAS",
+          "points": [
+            "We are officially licensed by the National Film Development Corporation Malaysia (FINAS) for Film Production activities",
+            "Our registration authorizes us to engage in professional film production services at our designated premises.",
+            "This license ensures our compliance with the National Film Development Corporation Malaysia (Licensing) Regulations 1983, supporting the local creative and media industry."
+          ],
+          "documents": [
+            {
+              "label": "View Accreditation",
+              "url": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 503,
+    "slug": "studio",
+    "type": "page",
+    "title": {
+      "rendered": "Studio"
+    },
+    "acf": {
+      "hero_title": "Studio",
+      "hero_image": {
+        "url": "/images/studio/hero.webp",
+        "alt": ""
+      },
+      "eyebrow": "Who we are",
+      "lead": "We’re a team of thinkers, builders, strategists, and doers — brought together by purpose.",
+      "sub": "What we do is complex. Who we are is simple. We care about doing good work, being good people, and creating spaces that make a difference."
+    }
+  },
+  {
+    "id": 504,
+    "slug": "contact",
+    "type": "page",
+    "title": {
+      "rendered": "Contact"
+    },
+    "acf": {
+      "hero_title": "Let’s start a conversation.",
+      "intro": "Whether you’re planning a project, exploring a partnership, or just want to know more about what we do — we’d love to hear from you.",
+      "enquiries_heading": "General Enquiries",
+      "address_heading": "Office Address",
+      "form_heading": "Send us a message",
+      "form_fields": [
+        {
+          "name": "name",
+          "label": "Name",
+          "optional": false
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "optional": false
+        },
+        {
+          "name": "company",
+          "label": "Company",
+          "optional": true
+        },
+        {
+          "name": "message",
+          "label": "Message",
+          "optional": false
+        }
+      ],
+      "submit_label": "Send",
+      "message_required": "Please fill in this field.",
+      "message_email": "Please enter a valid email address.",
+      "message_success_heading": "Thank you.",
+      "message_success_body": "Your message has been sent. We’ll be in touch soon.",
+      "message_error": "Something went wrong. Please try again or email us at hello@sw1solutions.com."
+    }
+  },
+  {
+    "id": 505,
+    "slug": "join-us",
+    "type": "page",
+    "title": {
+      "rendered": "Join us"
+    },
+    "acf": {
+      "hero_title": "Join us",
+      "hero_image": {
+        "url": "/images/join/hero.webp",
+        "alt": ""
+      },
+      "intro": "At SW1, we don’t just design better workplaces — we build one from within. We’re creating a space where people feel trusted, supported, and proud of the work they do. A place where clarity, care, and creativity come together — and where good people do great work.",
+      "intro_image": {
+        "url": "/images/join/intro.webp",
+        "alt": ""
+      },
+      "culture_eyebrow": "",
+      "culture_heading": "Our Culture, Values & Benefits",
+      "culture_paragraphs": [
+        "We’re a cross-disciplinary team united by a shared approach: clear thinking, care in execution, and pride in the details. We work hard, take ownership, and keep it collaborative — no egos, no micromanaging, no fluff.",
+        "We believe the best outcomes come from trust, respect, and shared ambition. We celebrate wins, learn from challenges, and make space for ideas — with open communication, mutual support, and a genuine commitment to each other’s success."
+      ],
+      "culture_gallery": [
+        {
+          "url": "/images/join/culture-1.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/join/culture-2.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/join/culture-3.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/join/culture-4.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/join/culture-6.webp",
+          "alt": ""
+        }
+      ],
+      "find_heading": "What you’ll find here:",
+      "find": [
+        "A supportive, curious, and ambitious culture",
+        "Leadership that values autonomy and trust",
+        "The chance to shape meaningful spaces and leave a mark",
+        "Opportunities for learning, growth, and leadership",
+        "Flexibility, respect, and a real sense of team"
+      ],
+      "testimonials_eyebrow": "From the team",
+      "testimonials": [
+        {
+          "quote": "Work is simply better when the people are this supportive. The digital experience is designed to match that feeling—reliable, helpful, and always human-first.",
+          "name": "Mazrul",
+          "role": "Information Technology Manager"
+        },
+        {
+          "quote": "SW1 literally feels like a place you can grow without burning out. The team hypes you up to do better, but in a super supportive, not-stressy way.",
+          "name": "Assila",
+          "role": "Commercial Executive"
+        },
+        {
+          "quote": "Every day is different, but the vibe stays warm and supportive. The team jumps in whenever you need, and somehow the pressure turns into a fun little challenge; it's the kind that actually makes you feel like you’re levelling up.",
+          "name": "Aliya",
+          "role": "Graphic Designer"
+        },
+        {
+          "quote": "With the right mentors and a solid support system, six years at SW1 has felt like real growth, not just work.",
+          "name": "Alif",
+          "role": "Project Designer"
+        }
+      ],
+      "social_eyebrow": "",
+      "social_heading": "This is SW1, behind the renders.",
+      "social_handle": "@sw1solutions",
+      "social_url": null,
+      "social_posts": [null, null, null, null, null, null, null, null],
+      "jobs_eyebrow": "Jobs",
+      "jobs_heading": "Join us.",
+      "jobs_intro": "Browse open roles below — or reach out if you think you’re a fit.",
+      "terms_heading": "Application Terms & Conditions",
+      "terms": "*I hereby agree and consent to the collection, processing, and use my personal data in accordance with the Personal Data Protection Act 2010 and SW1 Solutions Sdn Bhd’s data protection policy."
+    }
+  },
+  {
+    "id": 506,
+    "slug": "sustainability",
+    "type": "page",
+    "title": {
+      "rendered": "Sustainability"
+    },
+    "acf": {
+      "hero_title": "Design with intention. Build with impact.",
+      "hero_image": {
+        "url": "/images/sustainability/hero.webp",
+        "alt": ""
+      },
+      "eyebrow": "Sustainability",
+      "intro": "We believe great workplaces shouldn’t cost the planet.",
+      "overview": [
+        "At SW1, sustainability isn’t a layer we add — it’s built into how we think, plan, and deliver. From early strategy to final fit-out, we help clients make better choices: for people, for business, and for the environment."
+      ],
+      "gallery": [
+        {
+          "url": "/images/sustainability/1.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/sustainability/2.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/sustainability/3.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/sustainability/4.webp",
+          "alt": ""
+        }
+      ],
+      "features": [
+        {
+          "heading": "Our Sustainability Commitment",
+          "paragraphs": [
+            "We’re committed to creating spaces that are smart, responsible, and long-lasting. That means:"
+          ],
+          "list": [
+            "Prioritising environmental performance from day one",
+            "Choosing materials that are low-impact and ethically sourced",
+            "Designing with flexibility, longevity, and wellbeing in mind",
+            "Collaborating with clients, vendors, and teams to raise the bar"
+          ],
+          "closing": "Our approach is practical, transparent, and always evolving. We don’t claim perfection — but we’re serious about progress.",
+          "image": null
+        },
+        {
+          "heading": "Materials & Methods",
+          "paragraphs": [],
+          "list": [
+            "Low-VOC paints, adhesives, and finishes",
+            "FSC-certified timber and recycled materials",
+            "Passive design strategies: daylight, airflow, heat control",
+            "Energy-efficient lighting and controls",
+            "Reuse and repurpose of furniture and fittings where viable",
+            "Waste reduction through smart planning and procurement"
+          ],
+          "closing": "We work closely with suppliers, consultants, and contractors to ensure environmental goals are realistic, measurable, and met.",
+          "image": null
+        }
+      ],
+      "impact": {
+        "eyebrow": "",
+        "heading": "Impact",
+        "rows": [
+          {
+            "figure": "84%",
+            "text": "of recent projects used low-VOC materials"
+          },
+          {
+            "figure": "67%",
+            "text": "reduction in construction waste on [Client Project X]"
+          },
+          {
+            "figure": "35%",
+            "text": "improvement in energy efficiency for [Client Project Y]"
+          },
+          {
+            "figure": "92%",
+            "text": "of furniture reused on [Client Project Z]"
+          },
+          {
+            "figure": "100%",
+            "text": "of timber sourced from certified sustainable forests"
+          }
+        ]
+      },
+      "related": {
+        "eyebrow": "",
+        "heading": "Related projects",
+        "projects": [
+          "tenaga-nasional-berhad",
+          "kimberly-clark",
+          "islamic-bank-office",
+          "foreign-embassy",
+          "arup",
+          "rapid-manufacturing"
+        ]
+      }
+    }
+  },
+  {
+    "id": 507,
+    "slug": "futurescape",
+    "type": "page",
+    "title": {
+      "rendered": "Futurescape"
+    },
+    "acf": {
+      "hero_title": "AI, LLMs and the future of the built environment",
+      "hero_image": null,
+      "eyebrow": "Futurescape",
+      "intro": "Artificial intelligence is reshaping how we design, plan, and deliver the spaces we live and work in.",
+      "overview": [
+        "From early-stage research to sustainability analysis and client communication, new AI tools — particularly Large Language Models (LLMs) — are accelerating the creative and strategic process across the built environment."
+      ],
+      "gallery": [null, null, null, null, null, null, null],
+      "features": [
+        {
+          "heading": "Intelligence that amplifies human expertise",
+          "paragraphs": [
+            "For SW1, AI is not a replacement for design thinking. It is an augmentation of it. LLMs can rapidly synthesise large volumes of information, analyse precedent, compare policy frameworks, and generate clear, structured insights. This allows our teams to spend less time on manual research and documentation, and more time on creative exploration, problem-solving, and refinement.",
+            "AI also enhances our ability to communicate complex ideas. From producing early design narratives to generating clear planning summaries and stakeholder reports, LLMs strengthen the clarity, consistency, and speed of our documentation. This leads to more informed conversations and smoother decision-making at every stage of a project."
+          ],
+          "list": [],
+          "closing": null,
+          "image": null
+        },
+        {
+          "heading": "Sustainability through intelligent guidance",
+          "paragraphs": [
+            "AI also supports our sustainability and technical workflows. By helping interpret regulations, summarise Life Cycle Assessment (LCA) benchmarks, and surface embodied-carbon considerations early, LLMs enhance the decision-making process and strengthen our design narratives. Clients benefit from clearer, more timely information and a more transparent journey from concept to delivery.",
+            "As digital tools evolve, the opportunities for intelligent assistance will grow. From context-aware platforms to predictive planning insights, AI will increasingly sit alongside human expertise to help us design better, faster, and more responsibly.",
+            "At SW1, we see AI as part of an ongoing commitment to innovation — a way to elevate the quality of our work while improving the experience and outcomes for our clients."
+          ],
+          "list": [],
+          "closing": null,
+          "image": null
+        }
+      ],
+      "impact": null,
+      "related": null
+    }
+  },
+  {
+    "id": 508,
+    "slug": "capabilities",
+    "type": "page",
+    "title": {
+      "rendered": "Capabilities"
+    },
+    "acf": {
+      "hero_title": "Capabilities",
+      "hero_image": null,
+      "approach_eyebrow": "Our Approach",
+      "approach_heading": "Discover. Define. Design. Deliver.",
+      "approach_body": "From the first insight to final handover, we work in close partnership with our clients — making sure every decision moves the project forward. It’s how we stay aligned, keep timelines on track, and deliver on time and with confidence.",
+      "methodology_eyebrow": "Methodology",
+      "methodology_body": "Our methodology is the engine behind our creativity. It’s a disciplined framework designed to turn insights into action without losing momentum. By combining data-driven logic with a flexible mindset, we stay nimble enough to pivot when needed and focused enough to hit every milestone with precision."
+    }
+  },
+  {
+    "id": 509,
+    "slug": "service-template",
+    "type": "page",
+    "title": {
+      "rendered": "Service template"
+    },
+    "acf": {
+      "overview_eyebrow": "Service Overview",
+      "methodology_eyebrow": "",
+      "methodology_heading": "Methodology",
+      "related_eyebrow": "",
+      "related_heading": "Related projects"
+    }
+  }
+]
