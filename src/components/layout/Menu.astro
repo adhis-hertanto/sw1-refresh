@@ -50,7 +50,7 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
   data-menu
   hidden
   inert
-  class="fixed top-full left-full z-(--z-menu) flex size-full -translate-x-full -translate-y-full items-start justify-center px-(--size-margin-page) py-(--size-header-top)"
+  class="fixed inset-0 z-(--z-menu) flex items-start justify-center px-(--size-margin-page) py-(--size-header-top)"
 >
   <div
     data-menu-panel
@@ -88,7 +88,7 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
               <Link
                 href={item.href}
                 current={item === currentItem}
-                class="flex items-center px-(--size-header-inset) py-2xs text-heading-sm text-ink"
+                class="flex items-center px-(--size-header-inset) py-xs text-heading-sm text-ink"
               >
                 {item === currentItem && (
                   <span
@@ -99,7 +99,7 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
                 {item.label}
               </Link>
             ) : (
-              <span class="block px-(--size-header-inset) py-2xs text-heading-sm text-ink-muted">
+              <span class="block px-(--size-header-inset) py-xs text-heading-sm text-ink-muted">
                 {item.label}
               </span>
             )}

@@ -54,7 +54,8 @@ const defaultIcon: Record<Variant, IconName | false> = {
 };
 const iconName = icon === undefined ? defaultIcon[variant] : icon;
 
-const base = 'relative inline-flex shrink-0 cursor-pointer select-none font-sans no-underline';
+const base =
+  'inline-flex shrink-0 cursor-pointer select-none font-sans no-underline disabled:pointer-events-none disabled:opacity-30';
 const variants: Record<Variant, string> = {
   block: [
     'text-button items-end justify-between bg-ink text-white transition-colors duration-(--duration-fast) hover:bg-ink-hover',

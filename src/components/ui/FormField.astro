@@ -1,0 +1,77 @@
+---
+/**
+ * FormField: label + text/email input or textarea, with an error slot. No JS here.
+ *
+ * type       'text' | 'email' | 'textarea' (default 'text')
+ * required   Native `required`.
+ * optional   Appends "(optional)" in ink-soft to the label (the Contact board's "Company (optional)").
+ * rows       Textarea rows (default 6; min-height 180px, vertical resize).
+ *
+ * Hooks for the form controller (see islands/contact-form):
+ *   [data-field="<name>"]   the wrapper; set/remove `data-invalid` on it to toggle the error state.
+ *   [data-field-error]      empty live region; write the message text into it (hidden while empty).
+ * The control carries aria-describedby pointing at the error element; the controller toggles
+ * `aria-invalid` on the control together with `data-invalid` on the wrapper.
+ */
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'textarea';
+  required?: boolean;
+  optional?: boolean;
+  autocomplete?: string;
+  rows?: number;
+  /** Defaults to `field-<name>`. */
+  id?: string;
+  class?: string;
+}
+
+const {
+  name,
+  label,
+  type = 'text',
+  required = false,
+  optional = false,
+  autocomplete,
+  rows = 6,
+  id = `field-${name}`,
+  class: className,
+} = Astro.props;
+
+const errorId = `${id}-error`;
+const control = [
+  'block w-full rounded-none border border-field bg-white text-ink',
+  'px-[16px] py-[14px] text-[16px] leading-[24px]',
+  'focus:border-ink focus:outline-2 focus:-outline-offset-2 focus:outline-ink',
+  'group-data-invalid:[&:not(:focus)]:border-red',
+].join(' ');
+---
+
+<div data-field={name} class:list={['group flex flex-col gap-[10px]', className]}>
+  <label for={id} class="text-label text-ink">
+    {label}
+    {optional && <span class="font-normal text-ink-soft"> (optional)</span>}
+  </label>
+  {type === 'textarea' ? (
+    <textarea
+      id={id}
+      name={name}
+      rows={rows}
+      required={required}
+      autocomplete={autocomplete}
+      aria-describedby={errorId}
+      class:list={[control, 'min-h-[180px] resize-y']}
+    />
+  ) : (
+    <input
+      id={id}
+      name={name}
+      type={type}
+      required={required}
+      autocomplete={autocomplete}
+      aria-describedby={errorId}
+      class:list={[control, 'h-[56px]']}
+    />
+  )}
+  <p id={errorId} data-field-error aria-live="polite" class="text-small m-0 text-red empty:hidden"></p>
+</div>

@@ -1,19 +1,527 @@
 ---
-import '@/styles/global.css';
+/**
+ * Component library: every token, ui/ and layout/ component with its variants.
+ * Dev only: served at /_library by `npm run dev`, never included in the build
+ * (see the sw1-library-route integration in astro.config.mjs).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/layout/Section.astro';
+import TwoColumn from '@/components/layout/TwoColumn.astro';
 import Button from '@/components/ui/Button.astro';
+import Carousel from '@/components/ui/Carousel.astro';
+import Chip from '@/components/ui/Chip.astro';
+import CircleCursor from '@/components/ui/CircleCursor.astro';
+import Counter from '@/components/ui/Counter.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
-import Heading from '@/components/ui/Heading.astro';
+import FormField from '@/components/ui/FormField.astro';
+import Heading, { type HeadingSize } from '@/components/ui/Heading.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import Image from '@/components/ui/Image.astro';
+import Lead from '@/components/ui/Lead.astro';
+import Link from '@/components/ui/Link.astro';
+import Logo from '@/components/ui/Logo.astro';
+import Modal from '@/components/ui/Modal.astro';
+import Placeholder from '@/components/ui/Placeholder.astro';
+import Rule from '@/components/ui/Rule.astro';
+import Text, { type TextSize } from '@/components/ui/Text.astro';
+import { sizeScale, spaceScale, typeScale } from '@/lib/fluid';
+import { getProject } from '@/lib/content';
+
+const arup = await getProject('arup');
+const photos = arup?.gallery ?? [];
+
+const colours = [
+  'ink',
+  'white',
+  'grey-50',
+  'grey-100',
+  'placeholder-light',
+  'placeholder-dark',
+  'red',
+  'ink-hover',
+  'ink-muted',
+  'ink-body',
+  'ink-soft',
+  'rule',
+  'field',
+  'overlay',
+];
+const headingSizes: HeadingSize[] = [
+  'display',
+  'heading-panel',
+  'heading-xl',
+  'heading-lg',
+  'heading-md',
+  'heading-sm',
+  'heading-xs',
+  'title',
+  'title-sm',
+];
+const textSizes: TextSize[] = [
+  'intro',
+  'quote',
+  'body-xl',
+  'body-lg',
+  'nav',
+  'body',
+  'body-sm',
+  'label',
+  'small',
+  'caption',
+  'micro',
+];
+const icons: IconName[] = [
+  'arrow-right',
+  'arrow-left',
+  'arrow-up-right',
+  'menu',
+  'close',
+  'plus',
+  'linkedin',
+  'instagram',
+];
+const pair = ([m, d]: readonly [number, number]) => `${m} → ${d}px`;
 ---
 
-<html lang="en">
-  <body>
-    <Eyebrow>Our Story</Eyebrow>
-    <Heading level={1} size="display">
-      Studio
+<BaseLayout title="Component library">
+  <Section top="page" bottom="sm">
+    <Eyebrow>Dev only</Eyebrow>
+    <Heading level={1} size="display" class="mt-sm">
+      Component library
     </Heading>
-    <Button href="/projects">View All Projects</Button>
-    <Image src="/images/arup/01.webp" width={1920} height={1280} alt="" ratio="3 / 2" />
-    <Image alt="" ratio="4 / 5" />
-  </body>
-</html>
+    <Lead class="mt-md">
+      Every token and library component with its variants. Values scale fluidly between the mobile board
+      (390px) and the desktop board (1440px); resize the window to check.
+    </Lead>
+  </Section>
+
+  <!-- Tokens -->
+  <Section top="sm" bottom="sm" labelledby="tokens">
+    <Heading id="tokens" size="heading-lg">
+      Tokens
+    </Heading>
+    <Rule class="my-lg" />
+
+    <Eyebrow>Colour</Eyebrow>
+    <ul class="mt-sm grid list-none grid-cols-2 gap-xs p-0 sm:grid-cols-4 lg:grid-cols-7">
+      {colours.map((name) => (
+        <li>
+          <div class="h-3xl border border-rule" style={{ background: `var(--color-${name})` }} />
+          <Text size="small" class="mt-2xs">
+            {name}
+          </Text>
+        </li>
+      ))}
+    </ul>
+
+    <Eyebrow class="mt-2xl">Type scale (mobile → desktop)</Eyebrow>
+    <ul class="mt-sm list-none p-0">
+      {Object.entries(typeScale).map(([name, step]) => (
+        <li class="flex flex-col gap-2xs border-t border-rule py-sm lg:flex-row lg:items-baseline lg:gap-lg">
+          <Text size="small" tone="muted" class="lg:w-1/4 lg:shrink-0">
+            text-{name} · {pair(step.size)} · {step.weight}
+          </Text>
+          <p
+            class="m-0 overflow-hidden whitespace-nowrap text-ellipsis"
+            style={{
+              fontSize: `var(--text-${name})`,
+              lineHeight: `var(--text-${name}--line-height)`,
+              letterSpacing: `var(--text-${name}--letter-spacing)`,
+              fontWeight: `var(--text-${name}--font-weight)`,
+            }}
+          >
+            Sharp spaces, clear thinking
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    <Eyebrow class="mt-2xl">Spacing scale</Eyebrow>
+    <ul class="mt-sm list-none p-0">
+      {Object.entries(spaceScale).map(([name, value]) => (
+        <li class="flex items-center gap-sm border-t border-rule py-2xs">
+          <Text size="small" tone="muted" class="w-1/3 shrink-0 lg:w-1/4">
+            {name} · {pair(value)}
+          </Text>
+          <span class="block h-2xs bg-ink" style={{ width: `var(--spacing-${name})` }} />
+        </li>
+      ))}
+    </ul>
+
+    <Eyebrow class="mt-2xl">Sizes</Eyebrow>
+    <ul class="mt-sm grid list-none grid-cols-1 gap-x-lg p-0 sm:grid-cols-2 lg:grid-cols-3">
+      {Object.entries(sizeScale).map(([name, value]) => (
+        <li class="border-t border-rule py-2xs">
+          <Text size="small">
+            size-{name} <span class="text-ink-muted">· {pair(value)}</span>
+          </Text>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <!-- Typography components -->
+  <Section top="sm" bottom="sm" labelledby="type">
+    <Heading id="type" size="heading-lg">
+      Typography
+    </Heading>
+    <Rule class="my-lg" />
+
+    <TwoColumn>
+      <Eyebrow slot="start">Eyebrow</Eyebrow>
+      <div slot="end" class="flex flex-col gap-sm">
+        <Eyebrow>Our Story</Eyebrow>
+        <div class="bg-ink p-sm" data-tone="dark">
+          <Eyebrow tone="dark">On dark</Eyebrow>
+        </div>
+      </div>
+    </TwoColumn>
+    <Rule class="my-lg" />
+
+    <TwoColumn>
+      <Eyebrow slot="start">Heading · size</Eyebrow>
+      <div slot="end" class="flex flex-col gap-sm">
+        {headingSizes.map((size) => (
+          <div>
+            <Text size="micro" tone="muted">
+              {size}
+            </Text>
+            <Heading level={3} size={size}>
+              Design + Build
+            </Heading>
+          </div>
+        ))}
+      </div>
+    </TwoColumn>
+    <Rule class="my-lg" />
+
+    <TwoColumn>
+      <Eyebrow slot="start">Lead</Eyebrow>
+      <Lead slot="end">
+        We design and build workplaces that help organisations grow, with one team accountable from the first
+        sketch to the last handover.
+      </Lead>
+    </TwoColumn>
+    <Rule class="my-lg" />
+
+    <TwoColumn>
+      <Eyebrow slot="start">Text · size and tone</Eyebrow>
+      <div slot="end" class="flex flex-col gap-sm">
+        {textSizes.map((size) => (
+          <div>
+            <Text size="micro" tone="muted">
+              {size}
+            </Text>
+            <Text size={size}>Every project starts with listening.</Text>
+          </div>
+        ))}
+        <div class="flex flex-wrap gap-md">
+          <Text tone="ink">ink</Text>
+          <Text tone="body">body</Text>
+          <Text tone="muted">muted</Text>
+          <Text tone="soft">soft</Text>
+          <Text weight="light">light</Text>
+          <Text weight="medium">medium</Text>
+        </div>
+      </div>
+    </TwoColumn>
+    <Rule class="my-lg" />
+
+    <TwoColumn>
+      <Eyebrow slot="start">Link</Eyebrow>
+      <div slot="end" class="flex flex-wrap gap-lg">
+        <Link href="/about" class="text-nav">
+          Hover (navigation)
+        </Link>
+        <Link href="mailto:hello@sw1solutions.com" variant="underlined">
+          hello@sw1solutions.com
+        </Link>
+        <Link class="text-nav text-ink-muted">No destination yet</Link>
+      </div>
+    </TwoColumn>
+  </Section>
+
+  <!-- Controls -->
+  <Section top="sm" bottom="sm" labelledby="controls">
+    <Heading id="controls" size="heading-lg">
+      Buttons and controls
+    </Heading>
+    <Rule class="my-lg" />
+
+    <TwoColumn>
+      <Eyebrow slot="start">Button · block</Eyebrow>
+      <div slot="end" class="flex flex-wrap gap-sm">
+        <Button href="/projects">View All Projects</Button>
+        <Button type="submit">Send</Button>
+        <Button inert>Not linked yet</Button>
+      </div>
+    </TwoColumn>
+    <Rule class="my-lg" />
+
+    <TwoColumn>
+      <Eyebrow slot="start">Button · outline</Eyebrow>
+      <div slot="end" class="flex flex-col gap-sm">
+        <div class="flex flex-wrap gap-sm">
+          <Button variant="outline">View Accreditation</Button>
+          <Button variant="outline" icon="arrow-up-right">
+            View Role
+          </Button>
+          <Button variant="outline" size="sm">
+            Close
+          </Button>
+          <Button variant="outline" disabled>
+            Disabled
+          </Button>
+        </div>
+        <div class="flex flex-wrap gap-sm bg-ink p-sm" data-tone="dark">
+          <Button variant="outline" tone="dark">
+            On dark
+          </Button>
+          <Button variant="outline" size="sm" tone="dark">
+            Close
+          </Button>
+        </div>
+      </div>
+    </TwoColumn>
+    <Rule class="my-lg" />
+
+    <TwoColumn>
+      <Eyebrow slot="start">Button · square and underline</Eyebrow>
+      <div slot="end" class="flex flex-col gap-sm">
+        <div class="flex flex-wrap gap-2xs">
+          <Button variant="square" icon="arrow-left" label="Previous" />
+          <Button variant="square" icon="arrow-right" label="Next" />
+          <Button variant="square" icon="arrow-right" label="Next (disabled)" disabled />
+        </div>
+        <div class="flex flex-wrap items-end gap-lg bg-ink p-sm" data-tone="dark">
+          <Button variant="square" icon="arrow-left" label="Previous" tone="dark" />
+          <Button variant="underline" tone="dark">
+            View Gallery
+          </Button>
+        </div>
+        <Button variant="underline">View Gallery</Button>
+      </div>
+    </TwoColumn>
+    <Rule class="my-lg" />
+
+    <TwoColumn>
+      <Eyebrow slot="start">Chip</Eyebrow>
+      <div slot="end" class="flex flex-wrap items-center gap-2xs">
+        <Chip>Design + Build</Chip>
+        <Chip>Change Management</Chip>
+        <div class="bg-placeholder-dark p-sm">
+          <Chip variant="sector">Engineering</Chip>
+        </div>
+      </div>
+    </TwoColumn>
+    <Rule class="my-lg" />
+
+    <TwoColumn>
+      <Eyebrow slot="start">Counter · Rule</Eyebrow>
+      <div slot="end" class="flex flex-col gap-sm">
+        <Counter current={1} total={5} />
+        <Rule />
+        <div class="bg-ink p-sm" data-tone="dark">
+          <Counter current={3} total={16} tone="dark" />
+          <Rule tone="dark" class="mt-sm" />
+        </div>
+      </div>
+    </TwoColumn>
+    <Rule class="my-lg" />
+
+    <TwoColumn>
+      <Eyebrow slot="start">Icon · Logo</Eyebrow>
+      <div slot="end" class="flex flex-col gap-md">
+        <div class="flex flex-wrap gap-md">
+          {icons.map((name) => (
+            <span class="flex flex-col items-center gap-2xs">
+              <Icon name={name} />
+              <Text size="micro" tone="muted" as="span">
+                {name}
+              </Text>
+            </span>
+          ))}
+        </div>
+        <div class="flex flex-wrap items-center gap-md">
+          <Logo />
+          <Logo variant="dark" size="4rem" />
+          <div class="bg-red p-sm">
+            <Logo variant="light" size="4rem" />
+          </div>
+        </div>
+      </div>
+    </TwoColumn>
+  </Section>
+
+  <!-- Media -->
+  <Section top="sm" bottom="sm" labelledby="media">
+    <Heading id="media" size="heading-lg">
+      Images and placeholders
+    </Heading>
+    <Rule class="my-lg" />
+    <div class="grid grid-cols-1 gap-xs sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <Image
+          src={photos[0]?.src}
+          width={photos[0]?.width}
+          height={photos[0]?.height}
+          alt=""
+          ratio="3 / 2"
+        />
+        <Text size="small" tone="muted" class="mt-2xs">
+          Image · 3:2
+        </Text>
+      </div>
+      <div>
+        <Image
+          src={photos[1]?.src}
+          width={photos[1]?.width}
+          height={photos[1]?.height}
+          alt=""
+          ratio="4 / 5"
+        />
+        <Text size="small" tone="muted" class="mt-2xs">
+          Image · 4:5 crop
+        </Text>
+      </div>
+      <div>
+        <Image alt="" ratio="4 / 5" />
+        <Text size="small" tone="muted" class="mt-2xs">
+          Image without src → Placeholder
+        </Text>
+      </div>
+      <div>
+        <Placeholder ratio="4 / 5" tone="dark" />
+        <Text size="small" tone="muted" class="mt-2xs">
+          Placeholder · dark
+        </Text>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Interactive -->
+  <Section top="sm" bottom="sm" labelledby="interactive">
+    <Heading id="interactive" size="heading-lg">
+      Carousel and cursor
+    </Heading>
+    <Rule class="my-lg" />
+    <div class="flex items-center justify-between gap-sm">
+      <Eyebrow>Carousel · portrait, with circle cursor</Eyebrow>
+      <div class="flex items-center gap-sm">
+        <div data-carousel-counter="lib-gallery">
+          <Counter total={photos.length} />
+        </div>
+        <Button variant="square" icon="arrow-left" label="Previous" data-carousel-prev="lib-gallery" />
+        <Button variant="square" icon="arrow-right" label="Next" data-carousel-next="lib-gallery" />
+      </div>
+    </div>
+    <CircleCursor for="lib-gallery" class="mt-sm">
+      <Carousel id="lib-gallery" label="Example gallery" itemWidth="portrait" bleed="right">
+        {photos.map((photo) => (
+          <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} ratio="4 / 5" />
+        ))}
+      </Carousel>
+    </CircleCursor>
+
+    <Eyebrow class="mt-2xl">Carousel · related cards, md gap</Eyebrow>
+    <Carousel id="lib-related" label="Example related projects" itemWidth="related" gap="md" class="mt-sm">
+      {[1, 2, 3, 4].map(() => (
+        <Placeholder ratio="664 / 560" tone="dark" />
+      ))}
+    </Carousel>
+
+    <Eyebrow class="mt-2xl">Circle cursor · ring (project hero click-through)</Eyebrow>
+    <CircleCursor variant="ring" class="mt-sm">
+      <Image src={photos[2]?.src} width={photos[2]?.width} height={photos[2]?.height} alt="" ratio="16 / 7" />
+    </CircleCursor>
+  </Section>
+
+  <!-- Modal and form -->
+  <Section top="sm" bottom="sm" labelledby="overlays">
+    <Heading id="overlays" size="heading-lg">
+      Modal and form fields
+    </Heading>
+    <Rule class="my-lg" />
+    <TwoColumn>
+      <Eyebrow slot="start">Modal</Eyebrow>
+      <div slot="end" class="flex flex-wrap gap-sm">
+        <Button variant="outline" data-modal-open="lib-modal">
+          Open modal (bottom sheet on mobile)
+        </Button>
+        <Button variant="outline" data-modal-open="lib-modal-full">
+          Open full-screen modal
+        </Button>
+      </div>
+    </TwoColumn>
+    <Rule class="my-lg" />
+    <TwoColumn>
+      <Eyebrow slot="start">FormField</Eyebrow>
+      <div slot="end" class="flex flex-col gap-md">
+        <FormField name="lib-name" label="Name" required autocomplete="name" />
+        <FormField name="lib-company" label="Company" optional autocomplete="organization" />
+        <FormField name="lib-message" label="Message" type="textarea" required />
+      </div>
+    </TwoColumn>
+  </Section>
+
+  <!-- Layout -->
+  <Section top="sm" bottom="none" labelledby="layout">
+    <Heading id="layout" size="heading-lg">
+      Layout
+    </Heading>
+    <Rule class="my-lg" />
+    <TwoColumn>
+      <Eyebrow slot="start">TwoColumn · 4/8</Eyebrow>
+      <Text slot="end">Eyebrow on the left, content on the right; stacks below 1024px.</Text>
+    </TwoColumn>
+    <Rule class="my-lg" />
+    <TwoColumn ratio="5/7" gap="lg">
+      <Placeholder slot="start" ratio="4 / 3" />
+      <Text slot="end">5/7 with the large gap (Contact). There is also 6/6, and `reverse` swaps sides.</Text>
+    </TwoColumn>
+  </Section>
+  <Section tone="grey" top="md" bottom="md">
+    <Eyebrow>Section · grey</Eyebrow>
+  </Section>
+  <Section tone="black" top="md" bottom="md">
+    <Eyebrow tone="dark">Section · black</Eyebrow>
+    <Heading size="heading-lg" tone="dark" class="mt-sm">
+      Header, menu and footer frame this page.
+    </Heading>
+  </Section>
+
+  <Modal id="lib-modal" labelledby="lib-modal-title">
+    <Heading slot="header" level={2} size="heading-sm" id="lib-modal-title">
+      Quality Management System
+    </Heading>
+    <ul class="m-0 flex flex-col gap-xs pl-md">
+      <li>
+        <Text size="body-sm">Certified to ISO 9001:2015.</Text>
+      </li>
+      <li>
+        <Text size="body-sm">Audited annually by an accredited body.</Text>
+      </li>
+    </ul>
+    <div class="mt-lg flex flex-wrap gap-xs">
+      <Button variant="outline" inert>
+        View Accreditation
+      </Button>
+    </div>
+  </Modal>
+
+  <Modal id="lib-modal-full" size="full" label="Example gallery">
+    <Text slot="header" size="label" tone="white">
+      Arup Kuala Lumpur Office
+    </Text>
+    <div class="flex h-full items-center justify-center">
+      <Image
+        src={photos[3]?.src}
+        width={photos[3]?.width}
+        height={photos[3]?.height}
+        alt=""
+        ratio="3 / 2"
+        class="w-full lg:w-2/3"
+      />
+    </div>
+  </Modal>
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+/**
+ * Carousel: a horizontal, draggable, scroll-snapping track. Each direct child of the default
+ * slot is one item. The section decides item size with `itemWidth`; Carousel styles nothing else
+ * about the items.
+ *
+ * id          Required when external controls, a counter or a CircleCursor refer to it.
+ * label       aria-label of the region (e.g. "Company values").
+ * gap         'sm' (10px mobile / 16px desktop) | 'md' (16px mobile / 24px desktop).
+ * itemWidth   'value' | 'portrait' | 'related' use --size-card-{value,portrait,related}-width;
+ *             'auto' leaves widths to the items.
+ * bleed       false: track stays inside its container. true / 'right': runs to the viewport's
+ *             right edge while starting at the page margin. 'both': runs to both edges, with the
+ *             first item still starting at the page margin. Assumes the parent is padded with
+ *             --size-margin-page (a Container).
+ * snap        Scroll-snap items to the start edge (mandatory). Default true.
+ *
+ * API (see islands/drag-carousel.ts)
+ *   [data-carousel-prev="<id>"] / [data-carousel-next="<id>"]   scroll by one item (disabled at the ends)
+ *   [data-carousel-counter="<id>"] > [data-counter-current]      first fully visible item, 1-based
+ *   carousel:change on the track                                  detail { index, count, atStart, atEnd }
+ */
+interface Props {
+  id?: string;
+  label: string;
+  gap?: 'sm' | 'md';
+  itemWidth?: 'value' | 'portrait' | 'related' | 'auto';
+  bleed?: boolean | 'right' | 'both';
+  snap?: boolean;
+  class?: string;
+}
+
+const {
+  id,
+  label,
+  gap = 'sm',
+  itemWidth = 'auto',
+  bleed = false,
+  snap = true,
+  class: className,
+} = Astro.props;
+
+const bleedMode = bleed === true ? 'right' : bleed;
+
+const gaps = { sm: 'gap-xs', md: 'gap-sm' };
+const widths = {
+  value: '[&>*]:w-(--size-card-value-width)',
+  portrait: '[&>*]:w-(--size-card-portrait-width)',
+  related: '[&>*]:w-(--size-card-related-width)',
+  auto: '',
+};
+const bleeds = {
+  right: '-mr-(--size-margin-page) pr-(--size-margin-page)',
+  both: '-mx-(--size-margin-page) px-(--size-margin-page) scroll-pl-(--size-margin-page)',
+};
+---
+
+<div
+  id={id}
+  data-carousel
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={label}
+  tabindex="0"
+  class:list={[
+    'no-scrollbar flex overflow-x-auto overscroll-x-contain select-none',
+    'pointer-fine:cursor-grab data-dragging:cursor-grabbing',
+    '[&>*]:shrink-0',
+    gaps[gap],
+    widths[itemWidth],
+    bleedMode && bleeds[bleedMode],
+    snap && 'snap-x snap-mandatory data-dragging:snap-none [&>*]:snap-start',
+    className,
+  ]}
+>
+  <slot />
+</div>
+
+<script>
+  import { initCarousels } from '@/islands/drag-carousel';
+  initCarousels();
+</script>

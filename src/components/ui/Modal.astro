@@ -1,0 +1,90 @@
+---
+/**
+ * Modal: a native <dialog> with an overlay, Close button and scrollable body.
+ *
+ * size   'md'   Centred panel (max 980px) on lg and up, bottom sheet below 1024px (full width,
+ *                max 90dvh, slides up). The About certification modal.
+ *        'full' Full-screen black panel at every width (project gallery modal); a top bar holds
+ *                the `header` slot on the left and Close on the right.
+ * tone   'light' white panel, 'dark' black panel. `full` is always dark.
+ * label / labelledby   Accessible name (aria-label, or the id of a heading inside the body).
+ *
+ * Slots: default = body, `header` = optional title row next to Close.
+ *
+ * API (see islands/modal.ts)
+ *   [data-modal-open="<id>"]       any element that opens the modal; focus returns to it on close
+ *   [data-modal-close]             any element inside that closes it (the built-in Close has it)
+ *   modal:open / modal:close       events dispatched on the <dialog>
+ *   openModal(id) / closeModal(id) exported functions; or dispatch `modal:request-open` /
+ *                                  `modal:request-close` ({ detail: { id } }) on document
+ */
+import Button from './Button.astro';
+
+interface Props {
+  id: string;
+  label?: string;
+  labelledby?: string;
+  tone?: 'light' | 'dark';
+  size?: 'md' | 'full';
+  class?: string;
+}
+
+const { id, label, labelledby, tone = 'light', size = 'md', class: className } = Astro.props;
+
+const full = size === 'full';
+const dark = full || tone === 'dark';
+const hasHeader = Astro.slots.has('header');
+---
+
+<dialog
+  id={id}
+  data-modal
+  data-modal-size={size}
+  data-tone={dark ? 'dark' : undefined}
+  aria-label={label}
+  aria-labelledby={labelledby}
+  class:list={[
+    'm-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0',
+    'open:flex',
+    full ? 'items-stretch' : 'items-end lg:items-center lg:justify-center lg:p-lg',
+    'backdrop:bg-overlay backdrop:opacity-0 backdrop:transition-opacity backdrop:duration-(--duration-base)',
+    'data-open:backdrop:opacity-100',
+    className,
+  ]}
+>
+  <div
+    data-modal-panel
+    class:list={[
+      'relative flex w-full flex-col transition-[opacity,translate] duration-(--duration-base) ease-(--ease-out)',
+      dark ? 'bg-ink text-white' : 'bg-white text-ink',
+      full
+        ? 'h-full opacity-0 data-open:opacity-100'
+        : [
+            'max-h-[90dvh] translate-y-full p-lg pt-3xl [--modal-pad:calc((var(--spacing-lg)+var(--spacing-xl))/2)]',
+            'data-open:translate-y-0',
+            'lg:max-h-full lg:max-w-[980px] lg:translate-y-xs lg:p-(--modal-pad) lg:opacity-0 lg:data-open:translate-y-0 lg:data-open:opacity-100',
+          ],
+    ]}
+  >
+    <div class:list={[full && 'flex shrink-0 items-center justify-between gap-sm px-lg py-sm']}>
+      {hasHeader && (
+        <div class:list={['min-w-0', full ? 'flex-1' : 'mb-md pr-[5rem]']}>
+          <slot name="header" />
+        </div>
+      )}
+      <div class:list={[!full && 'absolute top-xs right-xs']}>
+        <Button variant="outline" size="sm" tone={dark ? 'dark' : 'light'} data-modal-close>
+          Close
+        </Button>
+      </div>
+    </div>
+    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+      <slot />
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { initModal } from '@/islands/modal';
+  initModal();
+</script>

@@ -1,0 +1,62 @@
+---
+/**
+ * CircleCursor: wraps a region in which the native cursor is replaced, on mouse devices only,
+ * by a circle that follows the pointer and reads "Prev" (left half) or "Next" (right half).
+ * Touch and keyboard users never depend on it: carousel buttons and keys keep working.
+ *
+ * for       id of a Carousel: clicking the left/right half scrolls it one item. Without it (or
+ *           when the target is not a carousel) `cursor:prev` / `cursor:next` CustomEvents
+ *           (detail { side }) bubble from the region for other islands to handle.
+ * variant   'solid' white circle, black label (galleries) | 'ring' 1px white outline, white label
+ *           (the project hero click-through, over a photo).
+ * as        Wrapper element.
+ *
+ * Inside the region, links, buttons, form controls and [data-cursor-ignore] elements keep the
+ * native cursor, hide the circle and are never treated as a Prev/Next click.
+ */
+interface Props {
+  for?: string;
+  variant?: 'solid' | 'ring';
+  as?: 'div' | 'section';
+  class?: string;
+}
+
+const { for: target, variant = 'solid', as: Tag = 'div', class: className } = Astro.props;
+---
+
+<Tag data-circle-cursor data-cursor-for={target} class:list={['relative', className]}>
+  <slot />
+  <div
+    data-circle-cursor-dot
+    aria-hidden="true"
+    class:list={[
+      'text-micro pointer-events-none fixed top-0 left-0 z-(--z-cursor) hidden data-visible:flex',
+      '-mt-[calc(var(--size-cursor-circle)/2)] -ml-[calc(var(--size-cursor-circle)/2)]',
+      'size-(--size-cursor-circle) items-center justify-center rounded-full font-semibold tracking-[1.5px] uppercase',
+      variant === 'solid' ? 'bg-white text-ink' : 'border border-white/90 text-white',
+    ]}
+  >
+    <span data-circle-cursor-label>Next</span>
+  </div>
+</Tag>
+
+<style is:global>
+  /* The native cursor is hidden only inside the region, and only where the circle can replace it. */
+  @media (hover: hover) and (pointer: fine) {
+    [data-circle-cursor],
+    [data-circle-cursor] * {
+      cursor: none;
+    }
+    [data-circle-cursor] :is(input, textarea, select, label, [data-cursor-ignore], [data-cursor-ignore] *) {
+      cursor: auto;
+    }
+    [data-circle-cursor] :is(a[href], button) {
+      cursor: pointer;
+    }
+  }
+</style>
+
+<script>
+  import { initCircleCursors } from '@/islands/circle-cursor';
+  initCircleCursors();
+</script>
