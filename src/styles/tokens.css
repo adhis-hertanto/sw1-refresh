@@ -179,6 +179,10 @@
   --text-label--line-height: max(1.25rem, min(1.3889vw, 1.6667rem));
   --text-label--letter-spacing: 0px;
   --text-label--font-weight: 500;
+  --text-role: max(clamp(0.8125rem, calc(0.7196rem + 0.381vw), 1.0625rem), min(1.1806vw, 1.4167rem));
+  --text-role--line-height: max(clamp(1.125rem, calc(0.9857rem + 0.5714vw), 1.5rem), min(1.6667vw, 2rem));
+  --text-role--letter-spacing: 0px;
+  --text-role--font-weight: 400;
   --text-small: max(clamp(0.8125rem, calc(0.7893rem + 0.0952vw), 0.875rem), min(0.9722vw, 1.1667rem));
   --text-small--line-height: max(1.25rem, min(1.3889vw, 1.6667rem));
   --text-small--letter-spacing: 0px;
@@ -237,6 +241,7 @@
   --size-card-related-height: max(clamp(18.75rem, calc(12.7143rem + 24.7619vw), 35rem), min(38.8889vw, 46.6667rem));
   --size-card-portrait-width: max(clamp(17.5rem, calc(13.8554rem + 14.9524vw), 27.3125rem), min(30.3472vw, 36.4167rem));
   --size-card-value-width: max(clamp(17.5rem, calc(16.6179rem + 3.619vw), 19.875rem), min(22.0833vw, 26.5rem));
+  --size-card-arrow: max(clamp(2.75rem, calc(2.2857rem + 1.9048vw), 4rem), min(4.4444vw, 5.3333rem));
   --size-footer-logo: max(clamp(7.5rem, calc(5.6429rem + 7.619vw), 12.5rem), min(13.8889vw, 16.6667rem));
   --size-footer-top: max(clamp(3.5rem, calc(2.9429rem + 2.2857vw), 5rem), min(5.5556vw, 6.6667rem));
   --size-footer-height: max(37.5rem, min(41.6667vw, 50rem));
@@ -254,5 +259,8 @@
   --size-capability-tile-near: max(clamp(10rem, calc(8.9089rem + 4.4762vw), 12.9375rem), min(14.375vw, 17.25rem));
   --size-capability-tile-active: max(clamp(16.25rem, calc(12.7679rem + 14.2857vw), 25.625rem), min(28.4722vw, 34.1667rem));
   --size-capability-track: max(clamp(16.875rem, calc(13.1607rem + 15.2381vw), 26.875rem), min(29.8611vw, 35.8333rem));
+  --size-panel-top: max(clamp(6rem, calc(5.4429rem + 2.2857vw), 7.5rem), min(8.3333vw, 10rem));
+  --size-panel-bottom: max(clamp(2rem, calc(1.6286rem + 1.5238vw), 3rem), min(3.3333vw, 4rem));
+  --size-sticky-top: max(6.5rem, min(7.2222vw, 8.6667rem));
   /* GENERATED:END */
 }

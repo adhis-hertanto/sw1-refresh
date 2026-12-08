@@ -1,0 +1,47 @@
+---
+/**
+ * TeamGrid: photo, name and role for every team member. 2 columns below 1024px, 3 from 1024px.
+ * Photos are 9:10 and crop towards the top of the portrait; cards are static (no links or hover).
+ *
+ * Props
+ *   members  TeamMember[], in display order
+ */
+import Section from '@/components/layout/Section.astro';
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import type { TeamMember } from '@/lib/types';
+
+interface Props {
+  members: TeamMember[];
+}
+
+const { members } = Astro.props;
+---
+
+<Section top="none" bottom="lg" label="Team">
+  <ul class="m-0 grid list-none grid-cols-2 gap-x-xs gap-y-lg p-0 lg:grid-cols-3 lg:gap-x-sm">
+    {members.map((member) => (
+      <li>
+        <figure class="m-0 flex flex-col gap-xs">
+          <Image
+            src={member.photo?.src}
+            width={member.photo?.width}
+            height={member.photo?.height}
+            alt={member.name}
+            ratio="9 / 10"
+            position="center 30%"
+            sizes="(min-width: 1920px) 600px, (min-width: 1024px) 33vw, 50vw"
+          />
+          <figcaption class="flex flex-col gap-3xs">
+            <Text as="span" size="title-sm">
+              {member.name}
+            </Text>
+            <Text as="span" size="role" tone="soft">
+              {member.role}
+            </Text>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</Section>

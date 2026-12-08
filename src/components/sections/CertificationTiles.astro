@@ -1,0 +1,101 @@
+---
+/**
+ * CertificationTiles: black section with heading, paragraph and a row of square white logo tiles
+ * (2 across on narrow screens, 4 from 1024px). Each tile opens a Modal (centred dialog on desktop,
+ * bottom sheet on mobile) with the logo, title, bullet points and the document buttons; a
+ * document with no link yet renders as an inert button. Tiles shrink slightly on hover.
+ *
+ * Props
+ *   eyebrow        Optional eyebrow text.
+ *   heading        Section heading.
+ *   intro          Paragraph under the heading.
+ *   certifications Title, logo, placeholder label, bullet points and documents per accreditation.
+ */
+import Section from '@/components/layout/Section.astro';
+import TwoColumn from '@/components/layout/TwoColumn.astro';
+import Button from '@/components/ui/Button.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Modal from '@/components/ui/Modal.astro';
+import Text from '@/components/ui/Text.astro';
+import CertificationLogo from './CertificationLogo.astro';
+import type { Certification } from '@/lib/types';
+
+interface Props {
+  eyebrow: string | null;
+  heading: string;
+  intro: string;
+  certifications: Certification[];
+}
+
+const { eyebrow, heading, intro, certifications } = Astro.props;
+---
+
+<Section tone="black" top="lg" bottom="lg" labelledby="about-certs-title">
+  {eyebrow && (
+    <Eyebrow tone="dark" class="mb-sm">
+      {eyebrow}
+    </Eyebrow>
+  )}
+  <Heading id="about-certs-title" level={2} size="heading-lg" tone="dark" pretty class="lg:max-w-3/5">
+    {heading}
+  </Heading>
+  <Text size="body-lg" tone="white-body" class="mt-sm lg:max-w-3/5">
+    {intro}
+  </Text>
+  <ul class="m-0 mt-2xl grid list-none grid-cols-2 gap-x-xs gap-y-lg p-0 lg:grid-cols-4 lg:gap-sm">
+    {certifications.map((cert, index) => (
+      <li>
+        <button
+          type="button"
+          data-modal-open={`certification-${index}`}
+          aria-haspopup="dialog"
+          aria-label={cert.title}
+          class="group block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
+        >
+          <CertificationLogo
+            logo={cert.logo}
+            label={cert.logoLabel}
+            class="transition-transform duration-(--duration-base) ease-(--ease-out) pointer-fine:group-hover:scale-96 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        </button>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+{certifications.map((cert, index) => (
+  <Modal id={`certification-${index}`} labelledby={`certification-${index}-title`}>
+    <TwoColumn ratio="4/8">
+      <div slot="start">
+        <CertificationLogo
+          logo={cert.logo}
+          label={cert.logoLabel}
+          bordered
+          class="w-2/5 sm:w-1/4 lg:w-full"
+        />
+      </div>
+      <div slot="end">
+        <Heading id={`certification-${index}-title`} level={3} size="heading-sm">
+          {cert.title}
+        </Heading>
+        <ul class="m-0 mt-sm flex list-disc flex-col gap-xs pl-sm">
+          {cert.points.map((point) => (
+            <Text as="li" size="body-sm">
+              {point}
+            </Text>
+          ))}
+        </ul>
+        {cert.documents.length > 0 && (
+          <div class="mt-md flex flex-wrap gap-xs">
+            {cert.documents.map((doc) => (
+              <Button variant="outline" icon="download" href={doc.href ?? undefined} inert={!doc.href}>
+                {doc.label}
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
+    </TwoColumn>
+  </Modal>
+))}

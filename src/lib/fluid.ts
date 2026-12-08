@@ -78,6 +78,7 @@ export const typeScale = {
   'body-sm': { size: [15, 17], lineHeight: [23, 26], weight: 400 },
   button: { size: [17, 17], lineHeight: [22, 22], weight: 500 },
   label: { size: [14, 15], lineHeight: [20, 20], weight: 500 },
+  role: { size: [13, 17], lineHeight: [18, 24], weight: 400 },
   small: { size: [13, 14], lineHeight: [20, 20], weight: 400 },
   caption: { size: [13, 13], lineHeight: [18, 18], weight: 500 },
   eyebrow: { size: [12, 13], lineHeight: [16, 16], tracking: [1.5, 1.5], weight: 600 },
@@ -125,6 +126,7 @@ export const sizeScale = {
   'card-related-height': [300, 560],
   'card-portrait-width': [280, 437],
   'card-value-width': [280, 318],
+  'card-arrow': [44, 64],
   'footer-logo': [120, 200],
   'footer-top': [56, 80],
   'footer-height': [600, 600],
@@ -142,6 +144,9 @@ export const sizeScale = {
   'capability-tile-near': [160, 207],
   'capability-tile-active': [260, 410],
   'capability-track': [270, 430],
+  'panel-top': [96, 120],
+  'panel-bottom': [32, 48],
+  'sticky-top': [104, 104],
 } as const satisfies Record<string, Pair>;
 
 /* ---------------------------------------------------------------------------

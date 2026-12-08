@@ -1,0 +1,58 @@
+---
+/**
+ * ValuesRow: grey section with eyebrow, a large heading and a draggable row of numbered value
+ * cards (number, title, body). The row starts at the page margin and runs off the right edge.
+ * Prev/next square buttons sit beside the heading from 1024px and below the row on narrow screens.
+ * Dragging, swiping, the arrow buttons and the arrow keys (row focused) come from Carousel.
+ *
+ * Props
+ *   eyebrow  Optional eyebrow text.
+ *   heading  Section heading.
+ *   values   Title and body of each card, in order; the number is the 1-based index.
+ */
+import Section from '@/components/layout/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Carousel from '@/components/ui/Carousel.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Text from '@/components/ui/Text.astro';
+
+interface Props {
+  eyebrow: string | null;
+  heading: string;
+  values: { title: string; body: string }[];
+}
+
+const { eyebrow, heading, values } = Astro.props;
+const trackId = 'about-values';
+---
+
+<Section tone="grey" top="lg" bottom="lg" labelledby="about-values-title">
+  {eyebrow && <Eyebrow class="mb-sm">{eyebrow}</Eyebrow>}
+  <div class="flex flex-wrap items-end justify-between gap-x-xl">
+    <Heading id="about-values-title" level={2} size="heading-xl" pretty class="order-1 w-full lg:w-3/5">
+      {heading}
+    </Heading>
+    <div class="order-3 mt-sm flex gap-2xs lg:order-2 lg:mt-0">
+      <Button variant="square" icon="arrow-left" label="Previous values" data-carousel-prev={trackId} />
+      <Button variant="square" label="Next values" data-carousel-next={trackId} />
+    </div>
+    <div class="order-2 mt-2xl w-full">
+      <Carousel id={trackId} label="Company values" gap="md" itemWidth="value" bleed="right">
+        {values.map((value, index) => (
+          <article class="flex flex-col gap-xs border-t border-rule pt-sm">
+            <Text size="eyebrow" weight="semibold" tone="faint" class="tabular-nums">
+              {String(index + 1).padStart(2, '0')}
+            </Text>
+            <Heading level={3} size="heading-sm">
+              {value.title}
+            </Heading>
+            <Text size="body-sm" tone="body">
+              {value.body}
+            </Text>
+          </article>
+        ))}
+      </Carousel>
+    </div>
+  </div>
+</Section>

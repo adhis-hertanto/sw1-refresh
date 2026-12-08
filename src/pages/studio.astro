@@ -1,0 +1,19 @@
+---
+/**
+ * Studio: hero, "Who we are" overview and the grid of every team member.
+ * Copy from the "studio" page content, people from the team.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Overview from '@/components/sections/Overview.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import TeamGrid from '@/components/sections/TeamGrid.astro';
+import { getPage, getTeam } from '@/lib/content';
+
+const [studio, team] = await Promise.all([getPage('studio'), getTeam()]);
+---
+
+<BaseLayout title="Studio">
+  <PageHero title={studio.title} image={studio.hero} />
+  <Overview eyebrow={studio.eyebrow} lead={studio.lead} paragraphs={[studio.sub]} />
+  <TeamGrid members={team} />
+</BaseLayout>

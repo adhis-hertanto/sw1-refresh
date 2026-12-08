@@ -85,7 +85,7 @@ const variants: Record<Variant, string> = {
 };
 
 const classes = [base, variants[variant], inert && 'pointer-events-none cursor-default', className];
-const iconSize = variant === 'square' ? 18 : variant === 'underline' ? 16 : 24;
+const iconSize = variant === 'square' ? 18 : variant === 'underline' || variant === 'outline' ? 16 : 24;
 const ariaLabel = variant === 'square' ? label : undefined;
 ---
 

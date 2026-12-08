@@ -1,0 +1,32 @@
+---
+/**
+ * FounderImage: a single wide photo inside the page margins (3:2 on narrow screens, 16:9 from
+ * 1024px). Falls back to a dark placeholder until the image is supplied.
+ *
+ * Props
+ *   image  Media | null
+ */
+import Section from '@/components/layout/Section.astro';
+import Image from '@/components/ui/Image.astro';
+import type { Media } from '@/lib/types';
+
+interface Props {
+  image: Media | null;
+}
+
+const { image } = Astro.props;
+---
+
+<Section top="none" bottom="lg" label="Founder">
+  <div class="relative aspect-3/2 overflow-hidden bg-placeholder-dark lg:aspect-video">
+    <Image
+      src={image?.src}
+      width={image?.width}
+      height={image?.height}
+      alt={image?.alt ?? ''}
+      fill
+      tone="dark"
+      sizes="(min-width: 1920px) 1824px, 100vw"
+    />
+  </div>
+</Section>

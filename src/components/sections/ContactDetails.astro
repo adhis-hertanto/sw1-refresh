@@ -1,0 +1,62 @@
+---
+/**
+ * ContactDetails: General Enquiries (email, phone) and Office Address as eyebrow-headed lists of
+ * ruled rows. Email and phone link out (mailto:, tel:); the address is plain text.
+ *
+ * Props
+ *   enquiriesHeading  Eyebrow above the email and phone rows
+ *   addressHeading    Eyebrow above the address
+ *   email             Email address
+ *   phone             Display text and tel: href
+ *   address           Address lines
+ */
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Link from '@/components/ui/Link.astro';
+import Text from '@/components/ui/Text.astro';
+
+interface Props {
+  enquiriesHeading: string;
+  addressHeading: string;
+  email: string;
+  phone: { display: string; href: string };
+  address: string[];
+}
+
+const { enquiriesHeading, addressHeading, email, phone, address } = Astro.props;
+---
+
+<div class="lg:max-w-9/10">
+  <Eyebrow as="h2" class="mb-xs">
+    {enquiriesHeading}
+  </Eyebrow>
+  <ul class="m-0 list-none border-t border-rule p-0">
+    <li class="border-b border-rule py-sm">
+      <Text as="span">
+        <Link href={`mailto:${email}`} class="text-ink">
+          {email}
+        </Link>
+      </Text>
+    </li>
+    <li class="border-b border-rule py-sm">
+      <Text as="span">
+        <Link href={phone.href} class="text-ink">
+          {phone.display}
+        </Link>
+      </Text>
+    </li>
+  </ul>
+
+  <Eyebrow as="h2" class="mt-lg mb-xs">
+    {addressHeading}
+  </Eyebrow>
+  <div class="border-t border-b border-rule py-sm">
+    <Text as="address">
+      {address.map((line, index) => (
+        <>
+          {index > 0 && <br />}
+          {line}
+        </>
+      ))}
+    </Text>
+  </div>
+</div>

@@ -1,0 +1,78 @@
+---
+/**
+ * ContactForm: "Send us a message" form (Name, Email, Company optional, Message) and its success
+ * state. Works without JavaScript as a normal POST form with native validation; the contact-form
+ * island takes over (custom validation messages, sending state, success panel).
+ *
+ * The messages the island needs travel as data attributes on the form
+ * (data-message-required, data-message-email, data-message-error).
+ *
+ * Props
+ *   heading  Form heading (also the form's accessible name)
+ *   form     Fields, submit label and messages from the Contact page content
+ */
+import FormField from '@/components/ui/FormField.astro';
+import Button from '@/components/ui/Button.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Text from '@/components/ui/Text.astro';
+import type { ContactPage } from '@/lib/types';
+
+interface Props {
+  heading: string;
+  form: ContactPage['form'];
+}
+
+const { heading, form } = Astro.props;
+const { fields, submitLabel, messages } = form;
+
+const controls: Record<string, { type: 'text' | 'email' | 'textarea'; autocomplete?: string }> = {
+  name: { type: 'text', autocomplete: 'name' },
+  email: { type: 'email', autocomplete: 'email' },
+  company: { type: 'text', autocomplete: 'organization' },
+  message: { type: 'textarea' },
+};
+---
+
+<div data-contact>
+  <form
+    data-contact-form
+    method="post"
+    aria-labelledby="contact-form-title"
+    data-message-required={messages.required}
+    data-message-email={messages.email}
+    data-message-error={messages.error}
+    class="flex flex-col gap-sm"
+  >
+    <Heading id="contact-form-title" level={2} size="heading-xs">
+      {heading}
+    </Heading>
+    {fields.map((field) => (
+      <FormField
+        name={field.name}
+        label={field.label}
+        type={controls[field.name]?.type ?? 'text'}
+        autocomplete={controls[field.name]?.autocomplete}
+        required={!field.optional}
+        optional={field.optional}
+      />
+    ))}
+    <p data-form-error role="alert" class="text-small m-0 text-red empty:hidden"></p>
+    <Button type="submit" stretch class="mt-2xs" data-contact-submit>
+      {submitLabel}
+    </Button>
+  </form>
+
+  <div data-contact-success tabindex="-1" aria-live="polite" hidden class="outline-none">
+    <Heading level={2} size="heading-xs">
+      {messages.success.heading}
+    </Heading>
+    <Text size="body-xl" class="mt-xs">
+      {messages.success.body}
+    </Text>
+  </div>
+</div>
+
+<script>
+  import { initContactForms } from '@/islands/contact-form';
+  initContactForms();
+</script>

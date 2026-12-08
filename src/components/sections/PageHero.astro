@@ -40,10 +40,11 @@ const { title, image, subtitle, inset = 'deep' } = Astro.props;
     fill
     priority
     tone="dark"
+    placeholderLabel=""
   />
   {inset === 'deep' ? (
     <div class="absolute right-(--size-inset-hero) bottom-(--size-inset-hero-bottom) left-(--size-inset-hero)">
-      <Heading level={1} size="display" tone="dark">
+      <Heading level={1} size="display" tone="dark" class="lg:max-w-4/5">
         {title}
       </Heading>
     </div>

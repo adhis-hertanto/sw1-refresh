@@ -16,9 +16,11 @@ export type TextSize =
   | 'label'
   | 'small'
   | 'caption'
-  | 'micro';
+  | 'micro'
+  | 'eyebrow'
+  | 'role';
 
-export type TextTone = 'ink' | 'body' | 'muted' | 'soft' | 'white' | 'white-body' | 'white-muted';
+export type TextTone = 'ink' | 'body' | 'muted' | 'soft' | 'faint' | 'white' | 'white-body' | 'white-muted';
 
 interface Props {
   as?: 'p' | 'span' | 'div' | 'li' | 'figcaption' | 'cite' | 'address' | 'blockquote' | 'dd' | 'dt';
@@ -45,12 +47,15 @@ const sizes: Record<TextSize, string> = {
   small: 'text-small',
   caption: 'text-caption',
   micro: 'text-micro',
+  eyebrow: 'text-eyebrow',
+  role: 'text-role',
 };
 const tones: Record<TextTone, string> = {
   ink: 'text-ink',
   body: 'text-ink-body',
   muted: 'text-ink-muted',
   soft: 'text-ink-soft',
+  faint: 'text-ink-faint',
   white: 'text-white',
   'white-body': 'text-white-body',
   'white-muted': 'text-white-muted',

@@ -1,0 +1,41 @@
+---
+/**
+ * Contact: no hero. Heading and rule, then the enquiry details (left on wide screens) beside the
+ * intro and form. On narrow screens the order is intro, form, details.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/layout/Section.astro';
+import TwoColumn from '@/components/layout/TwoColumn.astro';
+import ContactDetails from '@/components/sections/ContactDetails.astro';
+import ContactForm from '@/components/sections/ContactForm.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Rule from '@/components/ui/Rule.astro';
+import Text from '@/components/ui/Text.astro';
+import { getPage, getSiteSettings } from '@/lib/content';
+
+const [contact, settings] = await Promise.all([getPage('contact'), getSiteSettings()]);
+---
+
+<BaseLayout title="Contact">
+  <Section top="page" bottom="lg">
+    <Heading level={1} size="display">
+      {contact.title}
+    </Heading>
+    <Rule class="mt-lg mb-xl" />
+    <TwoColumn ratio="5/7" gap="lg" reverse>
+      <div slot="start" class="flex flex-col gap-lg">
+        <Text size="body-xl">{contact.intro}</Text>
+        <ContactForm heading={contact.formHeading} form={contact.form} />
+      </div>
+      <div slot="end" class="max-lg:mt-xl">
+        <ContactDetails
+          enquiriesHeading={contact.enquiriesHeading}
+          addressHeading={contact.addressHeading}
+          email={settings.email}
+          phone={settings.phone}
+          address={settings.address}
+        />
+      </div>
+    </TwoColumn>
+  </Section>
+</BaseLayout>

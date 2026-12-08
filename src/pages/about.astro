@@ -1,0 +1,28 @@
+---
+/**
+ * About: hero, Our Story, founder photo, Values & Mission row, certifications with modals.
+ * Copy and images from the "about" page content.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CertificationTiles from '@/components/sections/CertificationTiles.astro';
+import FounderImage from '@/components/sections/FounderImage.astro';
+import Overview from '@/components/sections/Overview.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ValuesRow from '@/components/sections/ValuesRow.astro';
+import { getPage } from '@/lib/content';
+
+const about = await getPage('about');
+---
+
+<BaseLayout title="About">
+  <PageHero title={about.title} image={about.hero} />
+  <Overview eyebrow={about.storyEyebrow} lead={about.intro} paragraphs={about.story} columns={2} />
+  <FounderImage image={about.founder} />
+  <ValuesRow eyebrow={about.valuesEyebrow} heading={about.valuesHeading} values={about.values} />
+  <CertificationTiles
+    eyebrow={about.certificationsEyebrow}
+    heading={about.certificationsHeading}
+    intro={about.certificationsIntro}
+    certifications={about.certifications}
+  />
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+/**
+ * CertificationLogo: the square white box showing an accreditation's logo. Until the logo is
+ * supplied it shows a "LOGO · <label>" placeholder caption.
+ *
+ * Props
+ *   logo      Media | null
+ *   label     Placeholder label, e.g. "DNV"
+ *   bordered  Hairline border (the modal's logo box); the tile on black has none
+ */
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import type { Media } from '@/lib/types';
+
+interface Props {
+  logo: Media | null;
+  label: string;
+  bordered?: boolean;
+  class?: string;
+}
+
+const { logo, label, bordered = false, class: className } = Astro.props;
+---
+
+<span class:list={['relative block aspect-square bg-white', bordered && 'border border-rule', className]}>
+  {logo ? (
+    <span class="absolute inset-sm">
+      <Image
+        src={logo.src}
+        width={logo.width}
+        height={logo.height}
+        alt={logo.alt}
+        fill
+        fit="contain"
+        sizes="320px"
+      />
+    </span>
+  ) : (
+    <Text
+      as="span"
+      size="micro"
+      tone="soft"
+      class="absolute inset-0 flex items-center justify-center p-2xs text-center"
+    >
+      LOGO · {label}
+    </Text>
+  )}
+</span>
