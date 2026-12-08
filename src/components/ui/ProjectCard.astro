@@ -1,7 +1,7 @@
 ---
 /**
  * ProjectCard: a project as a large dark card linking to /projects/<slug>. Image (dark placeholder
- * until supplied, with a flat 20% scrim only when there is a photo so the white text stays legible)
+ * until supplied, with the Image bottom gradient when there is a photo so the white text stays legible)
  * zooms slowly on hover; name and year sit on the sides at mid-height (bottom corners on narrow
  * screens) around a large up-right arrow in the centre.
  *
@@ -53,9 +53,9 @@ const arrows = {
     tone="dark"
     sizes={variant === 'next' ? '100vw' : '(min-width: 1024px) 50vw, 340px'}
     placeholderLabel=""
+    overlay
     imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-103"
   />
-  {thumbnail && <span aria-hidden="true" class="absolute inset-0 bg-ink/20"></span>}
   <div class:list={['absolute inset-0 flex items-end justify-between', labels[variant]]}>
     <Text as="span" size="title" tone="white">
       {project.title}

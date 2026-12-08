@@ -1,6 +1,6 @@
 ---
 /**
- * HomeHero: the full-bleed hero image with the white H1 (the page's only H1), no scrim.
+ * HomeHero: the full-bleed hero image with the white H1 (the page's only H1) over a soft bottom gradient.
  *
  * Static layout (phones, reduced motion, no JS): a block --size-hero-height tall.
  * Stage mode: fills the pinned stage (one viewport); src/islands/home-stage.ts then shrinks it
@@ -37,6 +37,7 @@ const { title, image } = Astro.props;
     priority
     tone="dark"
     sizes="100vw"
+    overlay
   />
   <div
     data-stage-title

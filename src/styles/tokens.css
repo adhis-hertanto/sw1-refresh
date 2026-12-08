@@ -89,6 +89,9 @@
   --z-modal: 300;
   --z-splash: 400;
 
+  /* Hero sections fill the viewport (small-viewport units, so mobile browser bars never crop them). */
+  --size-hero-height: 100svh;
+
   /* GENERATED:START */
   /* Fluid type scale: --text-{step} + line-height, tracking, weight */
   --text-numeral-xl: max(clamp(7.5rem, calc(2.8571rem + 19.0476vw), 20rem), min(22.2222vw, 26.6667rem));
@@ -235,7 +238,6 @@
   --size-social-tile: max(clamp(2.75rem, calc(2.6107rem + 0.5714vw), 3.125rem), min(3.4722vw, 4.1667rem));
   --size-cursor-circle: max(6.5rem, min(7.2222vw, 8.6667rem));
   --size-eyebrow-square: max(0.4375rem, min(0.4861vw, 0.5833rem));
-  --size-hero-height: max(clamp(45rem, calc(40.8214rem + 17.1429vw), 56.25rem), min(62.5vw, 75rem));
   --size-gallery-thumb: max(clamp(3.5rem, calc(3.1286rem + 1.5238vw), 4.5rem), min(5vw, 6rem));
   --size-card-related-width: max(clamp(21.25rem, calc(13.7286rem + 30.8571vw), 41.5rem), min(46.1111vw, 55.3333rem));
   --size-card-related-height: max(clamp(18.75rem, calc(12.7143rem + 24.7619vw), 35rem), min(38.8889vw, 46.6667rem));

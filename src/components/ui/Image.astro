@@ -3,6 +3,8 @@
  * Image: every content image goes through here. Renders Astro <Image> with the
  * given intrinsic size, aspect ratio, sizes, fit (cover | contain) and lazy loading. With no `src` it
  * renders the Placeholder at the same ratio, so real images can drop in later.
+ * `overlay` adds a soft dark linear gradient rising from the bottom edge, for images with
+ * white text on top (photos only; the dark placeholder already reads well).
  */
 import { Image as AstroImage } from 'astro:assets';
 import Placeholder from './Placeholder.astro';
@@ -30,6 +32,8 @@ interface Props {
   class?: string;
   /** Classes for the <img> itself (e.g. hover zoom). */
   imgClass?: string;
+  /** Bottom-up gradient so text over the photo stays legible. */
+  overlay?: boolean;
 }
 
 const {
@@ -47,6 +51,7 @@ const {
   placeholderLabel,
   class: className,
   imgClass,
+  overlay = false,
 } = Astro.props;
 
 const aspect = ratio ?? (width && height ? `${width} / ${height}` : undefined);
@@ -73,6 +78,12 @@ const aspect = ratio ?? (width && height ? `${width} / ${height}` : undefined);
       ]}
       style={{ objectPosition: position }}
     />
+    {overlay && (
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-linear-to-t from-ink/65 via-ink/25 via-50% to-ink/0"
+      />
+    )}
   </div>
 ) : (
   <Placeholder

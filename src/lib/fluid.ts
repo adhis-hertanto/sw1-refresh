@@ -120,7 +120,6 @@ export const sizeScale = {
   'social-tile': [44, 50],
   'cursor-circle': [104, 104],
   'eyebrow-square': [7, 7],
-  'hero-height': [720, 900],
   'gallery-thumb': [56, 72],
   'card-related-width': [340, 664],
   'card-related-height': [300, 560],

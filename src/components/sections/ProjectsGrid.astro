@@ -68,10 +68,10 @@ const total = projects.length;
                   placeholderLabel=""
                   fill
                   tone="dark"
+                  overlay
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 />
               </div>
-              {project.thumbnail && <div class="absolute inset-0 bg-scrim opacity-50" aria-hidden="true" />}
               <Chip variant="sector" class="absolute top-xs left-xs">
                 {project.sector}
               </Chip>
