@@ -2,16 +2,25 @@
 /**
  * Placeholder: a solid grey block standing in for an image that isn't supplied yet.
  * Light tone on light sections, dark tone on dark ones. Keeps the slot's aspect ratio.
+ * `decorative` hides it from assistive tech (the image it stands in for has an empty alt).
  */
 interface Props {
   ratio?: string;
   tone?: 'light' | 'dark';
   fill?: boolean;
-  label?: string;
+  label?: string | undefined;
+  decorative?: boolean;
   class?: string;
 }
 
-const { ratio, tone = 'light', fill = false, label = 'Image', class: className } = Astro.props;
+const {
+  ratio,
+  tone = 'light',
+  fill = false,
+  label = 'Image',
+  decorative = false,
+  class: className,
+} = Astro.props;
 ---
 
 <div
@@ -22,8 +31,9 @@ const { ratio, tone = 'light', fill = false, label = 'Image', class: className }
     className,
   ]}
   style={ratio && !fill ? { aspectRatio: ratio } : undefined}
-  role="img"
-  aria-label="Image placeholder"
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : 'Image placeholder'}
+  aria-hidden={decorative ? 'true' : undefined}
 >
   <span class="text-micro absolute top-xs left-xs" aria-hidden="true">
     {label}

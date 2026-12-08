@@ -1,0 +1,25 @@
+---
+/**
+ * Projects: one page, two views of the same projects. It opens on Explore (a pannable canvas);
+ * the bottom toggle switches to Grid client-side and updates the URL to ?view=grid, so each
+ * view can be linked. No footer on this page.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectsExplore from '@/components/sections/ProjectsExplore.astro';
+import ProjectsGrid from '@/components/sections/ProjectsGrid.astro';
+import ProjectsViewToggle from '@/components/sections/ProjectsViewToggle.astro';
+import { getProjects } from '@/lib/content';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects" footer={false}>
+  <script is:inline slot="head">
+    if (new URLSearchParams(location.search).get('view') === 'grid') {
+      document.documentElement.setAttribute('data-view-grid', '');
+    }
+  </script>
+  <ProjectsExplore projects={projects} />
+  <ProjectsGrid projects={projects} />
+  <ProjectsViewToggle />
+</BaseLayout>

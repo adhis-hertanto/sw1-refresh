@@ -1,0 +1,17 @@
+---
+/**
+ * Loader: three square blocks pulsing in sequence, shown while more content loads
+ * (Projects grid). Decorative: pair it with a live status text for assistive tech.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['flex gap-[6px]', className]} aria-hidden="true">
+  <span class="size-[8px] animate-loader bg-ink"></span>
+  <span class="size-[8px] animate-loader bg-ink [animation-delay:150ms]"></span>
+  <span class="size-[8px] animate-loader bg-ink [animation-delay:300ms]"></span>
+</div>

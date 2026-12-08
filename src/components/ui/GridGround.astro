@@ -1,0 +1,22 @@
+---
+/**
+ * GridGround: a hairline square grid filling its positioned parent, used as the ground of
+ * the Projects explore canvas. Cell size is the fluid 3xl spacing step. The two sets of 1px
+ * lines are drawn with hard-stop linear gradients (the cheapest way to repeat lines); an
+ * island moves the grid by setting `background-position` so it travels with the content.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div
+  data-grid-ground
+  aria-hidden="true"
+  class:list={[
+    'pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.06)_1px,transparent_1px),linear-gradient(to_right,rgb(0_0_0/0.06)_1px,transparent_1px)] bg-size-[var(--spacing-3xl)_var(--spacing-3xl)]',
+    className,
+  ]}
+></div>

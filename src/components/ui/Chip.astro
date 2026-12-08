@@ -2,7 +2,7 @@
 /**
  * Chip: small rectangular label. Sharp corners.
  * service   Outlined tag (Services list on Project details).
- * sector    Uppercase label sitting on an image (Projects grid cards).
+ * sector    Uppercase white-on-dark label sitting on an image (Projects grid cards); never wider than 80% of its parent.
  */
 interface Props {
   variant?: 'service' | 'sector';
@@ -18,7 +18,7 @@ const { variant = 'service', as: Tag = 'span', class: className } = Astro.props;
     'inline-flex items-center',
     variant === 'service'
       ? 'text-small border border-rule bg-white px-[10px] py-[6px] text-ink'
-      : 'text-chip bg-white px-[8px] py-[4px] text-ink uppercase',
+      : 'text-chip max-w-[80%] bg-overlay px-[8px] py-[4px] text-white uppercase',
     className,
   ]}
 >

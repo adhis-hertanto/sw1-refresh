@@ -4,16 +4,27 @@
  * pass `label` to make it announce itself.
  */
 export type IconName =
-  'arrow-right' | 'arrow-left' | 'arrow-up-right' | 'menu' | 'close' | 'plus' | 'linkedin' | 'instagram';
+  | 'arrow-right'
+  | 'arrow-left'
+  | 'arrow-up-right'
+  | 'menu'
+  | 'close'
+  | 'plus'
+  | 'view-explore'
+  | 'view-grid'
+  | 'linkedin'
+  | 'instagram';
 
 interface Props {
   name: IconName;
   size?: number;
+  /** Stroke width in the 24-unit viewBox (default 1.75). */
+  strokeWidth?: number;
   label?: string;
   class?: string;
 }
 
-const { name, size = 24, label, class: className } = Astro.props;
+const { name, size = 24, strokeWidth = 1.75, label, class: className } = Astro.props;
 
 const strokes: Partial<Record<IconName, string>> = {
   'arrow-right': 'M5 12h14M13 6l6 6-6 6',
@@ -22,6 +33,10 @@ const strokes: Partial<Record<IconName, string>> = {
   menu: 'M4 7h16M4 12h16M4 17h16',
   close: 'M6 6l12 12M18 6 6 18',
   plus: 'M12 5v14M5 12h14',
+  'view-explore':
+    'M2.25 3h7.5v6h-7.5zM13.5 1.5h8.25v8.25H13.5zM3.75 13.5h6.75v8.25H3.75zM14.25 14.25h6v6h-6z',
+  'view-grid':
+    'M2.25 2.25h8.25v8.25H2.25zM13.5 2.25h8.25v8.25H13.5zM2.25 13.5h8.25v8.25H2.25zM13.5 13.5h8.25v8.25H13.5z',
 };
 const stroke = strokes[name];
 ---
@@ -33,7 +48,7 @@ const stroke = strokes[name];
   viewBox="0 0 24 24"
   fill={stroke ? 'none' : 'currentColor'}
   stroke={stroke ? 'currentColor' : undefined}
-  stroke-width={stroke ? 1.75 : undefined}
+  stroke-width={stroke ? strokeWidth : undefined}
   role={label ? 'img' : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : 'true'}

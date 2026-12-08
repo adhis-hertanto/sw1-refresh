@@ -1,0 +1,49 @@
+---
+/**
+ * ViewToggle: fixed bottom-centre segmented control that switches between views of the
+ * same content (Projects: Explore | Grid). Each option is a real link, so every view has
+ * its own URL; the current one is marked with aria-current="page" and drawn black.
+ *
+ * Props
+ *   label    Accessible name of the <nav>.
+ *   items    Options in order: { key, label, href, icon }. `key` is exposed as data-view-option
+ *            so an island can switch views client-side and keep aria-current in step.
+ *   current  Key of the active option.
+ * Hook: `data-view-toggle` on the <nav>.
+ */
+import Icon, { type IconName } from './Icon.astro';
+import { withBase } from '@/lib/paths';
+
+interface Item {
+  key: string;
+  label: string;
+  href: string;
+  icon?: IconName;
+}
+
+interface Props {
+  label: string;
+  items: Item[];
+  current: string;
+}
+
+const { label, items, current } = Astro.props;
+---
+
+<nav
+  aria-label={label}
+  data-view-toggle
+  class="fixed bottom-(--size-toggle-bottom) left-1/2 z-(--z-header) flex -translate-x-1/2 gap-3xs border border-rule bg-white p-3xs"
+>
+  {items.map((item) => (
+    <a
+      href={withBase(item.href)}
+      data-view-option={item.key}
+      aria-current={item.key === current ? 'page' : undefined}
+      class="text-label flex h-(--size-button-height) min-w-[8rem] items-center justify-center px-xs gap-2xs bg-white tracking-[1px] text-ink uppercase aria-[current=page]:bg-ink aria-[current=page]:text-white"
+    >
+      {item.icon && <Icon name={item.icon} size={16} strokeWidth={2.1} />}
+      <span>{item.label}</span>
+    </a>
+  ))}
+</nav>

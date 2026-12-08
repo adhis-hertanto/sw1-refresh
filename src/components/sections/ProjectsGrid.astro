@@ -1,0 +1,101 @@
+---
+/**
+ * ProjectsGrid: the Grid view of /projects. Title row ("Projects" + project count), a grid of
+ * 3:2 cards (sector chip top-left, title bottom-left over the image, image zooms on hover;
+ * 1 column on mobile, 2 at sm, 3 at lg), a load-more status block and a light grey strip.
+ *
+ * Every card is rendered in the HTML so the page works without JavaScript; the infinite-grid
+ * island then reveals them progressively (12 then +9 on desktop, 5 then +5 on mobile).
+ *
+ * Props
+ *   projects  All projects, in list order
+ * Hooks: data-infinite-grid (+ batch sizes), data-grid-item, data-grid-sentinel/-loader/-status.
+ * Hidden (not removed) while the Explore view is showing.
+ */
+import Container from '@/components/layout/Container.astro';
+import Chip from '@/components/ui/Chip.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Loader from '@/components/ui/Loader.astro';
+import Text from '@/components/ui/Text.astro';
+import { withBase } from '@/lib/paths';
+import type { ProjectSummary } from '@/lib/types';
+
+interface Props {
+  projects: ProjectSummary[];
+}
+
+const { projects } = Astro.props;
+const total = projects.length;
+---
+
+<section
+  class="hidden bg-white pt-(--size-page-top) in-data-view-grid:block"
+  aria-label="Projects, grid view"
+>
+  <Container>
+    <div class="mb-md flex items-end justify-between gap-sm">
+      <Heading level={1} size="heading-xl">
+        Projects
+      </Heading>
+      <Text size="label" tone="muted" class="mb-3xs">
+        {total} projects
+      </Text>
+    </div>
+    <div
+      data-infinite-grid
+      data-initial-desktop="12"
+      data-step-desktop="9"
+      data-initial-mobile="5"
+      data-step-mobile="5"
+    >
+      <ul
+        role="list"
+        class="m-0 grid list-none grid-cols-1 gap-(--size-grid-gap) p-0 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {projects.map((project) => (
+          <li data-grid-item>
+            <a
+              href={withBase(`/projects/${project.slug}`)}
+              class="group relative block aspect-3/2 overflow-hidden bg-placeholder-dark text-white"
+            >
+              <div class="absolute inset-0 transition-transform duration-(--duration-base) ease-(--ease-out) group-hover:scale-104">
+                <Image
+                  src={project.thumbnail?.src}
+                  width={project.thumbnail?.width}
+                  height={project.thumbnail?.height}
+                  alt=""
+                  placeholderLabel=""
+                  fill
+                  tone="dark"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                />
+              </div>
+              {project.thumbnail && <div class="absolute inset-0 bg-scrim opacity-50" aria-hidden="true" />}
+              <Chip variant="sector" class="absolute top-xs left-xs">
+                {project.sector}
+              </Chip>
+              <Text as="span" size="title-sm" tone="white" class="absolute right-xs bottom-xs left-xs">
+                {project.title}
+              </Text>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-lg flex flex-col items-center gap-xs" data-grid-sentinel aria-live="polite">
+        <div hidden data-grid-loader>
+          <Loader />
+        </div>
+        <Text size="caption" tone="muted">
+          <span data-grid-status>All {total} projects shown</span>
+        </Text>
+      </div>
+    </div>
+  </Container>
+  <div class="mt-2xl h-3xl bg-grey-50" aria-hidden="true"></div>
+</section>
+
+<script>
+  import { initInfiniteGrid } from '@/islands/infinite-grid';
+  initInfiniteGrid();
+</script>

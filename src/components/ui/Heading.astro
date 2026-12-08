@@ -4,10 +4,12 @@
  * so document outline and visual scale stay independent.
  */
 export type HeadingSize =
+  | 'ghost'
   | 'display'
   | 'heading-panel'
   | 'heading-xl'
   | 'heading-lg'
+  | 'intro'
   | 'heading-md'
   | 'heading-sm'
   | 'heading-xs'
@@ -27,10 +29,12 @@ const { level = 2, size = 'heading-lg', tone = 'light', pretty = false, class: c
 const Tag = `h${level}` as const;
 
 const sizes: Record<HeadingSize, string> = {
+  ghost: 'text-ghost',
   display: 'text-display',
   'heading-panel': 'text-heading-panel',
   'heading-xl': 'text-heading-xl',
   'heading-lg': 'text-heading-lg',
+  intro: 'text-intro',
   'heading-md': 'text-heading-md',
   'heading-sm': 'text-heading-sm',
   'heading-xs': 'text-heading-xs',

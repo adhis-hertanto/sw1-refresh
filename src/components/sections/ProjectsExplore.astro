@@ -1,0 +1,101 @@
+---
+/**
+ * ProjectsExplore: the Explore view of /projects. A full-viewport, infinitely pannable
+ * canvas: light grey ground with a hairline grid, the large ghost "Projects" title and
+ * every project card scattered over it. The explore-canvas island pans it (drag, wheel,
+ * touch, arrow keys), repeats the tile so the canvas never ends, dims the other cards on
+ * hover and shows a black title label at the pointer.
+ *
+ * The markup holds ONE tile (the real, focusable cards, in list order). The island adds
+ * aria-hidden copies of it to fill the viewport. The initial inline positions are the
+ * desktop layout; the island rewrites them to fit the current viewport.
+ *
+ * Props
+ *   projects  All projects, in list order
+ * Hooks: data-explore-canvas, data-explore-tile, data-explore-card (+ data-index), data-explore-label.
+ * Hidden (not removed) while the Grid view is showing.
+ */
+import GridGround from '@/components/ui/GridGround.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import { exploreLayout } from '@/lib/explore-layout';
+import { withBase } from '@/lib/paths';
+import type { ProjectSummary } from '@/lib/types';
+
+interface Props {
+  projects: ProjectSummary[];
+}
+
+const { projects } = Astro.props;
+const layout = exploreLayout('desktop', projects.length);
+---
+
+<section class="h-dvh in-data-view-grid:hidden" aria-label="Projects, explore view">
+  <div
+    data-explore-canvas
+    tabindex="0"
+    role="group"
+    aria-label="Project canvas. Drag or use the arrow keys to pan; tab to move between projects."
+    class="group/canvas relative size-full cursor-grab touch-none overflow-clip bg-grey-50 select-none data-dragging:cursor-grabbing -outline-offset-3"
+  >
+    <GridGround />
+    <Heading
+      level={1}
+      size="ghost"
+      tone="dark"
+      class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center"
+    >
+      Projects
+    </Heading>
+    <div
+      data-explore-tile
+      class="absolute top-0 left-0 will-change-transform"
+      style={{ width: `${layout.tileWidth}px`, height: `${layout.tileHeight}px` }}
+    >
+      {projects.map((project, index) => {
+        const item = layout.items[index];
+        return (
+          <a
+            href={withBase(`/projects/${project.slug}`)}
+            aria-label={project.title}
+            draggable="false"
+            data-explore-card
+            data-index={index}
+            data-title={project.title}
+            class="group/card absolute block cursor-none overflow-hidden transition-opacity duration-(--duration-fast) group-data-dragging/canvas:cursor-grabbing group-data-dim/canvas:not-data-active:opacity-28"
+            style={
+              item && {
+                left: `${item.x}px`,
+                top: `${item.y}px`,
+                width: `${item.width}px`,
+                height: `${item.height}px`,
+              }
+            }
+          >
+            <div class="absolute inset-0 transition-transform duration-(--duration-base) ease-(--ease-out) group-data-active/card:scale-103">
+              <Image
+                src={project.thumbnail?.src}
+                width={project.thumbnail?.width}
+                height={project.thumbnail?.height}
+                alt=""
+                placeholderLabel=""
+                fill
+                sizes="340px"
+              />
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+  <div
+    data-explore-label
+    aria-hidden="true"
+    class="text-label pointer-events-none invisible fixed top-0 left-0 z-(--z-cursor) bg-ink px-xs py-2xs whitespace-nowrap text-white data-show:visible"
+  ></div>
+</section>
+
+<script>
+  import { initExploreCanvas } from '@/islands/explore-canvas';
+  initExploreCanvas();
+</script>

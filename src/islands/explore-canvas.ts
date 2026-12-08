@@ -1,0 +1,381 @@
+/**
+ * Explore canvas island: behaviour for [data-explore-canvas] (see sections/ProjectsExplore.astro).
+ *
+ * - An infinite canvas: the server renders one tile of cards; this adds aria-hidden copies so
+ *   the tile repeats in both directions. Pan state is a raw offset that wraps modulo the tile.
+ * - Pan 1:1 by mouse/touch drag (6px threshold; the click that ends a drag is swallowed and the
+ *   suppression is reset on every pointerdown), by wheel/trackpad, and by the arrow keys
+ *   (Shift = bigger steps). No inertia or animated panning anywhere.
+ * - Mouse hover: the other cards dim, the hovered card zooms and a black title label follows the
+ *   pointer (state lives in data-dim on the canvas, data-active on cards, data-show on the label).
+ * - Accessibility: only the real tile is in the tab order and the accessibility tree; copies are
+ *   aria-hidden with tabindex -1. The real tile is moved to the copy nearest the focused card so
+ *   the focus ring is always on screen, and keyboard focus pans the card into view.
+ * - The layout (seeded positions) comes from lib/explore-layout; sizes scale with the viewport.
+ */
+import { exploreLayout, type ExploreItem, type ExploreLayoutName } from '@/lib/explore-layout';
+
+const DRAG_THRESHOLD = 6;
+const MOBILE_MAX_WIDTH = 640;
+const DESKTOP_REFERENCE_WIDTH = 1440;
+const MIN_SCALE = 0.6;
+const MAX_SCALE = 4 / 3;
+const KEY_STEP = 120;
+const FOCUS_INSET = { x: 48, top: 96, bottom: 96 };
+
+const ARROWS: Record<string, readonly [number, number]> = {
+  ArrowLeft: [1, 0],
+  ArrowRight: [-1, 0],
+  ArrowUp: [0, 1],
+  ArrowDown: [0, -1],
+};
+
+const hoverDevice = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+const mod = (value: number, divisor: number) => ((value % divisor) + divisor) % divisor;
+
+interface Geometry {
+  name: ExploreLayoutName;
+  scale: number;
+  tileWidth: number;
+  tileHeight: number;
+  overhangX: number;
+  overhangY: number;
+  columns: number;
+  rows: number;
+  items: ExploreItem[];
+}
+
+function build(root: HTMLElement, primary: HTMLElement, label: HTMLElement, ground: HTMLElement): void {
+  const cards = Array.from(primary.querySelectorAll<HTMLElement>('[data-explore-card]'));
+  const tiles: HTMLElement[] = [primary];
+  let geometry: Geometry | null = null;
+  let width = 0;
+  let height = 0;
+  let ox = 0;
+  let oy = 0;
+  let frame = 0;
+
+  let drag: { id: number; x: number; y: number; ox: number; oy: number; moved: boolean } | null = null;
+  let suppressClick = false;
+  let pointer: { x: number; y: number; inside: boolean; fine: boolean } = {
+    x: 0,
+    y: 0,
+    inside: false,
+    fine: false,
+  };
+  let hovered: number | null = null;
+  let focused: number | null = null;
+
+  /* ---- geometry ---- */
+
+  function measure(): Geometry {
+    const name: ExploreLayoutName = width < MOBILE_MAX_WIDTH ? 'mobile' : 'desktop';
+    const scale =
+      name === 'mobile' ? 1 : Math.min(Math.max(width / DESKTOP_REFERENCE_WIDTH, MIN_SCALE), MAX_SCALE);
+    const layout = exploreLayout(name, cards.length);
+    const tileWidth = layout.tileWidth * scale;
+    const tileHeight = layout.tileHeight * scale;
+    const overhangX = layout.overhangX * scale;
+    const overhangY = layout.overhangY * scale;
+    return {
+      name,
+      scale,
+      tileWidth,
+      tileHeight,
+      overhangX,
+      overhangY,
+      columns: Math.ceil((width + overhangX) / tileWidth) + 1,
+      rows: Math.ceil((height + overhangY) / tileHeight) + 1,
+      items: layout.items.map((item) => ({
+        x: Math.round(item.x * scale),
+        y: Math.round(item.y * scale),
+        width: Math.round(item.width * scale),
+        height: Math.round(item.height * scale),
+      })),
+    };
+  }
+
+  function makeCopy(): HTMLElement {
+    const copy = primary.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll('[data-active]').forEach((card) => card.removeAttribute('data-active'));
+    copy.setAttribute('aria-hidden', 'true');
+    copy.dataset.exploreCopy = '';
+    copy
+      .querySelectorAll<HTMLElement>('[data-explore-card]')
+      .forEach((card) => card.setAttribute('tabindex', '-1'));
+    return copy;
+  }
+
+  /** Applies a new geometry: card sizes, tile size and the number of tile copies. */
+  function apply(next: Geometry): void {
+    const previous = geometry;
+    geometry = next;
+    primary.style.width = `${next.tileWidth}px`;
+    primary.style.height = `${next.tileHeight}px`;
+    cards.forEach((card, index) => {
+      const item = next.items[index];
+      if (!item) return;
+      card.style.left = `${item.x}px`;
+      card.style.top = `${item.y}px`;
+      card.style.width = `${item.width}px`;
+      card.style.height = `${item.height}px`;
+    });
+
+    tiles.slice(1).forEach((tile) => tile.remove());
+    tiles.length = 1;
+    for (let i = 1; i < next.columns * next.rows; i += 1) {
+      const copy = makeCopy();
+      root.append(copy);
+      tiles.push(copy);
+    }
+
+    if (!previous) {
+      const start = exploreLayout(next.name, cards.length).start;
+      ox = start.x * next.scale;
+      oy = start.y * next.scale;
+    } else {
+      ox *= next.tileWidth / previous.tileWidth;
+      oy *= next.tileHeight / previous.tileHeight;
+    }
+  }
+
+  /* ---- rendering ---- */
+
+  /** Slot (column a, row b) of the tile grid whose copy of card `index` is nearest the viewport centre. */
+  function nearestSlot(g: Geometry, index: number, tx: number, ty: number): { a: number; b: number } {
+    const item = g.items[index];
+    if (!item) return { a: 0, b: 0 };
+    const a = Math.round((width / 2 - (tx + item.x + item.width / 2)) / g.tileWidth);
+    const b = Math.round((height / 2 - (ty + item.y + item.height / 2)) / g.tileHeight);
+    return {
+      a: Math.min(Math.max(a, -1), g.columns - 2),
+      b: Math.min(Math.max(b, -1), g.rows - 2),
+    };
+  }
+
+  function render(): void {
+    frame = 0;
+    const g = geometry;
+    if (!g) return;
+    const tx = mod(ox + g.overhangX, g.tileWidth) - g.overhangX;
+    const ty = mod(oy + g.overhangY, g.tileHeight) - g.overhangY;
+
+    const slots: Array<{ a: number; b: number }> = [];
+    for (let j = 0; j < g.rows; j += 1) {
+      for (let i = 0; i < g.columns; i += 1) slots.push({ a: i - 1, b: j - 1 });
+    }
+    const wanted = focused === null ? { a: 0, b: 0 } : nearestSlot(g, focused, tx, ty);
+    const primarySlot = Math.max(
+      0,
+      slots.findIndex((slot) => slot.a === wanted.a && slot.b === wanted.b),
+    );
+    tiles.forEach((tile, k) => {
+      const slot = slots[k === 0 ? primarySlot : k - 1 < primarySlot ? k - 1 : k];
+      if (!slot) return;
+      tile.style.transform = `translate3d(${tx + slot.a * g.tileWidth}px, ${ty + slot.b * g.tileHeight}px, 0)`;
+    });
+    ground.style.backgroundPosition = `${ox}px ${oy}px`;
+
+    if (pointer.inside && pointer.fine && !drag?.moved) syncHover();
+  }
+
+  function schedule(): void {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+
+  /* ---- hover ---- */
+
+  function setHover(index: number | null): void {
+    if (index === hovered) return;
+    root.querySelectorAll<HTMLElement>('[data-explore-card][data-active]').forEach((card) => {
+      card.removeAttribute('data-active');
+    });
+    hovered = index;
+    root.toggleAttribute('data-dim', index !== null);
+    if (index === null) {
+      label.removeAttribute('data-show');
+      return;
+    }
+    root.querySelectorAll<HTMLElement>(`[data-explore-card][data-index="${index}"]`).forEach((card) => {
+      card.setAttribute('data-active', '');
+    });
+    label.textContent = cards[index]?.dataset.title ?? '';
+    label.setAttribute('data-show', '');
+  }
+
+  function syncHover(): void {
+    const under = document
+      .elementFromPoint(pointer.x, pointer.y)
+      ?.closest<HTMLElement>('[data-explore-card]');
+    setHover(under && root.contains(under) ? Number(under.dataset.index) : null);
+  }
+
+  function moveLabel(): void {
+    label.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0) translate(-50%, -50%)`;
+  }
+
+  /* ---- panning ---- */
+
+  function panBy(dx: number, dy: number): void {
+    ox += dx;
+    oy += dy;
+    schedule();
+  }
+
+  /** Pans so the nearest copy of card `index` sits fully inside the viewport, clear of the chrome. */
+  function panIntoView(index: number): void {
+    const g = geometry;
+    const item = g?.items[index];
+    if (!g || !item) return;
+    const kx = Math.round((width / 2 - (ox + item.x + item.width / 2)) / g.tileWidth);
+    const ky = Math.round((height / 2 - (oy + item.y + item.height / 2)) / g.tileHeight);
+    const left = ox + item.x + kx * g.tileWidth;
+    const top = oy + item.y + ky * g.tileHeight;
+    let dx = 0;
+    let dy = 0;
+    if (left < FOCUS_INSET.x) dx = FOCUS_INSET.x - left;
+    else if (left + item.width > width - FOCUS_INSET.x) dx = width - FOCUS_INSET.x - (left + item.width);
+    if (top < FOCUS_INSET.top) dy = FOCUS_INSET.top - top;
+    else if (top + item.height > height - FOCUS_INSET.bottom)
+      dy = height - FOCUS_INSET.bottom - (top + item.height);
+    if (dx || dy) panBy(dx, dy);
+  }
+
+  /* ---- events ---- */
+
+  root.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    suppressClick = false;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, ox, oy, moved: false };
+  });
+
+  root.addEventListener('pointermove', (event) => {
+    pointer = {
+      x: event.clientX,
+      y: event.clientY,
+      inside: true,
+      fine: event.pointerType !== 'touch' && hoverDevice.matches,
+    };
+    if (drag && event.pointerId === drag.id) {
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) > DRAG_THRESHOLD) {
+        drag.moved = true;
+        root.setAttribute('data-dragging', '');
+        setHover(null);
+        if (event.pointerType !== 'touch') root.setPointerCapture(event.pointerId);
+      }
+      if (drag.moved) {
+        ox = drag.ox + dx;
+        oy = drag.oy + dy;
+        schedule();
+      }
+      return;
+    }
+    if (!pointer.fine) return;
+    moveLabel();
+    syncHover();
+  });
+
+  const endDrag = (event: PointerEvent) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    suppressClick = drag.moved;
+    drag = null;
+    root.removeAttribute('data-dragging');
+    if (root.hasPointerCapture(event.pointerId)) root.releasePointerCapture(event.pointerId);
+    setTimeout(() => {
+      suppressClick = false;
+    }, 0);
+    if (pointer.fine) {
+      moveLabel();
+      syncHover();
+    }
+  };
+  root.addEventListener('pointerup', endDrag);
+  root.addEventListener('pointercancel', endDrag);
+
+  root.addEventListener('pointerleave', () => {
+    pointer.inside = false;
+    if (!drag?.moved) setHover(null);
+  });
+
+  root.addEventListener(
+    'click',
+    (event) => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    },
+    true,
+  );
+
+  root.addEventListener('dragstart', (event) => event.preventDefault());
+
+  root.addEventListener(
+    'wheel',
+    (event) => {
+      if (event.ctrlKey) return;
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
+      panBy(-event.deltaX * unit, -event.deltaY * unit);
+    },
+    { passive: false },
+  );
+
+  root.addEventListener('keydown', (event) => {
+    const direction = ARROWS[event.key];
+    if (!direction || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const step = event.shiftKey ? KEY_STEP * 3 : KEY_STEP;
+    panBy(direction[0] * step, direction[1] * step);
+  });
+
+  root.addEventListener('focusin', (event) => {
+    const card =
+      event.target instanceof HTMLElement ? event.target.closest<HTMLElement>('[data-explore-card]') : null;
+    if (!card || !tiles[0]?.contains(card)) return;
+    if (!card.matches(':focus-visible')) return;
+    focused = Number(card.dataset.index);
+    panIntoView(focused);
+    schedule();
+  });
+
+  root.addEventListener('focusout', (event) => {
+    if (focused === null || (event.relatedTarget instanceof Node && tiles[0]?.contains(event.relatedTarget)))
+      return;
+    focused = null;
+    schedule();
+  });
+
+  new ResizeObserver(() => {
+    width = root.clientWidth;
+    height = root.clientHeight;
+    if (!width || !height) return;
+    const next = measure();
+    const changed =
+      !geometry ||
+      next.name !== geometry.name ||
+      next.scale !== geometry.scale ||
+      next.columns !== geometry.columns ||
+      next.rows !== geometry.rows;
+    if (changed) apply(next);
+    render();
+  }).observe(root);
+}
+
+function setUpCanvas(root: HTMLElement): void {
+  if (root.dataset.exploreReady) return;
+  const primary = root.querySelector<HTMLElement>('[data-explore-tile]');
+  const label = root.parentElement?.querySelector<HTMLElement>('[data-explore-label]');
+  const ground = root.querySelector<HTMLElement>('[data-grid-ground]');
+  if (!primary || !label || !ground) return;
+  root.dataset.exploreReady = 'true';
+  build(root, primary, label, ground);
+}
+
+/** Sets up every [data-explore-canvas] on the page. Safe to call more than once. */
+export function initExploreCanvas(): void {
+  document.querySelectorAll<HTMLElement>('[data-explore-canvas]').forEach(setUpCanvas);
+}
