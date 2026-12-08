@@ -1,0 +1,66 @@
+---
+/**
+ * SplitFeature: a 4:5 image beside a heading and body copy, stacked on narrow screens with the
+ * text first and the image below. The body is any mix of paragraphs, a bullet list and a closing
+ * line (all optional) and is pinned to the bottom of the column beside the image.
+ *
+ * Props
+ *   feature  FeatureBlock: heading, paragraphs (HTML strings), list, closing, image
+ *   reverse  false (default): image on the left, text on the right on wide screens
+ *            true: text on the left, image on the right
+ */
+import Section from '@/components/layout/Section.astro';
+import TwoColumn from '@/components/layout/TwoColumn.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import type { FeatureBlock } from '@/lib/types';
+
+interface Props {
+  feature: FeatureBlock;
+  reverse?: boolean;
+}
+
+const { feature, reverse = false } = Astro.props;
+const { heading, paragraphs, list, closing, image } = feature;
+---
+
+<Section top="none" bottom="lg" label={heading}>
+  <TwoColumn ratio="6/6" gap="md" align="stretch" reverse={!reverse}>
+    <div slot="start" class="flex h-full flex-col justify-between gap-sm lg:py-2xs">
+      <Heading level={2} size="heading-lg" pretty class="lg:max-w-5/6">
+        {heading}
+      </Heading>
+      <div class="flex flex-col gap-sm lg:max-w-5/6">
+        {paragraphs.length > 0 && (
+          <div class="flex flex-col gap-xs">
+            {paragraphs.map((html) => (
+              <Text>
+                <Fragment set:html={html} />
+              </Text>
+            ))}
+          </div>
+        )}
+        {list.length > 0 && (
+          <ul class="m-0 flex list-disc flex-col gap-2xs pl-sm">
+            {list.map((item) => (
+              <Text as="li">{item}</Text>
+            ))}
+          </ul>
+        )}
+        {closing && <Text tone="body">{closing}</Text>}
+      </div>
+    </div>
+    <div slot="end">
+      <Image
+        src={image?.src}
+        width={image?.width}
+        height={image?.height}
+        alt={image?.alt ?? ''}
+        ratio="4 / 5"
+        placeholderLabel=""
+        sizes="(min-width: 1024px) 50vw, 100vw"
+      />
+    </div>
+  </TwoColumn>
+</Section>

@@ -1,0 +1,76 @@
+---
+/**
+ * ProjectCard: a project as a large dark card linking to /projects/<slug>. Image (dark placeholder
+ * until supplied, with a flat 20% scrim only when there is a photo so the white text stays legible)
+ * zooms slowly on hover; name and year sit on the sides at mid-height (bottom corners on narrow
+ * screens) around a large up-right arrow in the centre.
+ *
+ * Props
+ *   project  ProjectSummary to link to
+ *   variant  'next'    wide band that sizes itself by aspect ratio (Next project)
+ *            'related' fixed height from --size-card-related-height, width set by the Carousel
+ *                      around it (Related projects)
+ */
+import Icon from '@/components/ui/Icon.astro';
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import { withBase } from '@/lib/paths';
+import type { ProjectSummary } from '@/lib/types';
+
+interface Props {
+  project: ProjectSummary;
+  variant?: 'next' | 'related';
+}
+
+const { project, variant = 'related' } = Astro.props;
+const { thumbnail } = project;
+
+const frames = {
+  next: 'aspect-square sm:aspect-21/10',
+  related: 'h-(--size-card-related-height)',
+};
+const labels = {
+  next: 'p-sm lg:items-center lg:px-md',
+  related: 'p-sm lg:items-center',
+};
+const arrows = {
+  next: 'size-3xl',
+  related: 'size-(--size-card-arrow)',
+};
+---
+
+<a
+  href={withBase(`/projects/${project.slug}`)}
+  draggable="false"
+  class:list={['group relative block overflow-hidden bg-placeholder-dark text-white', frames[variant]]}
+>
+  <Image
+    src={thumbnail?.src}
+    width={thumbnail?.width}
+    height={thumbnail?.height}
+    alt=""
+    fill
+    tone="dark"
+    sizes={variant === 'next' ? '100vw' : '(min-width: 1024px) 50vw, 340px'}
+    placeholderLabel=""
+    imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-103"
+  />
+  {thumbnail && <span aria-hidden="true" class="absolute inset-0 bg-ink/20"></span>}
+  <div class:list={['absolute inset-0 flex items-end justify-between', labels[variant]]}>
+    <Text as="span" size="title" tone="white">
+      {project.title}
+    </Text>
+    <Text as="span" size="title" tone="white">
+      {project.year}
+    </Text>
+  </div>
+  <Icon
+    name="arrow-up-right"
+    size={96}
+    class:list={['absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 stroke-1', arrows[variant]]}
+  />
+  <span class="sr-only">
+    {variant === 'next' ? 'Next project: ' : ''}
+    {project.title}, {project.year}
+  </span>
+</a>

@@ -1,0 +1,50 @@
+---
+/**
+ * NumberedRows: a heading, then rows separated by hairlines, each with a large pale-grey figure on
+ * the left (a step number or a statistic) and a sentence on the right (stacked on narrow
+ * screens). Used for the Service methodology and the Sustainability impact figures.
+ *
+ * The figure is decorative (aria-hidden); a visually hidden copy precedes the sentence so
+ * assistive tech reads "1. Early collaboration ..." or "84% of recent projects ...".
+ *
+ * Props
+ *   eyebrow  string | null, shown above the heading when present
+ *   heading  Section heading
+ *   rows     { figure, text } for each row; text is plain
+ *   id       id for the heading (labels the section); unique on the page
+ */
+import Section from '@/components/layout/Section.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Text from '@/components/ui/Text.astro';
+import type { ImpactRow } from '@/lib/types';
+
+interface Props {
+  eyebrow: string | null;
+  heading: string;
+  rows: ImpactRow[];
+  id: string;
+}
+
+const { eyebrow, heading, rows, id } = Astro.props;
+---
+
+<Section top="none" bottom="md" labelledby={id}>
+  {eyebrow && <Eyebrow class="mb-sm">{eyebrow}</Eyebrow>}
+  <Heading id={id} size="heading-lg">
+    {heading}
+  </Heading>
+  <ol class="m-0 mt-md flex list-none flex-col p-0">
+    {rows.map((row) => (
+      <li class="grid grid-cols-1 gap-xs border-t border-rule pt-sm pb-lg lg:grid-cols-2 lg:gap-lg">
+        <p class="text-numeral-lg m-0 whitespace-nowrap text-grey-100" aria-hidden="true">
+          {row.figure}
+        </p>
+        <Text size="body-xl" class="lg:max-w-5/6">
+          <span class="sr-only">{row.figure} </span>
+          {row.text}
+        </Text>
+      </li>
+    ))}
+  </ol>
+</Section>

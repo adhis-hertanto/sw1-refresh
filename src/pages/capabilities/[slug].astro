@@ -1,0 +1,51 @@
+---
+/**
+ * Service details: one page per capability (Design + Build is the full template). A service with
+ * no hero image shows the placeholder hero, uses its one-liner as the overview lead, and omits the
+ * gallery, methodology and related-projects sections until it has content for them.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import NumberedRows from '@/components/sections/NumberedRows.astro';
+import Overview from '@/components/sections/Overview.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import PortraitGallery from '@/components/sections/PortraitGallery.astro';
+import RelatedProjects from '@/components/sections/RelatedProjects.astro';
+import { getPage, getService, getServices } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const services = await getServices();
+  return services.map((service) => ({ params: { slug: service.slug } }));
+}
+
+const { slug } = Astro.params;
+const service = slug ? await getService(slug) : undefined;
+if (!service) throw new Error(`Unknown service: ${slug}`);
+const template = await getPage('service-template');
+const steps = service.methodology.map((text, index) => ({ figure: String(index + 1), text }));
+---
+
+<BaseLayout title={service.title} description={service.oneLiner}>
+  <PageHero title={service.title} subtitle={service.oneLiner} image={service.hero} inset="margin" />
+  <Overview
+    eyebrow={template.overviewEyebrow}
+    lead={service.intro ?? service.oneLiner}
+    paragraphs={service.overview}
+  />
+  {service.gallery.length > 0 && (
+    <PortraitGallery id="service-gallery" label="Service images" images={service.gallery} />
+  )}
+  {steps.length > 0 && (
+    <NumberedRows
+      id="methodology"
+      eyebrow={template.methodologyEyebrow}
+      heading={template.methodologyHeading}
+      rows={steps}
+    />
+  )}
+  <RelatedProjects
+    id="service-related"
+    eyebrow={template.relatedEyebrow}
+    heading={template.relatedHeading}
+    projects={service.related}
+  />
+</BaseLayout>

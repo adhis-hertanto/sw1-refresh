@@ -1,0 +1,20 @@
+---
+/** Digital Future ("Futurescape"): overview, image gallery and two split features. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Overview from '@/components/sections/Overview.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import PortraitGallery from '@/components/sections/PortraitGallery.astro';
+import SplitFeature from '@/components/sections/SplitFeature.astro';
+import { getPage } from '@/lib/content';
+
+const page = await getPage('futurescape');
+---
+
+<BaseLayout title="Futurescape" description={page.intro}>
+  <PageHero title={page.title} image={page.hero} inset="margin" />
+  <Overview eyebrow={page.eyebrow} lead={page.intro} paragraphs={page.overview} />
+  <PortraitGallery id="futurescape-gallery" label="Futurescape images" images={page.gallery} />
+  {page.features.map((feature, index) => (
+    <SplitFeature feature={feature} reverse={index % 2 === 1} />
+  ))}
+</BaseLayout>

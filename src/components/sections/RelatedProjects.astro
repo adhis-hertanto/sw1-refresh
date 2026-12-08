@@ -1,0 +1,51 @@
+---
+/**
+ * RelatedProjects: heading with square previous / next buttons, a rule, then a draggable row of
+ * project cards (two across on wide screens, bleeding off the right edge on narrow ones). Cards
+ * link to /projects/<slug>. Renders nothing without projects.
+ *
+ * Props
+ *   eyebrow   string | null, shown above the heading when present
+ *   heading   Section heading
+ *   projects  ProjectSummary[] in display order
+ *   id        Unique id of the carousel (also names the section heading)
+ */
+import Section from '@/components/layout/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Carousel from '@/components/ui/Carousel.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import ProjectCard from '@/components/ui/ProjectCard.astro';
+import Rule from '@/components/ui/Rule.astro';
+import type { ProjectSummary } from '@/lib/types';
+
+interface Props {
+  eyebrow: string | null;
+  heading: string;
+  projects: ProjectSummary[];
+  id: string;
+}
+
+const { eyebrow, heading, projects, id } = Astro.props;
+---
+
+{projects.length > 0 && (
+  <Section top="none" bottom="lg" labelledby={`${id}-title`}>
+    {eyebrow && <Eyebrow class="mb-sm">{eyebrow}</Eyebrow>}
+    <div class="flex items-end justify-between gap-sm">
+      <Heading id={`${id}-title`} size="heading-lg">
+        {heading}
+      </Heading>
+      <div class="flex gap-2xs">
+        <Button variant="square" icon="arrow-left" label="Previous projects" data-carousel-prev={id} />
+        <Button variant="square" icon="arrow-right" label="Next projects" data-carousel-next={id} />
+      </div>
+    </div>
+    <Rule class="mt-sm mb-md" />
+    <Carousel id={id} label={heading} itemWidth="related" bleed="right" class="lg:mr-0 lg:pr-0">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </Carousel>
+  </Section>
+)}
