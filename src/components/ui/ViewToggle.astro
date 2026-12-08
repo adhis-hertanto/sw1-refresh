@@ -42,7 +42,7 @@ const { label, items, current } = Astro.props;
       aria-current={item.key === current ? 'page' : undefined}
       class="text-label flex h-(--size-button-height) min-w-[8rem] items-center justify-center px-xs gap-2xs bg-white tracking-[1px] text-ink uppercase aria-[current=page]:bg-ink aria-[current=page]:text-white"
     >
-      {item.icon && <Icon name={item.icon} size={16} strokeWidth={2.1} />}
+      {item.icon && <Icon name={item.icon} size={16} weight={400} />}
       <span>{item.label}</span>
     </a>
   ))}

@@ -77,6 +77,9 @@ const icons: IconName[] = [
   'menu',
   'close',
   'plus',
+  'download',
+  'view-explore',
+  'view-grid',
   'linkedin',
   'instagram',
 ];
@@ -332,16 +335,21 @@ const pair = ([m, d]: readonly [number, number]) => `${m} → ${d}px`;
     <TwoColumn>
       <Eyebrow slot="start">Icon · Logo</Eyebrow>
       <div slot="end" class="flex flex-col gap-md">
-        <div class="flex flex-wrap gap-md">
-          {icons.map((name) => (
-            <span class="flex flex-col items-center gap-2xs">
-              <Icon name={name} />
-              <Text size="micro" tone="muted" as="span">
-                {name}
-              </Text>
-            </span>
-          ))}
-        </div>
+        <Text size="small" tone="muted">
+          Material Symbols Outlined, weight 300 (default) and 400. LinkedIn and Instagram are brand marks.
+        </Text>
+        {([300, 400] as const).map((weight) => (
+          <div class="flex flex-wrap gap-md">
+            {icons.map((name) => (
+              <span class="flex flex-col items-center gap-2xs">
+                <Icon name={name} weight={weight} />
+                <Text size="micro" tone="muted" as="span">
+                  {name}
+                </Text>
+              </span>
+            ))}
+          </div>
+        ))}
         <div class="flex flex-wrap items-center gap-md">
           <Logo />
           <Logo variant="dark" size="4rem" />

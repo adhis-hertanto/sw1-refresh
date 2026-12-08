@@ -1,8 +1,35 @@
 ---
 /**
- * Icon: every UI glyph in one place. Decorative by default (aria-hidden);
- * pass `label` to make it announce itself.
+ * Icon: every UI glyph in one place. UI glyphs come from Material Symbols Outlined
+ * (@material-symbols/svg-300 / svg-400, inlined at build time, no font or runtime request).
+ * The two social marks are brand logos, which Material Symbols does not include.
+ * Decorative by default (aria-hidden); pass `label` to make it announce itself.
+ *
+ * Props
+ *   name     IconName (the Material Symbol used is listed in `symbols` below)
+ *   size     px, default 24
+ *   weight   Material Symbols weight: 300 (default, matches the light type) or 400
+ *   label    accessible name; omit for decorative icons
  */
+import ArrowRight300 from '@material-symbols/svg-300/outlined/arrow_forward.svg?raw';
+import ArrowRight400 from '@material-symbols/svg-400/outlined/arrow_forward.svg?raw';
+import ArrowLeft300 from '@material-symbols/svg-300/outlined/arrow_back.svg?raw';
+import ArrowLeft400 from '@material-symbols/svg-400/outlined/arrow_back.svg?raw';
+import ArrowUpRight300 from '@material-symbols/svg-300/outlined/arrow_outward.svg?raw';
+import ArrowUpRight400 from '@material-symbols/svg-400/outlined/arrow_outward.svg?raw';
+import Menu300 from '@material-symbols/svg-300/outlined/menu.svg?raw';
+import Menu400 from '@material-symbols/svg-400/outlined/menu.svg?raw';
+import Close300 from '@material-symbols/svg-300/outlined/close.svg?raw';
+import Close400 from '@material-symbols/svg-400/outlined/close.svg?raw';
+import Plus300 from '@material-symbols/svg-300/outlined/add.svg?raw';
+import Plus400 from '@material-symbols/svg-400/outlined/add.svg?raw';
+import Download300 from '@material-symbols/svg-300/outlined/download.svg?raw';
+import Download400 from '@material-symbols/svg-400/outlined/download.svg?raw';
+import ViewExplore300 from '@material-symbols/svg-300/outlined/browse.svg?raw';
+import ViewExplore400 from '@material-symbols/svg-400/outlined/browse.svg?raw';
+import ViewGrid300 from '@material-symbols/svg-300/outlined/grid_view.svg?raw';
+import ViewGrid400 from '@material-symbols/svg-400/outlined/grid_view.svg?raw';
+
 export type IconName =
   | 'arrow-right'
   | 'arrow-left'
@@ -16,51 +43,72 @@ export type IconName =
   | 'linkedin'
   | 'instagram';
 
+type SymbolName = Exclude<IconName, 'linkedin' | 'instagram'>;
+type Weight = 300 | 400;
+
 interface Props {
   name: IconName;
   size?: number;
-  /** Stroke width in the 24-unit viewBox (default 1.75). */
-  strokeWidth?: number;
+  weight?: Weight;
   label?: string;
   class?: string;
 }
 
-const { name, size = 24, strokeWidth = 1.75, label, class: className } = Astro.props;
+const { name, size = 24, weight = 300, label, class: className } = Astro.props;
 
-const strokes: Partial<Record<IconName, string>> = {
-  'arrow-right': 'M5 12h14M13 6l6 6-6 6',
-  'arrow-left': 'M19 12H5M11 6l-6 6 6 6',
-  'arrow-up-right': 'M7 17 17 7M8 7h9v9',
-  menu: 'M4 7h16M4 12h16M4 17h16',
-  close: 'M6 6l12 12M18 6 6 18',
-  plus: 'M12 5v14M5 12h14',
-  download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
-  'view-explore':
-    'M2.25 3h7.5v6h-7.5zM13.5 1.5h8.25v8.25H13.5zM3.75 13.5h6.75v8.25H3.75zM14.25 14.25h6v6h-6z',
-  'view-grid':
-    'M2.25 2.25h8.25v8.25H2.25zM13.5 2.25h8.25v8.25H13.5zM2.25 13.5h8.25v8.25H2.25zM13.5 13.5h8.25v8.25H13.5z',
+/** Material Symbols Outlined source files (raw SVG), by weight. */
+const symbols: Record<Weight, Record<SymbolName, string>> = {
+  300: {
+    'arrow-right': ArrowRight300,
+    'arrow-left': ArrowLeft300,
+    'arrow-up-right': ArrowUpRight300,
+    menu: Menu300,
+    close: Close300,
+    plus: Plus300,
+    download: Download300,
+    'view-explore': ViewExplore300,
+    'view-grid': ViewGrid300,
+  },
+  400: {
+    'arrow-right': ArrowRight400,
+    'arrow-left': ArrowLeft400,
+    'arrow-up-right': ArrowUpRight400,
+    menu: Menu400,
+    close: Close400,
+    plus: Plus400,
+    download: Download400,
+    'view-explore': ViewExplore400,
+    'view-grid': ViewGrid400,
+  },
 };
-const stroke = strokes[name];
+
+const brands: Record<'linkedin' | 'instagram', string> = {
+  linkedin:
+    'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.07c0-1.21-.02-2.77-1.69-2.77-1.69 0-1.95 1.32-1.95 2.68V21h-4V9.75Z',
+  instagram:
+    'M12 3c-2.44 0-2.75.01-3.71.05-.96.05-1.61.2-2.18.42a4.4 4.4 0 0 0-1.6 1.04 4.4 4.4 0 0 0-1.04 1.6c-.22.57-.37 1.22-.42 2.18C3.01 9.25 3 9.56 3 12s.01 2.75.05 3.71c.05.96.2 1.61.42 2.18.23.59.54 1.1 1.04 1.6.5.5 1.01.81 1.6 1.04.57.22 1.22.37 2.18.42.96.04 1.27.05 3.71.05s2.75-.01 3.71-.05c.96-.05 1.61-.2 2.18-.42a4.4 4.4 0 0 0 1.6-1.04c.5-.5.81-1.01 1.04-1.6.22-.57.37-1.22.42-2.18.04-.96.05-1.27.05-3.71s-.01-2.75-.05-3.71c-.05-.96-.2-1.61-.42-2.18a4.4 4.4 0 0 0-1.04-1.6 4.4 4.4 0 0 0-1.6-1.04c-.57-.22-1.22-.37-2.18-.42C14.75 3.01 14.44 3 12 3Zm0 1.62c2.4 0 2.69.01 3.64.05.88.04 1.35.19 1.67.31.42.16.72.36 1.03.67.32.32.51.62.67 1.04.12.32.27.79.31 1.67.04.95.05 1.23.05 3.64s-.01 2.69-.05 3.64c-.04.88-.19 1.35-.31 1.67-.16.42-.36.72-.67 1.03-.31.32-.61.51-1.03.67-.32.12-.79.27-1.67.31-.95.04-1.24.05-3.64.05s-2.69-.01-3.64-.05c-.88-.04-1.35-.19-1.67-.31a2.8 2.8 0 0 1-1.03-.67 2.8 2.8 0 0 1-.67-1.03c-.12-.32-.27-.79-.31-1.67-.04-.95-.05-1.24-.05-3.64s.01-2.69.05-3.64c.04-.88.19-1.35.31-1.67.16-.42.36-.72.67-1.04.32-.31.62-.51 1.03-.67.32-.12.79-.27 1.67-.31.95-.04 1.24-.05 3.64-.05Zm0 2.76a4.62 4.62 0 1 0 0 9.24 4.62 4.62 0 0 0 0-9.24ZM12 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm5.88-7.8a1.08 1.08 0 1 1-2.16 0 1.08 1.08 0 0 1 2.16 0Z',
+};
+
+const isBrand = name === 'linkedin' || name === 'instagram';
+const source = isBrand ? null : symbols[weight][name];
+const viewBox = isBrand ? '0 0 24 24' : '0 -960 960 960';
+const paths = isBrand
+  ? [brands[name]]
+  : [...(source ?? '').matchAll(/<path d="([^"]+)"/g)].map((match) => match[1] ?? '');
 ---
 
 <svg
   class:list={['shrink-0', className]}
   width={size}
   height={size}
-  viewBox="0 0 24 24"
-  fill={stroke ? 'none' : 'currentColor'}
-  stroke={stroke ? 'currentColor' : undefined}
-  stroke-width={stroke ? strokeWidth : undefined}
+  viewBox={viewBox}
+  fill="currentColor"
   role={label ? 'img' : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : 'true'}
   focusable="false"
 >
-  {stroke && <path d={stroke} />}
-  {name === 'linkedin' && (
-    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.07c0-1.21-.02-2.77-1.69-2.77-1.69 0-1.95 1.32-1.95 2.68V21h-4V9.75Z" />
-  )}
-  {name === 'instagram' && (
-    <path d="M12 3c-2.44 0-2.75.01-3.71.05-.96.05-1.61.2-2.18.42a4.4 4.4 0 0 0-1.6 1.04 4.4 4.4 0 0 0-1.04 1.6c-.22.57-.37 1.22-.42 2.18C3.01 9.25 3 9.56 3 12s.01 2.75.05 3.71c.05.96.2 1.61.42 2.18.23.59.54 1.1 1.04 1.6.5.5 1.01.81 1.6 1.04.57.22 1.22.37 2.18.42.96.04 1.27.05 3.71.05s2.75-.01 3.71-.05c.96-.05 1.61-.2 2.18-.42a4.4 4.4 0 0 0 1.6-1.04c.5-.5.81-1.01 1.04-1.6.22-.57.37-1.22.42-2.18.04-.96.05-1.27.05-3.71s-.01-2.75-.05-3.71c-.05-.96-.2-1.61-.42-2.18a4.4 4.4 0 0 0-1.04-1.6 4.4 4.4 0 0 0-1.6-1.04c-.57-.22-1.22-.37-2.18-.42C14.75 3.01 14.44 3 12 3Zm0 1.62c2.4 0 2.69.01 3.64.05.88.04 1.35.19 1.67.31.42.16.72.36 1.03.67.32.32.51.62.67 1.04.12.32.27.79.31 1.67.04.95.05 1.23.05 3.64s-.01 2.69-.05 3.64c-.04.88-.19 1.35-.31 1.67-.16.42-.36.72-.67 1.03-.31.32-.61.51-1.03.67-.32.12-.79.27-1.67.31-.95.04-1.24.05-3.64.05s-2.69-.01-3.64-.05c-.88-.04-1.35-.19-1.67-.31a2.8 2.8 0 0 1-1.03-.67 2.8 2.8 0 0 1-.67-1.03c-.12-.32-.27-.79-.31-1.67-.04-.95-.05-1.24-.05-3.64s.01-2.69.05-3.64c.04-.88.19-1.35.31-1.67.16-.42.36-.72.67-1.04.32-.31.62-.51 1.03-.67.32-.12.79-.27 1.67-.31.95-.04 1.24-.05 3.64-.05Zm0 2.76a4.62 4.62 0 1 0 0 9.24 4.62 4.62 0 0 0 0-9.24ZM12 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm5.88-7.8a1.08 1.08 0 1 1-2.16 0 1.08 1.08 0 0 1 2.16 0Z" />
-  )}
+  {paths.map((d) => (
+    <path d={d} />
+  ))}
 </svg>

@@ -43,7 +43,9 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
     <title>{documentTitle}</title>
     {description && <meta name="description" content={description.replace(/<[^>]+>/g, '')} />}
     {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32.png')} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     {fonts.map((font) => (
       <link rel="preload" href={withBase(`/fonts/${font}.woff2`)} as="font" type="font/woff2" crossorigin />
     ))}
