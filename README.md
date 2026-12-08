@@ -6,7 +6,7 @@ Stack: Astro 7, Tailwind CSS 4 (via `@tailwindcss/vite`), TypeScript (strict), v
 
 ## Running it
 
-Requires Node 22.6 or newer (the token and media scripts use `--experimental-strip-types`).
+Requires Node 22.23.4 or newer (Astro's minimum; check with `node -v`).
 
 ```bash
 npm install
