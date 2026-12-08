@@ -110,6 +110,7 @@ export const sizeScale = {
   'header-width': [200, 220],
   'header-height': [56, 56],
   'header-logo': [40, 40],
+  'header-inset': [12, 12],
   'menu-width': [358, 440],
   'button-block-width': [240, 280],
   'button-block-height': [96, 112],
@@ -124,6 +125,8 @@ export const sizeScale = {
   'card-portrait-width': [280, 437],
   'card-value-width': [280, 318],
   'footer-logo': [120, 200],
+  'footer-top': [56, 80],
+  'footer-height': [600, 600],
 } as const satisfies Record<string, Pair>;
 
 /* ---------------------------------------------------------------------------
