@@ -1,0 +1,43 @@
+---
+/**
+ * Header: the floating white pill, fixed and centred at every width, with the logo
+ * (links home) on the left and the menu button on the right. Renders the Menu that
+ * the button opens.
+ *
+ * Hooks for other scripts: `data-header` on the pill, `data-header-logo` on the logo link
+ * (the home splash hides the pill and measures the logo slot).
+ *
+ * Props
+ *   current  Path of the current page, used for the menu's current-page marker.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import Logo from '@/components/ui/Logo.astro';
+import Menu from './Menu.astro';
+import { withBase } from '@/lib/paths';
+
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+---
+
+<header
+  data-header
+  class="fixed top-(--size-header-top) left-1/2 z-(--z-header) flex -translate-x-1/2 h-(--size-header-height) w-(--size-header-width) items-center justify-between border border-rule bg-white pr-3xs pl-(--size-header-inset)"
+>
+  <a href={withBase('/')} aria-label="SW1 Solutions home" data-header-logo class="flex items-center">
+    <Logo variant="primary" size="var(--size-header-logo)" />
+  </a>
+  <button
+    type="button"
+    aria-label="Open menu"
+    aria-expanded="false"
+    aria-controls="site-menu"
+    data-menu-toggle
+    class="flex size-(--size-icon-button) cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-ink"
+  >
+    <Icon name="menu" size={22} />
+  </button>
+</header>
+<Menu current={current} />

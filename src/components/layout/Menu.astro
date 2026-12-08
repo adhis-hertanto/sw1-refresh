@@ -1,0 +1,137 @@
+---
+/**
+ * Menu: the panel the header pill expands into. Same top-centre anchor as the pill,
+ * desktop width --size-menu-width, mobile full width inside the page margins. Contents:
+ * top bar (logo, current page name, close button), a hairline-separated list of large
+ * links (Home plus both settings nav groups), and email, phone and social links.
+ * Links without a destination (href null) render as muted plain text.
+ *
+ * Behaviour lives in src/islands/menu.ts (open/close, focus, scroll lock, animation).
+ *
+ * Props
+ *   current  Path of the current page; its row gets the square marker and its name
+ *            shows next to the logo.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import Link from '@/components/ui/Link.astro';
+import Logo from '@/components/ui/Logo.astro';
+import { getSiteSettings } from '@/lib/content';
+import { withBase } from '@/lib/paths';
+import type { NavLink } from '@/lib/types';
+
+interface Props {
+  current: string;
+}
+
+const settings = await getSiteSettings();
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.props.current.startsWith(base)
+  ? Astro.props.current.slice(base.length)
+  : Astro.props.current;
+const currentPath = path.replace(/\/$/, '') || '/';
+
+const items: NavLink[] = [
+  { label: 'Home', href: '/' },
+  ...settings.navGroups.flatMap((group) => group.items),
+];
+
+/** The deepest nav item containing the current path (a project page marks Projects). */
+const currentItem = items
+  .filter((item) => item.href !== null)
+  .filter((item) => (item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href as string)))
+  .sort((a, b) => (b.href as string).length - (a.href as string).length)[0];
+
+const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
+---
+
+<div
+  id="site-menu"
+  data-menu
+  hidden
+  inert
+  class="fixed top-full left-full z-(--z-menu) flex size-full -translate-x-full -translate-y-full items-start justify-center px-(--size-margin-page) py-(--size-header-top)"
+>
+  <div
+    data-menu-panel
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+    class="flex max-h-full w-(--size-menu-width) max-w-full flex-col overflow-y-auto border border-rule bg-white data-animating:overflow-hidden"
+  >
+    <div class="-mt-px flex h-(--size-header-height) shrink-0 items-center justify-between pr-3xs pl-(--size-header-inset)">
+      <div class="flex min-w-0 items-center">
+        <a href={withBase('/')} aria-label="SW1 Solutions home" class="flex shrink-0 items-center">
+          <Logo variant="primary" size="var(--size-header-logo)" />
+        </a>
+        {currentItem && (
+          <span class="ml-xs overflow-hidden text-eyebrow whitespace-nowrap text-ink-muted uppercase">
+            {currentItem.label}
+          </span>
+        )}
+      </div>
+      <button
+        type="button"
+        aria-label="Close menu"
+        data-menu-close
+        class="flex size-(--size-icon-button) shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-ink"
+      >
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+
+    <nav aria-label="Site">
+      <ul class="m-0 list-none p-0">
+        {items.map((item) => (
+          <li class="border-t border-rule">
+            {item.href ? (
+              <Link
+                href={item.href}
+                current={item === currentItem}
+                class="flex items-center px-(--size-header-inset) py-2xs text-heading-sm text-ink"
+              >
+                {item === currentItem && (
+                  <span
+                    class="mr-2xs inline-block size-(--size-eyebrow-square) shrink-0 bg-current"
+                    aria-hidden="true"
+                  />
+                )}
+                {item.label}
+              </Link>
+            ) : (
+              <span class="block px-(--size-header-inset) py-2xs text-heading-sm text-ink-muted">
+                {item.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex flex-col gap-xs border-t border-rule px-(--size-header-inset) py-md">
+      <Link href={`mailto:${settings.email}`} class="flex items-center gap-2xs text-body">
+        {settings.email}
+        <Icon name="arrow-up-right" size={18} />
+      </Link>
+      <Link href={settings.phone.href} class="flex items-center gap-2xs text-body">
+        {settings.phone.display}
+        <Icon name="arrow-up-right" size={18} />
+      </Link>
+      <ul class="m-0 flex list-none flex-wrap gap-x-md gap-y-xs p-0">
+        {settings.socials.map((social) => (
+          <li>
+            <Link href={social.href ?? undefined} external class="flex items-center gap-2xs text-body">
+              {networkNames[social.network]}
+              {social.href && <Icon name="arrow-up-right" size={18} />}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initMenu } from '@/islands/menu';
+  initMenu();
+</script>

@@ -1,0 +1,65 @@
+---
+/**
+ * BaseLayout: the HTML shell every page uses. Head tags, skip link, header + menu,
+ * the main landmark and the footer.
+ *
+ * Props
+ *   title        Page title. Document title is "<title> | SW1 Solutions"; omit for Home ("SW1 Solutions").
+ *   description  Meta description (optional).
+ *   current      Current path for the menu marker (defaults to the request path).
+ *   footer       Show the footer (default true; Projects Explore passes false).
+ *   bodyClass    Extra classes for <body> (page-level behaviour such as overflow-hidden).
+ * Slots
+ *   default      Page content, inside <main id="main">.
+ *   head         Extra tags for <head>.
+ */
+import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import { withBase } from '@/lib/paths';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: string;
+  footer?: boolean;
+  bodyClass?: string;
+}
+
+const { title, description, current = Astro.url.pathname, footer = true, bodyClass } = Astro.props;
+
+const documentTitle = title ? `${title} | SW1 Solutions` : 'SW1 Solutions';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{documentTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    {fonts.map((font) => (
+      <link rel="preload" href={withBase(`/fonts/${font}.woff2`)} as="font" type="font/woff2" crossorigin />
+    ))}
+    <slot name="head" />
+  </head>
+  <body class:list={['flex min-h-dvh flex-col', bodyClass]}>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-(--z-modal) focus:bg-ink focus:px-sm focus:py-2xs focus:text-white"
+    >
+      Skip to content
+    </a>
+    <Header current={current} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    {footer && <Footer />}
+  </body>
+</html>

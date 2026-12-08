@@ -54,6 +54,9 @@
   --breakpoint-sm: 40rem; /* 640px: grids go to 2 columns */
   --breakpoint-lg: 64rem; /* 1024px: side-by-side layouts, 3-column grids */
 
+  /* Zero step so inset-0, top-0, p-0 etc. exist alongside the fluid scale */
+  --spacing-0: 0px;
+
   /* Borders and corners */
   --border-hairline: 1px;
   --border-strong: 2px;
