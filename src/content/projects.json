@@ -8,14 +8,39 @@
       "rendered": "MODEC Offshore Production Systems (Singapore)"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Designed as a forward-looking regional hub in Singapore, this workplace transforms an outdated floorplate into a high-performance, human-centric environment aligned with the client's global 'Ocean' brand identity. The project brief required a complete spatial overhaul, reorganising a highly fragmented layout of small meeting rooms into an expansive executive boardroom while relocating the main reception to a naturally lit, high-visibility zone. The resulting workplace establishes a seamless balance between corporate presence, digital storytelling, and employee wellbeing, supporting cross-functional performance across engineering, technical, and executive teams.</p>\n<p>At the heart of the arrival experience, daylight optimisation and spatial transparency maximise unobstructed views and natural light throughout the front-of-house. A striking blue aluminium chain backdrop anchored by a floating corporate logo creates an impactful reception statement, seamlessly leading visitors into a comfortable waiting lounge. Here, custom digital integration takes centre stage: a large-scale LED screen and interactive history wall panels combine architectural craft with digital storytelling to inform, educate, and engage both staff and guests. The 'Ocean' brand narrative is deeply embedded across the environment through bespoke ceiling installations and tactile wall finishes. Moving deeper into the workplace, the former pantry was reimagined into a vibrant work café that visually connects to the adjacent outdoor garden, creating a social anchor for informal collaboration and respite.</p>\n<p>Delivered under an aggressive project timeline, execution required meticulous cross-border management, coordination with specialist international suppliers, and rapid material approvals. Operating within Singapore's rigorous building framework, SW1 successfully navigated stringent local building codes, strict Building Management Office (BMO) regulations, and mandatory site access protocols. Through close, zero-defect collaboration with main contractors and engineering teams, SW1 harmonised diverse operational needs into a cohesive, benchmark corporate environment that unites operational rigour, brand legacy, and contemporary workplace experience.</p>"
     },
     "acf": {
       "sector": "Oil & Gas",
       "year": 2026,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "MODEC Corporate Office, Singapore",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Oil & Gas"
+        },
+        {
+          "label": "Client",
+          "value": "MODEC Offshore Production Systems (Singapore) Pte. Ltd."
+        },
+        {
+          "label": "Project Title",
+          "value": "Corporate Office, Regional Hub"
+        },
+        {
+          "label": "Location",
+          "value": "Tower 1 The Metropolis, Singapore"
+        },
+        {
+          "label": "Total Size",
+          "value": "Approx. 5,595 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "April 2026"
+        }
+      ],
+      "services": ["Branded Environments", "Interior Design", "Digital Solutions", "Post Handover"],
       "testimonial": null,
       "gallery": [],
       "thumbnail": null
@@ -30,17 +55,130 @@
       "rendered": "Islamic Bank Office"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Islamic Bank's 100,000 sq ft headquarters at Integra Tower consolidates four previously separate offices into a single, unified workplace. The relocation formed part of a broader organisational shift towards a more agile, digitally enabled operating model. The brief required more than spatial efficiency; it demanded a workplace that balanced regulatory and security requirements with employee well-being, collaboration, and long-term sustainability.</p>\n<p>An activity-based framework structures the space around five modes: Work, Meet, Connect, Social, and Support. Hierarchical layouts were replaced with flexible zones encouraging interaction. A vertical stacking strategy organises executive, collaborative, and operational functions across four levels, while social anchors (including a town hall, work café, and 200-pax surau with male and female ablution) support inclusion. Acoustic engineering ensures privacy without compromising openness.</p>\n<p>Moving away from the typical static corporate reception, the arrival sequence is defined by an immersive digital interface. This bespoke digital intervention provides real-time information, customisable to welcome visitors while displaying localised traffic, weather data, and curated corporate content. Synced seamlessly with displays in ancillary spaces across the floorplate, this unified visual communication strategy reinforces the bank's digital-first ethos and ensures a cohesive brand experience.</p>\n<p>To further differentiate the spatial strategy, the design team included an active design intervention: a bespoke kinetic meeting circuit. Instead of confining quick catch-ups to traditional, heavily booked meeting rooms, this clearly delineated path serves as a dynamic, untethered touchdown point for mobile collaboration. By intentionally routing staff through distinct workplace neighbourhoods they might not otherwise visit, the track engineers serendipitous collisions and spontaneous cross-departmental interactions throughout the day. Integrated environmental graphics along the route quantify the health benefits (detailing caloric expenditure for the distance covered during a typical discussion), transforming a simple corridor into a highly functional wellness tool.</p>\n<p>Tactile architectural features and locally sourced textiles invite physical engagement, actively awakening the senses. Enhanced by a curated signature scent, this multi-sensory brand experience is supported by ESG-aligned systems and robust change management, establishing a resilient foundation for the bank's continued cultural transformation.</p>"
     },
     "acf": {
       "sector": "Banking / Finance",
       "year": 2025,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Islamic Bank Headquarters",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Banking / Finance"
+        },
+        {
+          "label": "Client",
+          "value": "Islamic Bank"
+        },
+        {
+          "label": "Project Title",
+          "value": "Headquarters"
+        },
+        {
+          "label": "Location",
+          "value": "Malaysia"
+        },
+        {
+          "label": "Total Size",
+          "value": "100,000 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "September 2025"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/islamic-bank-office/01.webp",
+          "alt": "Islamic Bank Headquarters, image 1"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/02.webp",
+          "alt": "Islamic Bank Headquarters, image 2"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/03.webp",
+          "alt": "Islamic Bank Headquarters, image 3"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/04.webp",
+          "alt": "Islamic Bank Headquarters, image 4"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/05.webp",
+          "alt": "Islamic Bank Headquarters, image 5"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/06.webp",
+          "alt": "Islamic Bank Headquarters, image 6"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/07.webp",
+          "alt": "Islamic Bank Headquarters, image 7"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/08.webp",
+          "alt": "Islamic Bank Headquarters, image 8"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/09.webp",
+          "alt": "Islamic Bank Headquarters, image 9"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/10.webp",
+          "alt": "Islamic Bank Headquarters, image 10"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/11.webp",
+          "alt": "Islamic Bank Headquarters, image 11"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/12.webp",
+          "alt": "Islamic Bank Headquarters, image 12"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/13.webp",
+          "alt": "Islamic Bank Headquarters, image 13"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/14.webp",
+          "alt": "Islamic Bank Headquarters, image 14"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/15.webp",
+          "alt": "Islamic Bank Headquarters, image 15"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/16.webp",
+          "alt": "Islamic Bank Headquarters, image 16"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/17.webp",
+          "alt": "Islamic Bank Headquarters, image 17"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/18.webp",
+          "alt": "Islamic Bank Headquarters, image 18"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/19.webp",
+          "alt": "Islamic Bank Headquarters, image 19"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/20.webp",
+          "alt": "Islamic Bank Headquarters, image 20"
+        },
+        {
+          "url": "/images/projects/islamic-bank-office/21.webp",
+          "alt": "Islamic Bank Headquarters, image 21"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/islamic-bank-office/cover.webp",
+        "alt": "Islamic Bank Headquarters"
+      }
     }
   },
   {
@@ -52,17 +190,70 @@
       "rendered": "Wall’s Magnum"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Following the divestment of its ice cream business from Unilever, Wall’s Magnum required a new standalone headquarters in Kuala Lumpur. The 4,542 sq ft footprint presented both spatial and financial constraints, with a defined CAPEX target and the expectation of maintaining the premium standards associated with its former global offices. The brief called for a workplace that could express Magnum’s distinctive brand identity while operating efficiently within a compact urban setting.</p>\n<p>Rather than organising the office by conventional departmental silos, the layout translates the product’s brand architecture into distinct yet cohesive work neighbourhoods. Reception and café areas act as a central social anchor, while workstations and collaboration zones are differentiated through subtle material and colour variations inspired by Magnum’s core product lines. Flexible meeting rooms with operable partitions allow the boardroom to expand for town halls, ensuring maximum utility from limited square footage. The work café is positioned at the heart of the floorplate, supporting informal collaboration within a hybrid working model.</p>\n<p>Material selection balances premium perception with cost discipline. Durable timber-vinyl flooring, locally sourced textiles, and bespoke joinery details achieve a refined finish without exceeding budget parameters. A sculptural entrance installation constructed from recycled ice cream sticks reinforces brand identity while introducing texture and sustainability. Integrated acoustic treatments, quiet zones, and maximised natural light ensure comfort within the open-plan environment. Delivered as a fully integrated design and build programme, the project establishes a distinct, brand-led workplace within a compact urban footprint.</p>"
     },
     "acf": {
       "sector": "Consumer / FMCG",
       "year": 2025,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Wall’s Magnum Corporate Office",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Consumer / FMCG"
+        },
+        {
+          "label": "Client",
+          "value": "Wall’s Magnum Malaysia"
+        },
+        {
+          "label": "Project Title",
+          "value": "Corporate Office"
+        },
+        {
+          "label": "Location",
+          "value": "Mid Valley City, Kuala Lumpur, Malaysia"
+        },
+        {
+          "label": "Total Size",
+          "value": "4,542 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "October 2025"
+        }
+      ],
+      "services": ["Branded Environments", "Design + Build", "Post Handover"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/wall-s-magnum/01.webp",
+          "alt": "Wall’s Magnum Corporate Office, image 1"
+        },
+        {
+          "url": "/images/projects/wall-s-magnum/02.webp",
+          "alt": "Wall’s Magnum Corporate Office, image 2"
+        },
+        {
+          "url": "/images/projects/wall-s-magnum/03.webp",
+          "alt": "Wall’s Magnum Corporate Office, image 3"
+        },
+        {
+          "url": "/images/projects/wall-s-magnum/04.webp",
+          "alt": "Wall’s Magnum Corporate Office, image 4"
+        },
+        {
+          "url": "/images/projects/wall-s-magnum/05.webp",
+          "alt": "Wall’s Magnum Corporate Office, image 5"
+        },
+        {
+          "url": "/images/projects/wall-s-magnum/06.webp",
+          "alt": "Wall’s Magnum Corporate Office, image 6"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/wall-s-magnum/cover.webp",
+        "alt": "Wall’s Magnum Corporate Office"
+      }
     }
   },
   {
@@ -74,17 +265,70 @@
       "rendered": "Foreign Embassy"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>This international embassy headquarters delivered a secure, high-performance diplomatic facility within a commercial tower in Kuala Lumpur. Working in collaboration with an international architect and workplace strategists, the brief required the translation of a distinct national identity into a functional, compliant environment. The facility accommodates the operational needs of five government agencies while meeting stringent security standards and achieving LEED Gold accreditation.</p>\n<p>A structured delivery model ensured continuity from concept to construction. The international architect established the cultural narrative and design framework, while the local team led detailed design, regulatory compliance, and execution. Formal handover workshops safeguarded design intent while enabling technical delivery within Malaysia’s codes and security requirements. The spatial strategy supports 27 FTEs across multiple clearance levels, integrating representational areas with secure operational zones in a cohesive, efficient layout.</p>\n<p>Sustainability and resilience were embedded throughout. Locally sourced materials interpret the home nation’s identity while reducing environmental impact, aligning with the base building’s LEED Gold certification. Acoustic engineering was treated as a security measure, ensuring confidentiality for sensitive communications. Delivered through early contractor involvement and dual-code compliance, the headquarters provides a durable platform for diplomatic operations while remaining grounded within its host context.</p>"
     },
     "acf": {
       "sector": "Corporate / Legal",
       "year": 2025,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Embassy Headquarters",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Corporate / Legal"
+        },
+        {
+          "label": "Client",
+          "value": "International Embassy"
+        },
+        {
+          "label": "Project Title",
+          "value": "Embassy Headquarters"
+        },
+        {
+          "label": "Location",
+          "value": "Malaysia"
+        },
+        {
+          "label": "Total Size",
+          "value": "10,000 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "January 2025"
+        }
+      ],
+      "services": ["Design Implementation", "Branded Environments", "Design + Build", "Post Handover"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/foreign-embassy/01.webp",
+          "alt": "Embassy Headquarters, image 1"
+        },
+        {
+          "url": "/images/projects/foreign-embassy/02.webp",
+          "alt": "Embassy Headquarters, image 2"
+        },
+        {
+          "url": "/images/projects/foreign-embassy/03.webp",
+          "alt": "Embassy Headquarters, image 3"
+        },
+        {
+          "url": "/images/projects/foreign-embassy/04.webp",
+          "alt": "Embassy Headquarters, image 4"
+        },
+        {
+          "url": "/images/projects/foreign-embassy/05.webp",
+          "alt": "Embassy Headquarters, image 5"
+        },
+        {
+          "url": "/images/projects/foreign-embassy/06.webp",
+          "alt": "Embassy Headquarters, image 6"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/foreign-embassy/cover.webp",
+        "alt": "Embassy Headquarters"
+      }
     }
   },
   {
@@ -96,17 +340,82 @@
       "rendered": "Kenvue"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Following its spin-off into a standalone entity, Kenvue required the transformation of its Malaysia operational hub to align with global workplace standards established by its New York headquarters. The existing site supported Supply Chain, Operations, and QA teams, and the brief focused on elevating a functioning industrial environment into a cohesive, brand-aligned workplace. The objective was to achieve consistency with the global design framework while maintaining operational efficiency and local relevance.</p>\n<p>The floorplate was reorganised into activity-based neighbourhoods that reduce departmental silos and support cross-functional collaboration. Workstations are integrated with connect rooms and focus rooms to maintain acoustic comfort within a high-density environment. A reconfigured work café serves as a central social anchor, supporting informal interaction and town hall gatherings. Dedicated wellness spaces, including an energy room and mother’s room, reinforce the organisation’s commitment to employee care within a performance-driven setting.</p>\n<p>Material selection balances global brand consistency with subtle regional references. The prescribed palette of light oak finishes, terrazzo surfaces, and signature green accents is complemented by locally inspired textiles and crafted detailing. Calibrated lighting supports product display and digital connectivity, while integrated acoustic treatments ensure workplace comfort. Delivered as a focused design consultancy engagement, the project establishes a globally aligned workplace grounded in its Malaysian context.</p>"
     },
     "acf": {
       "sector": "Pharmaceuticals / Healthcare",
       "year": 2024,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Kenvue Workplace",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Pharmaceuticals / Healthcare"
+        },
+        {
+          "label": "Client",
+          "value": "Kenvue"
+        },
+        {
+          "label": "Project Title",
+          "value": "Workplace"
+        },
+        {
+          "label": "Location",
+          "value": "Malaysia"
+        },
+        {
+          "label": "Total Size",
+          "value": "7,600 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "December 2024"
+        }
+      ],
+      "services": ["Interior Design", "Branded Environments", "Post Handover"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/kenvue/01.webp",
+          "alt": "Kenvue Workplace, image 1"
+        },
+        {
+          "url": "/images/projects/kenvue/02.webp",
+          "alt": "Kenvue Workplace, image 2"
+        },
+        {
+          "url": "/images/projects/kenvue/03.webp",
+          "alt": "Kenvue Workplace, image 3"
+        },
+        {
+          "url": "/images/projects/kenvue/04.webp",
+          "alt": "Kenvue Workplace, image 4"
+        },
+        {
+          "url": "/images/projects/kenvue/05.webp",
+          "alt": "Kenvue Workplace, image 5"
+        },
+        {
+          "url": "/images/projects/kenvue/06.webp",
+          "alt": "Kenvue Workplace, image 6"
+        },
+        {
+          "url": "/images/projects/kenvue/07.webp",
+          "alt": "Kenvue Workplace, image 7"
+        },
+        {
+          "url": "/images/projects/kenvue/08.webp",
+          "alt": "Kenvue Workplace, image 8"
+        },
+        {
+          "url": "/images/projects/kenvue/09.webp",
+          "alt": "Kenvue Workplace, image 9"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/kenvue/cover.webp",
+        "alt": "Kenvue Workplace"
+      }
     }
   },
   {
@@ -118,17 +427,106 @@
       "rendered": "MODEC Execution Centre (Malaysia)"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>MODEC's regional hub at Mercu Aspire consolidates operations across four contiguous floors, supporting the company's continued expansion within the offshore energy sector. The 74,760 sq ft workplace was designed to accommodate engineering, corporate, and technical teams within a cohesive, high-performance environment. The brief required a solution that reflected MODEC's industrial precision while enabling operational growth and maintaining the rigorous technical standards inherent to offshore oil and gas operations.</p>\n<p>The vertical stacking strategy establishes the hub as a connected campus rather than a series of isolated floors. Dedicated engineering zones are integrated with flexible touchdown areas and shared social anchors to encourage collaboration across disciplines. A central server room anchors the technological infrastructure, delivered through a phased handover to ensure continuity of business-critical systems during construction. Advanced acoustic treatments, high-performance glazing, and calibrated lighting support concentration within high-density engineering environments while maintaining openness and visibility.</p>\n<p>Digital integration reinforces corporate identity and operational clarity. Projection mapping and interactive touch-screen installations within the reception environment communicate MODEC's global fleet and technical capabilities, linking offshore operations with the land-based hub. High-performance materials and bespoke joinery reflect the brand's emphasis on durability and precision, while comprehensive MEP, fire protection, and ACMV upgrades ensure resilience. Delivered as a fully integrated design and build programme, the hub provides a robust platform for MODEC's continued regional growth.</p>"
     },
     "acf": {
       "sector": "Oil & Gas",
       "year": 2024,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "MODEC Regional Hub, Kuala Lumpur",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Oil & Gas"
+        },
+        {
+          "label": "Client",
+          "value": "Offshore Frontier Solutions Malaysia Sdn. Bhd. (MODEC)"
+        },
+        {
+          "label": "Project Title",
+          "value": "Regional Hub"
+        },
+        {
+          "label": "Location",
+          "value": "Mercu Aspire, KL Eco City, Kuala Lumpur"
+        },
+        {
+          "label": "Total Size",
+          "value": "Approx. 74,760 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "December 2024"
+        }
+      ],
+      "services": ["Branded Environments", "Design + Build", "Digital Solutions", "Post Handover"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/01.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 1"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/02.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 2"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/03.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 3"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/04.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 4"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/05.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 5"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/06.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 6"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/07.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 7"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/08.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 8"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/09.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 9"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/10.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 10"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/11.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 11"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/12.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 12"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/13.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 13"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/14.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 14"
+        },
+        {
+          "url": "/images/projects/modec-execution-centre-malaysia/15.webp",
+          "alt": "MODEC Regional Hub, Kuala Lumpur, image 15"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/modec-execution-centre-malaysia/cover.webp",
+        "alt": "MODEC Regional Hub, Kuala Lumpur"
+      }
     }
   },
   {
@@ -140,17 +538,86 @@
       "rendered": "Collins Aerospace"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>The Hamilton Sundstrand Customer Support Centre was developed within an active industrial facility at Subang Aerotech Park, requiring a workplace strategy that balanced global aerospace standards with the realities of a manufacturing environment. The brief focused on transitioning from a conventional “office-in-a-warehouse” model to a technology-enabled workplace aligned with Collins Aerospace’s international brand framework. The design needed to reflect precision and innovation while remaining grounded within its operational context.</p>\n<p>The 25,000 sq ft facility is organised across two levels with a spatial strategy that promotes flow rather than rigid departmental hierarchy. Flexible neighbourhoods support focused work, while integrated touchdown areas and acoustic booths enable adaptability. A central social anchor — the Aerotech Café — accommodates up to 120 people and functions as a multi-purpose hub for training sessions, town halls, and informal collaboration. In response to evolving workplace standards at the time of delivery, the layout incorporates adaptable partitions and enhanced health safeguards to support long-term resilience.</p>\n<p>Materiality adopts a refined industrial palette, combining concrete finishes with certified carpet tiles and timber textures to balance durability and acoustic comfort. Dark timber tones and terracotta accents reflect the brand identity while softening the industrial envelope. Integrated acoustic systems, biophilic elements, and calibrated lighting strategies enhance environmental performance. Delivered as a fully integrated design and build programme, the centre establishes a cohesive workplace that bridges advanced aerospace operations with contemporary employee experience.</p>"
     },
     "acf": {
       "sector": "Aerospace",
       "year": 2024,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Collins Aerospace Corporate Office",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Aerospace"
+        },
+        {
+          "label": "Client",
+          "value": "Hamilton Sundstrand (Part of Collins Aerospace)"
+        },
+        {
+          "label": "Project Title",
+          "value": "Corporate Office"
+        },
+        {
+          "label": "Location",
+          "value": "Subang Aerotech Park, Malaysia"
+        },
+        {
+          "label": "Total Size",
+          "value": "25,000 sq ft (Ground and First Floor)"
+        },
+        {
+          "label": "Completion",
+          "value": "June 2024"
+        }
+      ],
+      "services": ["Branded Environments", "Design + Build", "Post Handover"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/collins-aerospace/01.webp",
+          "alt": "Collins Aerospace Corporate Office, image 1"
+        },
+        {
+          "url": "/images/projects/collins-aerospace/02.webp",
+          "alt": "Collins Aerospace Corporate Office, image 2"
+        },
+        {
+          "url": "/images/projects/collins-aerospace/03.webp",
+          "alt": "Collins Aerospace Corporate Office, image 3"
+        },
+        {
+          "url": "/images/projects/collins-aerospace/04.webp",
+          "alt": "Collins Aerospace Corporate Office, image 4"
+        },
+        {
+          "url": "/images/projects/collins-aerospace/05.webp",
+          "alt": "Collins Aerospace Corporate Office, image 5"
+        },
+        {
+          "url": "/images/projects/collins-aerospace/06.webp",
+          "alt": "Collins Aerospace Corporate Office, image 6"
+        },
+        {
+          "url": "/images/projects/collins-aerospace/07.webp",
+          "alt": "Collins Aerospace Corporate Office, image 7"
+        },
+        {
+          "url": "/images/projects/collins-aerospace/08.webp",
+          "alt": "Collins Aerospace Corporate Office, image 8"
+        },
+        {
+          "url": "/images/projects/collins-aerospace/09.webp",
+          "alt": "Collins Aerospace Corporate Office, image 9"
+        },
+        {
+          "url": "/images/projects/collins-aerospace/10.webp",
+          "alt": "Collins Aerospace Corporate Office, image 10"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/collins-aerospace/cover.webp",
+        "alt": "Collins Aerospace Corporate Office"
+      }
     }
   },
   {
@@ -162,17 +629,78 @@
       "rendered": "Endeavour"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>The Endeavour workplace concept responds to a broader shift within the legal sector, where traditional hierarchies and space allocation models are being reconsidered. The brief required a balance between operational rigor and the expectations of a modern workforce, with a clear emphasis on efficiency and adaptability. Guided by a “Less is More” philosophy, the design prioritises spatial clarity and performance over excess, creating an environment capable of supporting both experienced practitioners and emerging talent.</p>\n<p>Departing from the conventional perimeter-office model, the layout adopts a more democratic floor plan that reduces physical barriers and encourages visibility across teams. Large, isolated partner suites were replaced with shared, flexible work zones designed to support transparency and interaction. Multitasking spaces anchor the plan, capable of accommodating conferences, training sessions, and informal collaboration. Folding tables and adaptable furniture systems enable rapid reconfiguration, ensuring that each area can respond to changing operational needs without expanding the footprint.</p>\n<p>The reduction of physical archives further informed the spatial strategy. As digitisation replaces paper-heavy workflows, filing areas were consolidated and integrated storage solutions introduced to minimise visual clutter. Technology-enabled meeting rooms and touch-screen interfaces support efficient document review and collaboration. The resulting environment balances efficiency, flexibility, and functionality, providing a contemporary legal workplace aligned with evolving professional standards.</p>"
     },
     "acf": {
       "sector": "Corporate / Legal",
       "year": 2024,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Endeavour Chambers",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Corporate / Legal"
+        },
+        {
+          "label": "Client",
+          "value": "Endeavour GLP"
+        },
+        {
+          "label": "Project Title",
+          "value": "Endeavour Chambers"
+        },
+        {
+          "label": "Location",
+          "value": "The MET Corporate Towers, Mont' Kiara, Malaysia"
+        },
+        {
+          "label": "Total Size",
+          "value": "2,793 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "January 2024"
+        },
+        {
+          "label": "Design Intent",
+          "value": "Agile Connectivity"
+        }
+      ],
+      "services": ["Branded Environments", "Design + Build", "Post Handover"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/endeavour/01.webp",
+          "alt": "Endeavour Chambers, image 1"
+        },
+        {
+          "url": "/images/projects/endeavour/02.webp",
+          "alt": "Endeavour Chambers, image 2"
+        },
+        {
+          "url": "/images/projects/endeavour/03.webp",
+          "alt": "Endeavour Chambers, image 3"
+        },
+        {
+          "url": "/images/projects/endeavour/04.webp",
+          "alt": "Endeavour Chambers, image 4"
+        },
+        {
+          "url": "/images/projects/endeavour/05.webp",
+          "alt": "Endeavour Chambers, image 5"
+        },
+        {
+          "url": "/images/projects/endeavour/06.webp",
+          "alt": "Endeavour Chambers, image 6"
+        },
+        {
+          "url": "/images/projects/endeavour/07.webp",
+          "alt": "Endeavour Chambers, image 7"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/endeavour/cover.webp",
+        "alt": "Endeavour Chambers"
+      }
     }
   },
   {
@@ -184,17 +712,118 @@
       "rendered": "Rapid Manufacturing"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Rapid Manufacturing’s new 350,000 sq ft campus at Kulim Hi-Tech Park establishes a global workplace benchmark for the organisation. As a leader in advanced connectivity solutions for aerospace, medical, and robotics industries, the company required a workplace strategy that reflected technical precision while addressing the challenge of attracting and retaining digital-native talent. The brief extended beyond fit-out delivery, positioning the project as a pilot blueprint for future facilities worldwide.</p>\n<p>The campus is structured as an integrated ecosystem rather than a conventional administrative block. Departmental silos were replaced with interconnected work neighbourhoods designed to encourage collaboration and mobility. A central work café functions as the social heart of the facility, operating as a town square rather than a traditional canteen. Circulation paths incorporate curated product displays, reinforcing corporate identity and instilling pride in the organisation’s engineering achievements. Flexible work settings, touchdown points, and adaptable zones support hybrid working while maintaining operational clarity.</p>\n<p>Materiality balances industrial authenticity with workplace comfort. Exposed structural elements and polished concrete reference the manufacturing environment, while timber finishes, acoustic treatments, and integrated greenery introduce warmth and environmental performance. Biophilic strategies improve air quality and mitigate industrial fatigue, supported by high-performance acoustic systems. Digital infrastructure, smart access controls, and ESG-aligned specifications reinforce the campus as a forward-looking, globally replicable model for manufacturing workplaces competing at the highest level.</p>"
     },
     "acf": {
       "sector": "Manufacturing / Technology",
       "year": 2024,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Rapid Manufacturing Campus",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Manufacturing / Technology"
+        },
+        {
+          "label": "Client",
+          "value": "Rapid Manufacturing Connectivity Sdn. Bhd."
+        },
+        {
+          "label": "Project Title",
+          "value": "Global Workplace Strategy Pilot"
+        },
+        {
+          "label": "Location",
+          "value": "Kulim Hi-Tech Park, Malaysia"
+        },
+        {
+          "label": "Total Size",
+          "value": "350,000 sq ft (New Facility Campus)"
+        },
+        {
+          "label": "Completion",
+          "value": "February 2024"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/rapid-manufacturing/01.webp",
+          "alt": "Rapid Manufacturing Campus, image 1"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/02.webp",
+          "alt": "Rapid Manufacturing Campus, image 2"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/03.webp",
+          "alt": "Rapid Manufacturing Campus, image 3"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/04.webp",
+          "alt": "Rapid Manufacturing Campus, image 4"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/05.webp",
+          "alt": "Rapid Manufacturing Campus, image 5"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/06.webp",
+          "alt": "Rapid Manufacturing Campus, image 6"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/07.webp",
+          "alt": "Rapid Manufacturing Campus, image 7"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/08.webp",
+          "alt": "Rapid Manufacturing Campus, image 8"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/09.webp",
+          "alt": "Rapid Manufacturing Campus, image 9"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/10.webp",
+          "alt": "Rapid Manufacturing Campus, image 10"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/11.webp",
+          "alt": "Rapid Manufacturing Campus, image 11"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/12.webp",
+          "alt": "Rapid Manufacturing Campus, image 12"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/13.webp",
+          "alt": "Rapid Manufacturing Campus, image 13"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/14.webp",
+          "alt": "Rapid Manufacturing Campus, image 14"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/15.webp",
+          "alt": "Rapid Manufacturing Campus, image 15"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/16.webp",
+          "alt": "Rapid Manufacturing Campus, image 16"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/17.webp",
+          "alt": "Rapid Manufacturing Campus, image 17"
+        },
+        {
+          "url": "/images/projects/rapid-manufacturing/18.webp",
+          "alt": "Rapid Manufacturing Campus, image 18"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/rapid-manufacturing/cover.webp",
+        "alt": "Rapid Manufacturing Campus"
+      }
     }
   },
   {
@@ -206,17 +835,94 @@
       "rendered": "ExecuJet"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>ExecuJet-MRO Services’ workplace at Subang Airport brings aviation discipline into a people-centred setting, aligning technical operations with hospitality and brand presence. The facility acts as a visible gateway to flight activity and client service, reinforcing ExecuJet’s reputation for precision, reliability, and seamless delivery.</p>\n<p>The layout includes secure operations hubs, engineering offices, training suites, and planning rooms alongside executive areas and client lounges. Crew cafés and wellness zones add comfort, while adjacencies, sightlines, and acoustic control were tuned to the rhythms of MRO work. Materials and detailing reference the craftsmanship of aircraft design and the control of the cockpit.</p>\n<p>The workplace sets a new regional benchmark for the MRO sector, balancing operational rigour with comfort and style. By pairing precision with service values, SW1 created an environment that enhances day-to-day performance and projects ExecuJet’s leadership at Subang Airport.</p>"
     },
     "acf": {
       "sector": "Aviation / Manufacturing",
       "year": 2023,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "ExecuJet Workplace",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Aviation / Manufacturing"
+        },
+        {
+          "label": "Client",
+          "value": "ExecuJet-MRO Services"
+        },
+        {
+          "label": "Project Title",
+          "value": "Workplace"
+        },
+        {
+          "label": "Location",
+          "value": "Subang Airport, Kuala Lumpur"
+        },
+        {
+          "label": "Total Size",
+          "value": "22,150 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "November 2023"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/execujet/01.webp",
+          "alt": "ExecuJet Workplace, image 1"
+        },
+        {
+          "url": "/images/projects/execujet/02.webp",
+          "alt": "ExecuJet Workplace, image 2"
+        },
+        {
+          "url": "/images/projects/execujet/03.webp",
+          "alt": "ExecuJet Workplace, image 3"
+        },
+        {
+          "url": "/images/projects/execujet/04.webp",
+          "alt": "ExecuJet Workplace, image 4"
+        },
+        {
+          "url": "/images/projects/execujet/05.webp",
+          "alt": "ExecuJet Workplace, image 5"
+        },
+        {
+          "url": "/images/projects/execujet/06.webp",
+          "alt": "ExecuJet Workplace, image 6"
+        },
+        {
+          "url": "/images/projects/execujet/07.webp",
+          "alt": "ExecuJet Workplace, image 7"
+        },
+        {
+          "url": "/images/projects/execujet/08.webp",
+          "alt": "ExecuJet Workplace, image 8"
+        },
+        {
+          "url": "/images/projects/execujet/09.webp",
+          "alt": "ExecuJet Workplace, image 9"
+        },
+        {
+          "url": "/images/projects/execujet/10.webp",
+          "alt": "ExecuJet Workplace, image 10"
+        },
+        {
+          "url": "/images/projects/execujet/11.webp",
+          "alt": "ExecuJet Workplace, image 11"
+        },
+        {
+          "url": "/images/projects/execujet/12.webp",
+          "alt": "ExecuJet Workplace, image 12"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/execujet/cover.webp",
+        "alt": "ExecuJet Workplace"
+      }
     }
   },
   {
@@ -228,17 +934,82 @@
       "rendered": "Kimberly-Clark"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Kimberly-Clark’s workplace at Plaza 33 reflects the company’s ambition to create environments where people thrive, innovate, and collaborate. The design of the office is a direct expression of the brand’s values — care, responsibility, and forward thinking — translated into space.</p>\n<p>The workplace blends open-plan team areas with flexible meeting hubs, collaboration zones, and wellness-focused amenities. A strong emphasis on sustainability and brand identity runs through the materials, finishes, and spatial organisation, while technology-enabled work points support agile and hybrid ways of working. Staff lounges, informal breakout areas, and focus rooms create balance, ensuring productivity and wellbeing sit side by side.</p>\n<p>The outcome is a workplace that supports Kimberly-Clark’s people and reinforces its leadership in healthcare and personal care. By uniting design, culture, and performance, SW1 delivered an environment that inspires innovation, nurtures collaboration, and strengthens the company’s presence in Malaysia.</p>"
     },
     "acf": {
       "sector": "Pharmaceuticals / Healthcare",
       "year": 2023,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Kimberly-Clark Workplace Design",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Pharmaceuticals / Healthcare"
+        },
+        {
+          "label": "Client",
+          "value": "Kimberly-Clark"
+        },
+        {
+          "label": "Project Title",
+          "value": "Workplace Design"
+        },
+        {
+          "label": "Location",
+          "value": "Plaza 33, Petaling Jaya"
+        },
+        {
+          "label": "Total Size",
+          "value": "19,400 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "May 2023"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/kimberly-clark/01.webp",
+          "alt": "Kimberly-Clark Workplace Design, image 1"
+        },
+        {
+          "url": "/images/projects/kimberly-clark/02.webp",
+          "alt": "Kimberly-Clark Workplace Design, image 2"
+        },
+        {
+          "url": "/images/projects/kimberly-clark/03.webp",
+          "alt": "Kimberly-Clark Workplace Design, image 3"
+        },
+        {
+          "url": "/images/projects/kimberly-clark/04.webp",
+          "alt": "Kimberly-Clark Workplace Design, image 4"
+        },
+        {
+          "url": "/images/projects/kimberly-clark/05.webp",
+          "alt": "Kimberly-Clark Workplace Design, image 5"
+        },
+        {
+          "url": "/images/projects/kimberly-clark/06.webp",
+          "alt": "Kimberly-Clark Workplace Design, image 6"
+        },
+        {
+          "url": "/images/projects/kimberly-clark/07.webp",
+          "alt": "Kimberly-Clark Workplace Design, image 7"
+        },
+        {
+          "url": "/images/projects/kimberly-clark/08.webp",
+          "alt": "Kimberly-Clark Workplace Design, image 8"
+        },
+        {
+          "url": "/images/projects/kimberly-clark/09.webp",
+          "alt": "Kimberly-Clark Workplace Design, image 9"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/kimberly-clark/cover.webp",
+        "alt": "Kimberly-Clark Workplace Design"
+      }
     }
   },
   {
@@ -250,17 +1021,126 @@
       "rendered": "Tenaga Nasional Berhad"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>TNB Platinum is a landmark campus for Malaysia’s national energy provider — a project that demonstrates scale, sustainability, and ambition in equal measure. Conceived as both a headquarters and a symbol of national progress, it signals the organisation’s role in the country’s energy transformation.</p>\n<p>The design integrates specialist control centres, executive offices, innovation labs, and training facilities with open collaboration zones and community-facing spaces. Green terraces, prayer halls, and wellness amenities bring balance and inclusivity, while technology infrastructure and sustainable systems prepare the organisation for the future.</p>\n<p>TNB Platinum has established itself as one of the most advanced institutional workplaces in Malaysia, merging human-centred design with environmental responsibility at an unprecedented scale.</p>"
     },
     "acf": {
       "sector": "GLC / Institutional",
       "year": 2023,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "TNB Platinum",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "GLC / Institutional"
+        },
+        {
+          "label": "Client",
+          "value": "Tenaga Nasional Berhad"
+        },
+        {
+          "label": "Project Title",
+          "value": "TNB Platinum"
+        },
+        {
+          "label": "Location",
+          "value": "Bangsar, Kuala Lumpur"
+        },
+        {
+          "label": "Total Size",
+          "value": "1,600,000 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "January 2023"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/01.webp",
+          "alt": "TNB Platinum, image 1"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/02.webp",
+          "alt": "TNB Platinum, image 2"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/03.webp",
+          "alt": "TNB Platinum, image 3"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/04.webp",
+          "alt": "TNB Platinum, image 4"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/05.webp",
+          "alt": "TNB Platinum, image 5"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/06.webp",
+          "alt": "TNB Platinum, image 6"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/07.webp",
+          "alt": "TNB Platinum, image 7"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/08.webp",
+          "alt": "TNB Platinum, image 8"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/09.webp",
+          "alt": "TNB Platinum, image 9"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/10.webp",
+          "alt": "TNB Platinum, image 10"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/11.webp",
+          "alt": "TNB Platinum, image 11"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/12.webp",
+          "alt": "TNB Platinum, image 12"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/13.webp",
+          "alt": "TNB Platinum, image 13"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/14.webp",
+          "alt": "TNB Platinum, image 14"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/15.webp",
+          "alt": "TNB Platinum, image 15"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/16.webp",
+          "alt": "TNB Platinum, image 16"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/17.webp",
+          "alt": "TNB Platinum, image 17"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/18.webp",
+          "alt": "TNB Platinum, image 18"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/19.webp",
+          "alt": "TNB Platinum, image 19"
+        },
+        {
+          "url": "/images/projects/tenaga-nasional-berhad/20.webp",
+          "alt": "TNB Platinum, image 20"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/tenaga-nasional-berhad/cover.webp",
+        "alt": "TNB Platinum"
+      }
     }
   },
   {
@@ -272,17 +1152,74 @@
       "rendered": "Etiqa Twins"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>The refurbishment of Etiqa Twins repositioned a long-standing corporate tower within Kuala Lumpur’s Golden Triangle to compete with newer Grade A developments. With the building operating at approximately 70% occupancy, the brief required a comprehensive upgrade of the lobby and common areas while minimising demolition and operational disruption. The objective was to deliver a modern, energy-conscious environment that elevated tenant experience without compromising continuity.</p>\n<p>Rather than adopting a disruptive “rip and replace” approach, the project utilised a strategic material overlay methodology. Existing granite walls and stone flooring were retained and upgraded through precision cladding and rapid-install finishes, reducing noise, dust, and downtime. The design language centres on three principles — Digital, Sculpted, and Connected — transforming the static entry sequence into an active arrival experience. A continuous “Digital Ribbon” LED display introduces dynamic brand content within the lobby, while lift lobbies and podium levels were redefined through durable metal finishes, textured surfaces, and integrated lighting.</p>\n<p>Biophilic elements soften the expansive atrium and introduce warmth to previously sterile spaces. Vertical greenery, timber accents, and bronze detailing enhance material depth, while the outdoor terrace was reimagined as a landscaped retreat rather than a utilitarian zone. Updated signage and tenant directories integrate seamlessly into the architectural framework. Delivered through a carefully phased programme, the project revitalises the building’s identity while maintaining operational stability throughout the transformation.</p>"
     },
     "acf": {
       "sector": "Commercial Property",
       "year": 2023,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Etiqa Twins Lobby & Common Areas",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Commercial Property"
+        },
+        {
+          "label": "Client",
+          "value": "Etiqa / Maybank"
+        },
+        {
+          "label": "Project Title",
+          "value": "Lobby & Common Areas Refurbishment"
+        },
+        {
+          "label": "Location",
+          "value": "Kuala Lumpur, Malaysia"
+        },
+        {
+          "label": "Scope",
+          "value": "Main Lobby (Level 1), Podium (Levels 2–4), Typical Lift Lobbies (Floors 4–27), Outdoor Terrace"
+        },
+        {
+          "label": "Total Size",
+          "value": "37,800 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "July 2023"
+        }
+      ],
+      "services": ["Branded Environments", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/etiqa-twins/01.webp",
+          "alt": "Etiqa Twins Lobby & Common Areas, image 1"
+        },
+        {
+          "url": "/images/projects/etiqa-twins/02.webp",
+          "alt": "Etiqa Twins Lobby & Common Areas, image 2"
+        },
+        {
+          "url": "/images/projects/etiqa-twins/03.webp",
+          "alt": "Etiqa Twins Lobby & Common Areas, image 3"
+        },
+        {
+          "url": "/images/projects/etiqa-twins/04.webp",
+          "alt": "Etiqa Twins Lobby & Common Areas, image 4"
+        },
+        {
+          "url": "/images/projects/etiqa-twins/05.webp",
+          "alt": "Etiqa Twins Lobby & Common Areas, image 5"
+        },
+        {
+          "url": "/images/projects/etiqa-twins/06.webp",
+          "alt": "Etiqa Twins Lobby & Common Areas, image 6"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/etiqa-twins/cover.webp",
+        "alt": "Etiqa Twins Lobby & Common Areas"
+      }
     }
   },
   {
@@ -294,17 +1231,110 @@
       "rendered": "Japanese Multinational Corporation"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>This workplace for a leading Japanese multinational corporation was created to embody precision, professionalism, and cultural alignment in the heart of Kuala Lumpur. The project was envisioned as a space that balances corporate efficiency with Japanese values of harmony and respect.</p>\n<p>The design integrates executive suites, client-facing areas, and flexible workspaces with collaboration hubs, meeting rooms, and staff lounges. Material selections and spatial organisation were guided by both brand identity and cultural nuance, ensuring clarity, order, and subtle elegance throughout. Technology integration and ergonomic planning supported agile ways of working while maintaining a sense of calm and control.</p>\n<p>The result is a refined, future-ready workplace that reflects both global corporate standards and Japanese design sensibilities. By uniting operational performance with cultural expression, SW1 delivered an environment that supports productivity, strengthens identity, and reinforces the corporation’s presence in Malaysia.</p>"
     },
     "acf": {
       "sector": "Corporate / Legal",
       "year": 2022,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Japanese Multinational Corporation Workplace",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Corporate / Legal"
+        },
+        {
+          "label": "Client",
+          "value": "Japanese Multinational Corporation"
+        },
+        {
+          "label": "Project Title",
+          "value": "Interior Design & Construction"
+        },
+        {
+          "label": "Location",
+          "value": "Permata Sapura, KLCC, Kuala Lumpur"
+        },
+        {
+          "label": "Total Size",
+          "value": "15,920 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "November 2022"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/japanese-multinational-corporation/01.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 1"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/02.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 2"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/03.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 3"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/04.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 4"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/05.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 5"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/06.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 6"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/07.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 7"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/08.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 8"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/09.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 9"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/10.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 10"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/11.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 11"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/12.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 12"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/13.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 13"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/14.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 14"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/15.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 15"
+        },
+        {
+          "url": "/images/projects/japanese-multinational-corporation/16.webp",
+          "alt": "Japanese Multinational Corporation Workplace, image 16"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/japanese-multinational-corporation/cover.webp",
+        "alt": "Japanese Multinational Corporation Workplace"
+      }
     }
   },
   {
@@ -316,17 +1346,110 @@
       "rendered": "Esports Hub"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>The Esports Hub at Spacerubix, Puchong, was designed as Malaysia’s first purpose-built venue for digital sports. It brings together players, fans, and industry stakeholders, positioning the country at the centre of a fast-growing regional ecosystem and offering a focal point for innovation in gaming culture.</p>\n<p>Tournament halls, gaming stations, training rooms, and broadcast-ready studios are paired with community lounges and flexible event spaces. The layout adapts to competitions of every scale — from grassroots gatherings to professional tournaments — while lighting, branding, and digital layers create an immersive setting that elevates the experience for both participants and audiences.</p>\n<p>As a cultural landmark, the Hub showcases Malaysia’s growing influence in esports, providing a venue that combines competition, community, and opportunity for the digital generation. It stands as a platform for education, collaboration, and future careers, strengthening the nation’s position in the regional creative economy.</p>"
     },
     "acf": {
       "sector": "Public / Urban",
       "year": 2022,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Esports Hub",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Public / Urban"
+        },
+        {
+          "label": "Client",
+          "value": "Impact Integrated"
+        },
+        {
+          "label": "Project Title",
+          "value": "Esports Hub"
+        },
+        {
+          "label": "Location",
+          "value": "Spacerubix, Puchong"
+        },
+        {
+          "label": "Total Size",
+          "value": "12,865 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "March 2022"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/esports-hub/01.webp",
+          "alt": "Esports Hub, image 1"
+        },
+        {
+          "url": "/images/projects/esports-hub/02.webp",
+          "alt": "Esports Hub, image 2"
+        },
+        {
+          "url": "/images/projects/esports-hub/03.webp",
+          "alt": "Esports Hub, image 3"
+        },
+        {
+          "url": "/images/projects/esports-hub/04.webp",
+          "alt": "Esports Hub, image 4"
+        },
+        {
+          "url": "/images/projects/esports-hub/05.webp",
+          "alt": "Esports Hub, image 5"
+        },
+        {
+          "url": "/images/projects/esports-hub/06.webp",
+          "alt": "Esports Hub, image 6"
+        },
+        {
+          "url": "/images/projects/esports-hub/07.webp",
+          "alt": "Esports Hub, image 7"
+        },
+        {
+          "url": "/images/projects/esports-hub/08.webp",
+          "alt": "Esports Hub, image 8"
+        },
+        {
+          "url": "/images/projects/esports-hub/09.webp",
+          "alt": "Esports Hub, image 9"
+        },
+        {
+          "url": "/images/projects/esports-hub/10.webp",
+          "alt": "Esports Hub, image 10"
+        },
+        {
+          "url": "/images/projects/esports-hub/11.webp",
+          "alt": "Esports Hub, image 11"
+        },
+        {
+          "url": "/images/projects/esports-hub/12.webp",
+          "alt": "Esports Hub, image 12"
+        },
+        {
+          "url": "/images/projects/esports-hub/13.webp",
+          "alt": "Esports Hub, image 13"
+        },
+        {
+          "url": "/images/projects/esports-hub/14.webp",
+          "alt": "Esports Hub, image 14"
+        },
+        {
+          "url": "/images/projects/esports-hub/15.webp",
+          "alt": "Esports Hub, image 15"
+        },
+        {
+          "url": "/images/projects/esports-hub/16.webp",
+          "alt": "Esports Hub, image 16"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/esports-hub/cover.webp",
+        "alt": "Esports Hub"
+      }
     }
   },
   {
@@ -338,17 +1461,102 @@
       "rendered": "Unilever"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Unilever’s Kuala Lumpur workplace was envisioned as a setting that translates the company’s global commitment to innovation, sustainability, and care for people into spatial design. The project establishes a collaborative and flexible environment that supports a diverse workforce while giving physical form to Unilever’s brand values.</p>\n<p>The office brings together open-plan team areas, adaptable meeting hubs, and branded collaboration zones alongside client-facing suites and staff lounges. Wellness amenities, focus rooms, and informal breakout spaces promote balance and productivity, while the use of sustainable materials and energy-efficient systems reflects Unilever’s environmental priorities.</p>\n<p>This workplace enhances daily experience for employees while aligning closely with the company’s international identity. It stands as a people-centred environment that strengthens Unilever’s leadership in consumer goods, advancing culture, collaboration, and performance within the region.</p>"
     },
     "acf": {
       "sector": "Consumer / FMCG",
       "year": 2022,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Unilever Kuala Lumpur Workplace",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Consumer / FMCG"
+        },
+        {
+          "label": "Client",
+          "value": "Unilever (Malaysia) Holdings Sdn Bhd"
+        },
+        {
+          "label": "Project Title",
+          "value": "Workplace Design & Build"
+        },
+        {
+          "label": "Location",
+          "value": "The Vertical, Kuala Lumpur"
+        },
+        {
+          "label": "Total Size",
+          "value": "25,384 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "March 2022"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/unilever/01.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 1"
+        },
+        {
+          "url": "/images/projects/unilever/02.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 2"
+        },
+        {
+          "url": "/images/projects/unilever/03.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 3"
+        },
+        {
+          "url": "/images/projects/unilever/04.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 4"
+        },
+        {
+          "url": "/images/projects/unilever/05.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 5"
+        },
+        {
+          "url": "/images/projects/unilever/06.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 6"
+        },
+        {
+          "url": "/images/projects/unilever/07.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 7"
+        },
+        {
+          "url": "/images/projects/unilever/08.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 8"
+        },
+        {
+          "url": "/images/projects/unilever/09.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 9"
+        },
+        {
+          "url": "/images/projects/unilever/10.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 10"
+        },
+        {
+          "url": "/images/projects/unilever/11.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 11"
+        },
+        {
+          "url": "/images/projects/unilever/12.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 12"
+        },
+        {
+          "url": "/images/projects/unilever/13.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 13"
+        },
+        {
+          "url": "/images/projects/unilever/14.webp",
+          "alt": "Unilever Kuala Lumpur Workplace, image 14"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/unilever/cover.webp",
+        "alt": "Unilever Kuala Lumpur Workplace"
+      }
     }
   },
   {
@@ -468,7 +1676,7 @@
         }
       ],
       "thumbnail": {
-        "url": "/images/arup/01.webp",
+        "url": "/images/projects/arup/cover.webp",
         "alt": "Arup Kuala Lumpur Office"
       }
     }
@@ -482,17 +1690,98 @@
       "rendered": "CBRE GWS"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>CBRE Global Workplace Solutions’ Malaysia HQ at 1 Powerhouse was conceived as both a workplace and a statement of the company’s reputation for real estate expertise and innovation. The design serves as a living example of how CBRE applies its own knowledge to create environments that raise standards of performance, wellbeing, and collaboration.</p>\n<p>Across the office, open-plan team zones are paired with adaptable meeting hubs, executive suites, and client-focused areas. Informal breakout spaces, wellness amenities, and staff lounges introduce balance, while sustainable finishes and digital-ready systems underline CBRE’s forward-looking approach to workplace design. The layout and detailing consistently reinforce the organisation’s professional culture and brand identity.</p>\n<p>The headquarters demonstrates CBRE’s capabilities in action, delivering a setting that enables people to work effectively while also projecting leadership in the corporate real estate market. It stands as a high-performing environment where culture, brand, and operational excellence come together in one place.</p>"
     },
     "acf": {
       "sector": "Real Estate / Co-working",
       "year": 2020,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "CBRE GWS Malaysia HQ",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Real Estate / Co-working"
+        },
+        {
+          "label": "Client",
+          "value": "CBRE GWS"
+        },
+        {
+          "label": "Project Title",
+          "value": "Malaysia HQ"
+        },
+        {
+          "label": "Location",
+          "value": "1 Powerhouse, Bandar Utama, Petaling Jaya"
+        },
+        {
+          "label": "Total Size",
+          "value": "18,320 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "September 2020"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/cbre-gws/01.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 1"
+        },
+        {
+          "url": "/images/projects/cbre-gws/02.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 2"
+        },
+        {
+          "url": "/images/projects/cbre-gws/03.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 3"
+        },
+        {
+          "url": "/images/projects/cbre-gws/04.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 4"
+        },
+        {
+          "url": "/images/projects/cbre-gws/05.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 5"
+        },
+        {
+          "url": "/images/projects/cbre-gws/06.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 6"
+        },
+        {
+          "url": "/images/projects/cbre-gws/07.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 7"
+        },
+        {
+          "url": "/images/projects/cbre-gws/08.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 8"
+        },
+        {
+          "url": "/images/projects/cbre-gws/09.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 9"
+        },
+        {
+          "url": "/images/projects/cbre-gws/10.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 10"
+        },
+        {
+          "url": "/images/projects/cbre-gws/11.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 11"
+        },
+        {
+          "url": "/images/projects/cbre-gws/12.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 12"
+        },
+        {
+          "url": "/images/projects/cbre-gws/13.webp",
+          "alt": "CBRE GWS Malaysia HQ, image 13"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/cbre-gws/cover.webp",
+        "alt": "CBRE GWS Malaysia HQ"
+      }
     }
   },
   {
@@ -504,17 +1793,70 @@
       "rendered": "Prudential The Exchange"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Prudential Services Asia’s Regional Training and Conference Centre at TRX was envisioned as a central hub for knowledge, collaboration, and professional development. The project creates a versatile platform where employees and stakeholders can come together for learning, engagement, and connection at both regional and global scale.</p>\n<p>Flexible training suites, conference halls, and breakout areas are supported by advanced digital systems that enable seamless hybrid events. Adaptability was a key principle — spaces shift easily between large conferences, workshops, and smaller group sessions. Branding and materiality reinforce Prudential’s identity, while circulation and amenities are arranged to encourage comfort, focus, and inclusivity.</p>\n<p>The centre strengthens Prudential’s ability to invest in its people and host meaningful exchanges with partners across the financial sector. It stands as a dynamic environment that unites technology, design, and culture to position Prudential as a leader in learning and collaboration within Malaysia.</p>"
     },
     "acf": {
       "sector": "Banking / Finance",
       "year": 2020,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Prudential Regional Training and Conference Centre",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Banking / Finance"
+        },
+        {
+          "label": "Client",
+          "value": "Prudential Services Asia"
+        },
+        {
+          "label": "Project Title",
+          "value": "Regional Training and Conference Centre"
+        },
+        {
+          "label": "Location",
+          "value": "Menara Prudential, Tun Razak Exchange (TRX), Kuala Lumpur"
+        },
+        {
+          "label": "Total Size",
+          "value": "11,000 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "June 2020"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/prudential-the-exchange/01.webp",
+          "alt": "Prudential Regional Training and Conference Centre, image 1"
+        },
+        {
+          "url": "/images/projects/prudential-the-exchange/02.webp",
+          "alt": "Prudential Regional Training and Conference Centre, image 2"
+        },
+        {
+          "url": "/images/projects/prudential-the-exchange/03.webp",
+          "alt": "Prudential Regional Training and Conference Centre, image 3"
+        },
+        {
+          "url": "/images/projects/prudential-the-exchange/04.webp",
+          "alt": "Prudential Regional Training and Conference Centre, image 4"
+        },
+        {
+          "url": "/images/projects/prudential-the-exchange/05.webp",
+          "alt": "Prudential Regional Training and Conference Centre, image 5"
+        },
+        {
+          "url": "/images/projects/prudential-the-exchange/06.webp",
+          "alt": "Prudential Regional Training and Conference Centre, image 6"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/prudential-the-exchange/cover.webp",
+        "alt": "Prudential Regional Training and Conference Centre"
+      }
     }
   },
   {
@@ -526,17 +1868,78 @@
       "rendered": "LFKL"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>The science laboratories at Lycée Français de Kuala Lumpur were developed to support the school’s long-standing commitment to academic excellence and to respond to the needs of a growing international student body. Serving students from kindergarten through to high school, the upgraded facilities were designed to strengthen teaching capability while improving day-to-day learning conditions.</p>\n<p>The new laboratories prioritise safety, flexibility, and clarity of use. Efficient storage, adaptable seating arrangements, and improved ventilation and temperature control create an environment suited to both practical experimentation and collaborative learning. Integrated technology supports contemporary teaching methods and enables students and teachers to share knowledge more effectively within a modern, well-organised setting.</p>\n<p>Delivered on time and on budget, the laboratories form the first phase of a broader programme of upgrades for the school. Together, they establish a robust foundation for future improvements, ensuring the campus continues to support high standards of teaching and student engagement.</p>"
     },
     "acf": {
       "sector": "Education",
       "year": 2020,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "LFKL Science Laboratories",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Education"
+        },
+        {
+          "label": "Client",
+          "value": "International School"
+        },
+        {
+          "label": "Project Title",
+          "value": "Science Laboratories"
+        },
+        {
+          "label": "Location",
+          "value": "Mont Kiara"
+        },
+        {
+          "label": "Total Size",
+          "value": "5,000 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "August 2020"
+        }
+      ],
+      "services": ["Branded Environments", "Build", "Interior Design", "Post Handover", "Strategic Planning"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/lfkl/01.webp",
+          "alt": "LFKL Science Laboratories, image 1"
+        },
+        {
+          "url": "/images/projects/lfkl/02.webp",
+          "alt": "LFKL Science Laboratories, image 2"
+        },
+        {
+          "url": "/images/projects/lfkl/03.webp",
+          "alt": "LFKL Science Laboratories, image 3"
+        },
+        {
+          "url": "/images/projects/lfkl/04.webp",
+          "alt": "LFKL Science Laboratories, image 4"
+        },
+        {
+          "url": "/images/projects/lfkl/05.webp",
+          "alt": "LFKL Science Laboratories, image 5"
+        },
+        {
+          "url": "/images/projects/lfkl/06.webp",
+          "alt": "LFKL Science Laboratories, image 6"
+        },
+        {
+          "url": "/images/projects/lfkl/07.webp",
+          "alt": "LFKL Science Laboratories, image 7"
+        },
+        {
+          "url": "/images/projects/lfkl/08.webp",
+          "alt": "LFKL Science Laboratories, image 8"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/lfkl/cover.webp",
+        "alt": "LFKL Science Laboratories"
+      }
     }
   },
   {
@@ -548,17 +1951,126 @@
       "rendered": "Prudential HQ"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Prudential’s headquarters at TRX was designed as a flagship workplace to consolidate the insurer’s operations and showcase its presence in Malaysia’s financial centre. The development reflects a vision of a workplace that advances collaboration, strengthens culture, and elevates client engagement within a single integrated environment.</p>\n<p>The scheme incorporates trading floors, executive offices, and open-plan work areas alongside innovation labs, training centres, and wellbeing facilities. Client zones, hospitality suites, and branded collaboration areas reinforce Prudential’s identity, while sustainable systems and digital infrastructure provide flexibility, resilience, and efficiency. Careful attention was given to combining the standards of a global organisation with the expectations of a local workforce.</p>\n<p>The headquarters is one of the largest financial workplaces in the country, marking a significant step in Prudential’s growth in the region. It demonstrates how scale and design can be leveraged to create a future-ready environment that unites people, brand, and performance in equal measure.</p>"
     },
     "acf": {
       "sector": "Banking / Finance",
       "year": 2019,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Prudential Headquarters",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Banking / Finance"
+        },
+        {
+          "label": "Client",
+          "value": "Prudential"
+        },
+        {
+          "label": "Project Title",
+          "value": "Prudential’s Group of Companies"
+        },
+        {
+          "label": "Location",
+          "value": "Tun Razak Exchange (TRX), Kuala Lumpur"
+        },
+        {
+          "label": "Total Size",
+          "value": "326,000 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "May 2019"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/prudential-hq/01.webp",
+          "alt": "Prudential Headquarters, image 1"
+        },
+        {
+          "url": "/images/projects/prudential-hq/02.webp",
+          "alt": "Prudential Headquarters, image 2"
+        },
+        {
+          "url": "/images/projects/prudential-hq/03.webp",
+          "alt": "Prudential Headquarters, image 3"
+        },
+        {
+          "url": "/images/projects/prudential-hq/04.webp",
+          "alt": "Prudential Headquarters, image 4"
+        },
+        {
+          "url": "/images/projects/prudential-hq/05.webp",
+          "alt": "Prudential Headquarters, image 5"
+        },
+        {
+          "url": "/images/projects/prudential-hq/06.webp",
+          "alt": "Prudential Headquarters, image 6"
+        },
+        {
+          "url": "/images/projects/prudential-hq/07.webp",
+          "alt": "Prudential Headquarters, image 7"
+        },
+        {
+          "url": "/images/projects/prudential-hq/08.webp",
+          "alt": "Prudential Headquarters, image 8"
+        },
+        {
+          "url": "/images/projects/prudential-hq/09.webp",
+          "alt": "Prudential Headquarters, image 9"
+        },
+        {
+          "url": "/images/projects/prudential-hq/10.webp",
+          "alt": "Prudential Headquarters, image 10"
+        },
+        {
+          "url": "/images/projects/prudential-hq/11.webp",
+          "alt": "Prudential Headquarters, image 11"
+        },
+        {
+          "url": "/images/projects/prudential-hq/12.webp",
+          "alt": "Prudential Headquarters, image 12"
+        },
+        {
+          "url": "/images/projects/prudential-hq/13.webp",
+          "alt": "Prudential Headquarters, image 13"
+        },
+        {
+          "url": "/images/projects/prudential-hq/14.webp",
+          "alt": "Prudential Headquarters, image 14"
+        },
+        {
+          "url": "/images/projects/prudential-hq/15.webp",
+          "alt": "Prudential Headquarters, image 15"
+        },
+        {
+          "url": "/images/projects/prudential-hq/16.webp",
+          "alt": "Prudential Headquarters, image 16"
+        },
+        {
+          "url": "/images/projects/prudential-hq/17.webp",
+          "alt": "Prudential Headquarters, image 17"
+        },
+        {
+          "url": "/images/projects/prudential-hq/18.webp",
+          "alt": "Prudential Headquarters, image 18"
+        },
+        {
+          "url": "/images/projects/prudential-hq/19.webp",
+          "alt": "Prudential Headquarters, image 19"
+        },
+        {
+          "url": "/images/projects/prudential-hq/20.webp",
+          "alt": "Prudential Headquarters, image 20"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/prudential-hq/cover.webp",
+        "alt": "Prudential Headquarters"
+      }
     }
   },
   {
@@ -570,17 +2082,64 @@
       "rendered": "Prudential Retail"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Prudential Assurance Malaysia Berhad’s retail flagship at Tun Razak Exchange was conceived as a contemporary front door to the brand, supporting its relocation to a new headquarters while redefining how customers engage with its services. Positioned at ground level, the space was designed to welcome walk-in visitors and translate Prudential’s values into a clear, accessible retail experience.</p>\n<p>The interior combines digital self-service zones with advisory-led touchpoints, allowing customers to explore products, manage accounts, and access online platforms independently, while still benefiting from face-to-face guidance when required. Open layouts, intuitive circulation, and a strong social focus encourage conversation and ease of use, reinforcing trust and approachability within a financial services context.</p>\n<p>Throughout the flagship, brand identity, communication, and functionality are carefully aligned. The result is a retail environment that supports both customer confidence and staff engagement, demonstrating Prudential’s commitment to clarity, innovation, and human connection within a digitally enabled setting.</p>"
     },
     "acf": {
       "sector": "Banking / Finance",
       "year": 2019,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Prudential Retail Flagship Store",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Banking / Finance"
+        },
+        {
+          "label": "Client",
+          "value": "Prudential Assurance Malaysia Berhad"
+        },
+        {
+          "label": "Project Title",
+          "value": "Retail Flagship Store Design"
+        },
+        {
+          "label": "Location",
+          "value": "Tun Razak Exchange, Kuala Lumpur, Malaysia"
+        },
+        {
+          "label": "Total Size",
+          "value": "6,500 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "June 2019"
+        }
+      ],
+      "services": [
+        "Branded Environments",
+        "Change Management",
+        "Interior Design",
+        "Post Handover",
+        "Strategic Planning"
+      ],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/prudential-retail/01.webp",
+          "alt": "Prudential Retail Flagship Store, image 1"
+        },
+        {
+          "url": "/images/projects/prudential-retail/02.webp",
+          "alt": "Prudential Retail Flagship Store, image 2"
+        },
+        {
+          "url": "/images/projects/prudential-retail/03.webp",
+          "alt": "Prudential Retail Flagship Store, image 3"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/prudential-retail/cover.webp",
+        "alt": "Prudential Retail Flagship Store"
+      }
     }
   },
   {
@@ -592,17 +2151,126 @@
       "rendered": "Celcom"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Celcom’s 330,000 sq ft Regional Headquarters was designed as a workplace ecosystem that merges performance with culture and play. The environment reflects the company’s ambition to reshape its corporate culture in line with a fast-moving digital economy.</p>\n<p>Across the building, a broad mix of settings supports different styles of work — from flexible training hubs and open collaboration zones to executive boardrooms and a 500-seat auditorium. Informal lounges, swings, and a slide add energy and spontaneity, while wellness areas and prayer halls bring inclusivity and balance.</p>\n<p>The headquarters has become a benchmark for Malaysia’s new workplaces, connecting people, inspiring creativity, and strengthening Celcom’s position as a forward-looking brand. It demonstrates how design can align culture, collaboration, and performance at scale.</p>"
     },
     "acf": {
       "sector": "Telecommunications / Technology",
       "year": 2019,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Celcom Regional HQ",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Telecommunications / Technology"
+        },
+        {
+          "label": "Client",
+          "value": "Celcom"
+        },
+        {
+          "label": "Project Title",
+          "value": "Regional HQ"
+        },
+        {
+          "label": "Location",
+          "value": "Pusat Bandar Petaling Jaya"
+        },
+        {
+          "label": "Total Size",
+          "value": "330,000 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "April 2019"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/celcom/01.webp",
+          "alt": "Celcom Regional HQ, image 1"
+        },
+        {
+          "url": "/images/projects/celcom/02.webp",
+          "alt": "Celcom Regional HQ, image 2"
+        },
+        {
+          "url": "/images/projects/celcom/03.webp",
+          "alt": "Celcom Regional HQ, image 3"
+        },
+        {
+          "url": "/images/projects/celcom/04.webp",
+          "alt": "Celcom Regional HQ, image 4"
+        },
+        {
+          "url": "/images/projects/celcom/05.webp",
+          "alt": "Celcom Regional HQ, image 5"
+        },
+        {
+          "url": "/images/projects/celcom/06.webp",
+          "alt": "Celcom Regional HQ, image 6"
+        },
+        {
+          "url": "/images/projects/celcom/07.webp",
+          "alt": "Celcom Regional HQ, image 7"
+        },
+        {
+          "url": "/images/projects/celcom/08.webp",
+          "alt": "Celcom Regional HQ, image 8"
+        },
+        {
+          "url": "/images/projects/celcom/09.webp",
+          "alt": "Celcom Regional HQ, image 9"
+        },
+        {
+          "url": "/images/projects/celcom/10.webp",
+          "alt": "Celcom Regional HQ, image 10"
+        },
+        {
+          "url": "/images/projects/celcom/11.webp",
+          "alt": "Celcom Regional HQ, image 11"
+        },
+        {
+          "url": "/images/projects/celcom/12.webp",
+          "alt": "Celcom Regional HQ, image 12"
+        },
+        {
+          "url": "/images/projects/celcom/13.webp",
+          "alt": "Celcom Regional HQ, image 13"
+        },
+        {
+          "url": "/images/projects/celcom/14.webp",
+          "alt": "Celcom Regional HQ, image 14"
+        },
+        {
+          "url": "/images/projects/celcom/15.webp",
+          "alt": "Celcom Regional HQ, image 15"
+        },
+        {
+          "url": "/images/projects/celcom/16.webp",
+          "alt": "Celcom Regional HQ, image 16"
+        },
+        {
+          "url": "/images/projects/celcom/17.webp",
+          "alt": "Celcom Regional HQ, image 17"
+        },
+        {
+          "url": "/images/projects/celcom/18.webp",
+          "alt": "Celcom Regional HQ, image 18"
+        },
+        {
+          "url": "/images/projects/celcom/19.webp",
+          "alt": "Celcom Regional HQ, image 19"
+        },
+        {
+          "url": "/images/projects/celcom/20.webp",
+          "alt": "Celcom Regional HQ, image 20"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/celcom/cover.webp",
+        "alt": "Celcom Regional HQ"
+      }
     }
   },
   {
@@ -614,17 +2282,114 @@
       "rendered": "Co-working Space"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>This co-working project was developed by a multinational provider as one of Malaysia’s largest flexible workplace environments, combining scale, adaptability, and hospitality. It was envisioned as a hub for entrepreneurs, corporates, and start-ups to collaborate, connect, and grow within a dynamic ecosystem that reflects the expansion of co-working worldwide.</p>\n<p>The design brings together open desk areas, private offices, and modular meeting rooms with event halls, lounges, and wellness amenities. Cafés, breakout hubs, and focus rooms add balance, while advanced digital infrastructure supports hybrid working and seamless connectivity. Spatial planning emphasises flexibility, allowing the environment to evolve with the shifting needs of its diverse membership.</p>\n<p>The project sets a benchmark for flexible workplaces in Malaysia, demonstrating how community-driven design can succeed at institutional scale. It nurtures innovation, draws in a broad user base, and strengthens the country’s role within a global co-working network.</p>"
     },
     "acf": {
       "sector": "Real Estate / Co-working",
       "year": 2019,
-      "full_title": "",
-      "specs": [],
-      "services": [],
+      "full_title": "Co-working Space",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Real Estate / Co-working"
+        },
+        {
+          "label": "Client",
+          "value": "P&C"
+        },
+        {
+          "label": "Project Title",
+          "value": "Co-working Space"
+        },
+        {
+          "label": "Location",
+          "value": "Malaysia"
+        },
+        {
+          "label": "Total Size",
+          "value": "109,000 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "March 2019"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/co-working-space/01.webp",
+          "alt": "Co-working Space, image 1"
+        },
+        {
+          "url": "/images/projects/co-working-space/02.webp",
+          "alt": "Co-working Space, image 2"
+        },
+        {
+          "url": "/images/projects/co-working-space/03.webp",
+          "alt": "Co-working Space, image 3"
+        },
+        {
+          "url": "/images/projects/co-working-space/04.webp",
+          "alt": "Co-working Space, image 4"
+        },
+        {
+          "url": "/images/projects/co-working-space/05.webp",
+          "alt": "Co-working Space, image 5"
+        },
+        {
+          "url": "/images/projects/co-working-space/06.webp",
+          "alt": "Co-working Space, image 6"
+        },
+        {
+          "url": "/images/projects/co-working-space/07.webp",
+          "alt": "Co-working Space, image 7"
+        },
+        {
+          "url": "/images/projects/co-working-space/08.webp",
+          "alt": "Co-working Space, image 8"
+        },
+        {
+          "url": "/images/projects/co-working-space/09.webp",
+          "alt": "Co-working Space, image 9"
+        },
+        {
+          "url": "/images/projects/co-working-space/10.webp",
+          "alt": "Co-working Space, image 10"
+        },
+        {
+          "url": "/images/projects/co-working-space/11.webp",
+          "alt": "Co-working Space, image 11"
+        },
+        {
+          "url": "/images/projects/co-working-space/12.webp",
+          "alt": "Co-working Space, image 12"
+        },
+        {
+          "url": "/images/projects/co-working-space/13.webp",
+          "alt": "Co-working Space, image 13"
+        },
+        {
+          "url": "/images/projects/co-working-space/14.webp",
+          "alt": "Co-working Space, image 14"
+        },
+        {
+          "url": "/images/projects/co-working-space/15.webp",
+          "alt": "Co-working Space, image 15"
+        },
+        {
+          "url": "/images/projects/co-working-space/16.webp",
+          "alt": "Co-working Space, image 16"
+        },
+        {
+          "url": "/images/projects/co-working-space/17.webp",
+          "alt": "Co-working Space, image 17"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/co-working-space/cover.webp",
+        "alt": "Co-working Space"
+      }
     }
   },
   {
@@ -636,17 +2401,101 @@
       "rendered": "Multinational Pharmaceutical Company"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Set within The Pinnacle corporate tower, this 83,000 sq ft Shared Services Centre transforms the regional operations of a leading multinational pharmaceutical company into a thoughtful, people-centric environment. Collaboration with the client for the third consecutive time brought clarity of purpose: create a dynamic, agile workspace that empowers staff through a careful blend of open and private settings.</p>\n<p>Design highlights include flexible rooms that easily convert to larger meeting spaces, a welcoming reception area where subtle branding and heritage cues meet warm, human-scaled touches. Timber textures, bright orange and green ottomans, and generous natural light frame social and collaborative areas designed for comfort, connection, and clarity. Ergonomic workstations, lively accent colours, huddle corners, and a playful games room reinforce flexibility and encourage idea-sharing.</p>\n<p>SW1 delivered a future-ready workplace: one that grows with the organisation, responds to diverse working styles, and provides a memorable, empowering experience for employees.</p>"
     },
     "acf": {
       "sector": "Pharmaceuticals / Healthcare",
       "year": 2019,
-      "full_title": "",
-      "specs": [],
-      "services": [],
-      "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "full_title": "Shared Services Center (Asia Pacific)",
+      "specs": [
+        {
+          "label": "Sector",
+          "value": "Pharmaceuticals / Healthcare"
+        },
+        {
+          "label": "Client",
+          "value": "Multinational Pharmaceutical Company"
+        },
+        {
+          "label": "Project Title",
+          "value": "Shared Services Center (Asia Pacific)"
+        },
+        {
+          "label": "Location",
+          "value": "The Pinnacle"
+        },
+        {
+          "label": "Total Size",
+          "value": "83,000 sq ft"
+        },
+        {
+          "label": "Completion",
+          "value": "March 2019"
+        }
+      ],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
+      "testimonial": {
+        "quote": "“What impressed us the most from SW1 were the quality of design and the people.”",
+        "attribution": ""
+      },
+      "gallery": [
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/01.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 1"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/02.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 2"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/03.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 3"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/04.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 4"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/05.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 5"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/06.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 6"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/07.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 7"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/08.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 8"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/09.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 9"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/10.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 10"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/11.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 11"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/12.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 12"
+        },
+        {
+          "url": "/images/projects/multinational-pharmaceutical-company/13.webp",
+          "alt": "Shared Services Center (Asia Pacific), image 13"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/multinational-pharmaceutical-company/cover.webp",
+        "alt": "Shared Services Center (Asia Pacific)"
+      }
     }
   }
 ]

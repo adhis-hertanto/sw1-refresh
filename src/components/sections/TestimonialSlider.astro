@@ -6,13 +6,13 @@
  *
  * Props
  *   eyebrow  string | null
- *   items    { quote, name, role }[]
+ *   items    { quote, name, role, photo }[] (no photo = grey square)
  */
 import Section from '@/components/layout/Section.astro';
 import Button from '@/components/ui/Button.astro';
 import Counter from '@/components/ui/Counter.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
-import Placeholder from '@/components/ui/Placeholder.astro';
+import Image from '@/components/ui/Image.astro';
 import Slide from '@/components/ui/Slide.astro';
 import Text from '@/components/ui/Text.astro';
 import type { Testimonial } from '@/lib/types';
@@ -47,7 +47,18 @@ const stepping = items.length > 1;
               &ldquo;{item.quote}&rdquo;
             </Text>
             <figcaption class="mt-lg flex flex-col items-center gap-xs">
-              <Placeholder label="" decorative class="size-(--size-gallery-thumb)" />
+              <div class="relative size-(--size-gallery-thumb) overflow-hidden">
+                <Image
+                  src={item.photo?.src}
+                  width={item.photo?.width}
+                  height={item.photo?.height}
+                  alt=""
+                  fill
+                  placeholderLabel=""
+                  position="top"
+                  sizes="144px"
+                />
+              </div>
               <Text as="span" size="title" weight="medium">
                 {item.name}
               </Text>

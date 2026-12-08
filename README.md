@@ -37,7 +37,8 @@ Every internal link and asset path goes through `withBase()` (`src/lib/paths.ts`
 ```
 design/                  Reference only (boards, assets, content, design system). Nothing in src/ imports from it.
 public/fonts/            HK Grotesk 300/400/500/600 (woff2)
-public/images/           Site images (projects, team, pages)
+public/images/           Site images (projects, services, team, pages), already resized to WebP
+public/videos/           Looping background videos (muted H.264, no audio track)
 scripts/                 build-tokens.ts, build-media.ts
 src/
   styles/tokens.css      Design tokens (Tailwind @theme). The fluid block is generated, do not hand-edit it.
@@ -93,7 +94,7 @@ The JSON in `src/content/` mirrors the WordPress REST API, and `src/lib/content.
 | `getPage(slug)`             | Pages + ACF field groups (pages are built in Bricks today) |
 | `getSiteSettings`           | ACF options page (contact details, nav, socials)           |
 
-After adding real images, run `npm run media` so their dimensions are known at build time.
+After adding real images, run `npm run media` so their dimensions are known at build time. Images are served as they are, so resize them first (about 1920px on the long edge). A video is added with a `video` field next to an image's `url`; the image is its poster and fallback. Keep file names and alt text free of the names of clients the copy leaves anonymous.
 
 ## Contact form hook
 

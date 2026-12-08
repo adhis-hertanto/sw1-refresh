@@ -30,6 +30,7 @@ const { title, image } = Astro.props;
 >
   <Image
     src={image?.src}
+    video={image?.video}
     alt={image?.alt ?? ''}
     width={image?.width}
     height={image?.height}

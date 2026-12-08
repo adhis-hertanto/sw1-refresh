@@ -10,7 +10,8 @@
       "hero_title": "We make spaces that work the way you do",
       "hero_image": {
         "url": "/images/home/hero.webp",
-        "alt": ""
+        "alt": "",
+        "video": "/videos/home-hero.mp4"
       },
       "projects_heading": "Spaces delivered with care, clarity, and experience — built for people to connect.",
       "projects_body": "From strategy to build, we help organisations shape environments where people and performance thrive.",
@@ -58,7 +59,8 @@
           "url": "/studio",
           "image": {
             "url": "/images/home/whoweare-3.webp",
-            "alt": ""
+            "alt": "",
+            "video": "/videos/home-whoweare-studio.mp4"
           }
         },
         {
@@ -85,7 +87,8 @@
       "hero_title": "Design-led. Delivery-focused. People-first.",
       "hero_image": {
         "url": "/images/about/hero.webp",
-        "alt": ""
+        "alt": "",
+        "video": "/videos/about-hero.mp4"
       },
       "story_eyebrow": "Our Story",
       "intro": "We create intuitive workplaces that help people and organisations thrive — with clarity, care, and purpose. Our work is driven by insight, shaped by experience, and built to perform.",
@@ -211,7 +214,8 @@
       "hero_title": "Studio",
       "hero_image": {
         "url": "/images/studio/hero.webp",
-        "alt": ""
+        "alt": "",
+        "video": "/videos/studio-hero.mp4"
       },
       "eyebrow": "Who we are",
       "lead": "We’re a team of thinkers, builders, strategists, and doers — brought together by purpose.",
@@ -272,7 +276,8 @@
       "hero_title": "Join us",
       "hero_image": {
         "url": "/images/join/hero.webp",
-        "alt": ""
+        "alt": "",
+        "video": "/videos/join-hero.mp4"
       },
       "intro": "At SW1, we don’t just design better workplaces — we build one from within. We’re creating a space where people feel trusted, supported, and proud of the work they do. A place where clarity, care, and creativity come together — and where good people do great work.",
       "intro_image": {
@@ -320,29 +325,62 @@
         {
           "quote": "Work is simply better when the people are this supportive. The digital experience is designed to match that feeling—reliable, helpful, and always human-first.",
           "name": "Mazrul",
-          "role": "Information Technology Manager"
+          "role": "Information Technology Manager",
+          "photo": {
+            "url": "/images/studio/mazrul.webp",
+            "alt": ""
+          }
         },
         {
           "quote": "SW1 literally feels like a place you can grow without burning out. The team hypes you up to do better, but in a super supportive, not-stressy way.",
           "name": "Assila",
-          "role": "Commercial Executive"
+          "role": "Commercial Executive",
+          "photo": {
+            "url": "/images/studio/assila.webp",
+            "alt": ""
+          }
         },
         {
           "quote": "Every day is different, but the vibe stays warm and supportive. The team jumps in whenever you need, and somehow the pressure turns into a fun little challenge; it's the kind that actually makes you feel like you’re levelling up.",
           "name": "Aliya",
-          "role": "Graphic Designer"
+          "role": "Graphic Designer",
+          "photo": {
+            "url": "/images/studio/aliya.webp",
+            "alt": ""
+          }
         },
         {
           "quote": "With the right mentors and a solid support system, six years at SW1 has felt like real growth, not just work.",
           "name": "Alif",
-          "role": "Project Designer"
+          "role": "Project Designer",
+          "photo": {
+            "url": "/images/studio/alif.webp",
+            "alt": ""
+          }
         }
       ],
       "social_eyebrow": "",
       "social_heading": "This is SW1, behind the renders.",
       "social_handle": "@sw1solutions",
       "social_url": null,
-      "social_posts": [null, null, null, null, null, null, null, null],
+      "social_posts": [
+        {
+          "url": "/images/join/culture-1.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/join/culture-2.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/join/culture-3.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/join/culture-4.webp",
+          "alt": ""
+        }
+      ],
       "jobs_eyebrow": "Jobs",
       "jobs_heading": "Join us.",
       "jobs_intro": "Browse open roles below — or reach out if you think you’re a fit.",

@@ -34,6 +34,7 @@ const { title, image, subtitle, inset = 'deep' } = Astro.props;
 >
   <Image
     src={image?.src}
+    video={image?.video}
     width={image?.width}
     height={image?.height}
     alt={image?.alt ?? ''}

@@ -78,7 +78,10 @@
         "url": "/images/capabilities/interior-design.webp",
         "alt": ""
       },
-      "hero": null,
+      "hero": {
+        "url": "/images/services/interior-design/hero.webp",
+        "alt": ""
+      },
       "intro": "We design interiors that support how people work, move, meet — and feel. From spatial flow to material detail, every decision is intentional. The result is not just a beautiful space, but a purposeful one: functional, flexible, and people-centred.",
       "overview": [
         "Interior design is where culture and capability meet. We craft spaces that reflect the identity of a business while supporting its day-to-day performance.",
@@ -86,10 +89,22 @@
         "Whether you’re creating a new office or revitalising an existing one, our interiors are designed to support productivity, connection, and focus. Every detail matters — because people notice the difference."
       ],
       "gallery": [
-        null,
-        null,
-        null,
-        null
+        {
+          "url": "/images/services/interior-design/1.webp",
+          "alt": "Interior Design, image 1"
+        },
+        {
+          "url": "/images/services/interior-design/2.webp",
+          "alt": "Interior Design, image 2"
+        },
+        {
+          "url": "/images/services/interior-design/3.webp",
+          "alt": "Interior Design, image 3"
+        },
+        {
+          "url": "/images/services/interior-design/4.webp",
+          "alt": "Interior Design, image 4"
+        }
       ],
       "methodology": [
         "In-depth briefing sessions with key stakeholders",
@@ -119,7 +134,11 @@
         "url": "/images/capabilities/branded-environments.webp",
         "alt": ""
       },
-      "hero": null,
+      "hero": {
+        "url": "/images/services/branded-environments/hero.webp",
+        "alt": "",
+        "video": "/videos/branded-environments-hero.mp4"
+      },
       "intro": "Branded environments are where design becomes identity. We create workplaces that express who you are, what you stand for, and how you work — through material choices, spatial language, and visual storytelling. It’s not decoration. It’s strategy.",
       "overview": [
         "Your workplace is one of your most powerful communication tools. It can inspire teams, impress visitors, and bring brand values to life.",
@@ -127,10 +146,22 @@
         "It’s about more than aesthetics — it’s about creating places where people feel the culture the moment they walk in."
       ],
       "gallery": [
-        null,
-        null,
-        null,
-        null
+        {
+          "url": "/images/services/branded-environments/1.webp",
+          "alt": "Branded Environments, image 1"
+        },
+        {
+          "url": "/images/services/branded-environments/2.webp",
+          "alt": "Branded Environments, image 2"
+        },
+        {
+          "url": "/images/services/branded-environments/3.webp",
+          "alt": "Branded Environments, image 3"
+        },
+        {
+          "url": "/images/services/branded-environments/4.webp",
+          "alt": "Branded Environments, image 4"
+        }
       ],
       "methodology": [
         "Deep dive into brand values, tone, and visual identity",
@@ -160,7 +191,11 @@
         "url": "/images/capabilities/strategic-planning.webp",
         "alt": ""
       },
-      "hero": null,
+      "hero": {
+        "url": "/images/services/strategic-planning/hero.webp",
+        "alt": "",
+        "video": "/videos/strategic-planning-hero.mp4"
+      },
       "intro": "Great workplace design starts long before drawings begin. Strategic planning lays the foundation — aligning space with business goals, employee needs, and the realities of how people work today (and tomorrow). It’s how we help clients make confident, future-focused decisions.",
       "overview": [
         "We partner with clients at the earliest stage to define what their workplace needs to achieve — from spatial requirements and workforce trends to cultural priorities and long-term vision.",
@@ -168,10 +203,22 @@
         "Whether you’re planning a move, consolidating locations, or rethinking hybrid work, we’ll help you find clarity before you commit."
       ],
       "gallery": [
-        null,
-        null,
-        null,
-        null
+        {
+          "url": "/images/services/strategic-planning/1.webp",
+          "alt": "Strategic Planning, image 1"
+        },
+        {
+          "url": "/images/services/strategic-planning/2.webp",
+          "alt": "Strategic Planning, image 2"
+        },
+        {
+          "url": "/images/services/strategic-planning/3.webp",
+          "alt": "Strategic Planning, image 3"
+        },
+        {
+          "url": "/images/services/strategic-planning/4.webp",
+          "alt": "Strategic Planning, image 4"
+        }
       ],
       "methodology": [
         "Workplace assessments and utilisation studies",
@@ -201,17 +248,32 @@
         "url": "/images/capabilities/pcm.webp",
         "alt": ""
       },
-      "hero": null,
+      "hero": {
+        "url": "/images/services/pcm/hero.webp",
+        "alt": ""
+      },
       "intro": "From timeline to handover, we manage every detail with precision and transparency. Our project and construction management team integrates seamlessly into your organisation — operating like another department you can trust.",
       "overview": [
         "Effective project management is more than tracking progress — it’s about anticipating challenges before they become problems, keeping teams aligned, and making clear, informed decisions under pressure.",
         "We represent your interests across contractors, consultants, and timelines. From procurement and scheduling to quality control and site safety, we act as a single point of accountability — maintaining momentum while protecting your budget, your brand, and your peace of mind."
       ],
       "gallery": [
-        null,
-        null,
-        null,
-        null
+        {
+          "url": "/images/services/pcm/1.webp",
+          "alt": "Project & Construction Management, image 1"
+        },
+        {
+          "url": "/images/services/pcm/2.webp",
+          "alt": "Project & Construction Management, image 2"
+        },
+        {
+          "url": "/images/services/pcm/3.webp",
+          "alt": "Project & Construction Management, image 3"
+        },
+        {
+          "url": "/images/services/pcm/4.webp",
+          "alt": "Project & Construction Management, image 4"
+        }
       ],
       "methodology": [
         "End-to-end project coordination and programme management",
@@ -241,17 +303,32 @@
         "url": "/images/capabilities/change-management.webp",
         "alt": ""
       },
-      "hero": null,
+      "hero": {
+        "url": "/images/services/change-management/hero.webp",
+        "alt": ""
+      },
       "intro": "Even the best-designed workplace won’t succeed without the people who use it. We support organisations through the transition — guiding teams, managing expectations, and making sure the change feels not just manageable, but meaningful.",
       "overview": [
         "Workplace change isn’t just about moving into a new space — it’s about shifting how people work, connect, and show up every day. We help clients communicate the ‘why’, prepare teams for the ‘how’, and create a sense of ownership from day one.",
         "Whether you’re moving to a new office, adopting new ways of working, or shifting to hybrid, we offer the tools, strategies, and human insight to make the transition smooth and successful."
       ],
       "gallery": [
-        null,
-        null,
-        null,
-        null
+        {
+          "url": "/images/services/change-management/1.webp",
+          "alt": "Change Management, image 1"
+        },
+        {
+          "url": "/images/services/change-management/2.webp",
+          "alt": "Change Management, image 2"
+        },
+        {
+          "url": "/images/services/change-management/3.webp",
+          "alt": "Change Management, image 3"
+        },
+        {
+          "url": "/images/services/change-management/4.webp",
+          "alt": "Change Management, image 4"
+        }
       ],
       "methodology": [
         "Change readiness assessments and stakeholder mapping",
@@ -281,17 +358,32 @@
         "url": "/images/capabilities/design-implementation.webp",
         "alt": ""
       },
-      "hero": null,
+      "hero": {
+        "url": "/images/services/design-implementation/hero.webp",
+        "alt": ""
+      },
       "intro": "We translate creative intent into buildable solutions, ensuring that every detail is delivered as designed. From finishes and specifications to shop drawings and approvals, we manage the complex handoff between design and construction with clarity and control.",
       "overview": [
         "Design Implementation is where precision meets execution. It’s the work of turning vision into reality — making sure that the design integrity is protected through documentation, coordination, and technical delivery.",
         "We act as the bridge between the design and construction teams, resolving details before they become delays, and aligning expectations across all stakeholders. When done right, it’s seamless."
       ],
       "gallery": [
-        null,
-        null,
-        null,
-        null
+        {
+          "url": "/images/services/design-implementation/1.webp",
+          "alt": "Design Implementation, image 1"
+        },
+        {
+          "url": "/images/services/design-implementation/2.webp",
+          "alt": "Design Implementation, image 2"
+        },
+        {
+          "url": "/images/services/design-implementation/3.webp",
+          "alt": "Design Implementation, image 3"
+        },
+        {
+          "url": "/images/services/design-implementation/4.webp",
+          "alt": "Design Implementation, image 4"
+        }
       ],
       "methodology": [
         "Review and refinement of concept design packages",
@@ -321,7 +413,10 @@
         "url": "/images/capabilities/build.webp",
         "alt": ""
       },
-      "hero": null,
+      "hero": {
+        "url": "/images/services/build/hero.webp",
+        "alt": ""
+      },
       "intro": "Our construction teams bring spaces to life with precision, care, and full visibility. Whether it’s a fast-track fit-out or a full-scale build, we manage every step with clear communication, trusted partners, and a commitment to quality.",
       "overview": [
         "From ground to handover, we build with intent. We focus on delivering high-quality spaces, safely and efficiently — with no drama, no gaps, and no surprises.",
@@ -329,10 +424,22 @@
         "It’s not just about delivering the job. It’s about how we deliver it."
       ],
       "gallery": [
-        null,
-        null,
-        null,
-        null
+        {
+          "url": "/images/services/build/1.webp",
+          "alt": "Build, image 1"
+        },
+        {
+          "url": "/images/services/build/2.webp",
+          "alt": "Build, image 2"
+        },
+        {
+          "url": "/images/services/build/3.webp",
+          "alt": "Build, image 3"
+        },
+        {
+          "url": "/images/services/build/4.webp",
+          "alt": "Build, image 4"
+        }
       ],
       "methodology": [
         "Site preparation and mobilisation",
@@ -362,17 +469,32 @@
         "url": "/images/capabilities/post-handover.webp",
         "alt": ""
       },
-      "hero": null,
+      "hero": {
+        "url": "/images/services/post-handover/hero.webp",
+        "alt": ""
+      },
       "intro": "We stay involved after the project is complete — to fine-tune, troubleshoot, and make sure your space continues to perform. From defect resolution to small works and system checks, we’re here to support a smooth transition into day-to-day use.",
       "overview": [
         "A successful project doesn’t end when the keys are handed over. We offer post-completion services that ensure everything works as intended — and keeps working.",
         "Whether it’s addressing snags, adjusting layouts, onboarding vendors, or advising on future upgrades, our post-handover support is designed to give you peace of mind and operational continuity. Because great delivery includes what comes after."
       ],
       "gallery": [
-        null,
-        null,
-        null,
-        null
+        {
+          "url": "/images/services/post-handover/1.webp",
+          "alt": "Post-Handover, image 1"
+        },
+        {
+          "url": "/images/services/post-handover/2.webp",
+          "alt": "Post-Handover, image 2"
+        },
+        {
+          "url": "/images/services/post-handover/3.webp",
+          "alt": "Post-Handover, image 3"
+        },
+        {
+          "url": "/images/services/post-handover/4.webp",
+          "alt": "Post-Handover, image 4"
+        }
       ],
       "methodology": [
         "Defects tracking and resolution",
@@ -402,16 +524,31 @@
         "url": "/images/capabilities/digital.webp",
         "alt": ""
       },
-      "hero": null,
+      "hero": {
+        "url": "/images/services/digital/hero.webp",
+        "alt": ""
+      },
       "intro": "The nature of space is changing. Architecture is no longer the only language of the built environment. Screens, interactive walls, digital installations and immersive technologies have become part of the places we inhabit, shaping how organisations communicate, express their identity and connect with the people who work in and visit their spaces.",
       "overview": [
         "Together, these technologies allow us to develop experiences that become part of the physical environment. By bringing technology, content and interaction together, SW1 X+ creates digital experiences that transform the relationship between people and the spaces around them — creating content that gives space purpose."
       ],
       "gallery": [
-        null,
-        null,
-        null,
-        null
+        {
+          "url": "/images/services/digital/1.webp",
+          "alt": "Digital, image 1"
+        },
+        {
+          "url": "/images/services/digital/2.webp",
+          "alt": "Digital, image 2"
+        },
+        {
+          "url": "/images/services/digital/3.webp",
+          "alt": "Digital, image 3"
+        },
+        {
+          "url": "/images/services/digital/4.webp",
+          "alt": "Digital, image 4"
+        }
       ],
       "methodology": [
         "Digital environment strategy",

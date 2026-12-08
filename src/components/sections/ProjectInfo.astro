@@ -79,9 +79,11 @@ const hasRight = body.length > 0 || testimonial !== null;
             <Text as="blockquote" size="body-lg" weight="light">
               {testimonial.quote}
             </Text>
-            <Text as="figcaption" size="small" weight="medium" tone="muted" class="mt-xs">
-              {testimonial.attribution}
-            </Text>
+            {testimonial.attribution && (
+              <Text as="figcaption" size="small" weight="medium" tone="muted" class="mt-xs">
+                {testimonial.attribution}
+              </Text>
+            )}
           </figure>
         )}
       </div>

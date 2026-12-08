@@ -102,7 +102,14 @@ export function toMedia(ref: WPMediaRef | null | undefined, fallbackAlt = ''): M
   if (!ref?.url) return null;
   const size = ref.width && ref.height ? { width: ref.width, height: ref.height } : sizes[ref.url];
   if (!size) return null;
-  return { src: ref.url, width: size.width, height: size.height, alt: ref.alt ?? fallbackAlt };
+  const media: Media = {
+    src: ref.url,
+    width: size.width,
+    height: size.height,
+    alt: ref.alt ?? fallbackAlt,
+  };
+  if (ref.video) media.video = ref.video;
+  return media;
 }
 
 /** Maps a list of image references, dropping any that cannot be resolved. */
@@ -379,7 +386,10 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
       findHeading: acf.find_heading,
       find: acf.find,
     },
-    testimonials: { eyebrow: orNull(acf.testimonials_eyebrow), items: acf.testimonials },
+    testimonials: {
+      eyebrow: orNull(acf.testimonials_eyebrow),
+      items: acf.testimonials.map((item) => ({ ...item, photo: toMedia(item.photo) })),
+    },
     social: {
       eyebrow: orNull(acf.social_eyebrow),
       heading: acf.social_heading,

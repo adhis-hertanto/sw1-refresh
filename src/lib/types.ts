@@ -20,6 +20,8 @@ export interface Media {
   width: number;
   height: number;
   alt: string;
+  /** Looping background video; the image is its poster and fallback. */
+  video?: string;
 }
 
 /** A link whose destination may not exist yet (href null = render as plain text). */
@@ -37,6 +39,7 @@ export interface Testimonial {
   quote: string;
   name: string;
   role: string;
+  photo: Media | null;
 }
 
 export interface ProjectSummary {
@@ -280,6 +283,8 @@ export interface WPMediaRef {
   alt?: string;
   width?: number;
   height?: number;
+  /** URL of a looping video that plays over the image. */
+  video?: string;
 }
 
 export interface WPSettings {
@@ -478,7 +483,7 @@ export interface WPJoinUsAcf {
   find_heading: string;
   find: string[];
   testimonials_eyebrow: string;
-  testimonials: { quote: string; name: string; role: string }[];
+  testimonials: { quote: string; name: string; role: string; photo: WPMediaRef | null }[];
   social_eyebrow: string;
   social_heading: string;
   social_handle: string;
