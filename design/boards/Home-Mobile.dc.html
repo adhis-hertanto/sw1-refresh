@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SW1 Home, mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sw1/components/bundle.css">
+<script src="ds/sw1/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+body{margin:0}
+:root{--red:#e02826;--black:#000;--white:#fff;--surface:#fff;--ink:#000;--ink-muted:rgba(0,0,0,.64);--rule:rgba(0,0,0,.2);--accent:#e02826;--on-accent:#fff;--font-sans:"HK Grotesk",Arial,Helvetica,sans-serif;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:48px;--space-5:96px;--radius-none:0;--border-1:1px;--border-2:2px}
+a{color:#000}a:hover{color:#000}
+.m-cap{scrollbar-width:none}
+.m-cap::-webkit-scrollbar{display:none}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.on-dark a:focus-visible{outline-color:#fff}
+.pbtn:hover{background:#333 !important}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 4540px; display: flex; flex-direction: column; background: #ffffff; color: #000000; font-family: 'HK Grotesk', Arial, Helvetica, sans-serif; overflow: hidden;">
+
+  <header style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; justify-content: space-between; width: 200px; height: 56px; padding: 0 4px 0 8px; background: #ffffff; border: 1px solid rgba(0,0,0,.2); box-sizing: border-box;">
+    <a href="#" aria-label="SW1 Solutions home" style="display: flex; align-items: center;">
+      <x-import component-from-global-scope="SW1.Logo" variant="primary" height="{{ 40 }}" title="SW1 Solutions" style="width: 40px; height: 40px;"></x-import>
+    </a>
+    <button type="button" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #000000;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </header>
+
+  <section aria-label="Hero" style="position: relative; height: 720px; flex: none; background: #3a3a3a; overflow: hidden;">
+    <img src="assets/home/hero.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+    <h1 style="position: absolute; left: 24px; right: 24px; bottom: 48px; margin: 0; font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -0.75px; color: #ffffff;">We make spaces that work the way you do</h1>
+  </section>
+
+  <section aria-labelledby="m-proj" style="position: relative; height: 860px; flex: none; background: #ffffff;">
+    <div aria-hidden="true" style="position: absolute; left: 125px; top: 150px; width: 140px; height: 140px; background: #3a3a3a; overflow: hidden;"><img src="assets/home/hero.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></div>
+    <a href="Project-Details-Mobile.dc.html" aria-label="Celcom" style="position: absolute; left: 16px; top: 40px; width: 88px; height: 88px; background: #e5e5e5; display: block; overflow: hidden;"><img src="assets/home/projects-1.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></a>
+    <a href="Project-Details-Mobile.dc.html" aria-label="Arup" style="position: absolute; left: 286px; top: 28px; width: 88px; height: 88px; background: #e5e5e5; display: block; overflow: hidden;"><img src="assets/home/projects-2.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></a>
+    <a href="Project-Details-Mobile.dc.html" aria-label="ExecuJet" style="position: absolute; left: 16px; top: 180px; width: 88px; height: 88px; background: #e5e5e5; display: block; overflow: hidden;"><img src="assets/home/projects-3.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></a>
+    <a href="Project-Details-Mobile.dc.html" aria-label="CBRE GWS" style="position: absolute; left: 286px; top: 196px; width: 88px; height: 88px; background: #e5e5e5; display: block; overflow: hidden;"><img src="assets/home/projects-4.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></a>
+    <div style="position: absolute; left: 28px; right: 28px; top: 322px; text-align: center;">
+      <h2 id="m-proj" style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 400; letter-spacing: -0.25px;">Spaces delivered with care, clarity, and experience — built for people to connect.</h2>
+      <p style="margin: 14px 0 0; font-size: 16px; line-height: 24px; font-weight: 400; color: rgba(0,0,0,.64);">From strategy to build, we help organisations shape environments where people and performance thrive.</p>
+      <div style="margin-top: 24px; display: flex; justify-content: center;">
+        <a href="Projects-Explore-Mobile.dc.html" class="pbtn" style="position: relative; display: block; width: 240px; height: 96px; flex: none; background: #000000; color: #ffffff; text-decoration: none;"><span style="position: absolute; left: 20px; bottom: 17px; font-size: 17px; line-height: 22px; font-weight: 500;">View All Projects</span><span aria-hidden="true" style="position: absolute; right: 18px; bottom: 16px; display: flex;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+      </div>
+    </div>
+    <a href="Project-Details-Mobile.dc.html" aria-label="Kimberly-Clark" style="position: absolute; left: 16px; top: 700px; width: 88px; height: 88px; background: #e5e5e5; display: block; overflow: hidden;"><img src="assets/home/projects-1.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></a>
+    <a href="Project-Details-Mobile.dc.html" aria-label="Unilever" style="position: absolute; left: 286px; top: 724px; width: 88px; height: 88px; background: #e5e5e5; display: block; overflow: hidden;"><img src="assets/home/projects-2.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></a>
+    <a href="Project-Details-Mobile.dc.html" aria-label="Tenaga Nasional Berhad" style="position: absolute; left: 151px; top: 772px; width: 88px; height: 88px; background: #e5e5e5; display: block; overflow: hidden;"><img src="assets/home/projects-3.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></a>
+  </section>
+
+  <section aria-labelledby="m-who" style="flex: none; background: #f7f7f7; padding: 72px 24px;">
+    <p style="margin: 0 0 16px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Who we are</p>
+    <h2 id="m-who" style="margin: 0; font-size: 32px; line-height: 36px; font-weight: 400; letter-spacing: -0.5px;">We’re a team of thinkers, builders, strategists, and doers — brought together by purpose.</h2>
+    <div style="height: 1px; background: rgba(0,0,0,.2); margin: 40px 0 32px;"></div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <a href="#" style="height: 240px; position: relative; display: block; background: #5c5c5c; text-decoration: none; overflow: hidden;"><img src="assets/home/whoweare-1.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span style="position: absolute; left: 20px; bottom: 20px; font-size: 20px; line-height: 26px; font-weight: 500; color: #ffffff;">Join us</span></a>
+      <a href="#" style="height: 240px; position: relative; display: block; background: #5c5c5c; text-decoration: none; overflow: hidden;"><img src="assets/home/whoweare-2.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span style="position: absolute; left: 20px; bottom: 20px; font-size: 20px; line-height: 26px; font-weight: 500; color: #ffffff;">About</span></a>
+      <a href="#" style="height: 240px; position: relative; display: block; background: #5c5c5c; text-decoration: none; overflow: hidden;"><img src="assets/home/whoweare-3.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span style="position: absolute; left: 20px; bottom: 20px; font-size: 20px; line-height: 26px; font-weight: 500; color: #ffffff;">Studio</span></a>
+      <a href="#" style="height: 240px; position: relative; display: block; background: #5c5c5c; text-decoration: none; overflow: hidden;"><img src="assets/home/whoweare-4.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span style="position: absolute; left: 20px; bottom: 20px; font-size: 20px; line-height: 26px; font-weight: 500; color: #ffffff;">Insights</span></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="m-cap" class="on-dark" style="flex: none; background: #000000; color: #ffffff; padding: 72px 24px;">
+    <p style="margin: 0 0 16px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.72);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Capabilities</p>
+    <h2 id="m-cap" style="margin: 0; font-size: 32px; line-height: 36px; font-weight: 400; letter-spacing: -0.5px;">End-to-end workplace solutions — designed for today, built for tomorrow, and executed without compromise.</h2>
+    <div style="height: 1px; background: rgba(255,255,255,.28); margin: 40px 0 32px;"></div>
+    <div class="m-cap" style="margin: 0 -24px; padding: 0 24px; height: 270px; display: flex; align-items: center; gap: 10px; overflow-x: auto;">
+      <a href="#" aria-label="Design + Build" style="flex: none; position: relative; display: block; width: 260px; height: 260px; background: #262626; color: #ffffff; text-decoration: none; overflow: hidden;"><img src="assets/capabilities/design-build.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,.35);"></span><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 400;">Design + Build</span></a>
+      <a href="#" aria-label="Interior Design" style="flex: none; position: relative; display: block; width: 160px; height: 160px; background: #262626; color: #ffffff; text-decoration: none; overflow: hidden;"><img src="assets/capabilities/interior-design.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,.35);"></span></a>
+      <a href="#" aria-label="Branded Environments" style="flex: none; position: relative; display: block; width: 110px; height: 110px; background: #262626; color: #ffffff; text-decoration: none; overflow: hidden;"><img src="assets/capabilities/branded-environments.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,.35);"></span></a>
+      <a href="#" aria-label="Strategic Planning" style="flex: none; position: relative; display: block; width: 110px; height: 110px; background: #262626; color: #ffffff; text-decoration: none; overflow: hidden;"><img src="assets/capabilities/strategic-planning.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,.35);"></span></a>
+      <a href="#" aria-label="Project &amp; Construction Management" style="flex: none; position: relative; display: block; width: 110px; height: 110px; background: #262626; color: #ffffff; text-decoration: none; overflow: hidden;"><img src="assets/capabilities/pcm.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,.35);"></span></a>
+      <a href="#" aria-label="Change Management" style="flex: none; position: relative; display: block; width: 110px; height: 110px; background: #262626; color: #ffffff; text-decoration: none; overflow: hidden;"><img src="assets/capabilities/change-management.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,.35);"></span></a>
+      <a href="#" aria-label="Design Implementation" style="flex: none; position: relative; display: block; width: 110px; height: 110px; background: #262626; color: #ffffff; text-decoration: none; overflow: hidden;"><img src="assets/capabilities/design-implementation.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,.35);"></span></a>
+      <a href="#" aria-label="Build" style="flex: none; position: relative; display: block; width: 110px; height: 110px; background: #262626; color: #ffffff; text-decoration: none; overflow: hidden;"><img src="assets/capabilities/build.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,.35);"></span></a>
+      <a href="#" aria-label="Post-Handover" style="flex: none; position: relative; display: block; width: 110px; height: 110px; background: #262626; color: #ffffff; text-decoration: none; overflow: hidden;"><img src="assets/capabilities/post-handover.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,.35);"></span></a>
+      <a href="#" aria-label="Digital" style="flex: none; position: relative; display: block; width: 110px; height: 110px; background: #262626; color: #ffffff; text-decoration: none; overflow: hidden;"><img src="assets/capabilities/digital.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,.35);"></span></a>
+      <div aria-hidden="true" style="flex: 0 0 14px; height: 1px;"></div>
+    </div>
+    <div style="margin-top: 24px; display: flex; align-items: center; gap: 16px;">
+      <div aria-hidden="true" style="flex-grow: 1; height: 2px; background: rgba(255,255,255,.2); position: relative;"><div style="position: absolute; left: 0; top: 0; width: 30%; height: 2px; background: #ffffff;"></div></div>
+      <p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(255,255,255,.72);">01–03 / 10</p>
+    </div>
+  </section>
+
+  <footer style="margin-top: auto; background: #f7f7f7; padding: 56px 24px 32px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+      <h2 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 400; letter-spacing: -0.25px;">Let’s start a conversation.</h2>
+      <div style="display: flex; gap: 8px; flex: none;">
+        <a href="#" aria-label="SW1 on LinkedIn" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #ffffff; color: #000000;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18"></rect><path d="M8 10.5V17M8 7.25v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"></path></svg></a>
+        <a href="#" aria-label="SW1 on Instagram" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #ffffff; color: #000000;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg></a>
+      </div>
+    </div>
+    <p style="margin: 16px 0 0; font-size: 15px; line-height: 22px; font-weight: 300; color: rgba(0,0,0,.64);"><a href="mailto:hello@sw1solutions.com" style="color: #000000;">hello@sw1solutions.com</a><br><a href="tel:+60362049198" style="color: #000000;">+603 6204 9198</a></p>
+    <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;">
+      <nav aria-label="What we do" style="display: flex; flex-direction: column;">
+        <p style="margin: 0 0 6px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>What we do</p>
+        <a href="Projects-Explore-Mobile.dc.html" style="padding: 6px 0; font-size: 17px; line-height: 24px; text-decoration: none;">Projects</a>
+        <a href="#" style="padding: 6px 0; font-size: 17px; line-height: 24px; text-decoration: none;">Capabilities</a>
+        <a href="#" style="padding: 6px 0; font-size: 17px; line-height: 24px; text-decoration: none;">Sustainability</a>
+        <a href="#" style="padding: 6px 0; font-size: 17px; line-height: 24px; text-decoration: none;">Futurescape</a>
+        <a href="#" style="padding: 6px 0; font-size: 17px; line-height: 24px; text-decoration: none;">Insights</a>
+      </nav>
+      <nav aria-label="Who we are" style="display: flex; flex-direction: column;">
+        <p style="margin: 0 0 6px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Who we are</p>
+        <a href="#" style="padding: 6px 0; font-size: 17px; line-height: 24px; text-decoration: none;">Studio</a>
+        <a href="#" style="padding: 6px 0; font-size: 17px; line-height: 24px; text-decoration: none;">About</a>
+        <a href="#" style="padding: 6px 0; font-size: 17px; line-height: 24px; text-decoration: none;">Join us</a>
+        <a href="#" style="padding: 6px 0; font-size: 17px; line-height: 24px; text-decoration: none;">Contact us</a>
+      </nav>
+    </div>
+    <div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;">
+      <p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(0,0,0,.64);">© 2026 SW1 Solutions Sdn Bhd</p>
+      <div style="opacity: {{ logoOpacity }}; width: 120px; height: 120px;">
+        <x-import component-from-global-scope="SW1.Logo" variant="dark" height="{{ 120 }}" title="SW1 Solutions" style="width: 120px; height: 120px;"></x-import>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"logoOpacity":{"editor":"range","min":0.05,"max":1,"step":0.01,"default":0.14,"section":"Footer"},"$preview":{"width":390,"height":4540}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { logoOpacity: this.props.logoOpacity ?? 0.14, yes: true };
+  }
+}
+</script>
+</body>
+</html>

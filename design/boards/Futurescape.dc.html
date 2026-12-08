@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SW1 Futurescape</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sw1/components/bundle.css">
+<script src="ds/sw1/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+:root{--red:#e02826;--black:#000;--white:#fff;--surface:#fff;--ink:#000;--ink-muted:rgba(0,0,0,.64);--rule:rgba(0,0,0,.2);--accent:#e02826;--on-accent:#fff;--font-sans:"HK Grotesk",Arial,Helvetica,sans-serif;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:48px;--space-5:96px;--radius-none:0;--border-1:1px;--border-2:2px}
+body{margin:0}
+a{color:#000}a:hover{color:#000}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:#fff}
+.flink{text-decoration:none}
+.flink:hover{text-decoration:underline;text-underline-offset:4px}
+.social:hover{background:#000 !important;color:#fff !important}
+.track{scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.rcard .rimg{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rcard:hover .rimg{transform:scale(1.03)}
+.sq:hover{background:#000 !important;color:#fff !important}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; background: #ffffff; color: #000000; font-family: 'HK Grotesk', Arial, Helvetica, sans-serif;">
+  <header style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; justify-content: space-between; width: 220px; height: 56px; padding: 0 4px 0 12px; background: #ffffff; border: 1px solid rgba(0,0,0,.2); box-sizing: border-box;">
+    <a href="Main.dc.html" aria-label="SW1 Solutions home" style="display: flex; align-items: center;">
+      <x-import component-from-global-scope="SW1.Logo" variant="primary" height="{{ 40 }}" title="SW1 Solutions" style="width: 40px; height: 40px;"></x-import>
+    </a>
+    <button type="button" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #000000; cursor: pointer;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </header>
+
+  <section aria-label="Hero" style="position: relative; height: min(100vh, 900px); min-height: 640px; background: #3a3a3a; color: #ffffff;">
+    <span style="position: absolute; top: 104px; right: 48px; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(255,255,255,.72);">HERO IMAGE · full-bleed</span>
+    <div style="position: absolute; left: 48px; right: 48px; bottom: 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px;">
+      <h1 style="margin: 0; max-width: 860px; font-size: 72px; line-height: 76px; font-weight: 400; letter-spacing: -1.5px;">AI, LLMs and the future of the built environment</h1>
+    </div>
+  </section>
+
+  <section aria-labelledby="overview" style="padding: 120px 48px 96px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px;">
+    <h2 id="overview" style="margin: 10px 0 0; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Futurescape</h2>
+    <div style="display: flex; flex-direction: column; gap: 40px; max-width: 860px;">
+      <p style="margin: 0; font-size: 42px; line-height: 52px; font-weight: 400; letter-spacing: -0.75px; text-wrap: pretty;">Artificial intelligence is reshaping how we design, plan, and deliver the spaces we live and work in.</p>
+      <div style="display: flex; flex-direction: column; gap: 18px; max-width: 620px;"><p style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 400; color: rgba(0,0,0,.72);">From early-stage research to sustainability analysis and client communication, new AI tools — particularly Large Language Models (LLMs) — are accelerating the creative and strategic process across the built environment.</p></div>
+    </div>
+  </section>
+
+  <section aria-label="Futurescape images" style="position: relative; padding: 0 0 120px;">
+    <div ref="{{ galRef }}" class="track" onPointerDown="{{ galDown }}" onPointerMove="{{ galMove }}" onPointerUp="{{ galUp }}" onPointerLeave="{{ galLeave }}" onClick="{{ galClick }}" style="display: flex; gap: 16px; padding: 0 48px; overflow-x: auto; scroll-padding-left: 48px; cursor: none; user-select: none; touch-action: pan-y;">
+      <div style="flex: 0 0 calc((100% - 32px) / 3); aspect-ratio: 4 / 5; position: relative; background: #cfcfcf;"><span style="position: absolute; left: 14px; top: 12px; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 calc((100% - 32px) / 3); aspect-ratio: 4 / 5; position: relative; background: #bdbdbd;"><span style="position: absolute; left: 14px; top: 12px; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 calc((100% - 32px) / 3); aspect-ratio: 4 / 5; position: relative; background: #d6d6d6;"><span style="position: absolute; left: 14px; top: 12px; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 calc((100% - 32px) / 3); aspect-ratio: 4 / 5; position: relative; background: #c4c4c4;"><span style="position: absolute; left: 14px; top: 12px; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 calc((100% - 32px) / 3); aspect-ratio: 4 / 5; position: relative; background: #b8b8b8;"><span style="position: absolute; left: 14px; top: 12px; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 calc((100% - 32px) / 3); aspect-ratio: 4 / 5; position: relative; background: #d0d0d0;"><span style="position: absolute; left: 14px; top: 12px; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 calc((100% - 32px) / 3); aspect-ratio: 4 / 5; position: relative; background: #c8c8c8;"><span style="position: absolute; left: 14px; top: 12px; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div>
+      <div aria-hidden="true" style="flex: 0 0 32px;"></div>
+    </div>
+    <sc-if value="{{ galCursor }}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" style="position: absolute; left: {{ gx }}px; top: {{ gy }}px; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; background: #ffffff; color: #000000; display: flex; align-items: center; justify-content: center; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; pointer-events: none;">{{ gText }}</div>
+    </sc-if>
+  </section>
+
+  <section style="padding: 0 48px 120px;"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; align-items: stretch;"><div style="position: relative; aspect-ratio: 4 / 5; background: #c6c6c6;"><span style="position: absolute; left: 16px; top: 14px; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 8px 0;"><h2 style="margin: 0; max-width: 560px; font-size: 56px; line-height: 60px; font-weight: 400; letter-spacing: -1px; text-wrap: pretty;">Intelligence that amplifies human expertise</h2><div style="max-width: 540px; display: flex; flex-direction: column; gap: 18px;"><p style="margin: 0; font-size: 18px; line-height: 28px;">For SW1, AI is not a replacement for design thinking. It is an augmentation of it. LLMs can rapidly synthesise large volumes of information, analyse precedent, compare policy frameworks, and generate clear, structured insights. This allows our teams to spend less time on manual research and documentation, and more time on creative exploration, problem-solving, and refinement.</p><p style="margin: 0; font-size: 18px; line-height: 28px;">AI also enhances our ability to communicate complex ideas. From producing early design narratives to generating clear planning summaries and stakeholder reports, LLMs strengthen the clarity, consistency, and speed of our documentation. This leads to more informed conversations and smoother decision-making at every stage of a project.</p></div></div></div></section>
+  <section style="padding: 0 48px 120px;"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; align-items: stretch;"><div style="display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 8px 0;"><h2 style="margin: 0; max-width: 560px; font-size: 56px; line-height: 60px; font-weight: 400; letter-spacing: -1px; text-wrap: pretty;">Sustainability through intelligent guidance</h2><div style="max-width: 540px; display: flex; flex-direction: column; gap: 18px;"><p style="margin: 0; font-size: 18px; line-height: 28px;">AI also supports our sustainability and technical workflows. By helping interpret regulations, summarise Life Cycle Assessment (LCA) benchmarks, and surface embodied-carbon considerations early, LLMs enhance the decision-making process and strengthen our design narratives. Clients benefit from clearer, more timely information and a more transparent journey from concept to delivery.</p><p style="margin: 0; font-size: 18px; line-height: 28px;">As digital tools evolve, the opportunities for intelligent assistance will grow. From context-aware platforms to predictive planning insights, AI will increasingly sit alongside human expertise to help us design better, faster, and more responsibly.</p><p style="margin: 0; font-size: 18px; line-height: 28px;">At SW1, we see AI as part of an ongoing commitment to innovation — a way to elevate the quality of our work while improving the experience and outcomes for our clients.</p></div></div><div style="position: relative; aspect-ratio: 4 / 5; background: #c6c6c6;"><span style="position: absolute; left: 16px; top: 14px; font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div></div></section>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"logoOpacity": {"editor": "range", "min": 0.05, "max": 1, "step": 0.01, "default": 0.14, "section": "Footer"}, "$preview": {"width": 1440, "height": 4500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    if (!this._r) {
+      const drag = (key) => ({
+        down: (e) => { const el = this['_' + key]; if (!el) return; this['_d' + key] = { x: e.clientX, left: el.scrollLeft, moved: false }; this.setState({ [key + 'Drag']: true }); },
+        move: (e) => { const d = this['_d' + key], el = this['_' + key]; if (!d || !el) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 5) d.moved = true; el.scrollLeft = d.left - dx; },
+        up: () => { const d = this['_d' + key]; if (!d) return; this['_m' + key] = d.moved; this['_d' + key] = null; this.setState({ [key + 'Drag']: false }); }
+      });
+      const g = drag('gal'), r = drag('rel');
+      const step = (el, dir) => { if (!el) return; const card = el.children[0]; const w = card ? card.getBoundingClientRect().width + 16 : 400; el.scrollBy({ left: dir * w, behavior: 'smooth' }); };
+      this._r = {
+        galRef: (el) => { this._gal = el; },
+        relRef: (el) => { this._rel = el; },
+        galDown: g.down, galUp: g.up,
+        galMove: (e) => {
+          g.move(e);
+          const el = this._gal; if (!el) return;
+          const r0 = el.getBoundingClientRect();
+          this.setState({ gx: e.clientX - r0.left, gy: e.clientY - r0.top, gSide: e.clientX - r0.left < r0.width / 2 ? -1 : 1, gIn: true });
+        },
+        galLeave: () => { g.up(); this.setState({ gIn: false }); },
+        galClick: () => { if (this._mgal) { this._mgal = false; return; } step(this._gal, (this.state && this.state.gSide) || 1); },
+        relDown: r.down, relMove: r.move, relUp: r.up,
+        relClick: (e) => { if (this._mrel) { e.preventDefault(); this._mrel = false; } },
+        relPrev: () => step(this._rel, -1),
+        relNext: () => step(this._rel, 1)
+      };
+    }
+    return Object.assign({}, this._r, {
+      galCursor: !!st.gIn && !st.galDrag,
+      gx: st.gx || 0, gy: st.gy || 0,
+      gText: st.gSide === -1 ? 'Prev' : 'Next',
+      relCursor: st.relDrag ? 'grabbing' : 'grab',
+      relSnap: st.relDrag ? 'none' : 'x mandatory',
+      logoOpacity: this.props.logoOpacity ?? 0.14
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SW1 Sustainability, mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sw1/components/bundle.css">
+<script src="ds/sw1/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+:root{--red:#e02826;--black:#000;--white:#fff;--surface:#fff;--ink:#000;--ink-muted:rgba(0,0,0,.64);--rule:rgba(0,0,0,.2);--accent:#e02826;--on-accent:#fff;--font-sans:"HK Grotesk",Arial,Helvetica,sans-serif;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:48px;--space-5:96px;--radius-none:0;--border-1:1px;--border-2:2px}
+body{margin:0}
+a{color:#000}a:hover{color:#000}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:#fff}
+.flink{text-decoration:none}
+.flink:hover{text-decoration:underline;text-underline-offset:4px}
+.social:hover{background:#000 !important;color:#fff !important}
+.track{scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 5700px; display: flex; flex-direction: column; background: #ffffff; color: #000000; font-family: 'HK Grotesk', Arial, Helvetica, sans-serif;">
+  <header style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; justify-content: space-between; width: 200px; height: 56px; padding: 0 4px 0 12px; background: #ffffff; border: 1px solid rgba(0,0,0,.2); box-sizing: border-box;">
+    <a href="Home-Mobile.dc.html" aria-label="SW1 Solutions home" style="display: flex; align-items: center;">
+      <x-import component-from-global-scope="SW1.Logo" variant="primary" height="{{ 40 }}" title="SW1 Solutions" style="width: 40px; height: 40px;"></x-import>
+    </a>
+    <button type="button" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #000000; cursor: pointer;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </header>
+
+  <section aria-label="Hero" style="position: relative; flex: none; height: 720px; overflow: hidden; background: #3a3a3a; color: #ffffff;">
+    <img src="assets/sustainability/hero.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none;">
+    <div style="position: absolute; left: 24px; right: 24px; bottom: 40px; display: flex; flex-direction: column; gap: 14px;">
+      <h1 style="margin: 0; font-size: 44px; line-height: 48px; font-weight: 400; letter-spacing: -1px;">Design with intention. Build with impact.</h1>
+    </div>
+  </section>
+  <section aria-labelledby="m-overview" style="flex: none; padding: 56px 16px 48px;">
+    <h2 id="m-overview" style="margin: 0 0 20px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Sustainability</h2>
+    <p style="margin: 0; font-size: 26px; line-height: 34px; font-weight: 400; letter-spacing: -0.25px; text-wrap: pretty;">We believe great workplaces shouldn’t cost the planet.</p>
+    <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 14px;"><p style="margin: 0; font-size: 16px; line-height: 25px; font-weight: 400; color: rgba(0,0,0,.72);">At SW1, sustainability isn’t a layer we add — it’s built into how we think, plan, and deliver. From early strategy to final fit-out, we help clients make better choices: for people, for business, and for the environment.</p></div>
+  </section>
+  <section aria-label="Sustainability images" style="flex: none; padding-bottom: 64px;">
+    <div class="track" style="display: flex; gap: 10px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px;"><div style="flex: 0 0 280px; aspect-ratio: 4 / 5; position: relative; overflow: hidden; scroll-snap-align: start; background: #cfcfcf;"><img src="assets/sustainability/1.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none;"></div><div style="flex: 0 0 280px; aspect-ratio: 4 / 5; position: relative; overflow: hidden; scroll-snap-align: start; background: #bdbdbd;"><img src="assets/sustainability/2.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none;"></div><div style="flex: 0 0 280px; aspect-ratio: 4 / 5; position: relative; overflow: hidden; scroll-snap-align: start; background: #d6d6d6;"><img src="assets/sustainability/3.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none;"></div><div style="flex: 0 0 280px; aspect-ratio: 4 / 5; position: relative; overflow: hidden; scroll-snap-align: start; background: #c4c4c4;"><img src="assets/sustainability/4.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none;"></div><div aria-hidden="true" style="flex: 0 0 6px;"></div></div>
+  </section>
+  <section style="flex: none; padding: 0 16px 64px;"><h2 style="margin: 0; font-size: 32px; line-height: 36px; font-weight: 400; letter-spacing: -0.5px;">Our Sustainability Commitment</h2><p style="margin: 16px 0 0; font-size: 16px; line-height: 25px;">We’re committed to creating spaces that are smart, responsible, and long-lasting. That means:</p><ul style="margin: 16px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;"><li style="font-size: 16px; line-height: 25px;">Prioritising environmental performance from day one</li><li style="font-size: 16px; line-height: 25px;">Choosing materials that are low-impact and ethically sourced</li><li style="font-size: 16px; line-height: 25px;">Designing with flexibility, longevity, and wellbeing in mind</li><li style="font-size: 16px; line-height: 25px;">Collaborating with clients, vendors, and teams to raise the bar</li></ul><p style="margin: 20px 0 0; font-size: 16px; line-height: 25px; color: rgba(0,0,0,.72);">Our approach is practical, transparent, and always evolving. We don’t claim perfection — but we’re serious about progress.</p><div style="position: relative; margin-top: 28px; aspect-ratio: 4 / 5; background: #c6c6c6;"><span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div></section>
+  <section style="flex: none; padding: 0 16px 64px;"><h2 style="margin: 0; font-size: 32px; line-height: 36px; font-weight: 400; letter-spacing: -0.5px;">Materials &amp; Methods</h2><ul style="margin: 16px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;"><li style="font-size: 16px; line-height: 25px;">Low-VOC paints, adhesives, and finishes</li><li style="font-size: 16px; line-height: 25px;">FSC-certified timber and recycled materials</li><li style="font-size: 16px; line-height: 25px;">Passive design strategies: daylight, airflow, heat control</li><li style="font-size: 16px; line-height: 25px;">Energy-efficient lighting and controls</li><li style="font-size: 16px; line-height: 25px;">Reuse and repurpose of furniture and fittings where viable</li><li style="font-size: 16px; line-height: 25px;">Waste reduction through smart planning and procurement</li></ul><p style="margin: 20px 0 0; font-size: 16px; line-height: 25px; color: rgba(0,0,0,.72);">We work closely with suppliers, consultants, and contractors to ensure environmental goals are realistic, measurable, and met.</p><div style="position: relative; margin-top: 28px; aspect-ratio: 4 / 5; background: #c6c6c6;"><span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div></section>
+  <section aria-labelledby="m-method" style="flex: none; padding: 0 16px 48px;">
+    <h2 id="m-method" style="margin: 0 0 20px; font-size: 32px; line-height: 36px; font-weight: 400; letter-spacing: -0.5px;">Impact</h2>
+      <div style="padding: 20px 0 32px; border-top: 1px solid rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 12px;">
+        <p aria-hidden="true" style="margin: 0; font-size: 56px; line-height: 56px; font-weight: 500; letter-spacing: -1px; color: #ebebeb;">84%</p>
+        <p style="margin: 0; font-size: 18px; line-height: 27px; font-weight: 400;">of recent projects used low-VOC materials</p>
+      </div>
+      <div style="padding: 20px 0 32px; border-top: 1px solid rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 12px;">
+        <p aria-hidden="true" style="margin: 0; font-size: 56px; line-height: 56px; font-weight: 500; letter-spacing: -1px; color: #ebebeb;">67%</p>
+        <p style="margin: 0; font-size: 18px; line-height: 27px; font-weight: 400;">reduction in construction waste on [Client Project X]</p>
+      </div>
+      <div style="padding: 20px 0 32px; border-top: 1px solid rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 12px;">
+        <p aria-hidden="true" style="margin: 0; font-size: 56px; line-height: 56px; font-weight: 500; letter-spacing: -1px; color: #ebebeb;">35%</p>
+        <p style="margin: 0; font-size: 18px; line-height: 27px; font-weight: 400;">improvement in energy efficiency for [Client Project Y]</p>
+      </div>
+      <div style="padding: 20px 0 32px; border-top: 1px solid rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 12px;">
+        <p aria-hidden="true" style="margin: 0; font-size: 56px; line-height: 56px; font-weight: 500; letter-spacing: -1px; color: #ebebeb;">92%</p>
+        <p style="margin: 0; font-size: 18px; line-height: 27px; font-weight: 400;">of furniture reused on [Client Project Z]</p>
+      </div>
+      <div style="padding: 20px 0 32px; border-top: 1px solid rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 12px;">
+        <p aria-hidden="true" style="margin: 0; font-size: 56px; line-height: 56px; font-weight: 500; letter-spacing: -1px; color: #ebebeb;">100%</p>
+        <p style="margin: 0; font-size: 18px; line-height: 27px; font-weight: 400;">of timber sourced from certified sustainable forests</p>
+      </div>
+  </section>
+  <section aria-labelledby="m-related" style="flex: none; padding: 8px 16px 64px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;">
+      <h2 id="m-related" style="margin: 0; font-size: 32px; line-height: 36px; font-weight: 400; letter-spacing: -0.5px;">Related projects</h2>
+      <div style="display: flex; gap: 6px;"><button type="button" aria-label="Previous projects" style="width: 44px; height: 44px; border: 1px solid #000; background: #fff; font-family: inherit; font-size: 16px;">←</button><button type="button" aria-label="Next projects" style="width: 44px; height: 44px; border: 1px solid #000; background: #fff; font-family: inherit; font-size: 16px;">→</button></div>
+    </div>
+    <div style="height: 1px; background: rgba(0,0,0,.2); margin: 20px 0 24px;"></div>
+    <div class="track" style="display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: -16px; padding-right: 16px;"><a href="Project-Details-Mobile.dc.html" style="flex: 0 0 340px; height: 300px; position: relative; display: block; scroll-snap-align: start; background: #5c5c5c; color: #ffffff; text-decoration: none;">
+          <span style="position: absolute; left: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">Tenaga Nasional Berhad</span>
+          <span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 44px; line-height: 1; font-weight: 300;">↗</span>
+          <span style="position: absolute; right: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">2023</span>
+        </a><a href="Project-Details-Mobile.dc.html" style="flex: 0 0 340px; height: 300px; position: relative; display: block; scroll-snap-align: start; background: #4a4a4a; color: #ffffff; text-decoration: none;">
+          <span style="position: absolute; left: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">Kimberly-Clark</span>
+          <span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 44px; line-height: 1; font-weight: 300;">↗</span>
+          <span style="position: absolute; right: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">2023</span>
+        </a><a href="Project-Details-Mobile.dc.html" style="flex: 0 0 340px; height: 300px; position: relative; display: block; scroll-snap-align: start; background: #666666; color: #ffffff; text-decoration: none;">
+          <span style="position: absolute; left: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">Islamic Bank Office</span>
+          <span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 44px; line-height: 1; font-weight: 300;">↗</span>
+          <span style="position: absolute; right: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">2025</span>
+        </a><a href="Project-Details-Mobile.dc.html" style="flex: 0 0 340px; height: 300px; position: relative; display: block; scroll-snap-align: start; background: #3f3f3f; color: #ffffff; text-decoration: none;">
+          <span style="position: absolute; left: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">Foreign Embassy</span>
+          <span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 44px; line-height: 1; font-weight: 300;">↗</span>
+          <span style="position: absolute; right: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">2025</span>
+        </a><a href="Project-Details-Mobile.dc.html" style="flex: 0 0 340px; height: 300px; position: relative; display: block; scroll-snap-align: start; background: #575757; color: #ffffff; text-decoration: none;">
+          <span style="position: absolute; left: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">Arup</span>
+          <span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 44px; line-height: 1; font-weight: 300;">↗</span>
+          <span style="position: absolute; right: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">2020</span>
+        </a><a href="Project-Details-Mobile.dc.html" style="flex: 0 0 340px; height: 300px; position: relative; display: block; scroll-snap-align: start; background: #505050; color: #ffffff; text-decoration: none;">
+          <span style="position: absolute; left: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">Rapid Manufacturing</span>
+          <span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 44px; line-height: 1; font-weight: 300;">↗</span>
+          <span style="position: absolute; right: 16px; bottom: 16px; font-size: 18px; line-height: 24px;">2024</span>
+        </a></div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"logoOpacity": {"editor": "range", "min": 0.05, "max": 1, "step": 0.01, "default": 0.14, "section": "Footer"}, "$preview": {"width": 390, "height": 5700}}'>
+class Component extends DCLogic {
+  renderVals() { return { logoOpacity: this.props.logoOpacity ?? 0.14 }; }
+}
+</script>
+</body>
+</html>

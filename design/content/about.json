@@ -1,0 +1,88 @@
+{
+  "hero": "Design-led. Delivery-focused. People-first.",
+  "intro": "We create intuitive workplaces that help people and organisations thrive — with clarity, care, and purpose. Our work is driven by insight, shaped by experience, and built to perform.",
+  "story": [
+    "SW1 began with a simple idea: to create better places to work — for everyone. It started with a vision to deliver world-class solutions guided by a set of principles — clarity, integrity, and care. From the beginning, we’ve believed that doing the right thing matters just as much as doing it well. That mindset continues to shape how we design, build, and grow.",
+    "Founded by a team with deep experience across design, construction, and strategy, we saw a need for a more integrated approach — one that balances creativity with precision, and ambition with accountability.",
+    "Over the past decade, we’ve built a methodology that genuinely reflects the needs of the modern workplace — and continues to raise the bar for what’s possible. It’s a way of working that reflects our clients’ own appetite to evolve, elevate, and lead with purpose.",
+    "We’ve grown through partnerships built on trust, shared outcomes, and mutual respect — delivering spaces that reflect who our clients are and support the people they hire, lead, and inspire.",
+    "We stay close to the detail. We listen. We lead. And most importantly — we deliver."
+  ],
+  "values_h": "What we believe in — and how we work",
+  "values": [
+    [
+      "People-first",
+      "We design for people — how they move, how they meet, how they live. Always."
+    ],
+    [
+      "Clarity matters",
+      "In design, in communication, and in delivery. We keep things clear — at every stage."
+    ],
+    [
+      "Quality is the outcome of care",
+      "Precision, pride, and process drive results that last."
+    ],
+    [
+      "Progress over ego",
+      "We collaborate, adapt, and stay open to change — because we’re here to build better."
+    ],
+    [
+      "Purpose-led",
+      "We bring rigour, thought, and meaning to every space we create."
+    ],
+    [
+      "Stay humble, do the work",
+      "Ten years on, we’re still hungry to learn, grounded in our values, and committed to doing the right thing."
+    ]
+  ],
+  "cert_h": "Our Commitment to Quality and Compliance",
+  "cert_p": "SW1 Solutions Sdn Bhd is dedicated to delivering high-quality, compliant, and reliable consulting, design, and construction solutions. Our commitment is affirmed by the following key accreditations and certifications:",
+  "certs": [
+    {
+      "title": "Quality Management System (ISO 9001:2015)",
+      "logo": "LOGO · DNV",
+      "points": [
+        "We maintain an ISO 9001:2015 certified Quality Management System, accredited for the Provision of Interior Design, Interior Fit-Out, and related Construction Works.",
+        "This certification, initially obtained in July 2013, demonstrates our commitment to consistent quality standards."
+      ],
+      "buttons": [
+        "View Accreditation"
+      ]
+    },
+    {
+      "title": "Construction Industry Development Board (CIDB) & Government Procurement",
+      "logo": "LOGO · CIDB Malaysia",
+      "points": [
+        "We are an actively registered contractor with the Construction Industry Development Board (CIDB) of Malaysia.",
+        "Our registration includes the highest grade, G7, for the categories of Building Construction (B), Civil Engineering Construction (CE), and Mechanical and Electrical (ME).",
+        "We also hold the Sijil Perolehan Kerja Kerajaan (SPKK), certifying our registration for government work procurement."
+      ],
+      "buttons": [
+        "View CIDB Accreditation",
+        "View SPKK Accreditation"
+      ]
+    },
+    {
+      "title": "Ministry of Finance (MOF) Registration",
+      "logo": "LOGO · Ministry of Finance",
+      "points": [
+        "We are registered with the Kementerian Kewangan Malaysia (Ministry of Finance) for the supply of services to the Malaysian government."
+      ],
+      "buttons": [
+        "View Accreditation"
+      ]
+    },
+    {
+      "title": "National Film Development Corporation Malaysia (FINAS) Registration",
+      "logo": "LOGO · FINAS",
+      "points": [
+        "We are officially licensed by the National Film Development Corporation Malaysia (FINAS) for Film Production activities",
+        "Our registration authorizes us to engage in professional film production services at our designated premises.",
+        "This license ensures our compliance with the National Film Development Corporation Malaysia (Licensing) Regulations 1983, supporting the local creative and media industry."
+      ],
+      "buttons": [
+        "View Accreditation"
+      ]
+    }
+  ]
+}

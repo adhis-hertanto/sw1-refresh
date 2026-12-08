@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SW1 Projects, grid, mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sw1/components/bundle.css">
+<script src="ds/sw1/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+:root{--red:#e02826;--black:#000;--white:#fff;--surface:#fff;--ink:#000;--ink-muted:rgba(0,0,0,.64);--rule:rgba(0,0,0,.2);--accent:#e02826;--on-accent:#fff;--font-sans:"HK Grotesk",Arial,Helvetica,sans-serif;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:48px;--space-5:96px;--radius-none:0;--border-1:1px;--border-2:2px}
+body{margin:0}
+a{color:#000}a:hover{color:#000}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:#fff}
+.flink{text-decoration:none}
+.flink:hover{text-decoration:underline;text-underline-offset:4px}
+.social:hover{background:#000 !important;color:#fff !important}
+.gcard .gimg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gcard:hover .gimg{transform:scale(1.04)}
+@keyframes sw1pulse{0%,100%{opacity:.25}50%{opacity:1}}
+.ld span{animation:sw1pulse 1s infinite}
+.ld span:nth-child(2){animation-delay:.15s}
+.ld span:nth-child(3){animation-delay:.3s}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: {{ minH }}px; background: #ffffff; color: #000000; font-family: 'HK Grotesk', Arial, Helvetica, sans-serif; display: flex; flex-direction: column;">
+  <header style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; justify-content: space-between; width: 200px; height: 56px; padding: 0 4px 0 12px; background: #ffffff; border: 1px solid rgba(0,0,0,.2); box-sizing: border-box;">
+    <a href="Home-Mobile.dc.html" aria-label="SW1 Solutions home" style="display: flex; align-items: center;">
+      <x-import component-from-global-scope="SW1.Logo" variant="primary" height="{{ 40 }}" title="SW1 Solutions" style="width: 40px; height: 40px;"></x-import>
+    </a>
+    <button type="button" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #000000; cursor: pointer;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </header>
+  <main style="padding: 112px 16px 48px;">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px;">
+      <h1 style="margin: 0; font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -1px;">Projects</h1>
+      <p style="margin: 0 0 6px; font-size: 14px; line-height: 20px; font-weight: 500; color: rgba(0,0,0,.64);">{{ total }} projects</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 10px;">
+      <sc-for list="{{ items }}" as="p" hint-placeholder-count="5">
+        <a href="Project-Details-Mobile.dc.html" class="gcard" style="position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; text-decoration: none; color: #ffffff;">
+          <div class="gimg" style="position: absolute; inset: 0; background: {{ p.bg }};"></div>
+          <span style="position: absolute; left: 12px; top: 12px; padding: 4px 8px; background: rgba(0,0,0,.72); font-size: 10px; line-height: 14px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: #ffffff; max-width: 80%;">{{ p.sector }}</span>
+          <span style="position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;">
+            <span style="font-size: 17px; line-height: 22px; font-weight: 400;">{{ p.name }}</span>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+    <div ref="{{ sentinel }}" aria-live="polite" style="margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+      <sc-if value="{{ more }}" hint-placeholder-val="{{ true }}">
+        <div class="ld" aria-hidden="true" style="display: flex; gap: 6px;"><span style="width: 8px; height: 8px; background: #000000;"></span><span style="width: 8px; height: 8px; background: #000000;"></span><span style="width: 8px; height: 8px; background: #000000;"></span></div>
+      </sc-if>
+      <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(0,0,0,.64);">{{ status }}</p>
+    </div>
+  </main>
+
+  <div aria-hidden="true" style="height: 96px; flex: none; background: #f7f7f7;"></div>
+  <nav aria-label="Project views" style="position: absolute; top: 762px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; padding: 4px; gap: 4px; background: #ffffff; border: 1px solid rgba(0,0,0,.2);">
+    <a href="Projects-Explore-Mobile.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 128px; height: 48px; background: #ffffff; color: #000000; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; text-decoration: none;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="2" width="5" height="4"></rect><rect x="9" y="1" width="5.5" height="5.5"></rect><rect x="2.5" y="9" width="4.5" height="5.5"></rect><rect x="9.5" y="9.5" width="4" height="4"></rect></svg><span>Explore</span></a>
+    <a href="Projects-Grid-Mobile.dc.html" aria-current="page" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 128px; height: 48px; background: #000000; color: #ffffff; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; text-decoration: none;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5"></rect><rect x="9" y="1.5" width="5.5" height="5.5"></rect><rect x="1.5" y="9" width="5.5" height="5.5"></rect><rect x="9" y="9" width="5.5" height="5.5"></rect></svg><span>Grid</span></a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"logoOpacity": {"editor": "range", "min": 0.05, "max": 1, "step": 0.01, "default": 0.14, "section": "Footer"}, "$preview": {"width": 390, "height": 2280}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const live = window.innerHeight < 1400;
+    if (!live || !this.sent || !window.IntersectionObserver) return;
+    this._io = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting || this._busy) return;
+      const shown = (this.state && this.state.shown) || 5;
+      if (shown >= this._total) return;
+      this._busy = true;
+      this._tm = setTimeout(() => { this._busy = false; this.setState({ shown: Math.min(this._total, shown + 5) }); }, 600);
+    }, { rootMargin: '0px 0px 240px 0px' });
+    this._io.observe(this.sent);
+  }
+  componentDidUpdate() {
+    if (this._io && this.sent && !this._busy) { this._io.unobserve(this.sent); this._io.observe(this.sent); }
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); clearTimeout(this._tm); }
+  renderVals() {
+    const st = this.state || {};
+    const P = [{"name": "MODEC Offshore Production Systems (Singapore)", "sector": "Oil & Gas", "year": 2026}, {"name": "Islamic Bank Office", "sector": "Banking / Finance", "year": 2025}, {"name": "Wall’s Magnum", "sector": "Consumer / FMCG", "year": 2025}, {"name": "Foreign Embassy", "sector": "Corporate / Legal", "year": 2025}, {"name": "Kenvue", "sector": "Pharmaceuticals / Healthcare", "year": 2024}, {"name": "MODEC Execution Centre (Malaysia)", "sector": "Oil & Gas", "year": 2024}, {"name": "Collins Aerospace", "sector": "Aerospace", "year": 2024}, {"name": "Endeavour", "sector": "Corporate / Legal", "year": 2024}, {"name": "Rapid Manufacturing", "sector": "Manufacturing / Technology", "year": 2024}, {"name": "ExecuJet", "sector": "Aviation / Manufacturing", "year": 2023}, {"name": "Kimberly-Clark", "sector": "Pharmaceuticals / Healthcare", "year": 2023}, {"name": "Tenaga Nasional Berhad", "sector": "GLC / Institutional", "year": 2023}, {"name": "Etiqa Twins", "sector": "Commercial Property", "year": 2023}, {"name": "Japanese Multinational Corporation", "sector": "Corporate / Legal", "year": 2022}, {"name": "Esports Hub", "sector": "Public / Urban", "year": 2022}, {"name": "Unilever", "sector": "Consumer / FMCG", "year": 2022}, {"name": "Arup", "sector": "Engineering / Design", "year": 2020}, {"name": "CBRE GWS", "sector": "Real Estate / Co-working", "year": 2020}, {"name": "Prudential The Exchange", "sector": "Banking / Finance", "year": 2020}, {"name": "LFKL", "sector": "Education", "year": 2020}, {"name": "Prudential HQ", "sector": "Banking / Finance", "year": 2019}, {"name": "Prudential Retail", "sector": "Banking / Finance", "year": 2019}, {"name": "Celcom", "sector": "Telecommunications / Technology", "year": 2019}, {"name": "Co-working Space", "sector": "Real Estate / Co-working", "year": 2019}, {"name": "Multinational Pharmaceutical Company", "sector": "Pharmaceuticals / Healthcare", "year": 2019}];
+    this._total = P.length;
+    const shown = Math.min(P.length, st.shown || 5);
+    const shades = ['#5c5c5c', '#4a4a4a', '#666666', '#3f3f3f', '#575757'];
+    if (!this._ref) this._ref = (el) => { this.sent = el; };
+    return {
+      items: P.slice(0, shown).map((p, i) => ({ name: p.name, sector: p.sector, year: p.year, bg: shades[i % shades.length] })),
+      total: P.length,
+      sentinel: this._ref,
+      more: shown < P.length,
+      status: shown < P.length ? 'Showing ' + shown + ' of ' + P.length + ' · scroll to load more' : 'All ' + P.length + ' projects shown',
+      minH: 2280,
+      logoOpacity: this.props.logoOpacity ?? 0.14
+    };
+  }
+}
+</script>
+</body>
+</html>

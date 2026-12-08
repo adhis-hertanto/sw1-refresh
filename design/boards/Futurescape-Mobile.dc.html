@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SW1 Futurescape, mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sw1/components/bundle.css">
+<script src="ds/sw1/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+:root{--red:#e02826;--black:#000;--white:#fff;--surface:#fff;--ink:#000;--ink-muted:rgba(0,0,0,.64);--rule:rgba(0,0,0,.2);--accent:#e02826;--on-accent:#fff;--font-sans:"HK Grotesk",Arial,Helvetica,sans-serif;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:48px;--space-5:96px;--radius-none:0;--border-1:1px;--border-2:2px}
+body{margin:0}
+a{color:#000}a:hover{color:#000}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:#fff}
+.flink{text-decoration:none}
+.flink:hover{text-decoration:underline;text-underline-offset:4px}
+.social:hover{background:#000 !important;color:#fff !important}
+.track{scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 4520px; display: flex; flex-direction: column; background: #ffffff; color: #000000; font-family: 'HK Grotesk', Arial, Helvetica, sans-serif;">
+  <header style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; justify-content: space-between; width: 200px; height: 56px; padding: 0 4px 0 12px; background: #ffffff; border: 1px solid rgba(0,0,0,.2); box-sizing: border-box;">
+    <a href="Home-Mobile.dc.html" aria-label="SW1 Solutions home" style="display: flex; align-items: center;">
+      <x-import component-from-global-scope="SW1.Logo" variant="primary" height="{{ 40 }}" title="SW1 Solutions" style="width: 40px; height: 40px;"></x-import>
+    </a>
+    <button type="button" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #000000; cursor: pointer;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </header>
+
+  <section aria-label="Hero" style="position: relative; flex: none; height: 720px; background: #3a3a3a; color: #ffffff;">
+    <span style="position: absolute; top: 92px; right: 16px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(255,255,255,.72);">HERO IMAGE · full-bleed</span>
+    <div style="position: absolute; left: 24px; right: 24px; bottom: 40px; display: flex; flex-direction: column; gap: 14px;">
+      <h1 style="margin: 0; font-size: 44px; line-height: 48px; font-weight: 400; letter-spacing: -1px;">AI, LLMs and the future of the built environment</h1>
+    </div>
+  </section>
+  <section aria-labelledby="m-overview" style="flex: none; padding: 56px 16px 48px;">
+    <h2 id="m-overview" style="margin: 0 0 20px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Futurescape</h2>
+    <p style="margin: 0; font-size: 26px; line-height: 34px; font-weight: 400; letter-spacing: -0.25px; text-wrap: pretty;">Artificial intelligence is reshaping how we design, plan, and deliver the spaces we live and work in.</p>
+    <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 14px;"><p style="margin: 0; font-size: 16px; line-height: 25px; font-weight: 400; color: rgba(0,0,0,.72);">From early-stage research to sustainability analysis and client communication, new AI tools — particularly Large Language Models (LLMs) — are accelerating the creative and strategic process across the built environment.</p></div>
+  </section>
+  <section aria-label="Futurescape images" style="flex: none; padding-bottom: 64px;">
+    <div class="track" style="display: flex; gap: 10px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px;"><div style="flex: 0 0 280px; aspect-ratio: 4 / 5; position: relative; scroll-snap-align: start; background: #cfcfcf;"><span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 280px; aspect-ratio: 4 / 5; position: relative; scroll-snap-align: start; background: #bdbdbd;"><span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 280px; aspect-ratio: 4 / 5; position: relative; scroll-snap-align: start; background: #d6d6d6;"><span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 280px; aspect-ratio: 4 / 5; position: relative; scroll-snap-align: start; background: #c4c4c4;"><span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 280px; aspect-ratio: 4 / 5; position: relative; scroll-snap-align: start; background: #b8b8b8;"><span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 280px; aspect-ratio: 4 / 5; position: relative; scroll-snap-align: start; background: #d0d0d0;"><span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div style="flex: 0 0 280px; aspect-ratio: 4 / 5; position: relative; scroll-snap-align: start; background: #c8c8c8;"><span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div><div aria-hidden="true" style="flex: 0 0 6px;"></div></div>
+  </section>
+  <section style="flex: none; padding: 0 16px 64px;"><h2 style="margin: 0; font-size: 32px; line-height: 36px; font-weight: 400; letter-spacing: -0.5px; text-wrap: pretty;">Intelligence that amplifies human expertise</h2><p style="margin: 16px 0 0; font-size: 16px; line-height: 25px;">For SW1, AI is not a replacement for design thinking. It is an augmentation of it. LLMs can rapidly synthesise large volumes of information, analyse precedent, compare policy frameworks, and generate clear, structured insights. This allows our teams to spend less time on manual research and documentation, and more time on creative exploration, problem-solving, and refinement.</p><p style="margin: 16px 0 0; font-size: 16px; line-height: 25px;">AI also enhances our ability to communicate complex ideas. From producing early design narratives to generating clear planning summaries and stakeholder reports, LLMs strengthen the clarity, consistency, and speed of our documentation. This leads to more informed conversations and smoother decision-making at every stage of a project.</p><div style="position: relative; margin-top: 28px; aspect-ratio: 4 / 5; background: #c6c6c6;"><span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div></section>
+  <section style="flex: none; padding: 0 16px 64px;"><h2 style="margin: 0; font-size: 32px; line-height: 36px; font-weight: 400; letter-spacing: -0.5px; text-wrap: pretty;">Sustainability through intelligent guidance</h2><p style="margin: 16px 0 0; font-size: 16px; line-height: 25px;">AI also supports our sustainability and technical workflows. By helping interpret regulations, summarise Life Cycle Assessment (LCA) benchmarks, and surface embodied-carbon considerations early, LLMs enhance the decision-making process and strengthen our design narratives. Clients benefit from clearer, more timely information and a more transparent journey from concept to delivery.</p><p style="margin: 16px 0 0; font-size: 16px; line-height: 25px;">As digital tools evolve, the opportunities for intelligent assistance will grow. From context-aware platforms to predictive planning insights, AI will increasingly sit alongside human expertise to help us design better, faster, and more responsibly.</p><p style="margin: 16px 0 0; font-size: 16px; line-height: 25px;">At SW1, we see AI as part of an ongoing commitment to innovation — a way to elevate the quality of our work while improving the experience and outcomes for our clients.</p><div style="position: relative; margin-top: 28px; aspect-ratio: 4 / 5; background: #c6c6c6;"><span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.6);">IMAGE</span></div></section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"logoOpacity": {"editor": "range", "min": 0.05, "max": 1, "step": 0.01, "default": 0.14, "section": "Footer"}, "$preview": {"width": 390, "height": 4520}}'>
+class Component extends DCLogic {
+  renderVals() { return { logoOpacity: this.props.logoOpacity ?? 0.14 }; }
+}
+</script>
+</body>
+</html>

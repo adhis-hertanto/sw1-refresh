@@ -1,0 +1,64 @@
+{
+  "intro": "At SW1, we don’t just design better workplaces — we build one from within. We’re creating a space where people feel trusted, supported, and proud of the work they do. A place where clarity, care, and creativity come together — and where good people do great work.",
+  "cult_h": "Our Culture, Values & Benefits",
+  "cult_p": [
+    "We’re a cross-disciplinary team united by a shared approach: clear thinking, care in execution, and pride in the details. We work hard, take ownership, and keep it collaborative — no egos, no micromanaging, no fluff.",
+    "We believe the best outcomes come from trust, respect, and shared ambition. We celebrate wins, learn from challenges, and make space for ideas — with open communication, mutual support, and a genuine commitment to each other’s success."
+  ],
+  "find_h": "What you’ll find here:",
+  "find": [
+    "A supportive, curious, and ambitious culture",
+    "Leadership that values autonomy and trust",
+    "The chance to shape meaningful spaces and leave a mark",
+    "Opportunities for learning, growth, and leadership",
+    "Flexibility, respect, and a real sense of team"
+  ],
+  "testi": [
+    {
+      "q": "Work is simply better when the people are this supportive. The digital experience is designed to match that feeling—reliable, helpful, and always human-first.",
+      "n": "Mazrul",
+      "r": "Information Technology Manager"
+    },
+    {
+      "q": "SW1 literally feels like a place you can grow without burning out. The team hypes you up to do better, but in a super supportive, not-stressy way.",
+      "n": "Assila",
+      "r": "Commercial Executive"
+    },
+    {
+      "q": "Every day is different, but the vibe stays warm and supportive. The team jumps in whenever you need, and somehow the pressure turns into a fun little challenge; it's the kind that actually makes you feel like you’re levelling up.",
+      "n": "Aliya",
+      "r": "Graphic Designer"
+    },
+    {
+      "q": "With the right mentors and a solid support system, six years at SW1 has felt like real growth, not just work.",
+      "n": "Alif",
+      "r": "Project Designer"
+    }
+  ],
+  "social_h": "This is SW1, behind the renders.",
+  "jobs_p": "Browse open roles below — or reach out if you think you’re a fit.",
+  "jobs": [
+    [
+      "Interior Designer",
+      "View Role"
+    ],
+    [
+      "Project Manager",
+      "View Role"
+    ],
+    [
+      "Workplace Strategist",
+      "View Role"
+    ]
+  ],
+  "terms_h": "Application Terms & Conditions",
+  "terms": "*I hereby agree and consent to the collection, processing, and use my personal data in accordance with the Personal Data Protection Act 2010 and SW1 Solutions Sdn Bhd’s data protection policy.",
+  "ig": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M17.5 6.5v.01\"></path></svg>",
+  "gallery": [
+    "assets/join/culture-1.webp",
+    "assets/join/culture-2.webp",
+    "assets/join/culture-3.webp",
+    "assets/join/culture-4.webp",
+    "assets/join/culture-6.webp"
+  ]
+}

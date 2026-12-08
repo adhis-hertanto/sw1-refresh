@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SW1 Contact us, mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sw1/components/bundle.css">
+<script src="ds/sw1/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+:root{--red:#e02826;--black:#000;--white:#fff;--surface:#fff;--ink:#000;--ink-muted:rgba(0,0,0,.64);--rule:rgba(0,0,0,.2);--accent:#e02826;--on-accent:#fff;--font-sans:"HK Grotesk",Arial,Helvetica,sans-serif;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:48px;--space-5:96px;--radius-none:0;--border-1:1px;--border-2:2px}
+body{margin:0}
+a{color:#000}a:hover{color:#000}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:#fff}
+.flink{text-decoration:none}
+.flink:hover{text-decoration:underline;text-underline-offset:4px}
+.social:hover{background:#000 !important;color:#fff !important}
+.fld:focus{outline:none;border-color:#000 !important;box-shadow:inset 0 0 0 1px #000}
+.pbtn:hover{background:#333 !important}
+.crow:hover{text-decoration:underline;text-underline-offset:4px}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 2280px; display: flex; flex-direction: column; background: #ffffff; color: #000000; font-family: 'HK Grotesk', Arial, Helvetica, sans-serif;">
+  <header style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; justify-content: space-between; width: 200px; height: 56px; padding: 0 4px 0 12px; background: #ffffff; border: 1px solid rgba(0,0,0,.2); box-sizing: border-box;">
+    <a href="Home-Mobile.dc.html" aria-label="SW1 Solutions home" style="display: flex; align-items: center;">
+      <x-import component-from-global-scope="SW1.Logo" variant="primary" height="{{ 40 }}" title="SW1 Solutions" style="width: 40px; height: 40px;"></x-import>
+    </a>
+    <button type="button" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #000000; cursor: pointer;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </header>
+
+  <main style="flex: none; padding: 128px 16px 64px;">
+    <h1 style="margin: 0; font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -1px;">Let’s start a conversation.</h1>
+    <div style="height: 1px; background: rgba(0,0,0,.2); margin: 28px 0 32px;"></div>
+    <p style="margin: 0 0 40px; font-size: 18px; line-height: 27px; font-weight: 400;">Whether you’re planning a project, exploring a partnership, or just want to know more about what we do — we’d love to hear from you.</p>
+    <form onSubmit="{{ submit }}" aria-labelledby="form-title" style="display: flex; flex-direction: column; gap: 20px;"><h2 id="form-title" style="margin: 0 0 4px; font-size: 22px; line-height: 28px; font-weight: 400;">Send us a message</h2><div style="display: flex; flex-direction: column; gap: 10px;"><label for="name" style="font-size: 14px; line-height: 20px; font-weight: 500;">Name</label><input id="name" name="name" type="text" class="fld" required style="box-sizing: border-box; width: 100%; border: 1px solid rgba(0,0,0,.3); border-radius: 0; background: #ffffff; color: #000000; font-family: inherit; font-size: 16px; line-height: 24px; padding: 14px 16px; height: 56px;"></div><div style="display: flex; flex-direction: column; gap: 10px;"><label for="email" style="font-size: 14px; line-height: 20px; font-weight: 500;">Email</label><input id="email" name="email" type="email" class="fld" required style="box-sizing: border-box; width: 100%; border: 1px solid rgba(0,0,0,.3); border-radius: 0; background: #ffffff; color: #000000; font-family: inherit; font-size: 16px; line-height: 24px; padding: 14px 16px; height: 56px;"></div><div style="display: flex; flex-direction: column; gap: 10px;"><label for="company" style="font-size: 14px; line-height: 20px; font-weight: 500;">Company <span style="font-weight: 400; color: rgba(0,0,0,.6);">(optional)</span></label><input id="company" name="company" type="text" class="fld" style="box-sizing: border-box; width: 100%; border: 1px solid rgba(0,0,0,.3); border-radius: 0; background: #ffffff; color: #000000; font-family: inherit; font-size: 16px; line-height: 24px; padding: 14px 16px; height: 56px;"></div><div style="display: flex; flex-direction: column; gap: 10px;"><label for="message" style="font-size: 14px; line-height: 20px; font-weight: 500;">Message</label><textarea id="message" name="message" class="fld" rows="6" required style="box-sizing: border-box; width: 100%; border: 1px solid rgba(0,0,0,.3); border-radius: 0; background: #ffffff; color: #000000; font-family: inherit; font-size: 16px; line-height: 24px; padding: 14px 16px; resize: vertical; min-height: 180px;"></textarea></div><button type="submit" class="pbtn" style="margin-top: 8px; position: relative; display: block; width: 100%; height: 96px; padding: 0; border: 0; background: #000000; color: #ffffff; font-family: inherit; text-align: left; cursor: pointer;"><span style="position: absolute; left: 20px; bottom: 17px; font-size: 17px; line-height: 22px; font-weight: 500;">Send</span><span aria-hidden="true" style="position: absolute; right: 18px; bottom: 16px; display: flex;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button></form>
+    <div style="margin-top: 56px;"><h2 style="margin: 0 0 12px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>General Enquiries</h2><div style="border-top: 1px solid rgba(0,0,0,.2);"><div style="padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,.2); font-size: 16px; line-height: 24px;"><a href="mailto:hello@sw1solutions.com" class="crow" style="color: #000000; text-decoration: none;">hello@sw1solutions.com</a></div><div style="padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,.2); font-size: 16px; line-height: 24px;"><a href="tel:+60362049198" class="crow" style="color: #000000; text-decoration: none;">+603 6204 9198</a></div></div><h2 style="margin: 48px 0 12px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Office Address</h2><div style="border-top: 1px solid rgba(0,0,0,.2);"><div style="padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,.2); font-size: 16px; line-height: 24px;"><address style="font-style: normal;">SW1 Solutions Sdn Bhd<br>Suite 22-1, Level 22, Premier Suite, Menara 1MK<br>1 Jalan Kiara, Mont’ Kiara, 50480 Kuala Lumpur, Malaysia</address></div></div></div>
+  </main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"logoOpacity": {"editor": "range", "min": 0.05, "max": 1, "step": 0.01, "default": 0.14, "section": "Footer"}, "$preview": {"width": 390, "height": 2280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    return { submit: (e) => { e.preventDefault(); }, logoOpacity: this.props.logoOpacity ?? 0.14 };
+  }
+}
+</script>
+</body>
+</html>

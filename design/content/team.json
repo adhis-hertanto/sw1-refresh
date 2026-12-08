@@ -1,0 +1,296 @@
+[
+  {
+    "name": "Swami",
+    "role": "Managing Director",
+    "bio": "A gamer, lover of 80s and 90s UK comedy TV, football fan, and closet theoretical physicist. I love how design is evolving and how the digital world is augmenting our physical reality. I crave elegance and simplicity… those who know me will see the irony (for those unsure what irony is: it’s like bronzy and goldy… only it’s made of iron).",
+    "photo": "assets/studio/swami.webp"
+  },
+  {
+    "name": "William",
+    "role": "Director",
+    "bio": "An obsessive music junkie, fitness freak, art lover, and father of three. To blur the boundaries, work is my life, weekends are just labels, and design is my passion. I live in an old house in Kuala Lumpur with my wife, three beautiful children, three cats, and a dog.",
+    "photo": "assets/studio/william.webp"
+  },
+  {
+    "name": "Mazrul",
+    "role": "IT Manager",
+    "bio": "Besides travelling and enjoying long walks on the beach, I love music — from classical to hip-hop — and sports, especially rugby, football, and tennis. I support the green and gold, the cherry and whites, and the reds (both rugby and football). I try to keep fit by running, but these days, HIIT is the way. My favourite saying is: “Never trust a skinny chef.”",
+    "photo": "assets/studio/mazrul.webp"
+  },
+  {
+    "name": "Afiey",
+    "role": "Creative Consultant",
+    "bio": "IDr. Afieycionada. Designologista. WOW — World of Working Woman. MOM — Ministry of Motherhood. Lady Meningioma. Lady Lymphoma. Scorpion Goonerretta. UFC Ultra. Love life. Live life to the max…!",
+    "photo": "assets/studio/afiey.webp"
+  },
+  {
+    "name": "Christine",
+    "role": "Head of Design",
+    "bio": "I’m a shoe-aholic who loves pretty things and staying busy. Cooking and baking are my favourite pastimes, offering invaluable bonding time with my assistant chef — my lovely daughter. I much prefer sunny days to rainy ones, as muddy roads can dirty my shoes! I graduated with a degree in Australia and inherited their coffee culture — a must-have every morning to kick-start my day.",
+    "photo": "assets/studio/christine.webp"
+  },
+  {
+    "name": "Fakhri",
+    "role": "Senior Design Manager",
+    "bio": "I live in Kuala Lumpur with my adorable cat, Mika. I’m single but not available. Cooking is my second passion after interior design. An occasional gym freak, when I’m not burning the midnight oil, you’ll find me travelling or backpacking — outdoors and on the trails. Decorating my home is my favourite way to relieve stress and express my creativity.",
+    "photo": "assets/studio/fakhri.webp"
+  },
+  {
+    "name": "Pek Er",
+    "role": "Design Manager",
+    "bio": "I’m a hustler for great design — it fuels my passion. When I’m not at the drawing board, I’m hustling on-site and working hard so that I can see more of the world!",
+    "photo": "assets/studio/pek-er.webp"
+  },
+  {
+    "name": "Faridah",
+    "role": "Resident ID",
+    "bio": "(Bio coming soon)",
+    "photo": "assets/studio/faridah.webp"
+  },
+  {
+    "name": "Steffi",
+    "role": "Senior Interior Designer",
+    "bio": "I love to travel, explore new places, and experience different cultures, regions, people, and food — it all broadens my mind. I also enjoy spending time with my toy poodle, whether on daily walks or cuddling on the couch. Explore. Discover. Cuddle. That’s me!",
+    "photo": "assets/studio/steffi.webp"
+  },
+  {
+    "name": "Allen",
+    "role": "Studio Manager",
+    "bio": "I’m a diehard F1 fan and IT freak. I love a good movie and am passionate about design. I believe great designers are opportunists — catalysts of change and creators of experiences who understand the world around them.",
+    "photo": "assets/studio/allen.webp"
+  },
+  {
+    "name": "Aiden",
+    "role": "Project Designer",
+    "bio": "Dato’ Lee Chong Wei is my idol. Because of him, I started playing badminton, which has become my passion and favourite pastime. Sometimes people mistake me for him because we share the same athletic build and striking good looks! When I’m not jumping around the court playing friendly matches, you’ll find me engrossed in Japanese anime movies.",
+    "photo": "assets/studio/aiden.webp"
+  },
+  {
+    "name": "Fahmi",
+    "role": "Senior Interior Designer",
+    "bio": "“The Artisan Architect” — that’s what they call me. A proud father of three daughters, I have a deep appreciation for design, craftsmanship, and the art of fashion. Travel fuels my creativity, while my daughters remain my greatest inspiration. That’s why weekends are sacred — dedicated to quality time, style, and capturing moments that truly matter.",
+    "photo": "assets/studio/fahmi.webp"
+  },
+  {
+    "name": "Hanis",
+    "role": "Design Technical Manager",
+    "bio": "Kuala Lumpur is home to my wife and four handsome boys (yes, four sons!). When I’m not busy with daddy duties, I love immersing myself in music — its calming effect always brings happiness. Keep calm and listen to music!",
+    "photo": "assets/studio/hanis.webp"
+  },
+  {
+    "name": "Suriani",
+    "role": "Senior Design Technician",
+    "bio": "I’m an independent single mom of four and a natural juggler — balancing work and family life! I love baking cookies, cakes, and pastries, and enjoy road trips, horror movies, conspiracy theories, videos, and inspirational articles. In my free time, I love creating DIY crafts and art projects with my kids.",
+    "photo": "assets/studio/suriani.webp"
+  },
+  {
+    "name": "Shazleen",
+    "role": "Senior Design Technician",
+    "bio": "I’m a mom of two cute kids with a passion for cooking and short vacations. I love helping others in need and will always do my best to offer support whenever I can.",
+    "photo": "assets/studio/shazleen.webp"
+  },
+  {
+    "name": "Iqmal",
+    "role": "Interior Designer",
+    "bio": "I love playing football and futsal, and I’m a huge Real Madrid fan. When I’m not on the court or at the park, I’m likely managing my fantasy football team on my console. I’m single — offers via email, please! — and live with my friends in Kuala Lumpur.",
+    "photo": "assets/studio/iqmal.webp"
+  },
+  {
+    "name": "Nazneen",
+    "role": "Graphic Design Manager",
+    "bio": "I never travel without my camera, spare batteries, and an open mind. Whether it’s discovering hidden corners of the city or exploring the mountains of Japan, I live for impromptu adventures and deep conversations over good food.",
+    "photo": "assets/studio/nazneen.webp"
+  },
+  {
+    "name": "Shaira",
+    "role": "Project Manager",
+    "bio": "I’m a petite engineer with a big heart and a project manager who wears many hats. I may look fragile on the outside, but I’m tough on the inside and not easy to break. Ask me anything about aromatherapy essential oils and I’ll offer therapy. Ask me anything about Korean dramas and I’ll give you a spoiler!",
+    "photo": "assets/studio/shaira.webp"
+  },
+  {
+    "name": "Heng",
+    "role": "Senior Site Supervisor",
+    "bio": "I love travelling, exploring, and construction. I admire the details and engineering skills behind quality architecture and crafted interiors. I’m a devil for the details!",
+    "photo": "assets/studio/heng.webp"
+  },
+  {
+    "name": "Pamelah",
+    "role": "HR & Change Manager",
+    "bio": "People, food, travelling, shopping, baking, movies — and motherhood! I love working with people because everyone’s so uniquely different. Food is my passion, and I’ve recently discovered a love for baking (there’s always room for dessert!). When I’m not experimenting in the kitchen, you’ll find me shopping, travelling, or curled up with a good movie.",
+    "photo": "assets/studio/pamelah.webp"
+  },
+  {
+    "name": "Kenny",
+    "role": "Assistant Project Manager",
+    "bio": "In my younger days, I enjoyed a good kick-about playing football and was a big supporter of Liverpool. Now, I’ve hung up my boots and swapped them for site shoes! As a father of two adventurous kids, I spend my spare time outdoors with them — cycling, swimming, and enjoying life together.",
+    "photo": "assets/studio/kenny.webp"
+  },
+  {
+    "name": "Alif",
+    "role": "Project Designer",
+    "bio": "If I’m not relaxing in a coffee shop, you’ll find me zipping around town looking for blues and jazz showcases. I’m also a keen traveller who’s obsessed with Japanese culture and a minimalistic lifestyle!",
+    "photo": "assets/studio/alif.webp"
+  },
+  {
+    "name": "Cecilia",
+    "role": "Project Designer",
+    "bio": "I have a funny obsession with socks — the brighter, the better! In my free time, I love to paint and take spontaneous trips with friends. I live by one simple rule: “Live life to the fullest!”",
+    "photo": "assets/studio/cecilia.webp"
+  },
+  {
+    "name": "Wilson",
+    "role": "Project Manager",
+    "bio": "I’m a plastic model enthusiast who pursues perfection in detailing. I graduated in interior design and live in a minimalist home in KL with my wife, two children, and three dogs. My life is simple — Yes & No, or Option 1 & 2 only. Enjoy the simplicity and trust yourself!",
+    "photo": "assets/studio/wilson.webp"
+  },
+  {
+    "name": "David",
+    "role": "Project & Site Safety Executive",
+    "bio": "I’m David — an obsessive car freak, mobile game lover, and happily single. To blur the boundaries, work is my life; weekends are for relaxing and enjoying my passion for gaming and car modification. I live in a beautiful house in Puchong with my mum, dad, sister-in-law, brother, and nephews.",
+    "photo": "assets/studio/david.webp"
+  },
+  {
+    "name": "Daniel",
+    "role": "Project Manager",
+    "bio": "I live with my wife and daughter, and we love having family adventures and planning trips whenever we can. Weekends are for spending time with family and friends. I love almost every sport, but F1, football, and rugby are my top picks. My wife and I also love to cook and explore different cuisines.",
+    "photo": "assets/studio/daniel.webp"
+  },
+  {
+    "name": "Choon Chiok",
+    "role": "Head of Commercial",
+    "bio": "Talk less, do more. Work hard, stay humble. I’m a simple man with a wonderful wife and two beautiful daughters — they’re my greatest achievement.",
+    "photo": "assets/studio/choon-chiok.webp"
+  },
+  {
+    "name": "Siti",
+    "role": "Assistant Commercial Manager",
+    "bio": "I grew up and live in KL with my parents. Every weekend, I’m their personal driver, taking them wherever they want to go. During my free time, I enjoy watching TV shows, movies, and solving puzzles. I used to love extreme sports, but these days I prefer to take it easy and hang out in safer environments!",
+    "photo": "assets/studio/siti.webp"
+  },
+  {
+    "name": "Shawn",
+    "role": "Construction Manager",
+    "bio": "As a Sabahan living in KL with lots of interesting design details for hotels, resorts, and residential and commercial interior buildings, I’m inspired to learn more about detailing and craftsmanship. In my spare time, I love watching stand-up comedy, listening to 90s hip-hop, and working out with friends!",
+    "photo": "assets/studio/shawn.webp"
+  },
+  {
+    "name": "Aiman",
+    "role": "Graphic Designer",
+    "bio": "A lover of life’s simple pleasures. I find joy in ayam gepuk, strength in the gym, and peace in Joji’s dreamy tunes. Simplicity is my art, and happiness is my masterpiece.",
+    "photo": "assets/studio/aiman.webp"
+  },
+  {
+    "name": "Isabelle",
+    "role": "Senior Business Development Executive",
+    "bio": "A cat-lover, adrenaline junkie, and jack-of-all-trades! I thrive on learning new things and taking on challenges. Most weekends you’ll find me rock climbing at Camp5 or chasing flying discs across fields both locally and abroad.",
+    "photo": "assets/studio/isabelle.webp"
+  },
+  {
+    "name": "Farah",
+    "role": "Interior Designer",
+    "bio": "After a long workday, I find joy in simple things like good food and snuggling with my cats. I have an indecisive music taste — I like listening to Europe and New Jeans at the same time — but despite this, I live a traditional lifestyle: quiet, serene, and filled with weekend trips.",
+    "photo": "assets/studio/farah.webp"
+  },
+  {
+    "name": "Shanmugavel",
+    "role": "Senior Commercial Executive",
+    "bio": "I’m the ultimate multitasker: part-time cheerleader for the team in red, full-time movie buff, and weekend warrior who loves the great outdoors (except when my team is playing — then my couch becomes my kingdom). Coffee is my life fuel; a day without it is like a movie without popcorn — just wrong!",
+    "photo": "assets/studio/shanmugavel.webp"
+  },
+  {
+    "name": "Fairus",
+    "role": "Logistics Officer",
+    "bio": "Born in Malacca, I’ve conquered Malaysia and am now seeking fresh turf. I tackle life with confidence, a plan, and a hefty dose of effort. Juggling work and family is my Olympic sport. Downtime? Animal Planet, history documentaries, and football fanaticism. Next stop? Maybe Bali or Singapore — gotta keep the adventure alive!",
+    "photo": "assets/studio/fairus.webp"
+  },
+  {
+    "name": "Alia Natasha",
+    "role": "Interior Designer",
+    "bio": "Hello! I’m a young designer who’s all about drawing, 3D modeling, music vibes, fashion — and of course, food (a non-negotiable delight). A devoted cat lover, I have two chubby, fluffy felines who are my “purrrfect” stress remedy.",
+    "photo": "assets/studio/alia-natasha.webp"
+  },
+  {
+    "name": "Caylen",
+    "role": "Project Designer",
+    "bio": "The introverted extrovert! I love balancing creativity with introspection and spend my free time exploring nature — hiking mountains, diving into new oceans, and living for meaningful connections. On-screen or off, I’m always crafting my next adventure.",
+    "photo": "assets/studio/caylen.webp"
+  },
+  {
+    "name": "Assila",
+    "role": "Commercial Executive",
+    "bio": "A concert geek with sand between her toes, I’m all about the perfect mix of sun, sea, and sound. Whether I’m rocking out in a crowd or relaxing by the ocean, I find joy in both the thrill of live music and the calming sound of waves. From coastal escapes to unforgettable gigs, I’m always chasing the best of both worlds.",
+    "photo": "assets/studio/assila.webp"
+  },
+  {
+    "name": "Mishkat",
+    "role": "Interior Designer",
+    "bio": "I’m always up for spontaneous trips and unplanned adventures. Hiking, trying new extreme activities, and spending time in nature are what I enjoy most. I also love visiting museums — but when I’m not out exploring, you’ll probably find me at home reading a book or binge-watching something good.",
+    "photo": "assets/studio/mishkat.webp"
+  },
+  {
+    "name": "Atikah",
+    "role": "Senior Commercial Executive",
+    "bio": "My mood is powered by caffeine and my soul recharged by island hopping. When I’m not chained to my desk, you’ll find me in the kitchen whipping up culinary masterpieces for my nearest and dearest. These days, my superpower is falling asleep at a reasonable hour — truly living the dream!",
+    "photo": "assets/studio/atikah.webp"
+  },
+  {
+    "name": "Shahrul",
+    "role": "Resident ID",
+    "bio": "Rooted in Javanese heritage and driven by the hustle, I’m an Interior Design Inspector of Work with hands-on site experience. I connect creative vision with precise execution, paying close attention to details others might overlook. For me, it’s more than building — it’s about shaping spaces with structure, soul, and intention.",
+    "photo": "assets/studio/shahrul.webp"
+  },
+  {
+    "name": "Hans",
+    "role": "Site Supervisor",
+    "bio": "Part-time mermaid and flavour chaser, full-time creator of fabulous artwork. Whether diving into the deep blue or diving into deadlines, I’m always up for a wild challenge — because you only live once.",
+    "photo": "assets/studio/hans.webp"
+  },
+  {
+    "name": "Emily",
+    "role": "Senior Interior Designer",
+    "bio": "An introverted designer who needs a matcha latte to start the day. Not a morning person, but I make up for it with evening pilates and indoor cycling sessions — that’s when my creativity truly flows.",
+    "photo": "assets/studio/emily.webp"
+  },
+  {
+    "name": "Peter",
+    "role": "Assistant Design Technical Manager",
+    "bio": "I’m a passionate traveler with a deep appreciation for the stunning natural beauty of the countryside and the vibrant cultures of urban cities. When I’m not exploring, I immerse myself in gaming and prioritize physical fitness through regular workouts. Recently, I’ve taken up bouldering as a hobby, enjoying the challenge it brings to both mind and body.",
+    "photo": "assets/studio/peter.webp"
+  },
+  {
+    "name": "Sathia",
+    "role": "Safety Supervisor",
+    "bio": "Ambitious and driven, I’m always pushing myself to grow. I live in Kuala Lumpur with my family and spend my free time chasing speed on superbikes and fast cars — ironic, I know, since I’m all about safety at work!",
+    "photo": "assets/studio/sathia.webp"
+  },
+  {
+    "name": "Then",
+    "role": "Group Commercial Head",
+    "bio": "In my world, life is a big bowl of happiness when I’m with my family and friends. Every time I meet someone new or catch up with an old pal, it’s like adding another splash of joy to my day. I’m always filled with gratitude for all the amazing people who come into my life!",
+    "photo": "assets/studio/then.webp"
+  },
+  {
+    "name": "Sherron",
+    "role": "Senior Finance Manager",
+    "bio": "A working mom, better known as superwoman! I have a quirky obsession with ears — hence my ever-growing earrings collection. Family holidays are sacred, so I make sure to plan a destination at the start of every year. Now all that’s left on my list is… finding a superman!",
+    "photo": "assets/studio/sherron.webp"
+  },
+  {
+    "name": "Fatin",
+    "role": "Studio & FFE Manager",
+    "bio": "A sweet-toothed creative soul with a love for life’s simple joys — the rhythm of the ocean, glowing skies, comforting coffee, and inspiring art. My love for detail and beautiful things, inspired by my late Tokwan and my Mak, has turned a childhood spark into a lifelong devotion to design.",
+    "photo": "assets/studio/fatin.webp"
+  },
+  {
+    "name": "Aliya",
+    "role": "Graphic Designer",
+    "bio": "A bookworm who’s usually lost in a story, doodling random stuff, or sipping tea with my Spotify playlist running in the background. I get way too excited about little things — sunsets, cute stickers, or a really good lyric. Basically, I live for small joys that make my days feel a little more gentle.",
+    "photo": "assets/studio/aliya.webp"
+  },
+  {
+    "name": "Donny",
+    "role": "Assistant Project Manager",
+    "bio": "Johor native with a knack for ancient vibes and chic interiors. My interior design journey has hammered home the importance of detail. Outside of work, I’m a nomad with a love for sports. I live in the moment because, let’s face it, perfection is just a myth. And if I ever ditch interiors, you’ll find me stirring up a storm in the restaurant biz!",
+    "photo": "assets/studio/donny.webp"
+  }
+]

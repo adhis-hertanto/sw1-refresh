@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SW1 Studio, mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sw1/components/bundle.css">
+<script src="ds/sw1/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+:root{--red:#e02826;--black:#000;--white:#fff;--surface:#fff;--ink:#000;--ink-muted:rgba(0,0,0,.64);--rule:rgba(0,0,0,.2);--accent:#e02826;--on-accent:#fff;--font-sans:"HK Grotesk",Arial,Helvetica,sans-serif;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:48px;--space-5:96px;--radius-none:0;--border-1:1px;--border-2:2px}
+body{margin:0}
+a{color:#000}a:hover{color:#000}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:#fff}
+.flink{text-decoration:none}
+.flink:hover{text-decoration:underline;text-underline-offset:4px}
+.social:hover{background:#000 !important;color:#fff !important}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 8700px; display: flex; flex-direction: column; background: #ffffff; color: #000000; font-family: 'HK Grotesk', Arial, Helvetica, sans-serif;">
+  <header style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; justify-content: space-between; width: 200px; height: 56px; padding: 0 4px 0 12px; background: #ffffff; border: 1px solid rgba(0,0,0,.2); box-sizing: border-box;">
+    <a href="Home-Mobile.dc.html" aria-label="SW1 Solutions home" style="display: flex; align-items: center;">
+      <x-import component-from-global-scope="SW1.Logo" variant="primary" height="{{ 40 }}" title="SW1 Solutions" style="width: 40px; height: 40px;"></x-import>
+    </a>
+    <button type="button" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #000000; cursor: pointer;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </header>
+
+  <section aria-label="Hero" style="position: relative; flex: none; height: 720px; overflow: hidden; background: #3a3a3a; color: #ffffff;">
+    <img src="assets/studio/hero.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+    <h1 style="position: absolute; left: 24px; right: 24px; bottom: 48px; margin: 0; font-size: 44px; line-height: 48px; font-weight: 400; letter-spacing: -1px;">Studio</h1>
+  </section>
+  <section aria-labelledby="m-team" style="flex: none; padding: 56px 16px 64px;">
+    <h2 id="m-team" style="margin: 0 0 20px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Who we are</h2>
+    <p style="margin: 0; font-size: 26px; line-height: 34px; font-weight: 400; letter-spacing: -0.25px; text-wrap: pretty;">We’re a team of thinkers, builders, strategists, and doers — brought together by purpose.</p>
+    <p style="margin: 20px 0 0; font-size: 16px; line-height: 25px; font-weight: 400; color: rgba(0,0,0,.72);">What we do is complex. Who we are is simple. We care about doing good work, being good people, and creating spaces that make a difference.</p>
+    <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 10px;">
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c9c9c9;">
+          <img class="ph" src="assets/studio/swami.webp" alt="Swami" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Swami</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Managing Director</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #bdbdbd;">
+          <img class="ph" src="assets/studio/william.webp" alt="William" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">William</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Director</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #d3d3d3;">
+          <img class="ph" src="assets/studio/mazrul.webp" alt="Mazrul" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Mazrul</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">IT Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c2c2c2;">
+          <img class="ph" src="assets/studio/afiey.webp" alt="Afiey" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Afiey</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Creative Consultant</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #b6b6b6;">
+          <img class="ph" src="assets/studio/christine.webp" alt="Christine" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Christine</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Head of Design</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #cecece;">
+          <img class="ph" src="assets/studio/fakhri.webp" alt="Fakhri" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Fakhri</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Senior Design Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c9c9c9;">
+          <img class="ph" src="assets/studio/pek-er.webp" alt="Pek Er" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Pek Er</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Design Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #bdbdbd;">
+          <img class="ph" src="assets/studio/faridah.webp" alt="Faridah" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Faridah</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Resident ID</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #d3d3d3;">
+          <img class="ph" src="assets/studio/steffi.webp" alt="Steffi" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Steffi</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Senior Interior Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c2c2c2;">
+          <img class="ph" src="assets/studio/allen.webp" alt="Allen" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Allen</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Studio Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #b6b6b6;">
+          <img class="ph" src="assets/studio/aiden.webp" alt="Aiden" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Aiden</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Project Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #cecece;">
+          <img class="ph" src="assets/studio/fahmi.webp" alt="Fahmi" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Fahmi</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Senior Interior Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c9c9c9;">
+          <img class="ph" src="assets/studio/hanis.webp" alt="Hanis" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Hanis</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Design Technical Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #bdbdbd;">
+          <img class="ph" src="assets/studio/suriani.webp" alt="Suriani" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Suriani</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Senior Design Technician</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #d3d3d3;">
+          <img class="ph" src="assets/studio/shazleen.webp" alt="Shazleen" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Shazleen</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Senior Design Technician</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c2c2c2;">
+          <img class="ph" src="assets/studio/iqmal.webp" alt="Iqmal" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Iqmal</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Interior Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #b6b6b6;">
+          <img class="ph" src="assets/studio/nazneen.webp" alt="Nazneen" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Nazneen</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Graphic Design Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #cecece;">
+          <img class="ph" src="assets/studio/shaira.webp" alt="Shaira" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Shaira</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Project Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c9c9c9;">
+          <img class="ph" src="assets/studio/heng.webp" alt="Heng" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Heng</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Senior Site Supervisor</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #bdbdbd;">
+          <img class="ph" src="assets/studio/pamelah.webp" alt="Pamelah" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Pamelah</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">HR &amp; Change Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #d3d3d3;">
+          <img class="ph" src="assets/studio/kenny.webp" alt="Kenny" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Kenny</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Assistant Project Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c2c2c2;">
+          <img class="ph" src="assets/studio/alif.webp" alt="Alif" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Alif</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Project Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #b6b6b6;">
+          <img class="ph" src="assets/studio/cecilia.webp" alt="Cecilia" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Cecilia</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Project Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #cecece;">
+          <img class="ph" src="assets/studio/wilson.webp" alt="Wilson" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Wilson</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Project Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c9c9c9;">
+          <img class="ph" src="assets/studio/david.webp" alt="David" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">David</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Project &amp; Site Safety Executive</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #bdbdbd;">
+          <img class="ph" src="assets/studio/daniel.webp" alt="Daniel" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Daniel</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Project Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #d3d3d3;">
+          <img class="ph" src="assets/studio/choon-chiok.webp" alt="Choon Chiok" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Choon Chiok</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Head of Commercial</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c2c2c2;">
+          <img class="ph" src="assets/studio/siti.webp" alt="Siti" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Siti</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Assistant Commercial Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #b6b6b6;">
+          <img class="ph" src="assets/studio/shawn.webp" alt="Shawn" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Shawn</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Construction Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #cecece;">
+          <img class="ph" src="assets/studio/aiman.webp" alt="Aiman" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Aiman</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Graphic Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c9c9c9;">
+          <img class="ph" src="assets/studio/isabelle.webp" alt="Isabelle" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Isabelle</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Senior Business Development Executive</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #bdbdbd;">
+          <img class="ph" src="assets/studio/farah.webp" alt="Farah" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Farah</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Interior Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #d3d3d3;">
+          <img class="ph" src="assets/studio/shanmugavel.webp" alt="Shanmugavel" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Shanmugavel</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Senior Commercial Executive</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c2c2c2;">
+          <img class="ph" src="assets/studio/fairus.webp" alt="Fairus" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Fairus</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Logistics Officer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #b6b6b6;">
+          <img class="ph" src="assets/studio/alia-natasha.webp" alt="Alia Natasha" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Alia Natasha</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Interior Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #cecece;">
+          <img class="ph" src="assets/studio/caylen.webp" alt="Caylen" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Caylen</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Project Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c9c9c9;">
+          <img class="ph" src="assets/studio/assila.webp" alt="Assila" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Assila</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Commercial Executive</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #bdbdbd;">
+          <img class="ph" src="assets/studio/mishkat.webp" alt="Mishkat" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Mishkat</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Interior Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #d3d3d3;">
+          <img class="ph" src="assets/studio/atikah.webp" alt="Atikah" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Atikah</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Senior Commercial Executive</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c2c2c2;">
+          <img class="ph" src="assets/studio/shahrul.webp" alt="Shahrul" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Shahrul</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Resident ID</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #b6b6b6;">
+          <img class="ph" src="assets/studio/hans.webp" alt="Hans" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Hans</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Site Supervisor</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #cecece;">
+          <img class="ph" src="assets/studio/emily.webp" alt="Emily" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Emily</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Senior Interior Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c9c9c9;">
+          <img class="ph" src="assets/studio/peter.webp" alt="Peter" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Peter</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Assistant Design Technical Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #bdbdbd;">
+          <img class="ph" src="assets/studio/sathia.webp" alt="Sathia" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Sathia</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Safety Supervisor</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #d3d3d3;">
+          <img class="ph" src="assets/studio/then.webp" alt="Then" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Then</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Group Commercial Head</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c2c2c2;">
+          <img class="ph" src="assets/studio/sherron.webp" alt="Sherron" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Sherron</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Senior Finance Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #b6b6b6;">
+          <img class="ph" src="assets/studio/fatin.webp" alt="Fatin" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Fatin</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Studio &amp; FFE Manager</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #cecece;">
+          <img class="ph" src="assets/studio/aliya.webp" alt="Aliya" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Aliya</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Graphic Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="tm" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: #c9c9c9;">
+          <img class="ph" src="assets/studio/donny.webp" alt="Donny" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+        </div>
+        <figcaption style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; line-height: 22px; font-weight: 400; color: #000000;">Donny</span>
+          <span style="font-size: 13px; line-height: 18px; font-weight: 400; color: rgba(0,0,0,.6);">Assistant Project Manager</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"logoOpacity": {"editor": "range", "min": 0.05, "max": 1, "step": 0.01, "default": 0.14, "section": "Footer"}, "$preview": {"width": 390, "height": 8700}}'>
+class Component extends DCLogic {
+  renderVals() { return { logoOpacity: this.props.logoOpacity ?? 0.14 }; }
+}
+</script>
+</body>
+</html>

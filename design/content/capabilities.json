@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    {
+      "slug": "design-build",
+      "title": "Design + Build",
+      "oneLiner": "A seamless solution — from first sketch to final handover",
+      "image": "assets/capabilities/design-build.webp"
+    },
+    {
+      "slug": "interior-design",
+      "title": "Interior Design",
+      "oneLiner": "Spaces that feel as good as they function",
+      "image": "assets/capabilities/interior-design.webp"
+    },
+    {
+      "slug": "branded-environments",
+      "title": "Branded Environments",
+      "oneLiner": "Spaces that speak your brand — without saying a word",
+      "image": "assets/capabilities/branded-environments.webp"
+    },
+    {
+      "slug": "strategic-planning",
+      "title": "Strategic Planning",
+      "oneLiner": "Insight-led planning for the way work is changing",
+      "image": "assets/capabilities/strategic-planning.webp"
+    },
+    {
+      "slug": "pcm",
+      "title": "Project & Construction Management",
+      "oneLiner": "Expert coordination. No surprises.",
+      "image": "assets/capabilities/pcm.webp"
+    },
+    {
+      "slug": "change-management",
+      "title": "Change Management",
+      "oneLiner": "Helping your people embrace what’s next",
+      "image": "assets/capabilities/change-management.webp"
+    },
+    {
+      "slug": "design-implementation",
+      "title": "Design Implementation",
+      "oneLiner": "Where creative vision meets construction logic.",
+      "image": "assets/capabilities/design-implementation.webp"
+    },
+    {
+      "slug": "build",
+      "title": "Build",
+      "oneLiner": "Built right. Delivered well.",
+      "image": "assets/capabilities/build.webp"
+    },
+    {
+      "slug": "post-handover",
+      "title": "Post-Handover",
+      "oneLiner": "Our work doesn’t stop at handover.",
+      "image": "assets/capabilities/post-handover.webp"
+    },
+    {
+      "slug": "digital",
+      "title": "Digital",
+      "oneLiner": "SW1 X+ Experiential Digital Environments",
+      "image": "assets/capabilities/digital.webp"
+    }
+  ],
+  "approach_h": "Discover. Define. Design. Deliver.",
+  "approach_p": "From the first insight to final handover, we work in close partnership with our clients — making sure every decision moves the project forward. It’s how we stay aligned, keep timelines on track, and deliver on time and with confidence.",
+  "method_p": "Our methodology is the engine behind our creativity. It’s a disciplined framework designed to turn insights into action without losing momentum. By combining data-driven logic with a flexible mindset, we stay nimble enough to pivot when needed and focused enough to hit every milestone with precision."
+}

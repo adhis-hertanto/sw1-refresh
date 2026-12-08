@@ -1,0 +1,534 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Home-Mobile.dc.html": {
+      "h": 4540,
+      "page": "home",
+      "title": "Home \u00b7 Mobile",
+      "w": 390,
+      "x": 1520,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 5560,
+      "is_interactive": true,
+      "page": "home",
+      "title": "Home \u00b7 Desktop (prototype)",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Splash.dc.html": {
+      "h": 1080,
+      "page": "home",
+      "title": "Intro splash \u00b7 key frames",
+      "w": 1600,
+      "x": -1785,
+      "y": 0
+    },
+    "Projects-Explore.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Projects \u00b7 Explore \u00b7 Desktop (prototype)",
+      "page": "projects",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Projects-Explore-Mobile.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Projects \u00b7 Explore \u00b7 Mobile",
+      "page": "projects",
+      "is_interactive": true
+    },
+    "Projects-Grid.dc.html": {
+      "x": 0,
+      "y": 1120,
+      "w": 1440,
+      "h": 2340,
+      "title": "Projects \u00b7 Grid \u00b7 Desktop",
+      "page": "projects",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Projects-Grid-Mobile.dc.html": {
+      "x": 1520,
+      "y": 1120,
+      "w": 390,
+      "h": 2320,
+      "title": "Projects \u00b7 Grid \u00b7 Mobile",
+      "page": "projects",
+      "is_interactive": true
+    },
+    "Project-Details.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 11470,
+      "title": "Project details \u00b7 Arup \u00b7 Desktop (prototype)",
+      "page": "project-details",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Project-Details-Mobile.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 5905,
+      "title": "Project details \u00b7 Arup \u00b7 Mobile",
+      "page": "project-details"
+    },
+    "Capabilities.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 11400,
+      "title": "Capabilities \u00b7 Desktop (prototype)",
+      "page": "capabilities",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Capabilities-Mobile.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 8940,
+      "title": "Capabilities \u00b7 Mobile",
+      "page": "capabilities"
+    },
+    "Service-Details.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 4880,
+      "title": "Service details \u00b7 Design + Build \u00b7 Desktop (prototype)",
+      "page": "service-details",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Service-Details-Mobile.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 4200,
+      "title": "Service details \u00b7 Design + Build \u00b7 Mobile",
+      "page": "service-details"
+    },
+    "Studio.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 12100,
+      "title": "Studio \u00b7 Desktop",
+      "page": "studio",
+      "expand": "fill"
+    },
+    "Studio-Mobile.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 8700,
+      "title": "Studio \u00b7 Mobile",
+      "page": "studio"
+    },
+    "About.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 5080,
+      "title": "About \u00b7 Desktop (prototype)",
+      "page": "about",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "About-Mobile.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 4400,
+      "title": "About \u00b7 Mobile",
+      "page": "about"
+    },
+    "Contact.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1960,
+      "title": "Contact us \u00b7 Desktop",
+      "page": "contact",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Contact-Mobile.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 2280,
+      "title": "Contact us \u00b7 Mobile",
+      "page": "contact",
+      "is_interactive": true
+    },
+    "Sustainability.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 6340,
+      "title": "Sustainability \u00b7 Desktop (prototype)",
+      "page": "sustainability",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Sustainability-Mobile.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 5700,
+      "title": "Sustainability \u00b7 Mobile",
+      "page": "sustainability"
+    },
+    "Futurescape.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 4500,
+      "title": "Futurescape \u00b7 Desktop (prototype)",
+      "page": "futurescape",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Futurescape-Mobile.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 4520,
+      "title": "Futurescape \u00b7 Mobile",
+      "page": "futurescape"
+    },
+    "Join-Us.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 6600,
+      "title": "Join us \u00b7 Desktop (prototype)",
+      "page": "join",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Join-Us-Mobile.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 5720,
+      "title": "Join us \u00b7 Mobile",
+      "page": "join"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-07T08:32:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/code/artifact/82b90f40-f683-471c-978b-03f0b8797c26",
+      "copiedAt": "2026-12-07T08:30:24Z",
+      "namespace": "sw1",
+      "title": "SW1 Solutions",
+      "version": "1796630163-94ba"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "home-title",
+    "home-motion",
+    "home-mobile-note",
+    "projects-title",
+    "projects-note",
+    "details-title",
+    "details-note",
+    "caps-title",
+    "caps-note",
+    "service-title",
+    "service-note",
+    "studio-title",
+    "studio-note",
+    "about-title",
+    "about-note",
+    "contact-title",
+    "contact-note",
+    "sus-title",
+    "sus-note",
+    "fut-title",
+    "fut-note",
+    "join-title",
+    "join-note"
+  ],
+  "notes": {
+    "home-mobile-note": {
+      "fill": "blue",
+      "page": "home",
+      "text": "Mobile\n\nShows the settled layout. Hero then a compact scatter of 6 project cards (no cursor parallax on touch). Who we are cards stack vertically. Capabilities swipe sideways; the board shows the first tile tapped (enlarged with its name). Footer links sit in two categorised columns.",
+      "w": 380,
+      "x": 1990,
+      "y": 640
+    },
+    "home-motion": {
+      "fill": "gray",
+      "page": "home",
+      "text": "Motion (press Play on the desktop board, then scroll). Follows waabi.ai\n\n0. Intro splash plays first (see the key frames board below; toggle it off in Tweaks): counter, the viewport-edge frame draws the logo, the number becomes SW1, then the logo flies into the menu.\n1. Hero: full-bleed video with the one-liner.\n2. Scrolling pins the hero and shrinks it in two steps: first to an inset frame with white margins, then to a small centred square. The one-liner fades out early.\n3. The Projects text fades in under the square: heading, body line, then View All Projects.\n4. Project cards rise from below in four side columns (plus one centre card later). Outer columns move faster than inner ones for parallax, and all cards drift slightly with the cursor and show the project name on hover.\n5. The pin releases: the square and text scroll away and the cards keep flowing past.\n6. Capabilities: one overflowing row. Drag, scroll or use the arrows; the bar and counter show position. Clicking a tile scales it up with its two neighbours and centres it; clicking the enlarged tile opens that page.\n\nOn the canvas (no scrolling) the desktop board shows the hero, then the settled projects layout.",
+      "w": 380,
+      "x": 1990,
+      "y": 0
+    },
+    "home-title": {
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "home",
+      "text": "Home",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "projects-title": {
+      "x": 0,
+      "y": -320,
+      "text": "Projects",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "projects"
+    },
+    "projects-note": {
+      "x": 1990,
+      "y": 0,
+      "w": 380,
+      "fill": "gray",
+      "page": "projects",
+      "text": "Projects (press Play)\n\nThe bar at the bottom switches between Explore and Grid on both views.\n\nExplore: an endless canvas of all 25 projects. Drag, or scroll with the wheel or trackpad, to pan in any direction; it wraps around forever. Hovering a card swaps the cursor for the project name and fades the others. Clicking opens the project page (a drag never counts as a click).\n\nGrid: 3 landscape (3:2) cards per row, newest first, with the sector and project name on each card. It loads 12, then 9 more each time you near the bottom (a small loader shows while it fetches) until all 25 are in. The view toggle carries an icon for each view.\n\nMobile Explore pans by touch; tapping a card opens it. The mobile grid is one card per row, loading 5 at a time, and shows the view bar where it sits at the bottom of the first screen."
+    },
+    "details-title": {
+      "x": 0,
+      "y": -320,
+      "text": "Project details",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "project-details"
+    },
+    "details-note": {
+      "x": 1990,
+      "y": 0,
+      "w": 380,
+      "fill": "gray",
+      "page": "project-details",
+      "text": "Project details: Arup (example), press Play\n\nHero: click the left or right half to step through the images; the cursor becomes a circle reading Prev or Next. View Gallery opens the full-screen gallery modal with arrows and thumbnails.\n\nProject details (all white): specs list on the left, the project copy and client quote (red rule on its left) on the right.\n\nGallery: image grid built only from full-width images and 2-column pairs, to be set up with Modula in WordPress.\n\nNext project: CBRE GWS (the next project in the copy doc).\n\nMobile: the hero swipes; View Gallery opens the same modal."
+    },
+    "caps-title": {
+      "x": 0,
+      "y": -320,
+      "text": "Capabilities",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "capabilities"
+    },
+    "caps-note": {
+      "x": 1990,
+      "y": 0,
+      "w": 380,
+      "fill": "gray",
+      "page": "capabilities",
+      "text": "Capabilities (press Play, then scroll)\n\nFull-bleed hero, then the 10 services as full-screen cards that stick and stack: each card pins to the top and the next one slides up over it. As a card is covered it darkens under a black overlay (up to 75%).\n\nEach card: service name and its one-liner grouped at the top left, a Learn more button at the bottom left, and a landscape (3:2) image top right.\n\nThen Our Approach and Methodology from the copy, then the footer.\n\nMobile shows the cards one after another; the same sticky stacking applies when built."
+    },
+    "service-title": {
+      "x": 0,
+      "y": -320,
+      "text": "Service details",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "service-details"
+    },
+    "service-note": {
+      "x": 1990,
+      "y": 0,
+      "w": 380,
+      "fill": "gray",
+      "page": "service-details",
+      "text": "Service details: Design + Build (example), press Play\n\nHero: full-bleed image with the service name and its one-liner.\n\nService Overview: eyebrow on the left; on the right the intro paragraph large, then the Service Overview copy smaller underneath.\n\nImages: 3 columns that run off the page. Drag them, or click the left or right half to step back or forward (the cursor becomes a Prev/Next circle, like the project hero).\n\nMethodology: one row per step, large number on the left, text on the right.\n\nRelated projects: the Next project card style as a 2-column carousel. Drag it or use the arrows; cards open the project page.\n\nMobile: images and related projects swipe sideways."
+    },
+    "studio-title": {
+      "x": 0,
+      "y": -320,
+      "text": "Studio",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "studio"
+    },
+    "studio-note": {
+      "x": 1990,
+      "y": 0,
+      "w": 380,
+      "fill": "gray",
+      "page": "studio",
+      "text": "Studio\n\nFull-bleed hero, then the Studio intro (Who we are eyebrow, large lead line, smaller second line), then all 49 team members in 3 columns (2 on mobile): photo, name and role only."
+    },
+    "about-title": {
+      "x": 0,
+      "y": -320,
+      "text": "About",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "about"
+    },
+    "about-note": {
+      "x": 1990,
+      "y": 0,
+      "w": 380,
+      "fill": "gray",
+      "page": "about",
+      "text": "About (press Play)\n\nHero: full-bleed image with the About headline from the copy.\n\nOur Story: Service Overview layout. Eyebrow left; the intro line large, then the story paragraphs smaller.\n\nFounder: one full-width image.\n\nValues & Mission: the 6 values as a row that runs off the page. Drag it or use the arrows.\n\nCertifications: heading and body, then 4 white logo tiles (ISO 9001 / DNV, CIDB, MOF, FINAS). Clicking a tile opens a modal with that accreditation's details and its View Accreditation download button(s). Copy from the supplied certifications page, which adds FINAS.\n\nMobile: values swipe; tiles sit 2 by 2 and open the same modal."
+    },
+    "contact-title": {
+      "x": 0,
+      "y": -320,
+      "text": "Contact us",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "contact"
+    },
+    "contact-note": {
+      "x": 1990,
+      "y": 0,
+      "w": 380,
+      "fill": "gray",
+      "page": "contact",
+      "text": "Contact us\n\nNo image hero here, following the reference: the page opens on the heading, then a rule.\n\nLeft: General Enquiries (email, phone) and Office Address as ruled rows.\nRight: the intro line, then the Send us a message form with the copy's fields: Name, Email, Company (optional), Message, and a Send button.\n\nMobile: heading, intro and form first, contact details after."
+    },
+    "sus-title": {
+      "x": 0,
+      "y": -320,
+      "text": "Sustainability",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "sustainability"
+    },
+    "sus-note": {
+      "x": 1990,
+      "y": 0,
+      "w": 380,
+      "fill": "gray",
+      "page": "sustainability",
+      "text": "Sustainability (press Play)\n\nHero: full-bleed image with the page headline from the copy.\nIntro: Service Overview layout, then the draggable 3-column image row (Prev/Next cursor).\nOur Sustainability Commitment: 2 columns, image left, text right.\nMaterials & Methods: 2 columns, text left, image right.\nImpact: Methodology layout with the metric as the large grey figure. These are the copy's example figures and [Client Project] placeholders, to be replaced with real data.\nRelated projects: same 2-column carousel as Service details."
+    },
+    "fut-title": {
+      "x": 0,
+      "y": -320,
+      "text": "Futurescape",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "futurescape"
+    },
+    "fut-note": {
+      "x": 1990,
+      "y": 0,
+      "w": 380,
+      "fill": "gray",
+      "page": "futurescape",
+      "text": "Futurescape (Digital future), press Play\n\nSame structure as Sustainability, following the reference:\nHero with the article title.\nIntro in the Service Overview layout, then the draggable 3-column image row.\nIntelligence that amplifies human expertise: image left, text right.\nSustainability through intelligent guidance: text left, image right.\nFooter.\n\nNo Impact or Related projects sections: the copy has no figures for this page and the reference ends after the two 2-column sections."
+    },
+    "join-title": {
+      "x": 0,
+      "y": -320,
+      "text": "Join us",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "join"
+    },
+    "join-note": {
+      "x": 1990,
+      "y": 0,
+      "w": 380,
+      "fill": "gray",
+      "page": "join",
+      "text": "Join us (press Play)\n\nHero, then the intro paragraph centred and large, then a full-bleed image.\nCulture: image gallery on the left (counter + arrows, stays pinned while the text scrolls); on the right Our Culture, Values & Benefits, then What you'll find here as a ruled list.\nFrom the team: one testimonial at a time, centred, with avatar, name and role; arrows and counter step through all 4.\nThis is SW1, behind the renders: grid of Instagram posts (each links to its post; Instagram mark on hover) plus the @sw1solutions link.\nJobs: the CMS-driven roles as a ruled list, then the application terms.\n\nThe copy's Sustainability Commitment block for this page is not included, per the brief's section list."
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Home-Mobile.dc.html",
+    "Splash.dc.html",
+    "Projects-Explore.dc.html",
+    "Projects-Explore-Mobile.dc.html",
+    "Projects-Grid.dc.html",
+    "Projects-Grid-Mobile.dc.html",
+    "Project-Details.dc.html",
+    "Project-Details-Mobile.dc.html",
+    "Capabilities.dc.html",
+    "Capabilities-Mobile.dc.html",
+    "Service-Details.dc.html",
+    "Service-Details-Mobile.dc.html",
+    "Studio.dc.html",
+    "Studio-Mobile.dc.html",
+    "About.dc.html",
+    "About-Mobile.dc.html",
+    "Contact.dc.html",
+    "Contact-Mobile.dc.html",
+    "Sustainability.dc.html",
+    "Sustainability-Mobile.dc.html",
+    "Futurescape.dc.html",
+    "Futurescape-Mobile.dc.html",
+    "Join-Us.dc.html",
+    "Join-Us-Mobile.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "name": "Home"
+    },
+    {
+      "id": "projects",
+      "name": "Projects"
+    },
+    {
+      "id": "project-details",
+      "name": "Project details"
+    },
+    {
+      "id": "capabilities",
+      "name": "Capabilities"
+    },
+    {
+      "id": "service-details",
+      "name": "Service details"
+    },
+    {
+      "id": "studio",
+      "name": "Studio"
+    },
+    {
+      "id": "about",
+      "name": "About"
+    },
+    {
+      "id": "contact",
+      "name": "Contact us"
+    },
+    {
+      "id": "sustainability",
+      "name": "Sustainability"
+    },
+    {
+      "id": "futurescape",
+      "name": "Futurescape"
+    },
+    {
+      "id": "join",
+      "name": "Join us"
+    }
+  ],
+  "title": "SW1 Website Refresh"
+}

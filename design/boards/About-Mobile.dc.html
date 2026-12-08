@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SW1 About, mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sw1/components/bundle.css">
+<script src="ds/sw1/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+:root{--red:#e02826;--black:#000;--white:#fff;--surface:#fff;--ink:#000;--ink-muted:rgba(0,0,0,.64);--rule:rgba(0,0,0,.2);--accent:#e02826;--on-accent:#fff;--font-sans:"HK Grotesk",Arial,Helvetica,sans-serif;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:48px;--space-5:96px;--radius-none:0;--border-1:1px;--border-2:2px}
+body{margin:0}
+a{color:#000}a:hover{color:#000}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:#fff}
+.flink{text-decoration:none}
+.flink:hover{text-decoration:underline;text-underline-offset:4px}
+.social:hover{background:#000 !important;color:#fff !important}
+.track{scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 4400px; display: flex; flex-direction: column; background: #ffffff; color: #000000; font-family: 'HK Grotesk', Arial, Helvetica, sans-serif;">
+  <header style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; justify-content: space-between; width: 200px; height: 56px; padding: 0 4px 0 12px; background: #ffffff; border: 1px solid rgba(0,0,0,.2); box-sizing: border-box;">
+    <a href="Home-Mobile.dc.html" aria-label="SW1 Solutions home" style="display: flex; align-items: center;">
+      <x-import component-from-global-scope="SW1.Logo" variant="primary" height="{{ 40 }}" title="SW1 Solutions" style="width: 40px; height: 40px;"></x-import>
+    </a>
+    <button type="button" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #000000; cursor: pointer;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </header>
+
+  <section aria-label="Hero" style="position: relative; flex: none; height: 720px; overflow: hidden; background: #3a3a3a; color: #ffffff;">
+    <img src="assets/about/hero.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none;">
+    <h1 style="position: absolute; left: 24px; right: 24px; bottom: 48px; margin: 0; font-size: 44px; line-height: 48px; font-weight: 400; letter-spacing: -1px;">Design-led. Delivery-focused. People-first.</h1>
+  </section>
+  <section aria-labelledby="m-story" style="flex: none; padding: 56px 16px 48px;">
+    <h2 id="m-story" style="margin: 0 0 20px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Our Story</h2>
+    <div style="display: flex; flex-direction: column; gap: 28px;">
+      <p style="margin: 0; font-size: 26px; line-height: 34px; font-weight: 400; letter-spacing: -0.5px; text-wrap: pretty;">We create intuitive workplaces that help people and organisations thrive — with clarity, care, and purpose. Our work is driven by insight, shaped by experience, and built to perform.</p>
+        <div style="display: flex; flex-direction: column; gap: 14px;"><p style="margin: 0; font-size: 16px; line-height: 25px; font-weight: 400; color: rgba(0,0,0,.72);">SW1 began with a simple idea: to create better places to work — for everyone. It started with a vision to deliver world-class solutions guided by a set of principles — clarity, integrity, and care. From the beginning, we’ve believed that doing the right thing matters just as much as doing it well. That mindset continues to shape how we design, build, and grow.</p><p style="margin: 0; font-size: 16px; line-height: 25px; font-weight: 400; color: rgba(0,0,0,.72);">Founded by a team with deep experience across design, construction, and strategy, we saw a need for a more integrated approach — one that balances creativity with precision, and ambition with accountability.</p><p style="margin: 0; font-size: 16px; line-height: 25px; font-weight: 400; color: rgba(0,0,0,.72);">Over the past decade, we’ve built a methodology that genuinely reflects the needs of the modern workplace — and continues to raise the bar for what’s possible. It’s a way of working that reflects our clients’ own appetite to evolve, elevate, and lead with purpose.</p><p style="margin: 0; font-size: 16px; line-height: 25px; font-weight: 400; color: rgba(0,0,0,.72);">We’ve grown through partnerships built on trust, shared outcomes, and mutual respect — delivering spaces that reflect who our clients are and support the people they hire, lead, and inspire.</p><p style="margin: 0; font-size: 16px; line-height: 25px; font-weight: 400; color: rgba(0,0,0,.72);">We stay close to the detail. We listen. We lead. And most importantly — we deliver.</p></div>
+    </div>
+  </section>
+  <section aria-label="Founder" style="flex: none; padding: 0 16px 56px;">
+    <div style="position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #5c5c5c;"><img src="assets/about/founder.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none;"></div>
+  </section>
+  <section aria-labelledby="m-values" style="flex: none; background: #f7f7f7; padding: 56px 0 56px 16px;">
+    <p style="margin: 0 0 16px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Values &amp; Mission</p>
+    <h2 id="m-values" style="margin: 0; padding-right: 16px; font-size: 32px; line-height: 36px; font-weight: 400; letter-spacing: -0.5px;">What we believe in — and how we work</h2>
+    <div class="track" style="margin-top: 32px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-right: 16px;">
+        <div style="flex: 0 0 280px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(0,0,0,.2);">
+          <p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1px; color: rgba(0,0,0,.5);">01</p>
+          <h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 400;">People-first</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: rgba(0,0,0,.72);">We design for people — how they move, how they meet, how they live. Always.</p>
+        </div>
+        <div style="flex: 0 0 280px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(0,0,0,.2);">
+          <p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1px; color: rgba(0,0,0,.5);">02</p>
+          <h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 400;">Clarity matters</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: rgba(0,0,0,.72);">In design, in communication, and in delivery. We keep things clear — at every stage.</p>
+        </div>
+        <div style="flex: 0 0 280px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(0,0,0,.2);">
+          <p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1px; color: rgba(0,0,0,.5);">03</p>
+          <h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 400;">Quality is the outcome of care</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: rgba(0,0,0,.72);">Precision, pride, and process drive results that last.</p>
+        </div>
+        <div style="flex: 0 0 280px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(0,0,0,.2);">
+          <p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1px; color: rgba(0,0,0,.5);">04</p>
+          <h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 400;">Progress over ego</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: rgba(0,0,0,.72);">We collaborate, adapt, and stay open to change — because we’re here to build better.</p>
+        </div>
+        <div style="flex: 0 0 280px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(0,0,0,.2);">
+          <p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1px; color: rgba(0,0,0,.5);">05</p>
+          <h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 400;">Purpose-led</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: rgba(0,0,0,.72);">We bring rigour, thought, and meaning to every space we create.</p>
+        </div>
+        <div style="flex: 0 0 280px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(0,0,0,.2);">
+          <p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1px; color: rgba(0,0,0,.5);">06</p>
+          <h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 400;">Stay humble, do the work</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 400; color: rgba(0,0,0,.72);">Ten years on, we’re still hungry to learn, grounded in our values, and committed to doing the right thing.</p>
+        </div>
+    </div>
+    <div style="margin-top: 24px; display: flex; gap: 6px;"><button type="button" aria-label="Previous values" style="width: 44px; height: 44px; border: 1px solid #000; background: #fff; font-family: inherit; font-size: 16px;">←</button><button type="button" aria-label="Next values" style="width: 44px; height: 44px; border: 1px solid #000; background: #fff; font-family: inherit; font-size: 16px;">→</button></div>
+  </section>
+  <section aria-labelledby="m-certs" class="on-dark" style="flex: none; background: #000000; color: #ffffff; padding: 56px 16px 64px;">
+    <h2 id="m-certs" style="margin: 0; font-size: 30px; line-height: 34px; font-weight: 400; letter-spacing: -0.5px;">Our Commitment to Quality and Compliance</h2>
+    <p style="margin: 16px 0 0; font-size: 16px; line-height: 25px; font-weight: 400; color: rgba(255,255,255,.78);">SW1 Solutions Sdn Bhd is dedicated to delivering high-quality, compliant, and reliable consulting, design, and construction solutions. Our commitment is affirmed by the following key accreditations and certifications:</p>
+    <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px;">
+      <button type="button" aria-label="Quality Management System (ISO 9001:2015)" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: 0; background: transparent; color: #ffffff; font-family: inherit; text-align: left;">
+        <span style="position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; background: #ffffff;"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center; font-size: 11px; line-height: 15px; font-weight: 500; color: rgba(0,0,0,.55);">LOGO · DNV</span></span>
+      </button>
+      <button type="button" aria-label="Construction Industry Development Board (CIDB) &amp; Government Procurement" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: 0; background: transparent; color: #ffffff; font-family: inherit; text-align: left;">
+        <span style="position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; background: #ffffff;"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center; font-size: 11px; line-height: 15px; font-weight: 500; color: rgba(0,0,0,.55);">LOGO · CIDB Malaysia</span></span>
+      </button>
+      <button type="button" aria-label="Ministry of Finance (MOF) Registration" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: 0; background: transparent; color: #ffffff; font-family: inherit; text-align: left;">
+        <span style="position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; background: #ffffff;"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center; font-size: 11px; line-height: 15px; font-weight: 500; color: rgba(0,0,0,.55);">LOGO · Ministry of Finance</span></span>
+      </button>
+      <button type="button" aria-label="National Film Development Corporation Malaysia (FINAS) Registration" style="display: flex; flex-direction: column; gap: 10px; padding: 0; border: 0; background: transparent; color: #ffffff; font-family: inherit; text-align: left;">
+        <span style="position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; background: #ffffff;"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; text-align: center; font-size: 11px; line-height: 15px; font-weight: 500; color: rgba(0,0,0,.55);">LOGO · FINAS</span></span>
+      </button>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"logoOpacity": {"editor": "range", "min": 0.05, "max": 1, "step": 0.01, "default": 0.14, "section": "Footer"}, "$preview": {"width": 390, "height": 4400}}'>
+class Component extends DCLogic {
+  renderVals() { return { logoOpacity: this.props.logoOpacity ?? 0.14 }; }
+}
+</script>
+</body>
+</html>

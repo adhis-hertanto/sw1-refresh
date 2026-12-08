@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SW1 Join us</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sw1/components/bundle.css">
+<script src="ds/sw1/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"HK Grotesk";src:url("ds/sw1/fonts/HKGrotesk-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+:root{--red:#e02826;--black:#000;--white:#fff;--surface:#fff;--ink:#000;--ink-muted:rgba(0,0,0,.64);--rule:rgba(0,0,0,.2);--accent:#e02826;--on-accent:#fff;--font-sans:"HK Grotesk",Arial,Helvetica,sans-serif;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:48px;--space-5:96px;--radius-none:0;--border-1:1px;--border-2:2px}
+body{margin:0}
+a{color:#000}a:hover{color:#000}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:#fff}
+.flink{text-decoration:none}
+.flink:hover{text-decoration:underline;text-underline-offset:4px}
+.social:hover{background:#000 !important;color:#fff !important}
+.sq:hover{background:#000 !important;color:#fff !important}
+.post .ov{opacity:0;transition:opacity .25s}
+.post:hover .ov,.post:focus-visible .ov{opacity:1}
+.job:hover .jt{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.job:hover .ja{background:#000;color:#fff}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; background: #ffffff; color: #000000; font-family: 'HK Grotesk', Arial, Helvetica, sans-serif;">
+  <header style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; justify-content: space-between; width: 220px; height: 56px; padding: 0 4px 0 12px; background: #ffffff; border: 1px solid rgba(0,0,0,.2); box-sizing: border-box;">
+    <a href="Main.dc.html" aria-label="SW1 Solutions home" style="display: flex; align-items: center;">
+      <x-import component-from-global-scope="SW1.Logo" variant="primary" height="{{ 40 }}" title="SW1 Solutions" style="width: 40px; height: 40px;"></x-import>
+    </a>
+    <button type="button" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #000000; cursor: pointer;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </header>
+
+  <section aria-label="Hero" style="position: relative; height: min(100vh, 900px); min-height: 640px; overflow: hidden; background: #3a3a3a; color: #ffffff;">
+    <img src="assets/join/hero.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none;">
+    <h1 style="position: absolute; left: 96px; bottom: 120px; margin: 0; font-size: 72px; line-height: 76px; font-weight: 400; letter-spacing: -1.5px;">Join us</h1>
+  </section>
+
+  <section aria-label="Introduction" style="padding: 160px 48px 160px; display: flex; justify-content: center;">
+    <p style="margin: 0; max-width: 980px; text-align: center; font-size: 42px; line-height: 52px; font-weight: 400; letter-spacing: -0.75px; text-wrap: pretty;">At SW1, we don’t just design better workplaces — we build one from within. We’re creating a space where people feel trusted, supported, and proud of the work they do. A place where clarity, care, and creativity come together — and where good people do great work.</p>
+  </section>
+  <div style="padding: 0 48px;"><div style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #5c5c5c;"><img src="assets/join/intro.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none;"></div></div>
+
+  <section aria-label="Culture" style="padding: 160px 48px 160px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 96px; align-items: start;">
+    <div style="position: sticky; top: 104px;">
+      <div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #5c5c5c;"><img src="{{ galSrc }}" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></div>
+      <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <p style="margin: 0; font-size: 15px; line-height: 20px; font-weight: 500;">{{ galNum }} <span style="color: rgba(0,0,0,.5);">/ 05</span></p>
+        <div style="display: flex; gap: 8px;"><button type="button" class="sq" aria-label="Previous image" onClick="{{ galPrev }}" style="width: 48px; height: 48px; border: 1px solid #000000; background: #ffffff; color: #000000; font-family: inherit; font-size: 18px; cursor: pointer;">←</button><button type="button" class="sq" aria-label="Next image" onClick="{{ galNext }}" style="width: 48px; height: 48px; border: 1px solid #000000; background: #ffffff; color: #000000; font-family: inherit; font-size: 18px; cursor: pointer;">→</button></div>
+      </div>
+    </div>
+    <div style="max-width: 600px;"><div><h2 style="margin: 0; font-size: 56px; line-height: 60px; font-weight: 400; letter-spacing: -1px; text-wrap: pretty;">Our Culture, Values &amp; Benefits</h2><p style="margin: 20px 0 0; font-size: 18px; line-height: 28px; font-weight: 400;">We’re a cross-disciplinary team united by a shared approach: clear thinking, care in execution, and pride in the details. We work hard, take ownership, and keep it collaborative — no egos, no micromanaging, no fluff.</p><p style="margin: 20px 0 0; font-size: 18px; line-height: 28px; font-weight: 400;">We believe the best outcomes come from trust, respect, and shared ambition. We celebrate wins, learn from challenges, and make space for ideas — with open communication, mutual support, and a genuine commitment to each other’s success.</p></div><div style="margin-top: 56px;"><h3 style="margin: 0 0 12px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>What you’ll find here:</h3><ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(0,0,0,.2);"><li style="padding: 14px 0; border-top: 1px solid rgba(0,0,0,.2); font-size: 18px; line-height: 26px;">A supportive, curious, and ambitious culture</li><li style="padding: 14px 0; border-top: 1px solid rgba(0,0,0,.2); font-size: 18px; line-height: 26px;">Leadership that values autonomy and trust</li><li style="padding: 14px 0; border-top: 1px solid rgba(0,0,0,.2); font-size: 18px; line-height: 26px;">The chance to shape meaningful spaces and leave a mark</li><li style="padding: 14px 0; border-top: 1px solid rgba(0,0,0,.2); font-size: 18px; line-height: 26px;">Opportunities for learning, growth, and leadership</li><li style="padding: 14px 0; border-top: 1px solid rgba(0,0,0,.2); font-size: 18px; line-height: 26px;">Flexibility, respect, and a real sense of team</li></ul></div></div>
+  </section>
+
+  <section aria-labelledby="voices" style="background: #f7f7f7; padding: 140px 48px 120px; text-align: center;">
+    <h2 id="voices" style="margin: 0 0 48px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>From the team</h2>
+    <figure style="margin: 0 auto; max-width: 1040px; min-height: 360px; display: flex; flex-direction: column; align-items: center;">
+      <blockquote style="margin: 0; font-size: 40px; line-height: 50px; font-weight: 300; letter-spacing: -0.75px; text-wrap: balance;">“{{ t.q }}”</blockquote>
+      <figcaption style="margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+        <span aria-hidden="true" style="width: 72px; height: 72px; background: #bdbdbd;"></span>
+        <span style="font-size: 17px; line-height: 22px; font-weight: 500;">{{ t.n }}</span>
+        <span style="margin-top: -10px; font-size: 15px; line-height: 20px; color: rgba(0,0,0,.6);">{{ t.r }}</span>
+      </figcaption>
+    </figure>
+    <div style="margin-top: 48px; display: flex; justify-content: center; align-items: center; gap: 24px;">
+      <button type="button" class="sq" aria-label="Previous testimonial" onClick="{{ tPrev }}" style="width: 48px; height: 48px; border: 1px solid #000000; background: #ffffff; color: #000000; font-family: inherit; font-size: 18px; cursor: pointer;">←</button>
+      <p style="margin: 0; min-width: 64px; font-size: 15px; line-height: 20px; font-weight: 500;">{{ tNum }} <span style="color: rgba(0,0,0,.5);">/ 04</span></p>
+      <button type="button" class="sq" aria-label="Next testimonial" onClick="{{ tNext }}" style="width: 48px; height: 48px; border: 1px solid #000000; background: #ffffff; color: #000000; font-family: inherit; font-size: 18px; cursor: pointer;">→</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="social" style="padding: 140px 48px 120px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px;">
+      <h2 id="social" style="margin: 0; font-size: 56px; line-height: 60px; font-weight: 400; letter-spacing: -1px;">This is SW1, behind the renders.</h2>
+      <a href="#" style="display: flex; align-items: center; gap: 10px; font-size: 17px; line-height: 24px; font-weight: 500; color: #000000;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg>@sw1solutions</a>
+    </div>
+    <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
+      <a href="#" class="post" aria-label="Instagram post 1" style="position: relative; display: block; aspect-ratio: 1 / 1; background: #cfcfcf; color: #ffffff;">
+        <span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.55);">POST</span>
+        <span class="ov" style="position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg></span>
+      </a>
+      <a href="#" class="post" aria-label="Instagram post 2" style="position: relative; display: block; aspect-ratio: 1 / 1; background: #bdbdbd; color: #ffffff;">
+        <span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.55);">POST</span>
+        <span class="ov" style="position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg></span>
+      </a>
+      <a href="#" class="post" aria-label="Instagram post 3" style="position: relative; display: block; aspect-ratio: 1 / 1; background: #d6d6d6; color: #ffffff;">
+        <span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.55);">POST</span>
+        <span class="ov" style="position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg></span>
+      </a>
+      <a href="#" class="post" aria-label="Instagram post 4" style="position: relative; display: block; aspect-ratio: 1 / 1; background: #c4c4c4; color: #ffffff;">
+        <span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.55);">POST</span>
+        <span class="ov" style="position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg></span>
+      </a>
+      <a href="#" class="post" aria-label="Instagram post 5" style="position: relative; display: block; aspect-ratio: 1 / 1; background: #b8b8b8; color: #ffffff;">
+        <span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.55);">POST</span>
+        <span class="ov" style="position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg></span>
+      </a>
+      <a href="#" class="post" aria-label="Instagram post 6" style="position: relative; display: block; aspect-ratio: 1 / 1; background: #d0d0d0; color: #ffffff;">
+        <span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.55);">POST</span>
+        <span class="ov" style="position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg></span>
+      </a>
+      <a href="#" class="post" aria-label="Instagram post 7" style="position: relative; display: block; aspect-ratio: 1 / 1; background: #c8c8c8; color: #ffffff;">
+        <span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.55);">POST</span>
+        <span class="ov" style="position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg></span>
+      </a>
+      <a href="#" class="post" aria-label="Instagram post 8" style="position: relative; display: block; aspect-ratio: 1 / 1; background: #bfbfbf; color: #ffffff;">
+        <span style="position: absolute; left: 12px; top: 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: rgba(0,0,0,.55);">POST</span>
+        <span class="ov" style="position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5v.01"></path></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="jobs" style="padding: 40px 48px 140px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px;">
+    <div>
+      <p style="margin: 0 0 20px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Jobs</p>
+      <h2 id="jobs" style="margin: 0; font-size: 56px; line-height: 60px; font-weight: 400; letter-spacing: -1px;">Join us.</h2>
+      <p style="margin: 20px 0 0; max-width: 360px; font-size: 18px; line-height: 28px;">Browse open roles below — or reach out if you think you’re a fit.</p>
+    </div>
+    <div>
+      <div style="border-bottom: 1px solid rgba(0,0,0,.2);">
+      <a href="#" class="job" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; border-top: 1px solid rgba(0,0,0,.2); color: #000000; text-decoration: none;">
+        <span class="jt" style="font-size: 32px; line-height: 38px; font-weight: 400;">Interior Designer</span>
+        <span style="display: flex; align-items: center; gap: 14px; flex: none;"><span style="font-size: 15px; line-height: 20px; font-weight: 500;">View Role</span><span class="ja" aria-hidden="true" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid #000000;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
+      </a>
+      <a href="#" class="job" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; border-top: 1px solid rgba(0,0,0,.2); color: #000000; text-decoration: none;">
+        <span class="jt" style="font-size: 32px; line-height: 38px; font-weight: 400;">Project Manager</span>
+        <span style="display: flex; align-items: center; gap: 14px; flex: none;"><span style="font-size: 15px; line-height: 20px; font-weight: 500;">View Role</span><span class="ja" aria-hidden="true" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid #000000;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
+      </a>
+      <a href="#" class="job" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; border-top: 1px solid rgba(0,0,0,.2); color: #000000; text-decoration: none;">
+        <span class="jt" style="font-size: 32px; line-height: 38px; font-weight: 400;">Workplace Strategist</span>
+        <span style="display: flex; align-items: center; gap: 14px; flex: none;"><span style="font-size: 15px; line-height: 20px; font-weight: 500;">View Role</span><span class="ja" aria-hidden="true" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid #000000;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
+      </a>
+      </div>
+      <h3 style="margin: 40px 0 8px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,.64);"><span aria-hidden="true" class="eb-sq" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: currentColor; vertical-align: 1px;"></span>Application Terms &amp; Conditions</h3>
+      <p style="margin: 0; max-width: 640px; font-size: 14px; line-height: 21px; color: rgba(0,0,0,.64);">*I hereby agree and consent to the collection, processing, and use my personal data in accordance with the Personal Data Protection Act 2010 and SW1 Solutions Sdn Bhd’s data protection policy.</p>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"logoOpacity": {"editor": "range", "min": 0.05, "max": 1, "step": 0.01, "default": 0.14, "section": "Footer"}, "$preview": {"width": 1440, "height": 6600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const T = [{"q": "Work is simply better when the people are this supportive. The digital experience is designed to match that feeling—reliable, helpful, and always human-first.", "n": "Mazrul", "r": "Information Technology Manager"}, {"q": "SW1 literally feels like a place you can grow without burning out. The team hypes you up to do better, but in a super supportive, not-stressy way.", "n": "Assila", "r": "Commercial Executive"}, {"q": "Every day is different, but the vibe stays warm and supportive. The team jumps in whenever you need, and somehow the pressure turns into a fun little challenge; it's the kind that actually makes you feel like you’re levelling up.", "n": "Aliya", "r": "Graphic Designer"}, {"q": "With the right mentors and a solid support system, six years at SW1 has felt like real growth, not just work.", "n": "Alif", "r": "Project Designer"}];
+    const G = ["assets/join/culture-1.webp", "assets/join/culture-2.webp", "assets/join/culture-3.webp", "assets/join/culture-4.webp", "assets/join/culture-6.webp"];
+    const gi = st.g || 0, ti = st.t || 0;
+    const wrap = (n, k) => ((k % n) + n) % n;
+    return {
+      galSrc: G[gi], galNum: String(gi + 1).padStart(2, '0'),
+      galPrev: () => this.setState({ g: wrap(G.length, gi - 1) }),
+      galNext: () => this.setState({ g: wrap(G.length, gi + 1) }),
+      t: T[ti], tNum: String(ti + 1).padStart(2, '0'),
+      tPrev: () => this.setState({ t: wrap(T.length, ti - 1) }),
+      tNext: () => this.setState({ t: wrap(T.length, ti + 1) }),
+      logoOpacity: this.props.logoOpacity ?? 0.14
+    };
+  }
+}
+</script>
+</body>
+</html>
