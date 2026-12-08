@@ -1,7 +1,7 @@
 ---
 /**
  * Image: every content image goes through here. Renders Astro <Image> with the
- * given intrinsic size, aspect ratio, sizes and lazy loading. With no `src` it
+ * given intrinsic size, aspect ratio, sizes, fit (cover | contain) and lazy loading. With no `src` it
  * renders the Placeholder at the same ratio, so real images can drop in later.
  */
 import { Image as AstroImage } from 'astro:assets';
@@ -21,7 +21,11 @@ interface Props {
   /** Above-the-fold images: eager, high fetch priority. */
   priority?: boolean;
   position?: string;
+  /** 'cover' crops to fill the box (default); 'contain' shows the whole image, letterboxed. */
+  fit?: 'cover' | 'contain';
   tone?: 'light' | 'dark';
+  /** Caption shown on the placeholder (default "Image"; '' for none). */
+  placeholderLabel?: string;
   /** Classes for the wrapper. */
   class?: string;
   /** Classes for the <img> itself (e.g. hover zoom). */
@@ -38,7 +42,9 @@ const {
   sizes = '100vw',
   priority = false,
   position = 'center',
+  fit = 'cover',
   tone = 'light',
+  placeholderLabel,
   class: className,
   imgClass,
 } = Astro.props;
@@ -60,10 +66,21 @@ const aspect = ratio ?? (width && height ? `${width} / ${height}` : undefined);
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       fetchpriority={priority ? 'high' : 'auto'}
-      class:list={['absolute inset-0 h-full w-full object-cover', imgClass]}
+      class:list={[
+        'absolute inset-0 h-full w-full',
+        fit === 'contain' ? 'object-contain' : 'object-cover',
+        imgClass,
+      ]}
       style={{ objectPosition: position }}
     />
   </div>
 ) : (
-  <Placeholder ratio={aspect} tone={tone} fill={fill} class={className} />
+  <Placeholder
+    ratio={aspect}
+    tone={tone}
+    fill={fill}
+    label={placeholderLabel}
+    decorative={alt === ''}
+    class={className}
+  />
 )}

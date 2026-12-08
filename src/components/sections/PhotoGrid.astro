@@ -1,0 +1,62 @@
+---
+/**
+ * PhotoGrid: every gallery photo as 3:2 tiles in an alternating 2-up / full-width rhythm
+ * (rule and examples in lib/photo-rows.ts). The rhythm differs by width: from 640px up it starts
+ * with a 2-up row, below that with a full-width image. One two-column grid serves both: each tile
+ * spans one or two columns according to its place in the active pattern.
+ * Each tile is a button that opens the gallery modal at that image (islands/gallery-modal.ts).
+ * Renders nothing without images.
+ *
+ * Props
+ *   project   Project (slug = gallery id, gallery)
+ */
+import Container from '@/components/layout/Container.astro';
+import Image from '@/components/ui/Image.astro';
+import { DESKTOP_ROWS, MOBILE_ROWS, fullWidthFlags } from '@/lib/photo-rows';
+import type { Project } from '@/lib/types';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { gallery } = project;
+const desktopFull = fullWidthFlags(gallery.length, DESKTOP_ROWS);
+const mobileFull = fullWidthFlags(gallery.length, MOBILE_ROWS);
+
+const spans = {
+  'true,true': 'col-span-2',
+  'true,false': 'col-span-2 sm:col-span-1',
+  'false,true': 'col-span-1 sm:col-span-2',
+  'false,false': 'col-span-1',
+};
+const spanOf = (index: number): string =>
+  spans[`${mobileFull[index] === true},${desktopFull[index] === true}` as keyof typeof spans];
+---
+
+{gallery.length > 0 && (
+  <section aria-label="Project gallery" class="bg-white py-(--size-margin-page)">
+    <Container>
+      <div class="grid grid-cols-2 gap-xs">
+        {gallery.map((image, index) => (
+          <button
+            type="button"
+            data-gallery-open={project.slug}
+            data-gallery-index={index}
+            aria-haspopup="dialog"
+            class:list={['block w-full cursor-pointer border-0 bg-transparent p-0', spanOf(index)]}
+          >
+            <Image
+              src={image.src}
+              width={image.width}
+              height={image.height}
+              alt={image.alt}
+              ratio="3 / 2"
+              sizes="100vw"
+            />
+          </button>
+        ))}
+      </div>
+    </Container>
+  </section>
+)}

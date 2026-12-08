@@ -120,6 +120,7 @@ export const sizeScale = {
   'cursor-circle': [104, 104],
   'eyebrow-square': [7, 7],
   'hero-height': [720, 900],
+  'gallery-thumb': [56, 72],
   'card-related-width': [340, 664],
   'card-related-height': [300, 560],
   'card-portrait-width': [280, 437],
@@ -127,6 +128,20 @@ export const sizeScale = {
   'footer-logo': [120, 200],
   'footer-top': [56, 80],
   'footer-height': [600, 600],
+  'page-top': [112, 160],
+  'grid-gap': [10, 12],
+  'toggle-bottom': [24, 32],
+  'project-thumb': [88, 150],
+  'hero-square': [140, 200],
+  'intro-width': [334, 640],
+  'intro-body-width': [334, 520],
+  'intro-top': [322, 550],
+  'intro-bottom': [198, 337],
+  'card-who-height': [240, 440],
+  'capability-tile': [110, 207],
+  'capability-tile-near': [160, 207],
+  'capability-tile-active': [260, 410],
+  'capability-track': [270, 430],
 } as const satisfies Record<string, Pair>;
 
 /* ---------------------------------------------------------------------------

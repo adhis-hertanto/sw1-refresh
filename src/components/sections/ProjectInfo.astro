@@ -1,0 +1,90 @@
+---
+/**
+ * ProjectInfo: project facts and story in a 4/8 TwoColumn (stacked on mobile in reading order).
+ * Left: "Project details" eyebrow, spec rows (muted label, right-aligned value), then "Services"
+ * with outlined chips. Right: body paragraphs, then the testimonial (quote with a 2px brand-red rule
+ * on its left: the one place red appears on the page, attribution below).
+ *
+ * Every part is optional: no specs = no spec list (and no eyebrow), no services = no Services block,
+ * no body = no paragraphs, no testimonial = no quote. A project with none of them renders nothing.
+ *
+ * Props
+ *   project   Project (specs, services, body, testimonial)
+ */
+import Section from '@/components/layout/Section.astro';
+import TwoColumn from '@/components/layout/TwoColumn.astro';
+import Chip from '@/components/ui/Chip.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Text from '@/components/ui/Text.astro';
+import type { Project } from '@/lib/types';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { specs, services, body, testimonial } = project;
+const hasLeft = specs.length > 0 || services.length > 0;
+const hasRight = body.length > 0 || testimonial !== null;
+---
+
+{(hasLeft || hasRight) && (
+  <Section top="md" bottom="md" label="Project details">
+    <TwoColumn ratio="4/8">
+      <div slot="start">
+        {specs.length > 0 && (
+          <>
+            <Eyebrow as="h2" class="mb-sm">
+              Project details
+            </Eyebrow>
+            <dl class="m-0 border-t border-rule">
+              {specs.map((spec) => (
+                <div class="flex justify-between gap-sm border-b border-rule py-xs">
+                  <Text as="dt" size="small" tone="muted">
+                    {spec.label}
+                  </Text>
+                  <Text as="dd" size="small" class="text-right">
+                    {spec.value}
+                  </Text>
+                </div>
+              ))}
+            </dl>
+          </>
+        )}
+        {services.length > 0 && (
+          <>
+            <Eyebrow as="h3" class:list={['mb-xs', specs.length > 0 && 'mt-lg']}>
+              Services
+            </Eyebrow>
+            <ul class="m-0 flex list-none flex-wrap gap-2xs p-0">
+              {services.map((service) => (
+                <Chip as="li" variant="service">
+                  {service}
+                </Chip>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+      <div slot="end" class:list={[hasLeft && 'max-lg:mt-sm']}>
+        {body.length > 0 && (
+          <div class="flex flex-col gap-sm">
+            {body.map((paragraph) => (
+              <Text size="body-xl" set:html={paragraph} />
+            ))}
+          </div>
+        )}
+        {testimonial && (
+          <figure class:list={['m-0 border-l-2 border-red py-3xs pl-sm', body.length > 0 && 'mt-md']}>
+            <Text as="blockquote" size="body-lg" weight="light">
+              {testimonial.quote}
+            </Text>
+            <Text as="figcaption" size="small" weight="medium" tone="muted" class="mt-xs">
+              {testimonial.attribution}
+            </Text>
+          </figure>
+        )}
+      </div>
+    </TwoColumn>
+  </Section>
+)}

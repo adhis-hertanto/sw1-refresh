@@ -1,0 +1,31 @@
+---
+/**
+ * Project details: one page per project (Arup is the full template; other projects render the same
+ * sections with placeholders and omit whatever content they do not have yet).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GalleryModal from '@/components/sections/GalleryModal.astro';
+import NextProject from '@/components/sections/NextProject.astro';
+import PhotoGrid from '@/components/sections/PhotoGrid.astro';
+import ProjectHero from '@/components/sections/ProjectHero.astro';
+import ProjectInfo from '@/components/sections/ProjectInfo.astro';
+import { getNextProject, getProject, getProjects } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.slug } }));
+}
+
+const { slug } = Astro.params;
+const project = slug ? await getProject(slug) : undefined;
+if (!project) throw new Error(`Unknown project: ${slug}`);
+const next = await getNextProject(project.slug);
+---
+
+<BaseLayout title={project.fullTitle}>
+  <ProjectHero project={project} />
+  <ProjectInfo project={project} />
+  <PhotoGrid project={project} />
+  <NextProject next={next} />
+  <GalleryModal project={project} />
+</BaseLayout>

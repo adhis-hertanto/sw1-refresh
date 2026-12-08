@@ -1,0 +1,101 @@
+---
+/**
+ * ProjectHero: full-bleed project hero. The gallery's images are stacked and crossfade (instantly
+ * under reduced motion); the white H1 is the project title, the subtitle its full title (omitted when identical).
+ *
+ * Interaction (islands/project-hero.ts, sharing the index with the gallery modal):
+ *   fine pointer  ring circle cursor, "Prev" over the left half and "Next" over the right; click steps
+ *   touch         tap the left/right half, or swipe
+ *   keyboard      focus the region, ArrowLeft / ArrowRight; the counter is a live region
+ * The info column ([data-cursor-ignore]) keeps the native cursor and is never a click-through.
+ *
+ * Images: 0 = dark placeholder, no counter, no gallery button; 1 = no click-through, no counter,
+ * the button still opens the gallery; 2+ = full behaviour with the counter ("01 / 16").
+ *
+ * Props
+ *   project   Project (title, fullTitle, gallery). The gallery id is the project slug; the button
+ *             opens the GalleryModal registered under it.
+ */
+import Container from '@/components/layout/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import CircleCursor from '@/components/ui/CircleCursor.astro';
+import Counter from '@/components/ui/Counter.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import type { Project } from '@/lib/types';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { gallery } = project;
+const stepping = gallery.length > 1;
+const Region = stepping ? CircleCursor : 'div';
+const regionProps = stepping ? { variant: 'ring' as const } : {};
+---
+
+<section
+  data-project-hero={project.slug}
+  data-tone="dark"
+  aria-label="Project images"
+  tabindex={stepping ? 0 : undefined}
+  class:list={[
+    'relative h-(--size-hero-height) overflow-hidden bg-placeholder-dark text-white',
+    stepping && 'touch-pan-y -outline-offset-8',
+  ]}
+>
+  <Region class="h-full" {...regionProps}>
+    {gallery.length === 0 ? (
+      <Image src={null} alt="" fill tone="dark" />
+    ) : (
+      gallery.map((image, index) => (
+        <div
+          data-hero-slide
+          data-active={index === 0 ? '' : undefined}
+          aria-hidden={index === 0 ? undefined : 'true'}
+          hidden={index > 1 && index < gallery.length - 1}
+          class="absolute inset-0 opacity-0 transition-opacity duration-(--duration-base) ease-(--ease-out) data-active:opacity-100"
+        >
+          <Image
+            src={image.src}
+            width={image.width}
+            height={image.height}
+            alt={image.alt}
+            fill
+            priority={index === 0}
+            sizes="100vw"
+          />
+        </div>
+      ))
+    )}
+    <Container class="pointer-events-none absolute inset-x-0 bottom-xl">
+      <div class="flex flex-col gap-xs lg:flex-row lg:items-end lg:justify-between lg:gap-xl">
+        <Heading level={1} size="display" tone="dark">
+          {project.title}
+        </Heading>
+        <div data-cursor-ignore class="pointer-events-auto flex flex-col gap-xs lg:w-1/4">
+          <Text size="label" weight="regular" tone="white-body">
+            {project.fullTitle}
+          </Text>
+          {stepping && (
+            <div data-gallery-counter={project.slug}>
+              <Counter total={gallery.length} tone="dark" />
+            </div>
+          )}
+          {gallery.length > 0 && (
+            <Button variant="underline" tone="dark" stretch data-gallery-open={project.slug}>
+              View Gallery
+            </Button>
+          )}
+        </div>
+      </div>
+    </Container>
+  </Region>
+</section>
+
+<script>
+  import { initProjectHeroes } from '@/islands/project-hero';
+  initProjectHeroes();
+</script>

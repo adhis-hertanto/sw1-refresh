@@ -70,6 +70,18 @@
   --duration-base: 0.55s;
   --duration-slow: 0.8s;
 
+  /* Loader squares: opacity pulse (Projects grid load-more) */
+  --animate-loader: loader-pulse 1s infinite;
+  @keyframes loader-pulse {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
   /* Layering */
   --z-header: 50;
   --z-menu: 60;
@@ -220,6 +232,7 @@
   --size-cursor-circle: max(6.5rem, min(7.2222vw, 8.6667rem));
   --size-eyebrow-square: max(0.4375rem, min(0.4861vw, 0.5833rem));
   --size-hero-height: max(clamp(45rem, calc(40.8214rem + 17.1429vw), 56.25rem), min(62.5vw, 75rem));
+  --size-gallery-thumb: max(clamp(3.5rem, calc(3.1286rem + 1.5238vw), 4.5rem), min(5vw, 6rem));
   --size-card-related-width: max(clamp(21.25rem, calc(13.7286rem + 30.8571vw), 41.5rem), min(46.1111vw, 55.3333rem));
   --size-card-related-height: max(clamp(18.75rem, calc(12.7143rem + 24.7619vw), 35rem), min(38.8889vw, 46.6667rem));
   --size-card-portrait-width: max(clamp(17.5rem, calc(13.8554rem + 14.9524vw), 27.3125rem), min(30.3472vw, 36.4167rem));
@@ -227,5 +240,19 @@
   --size-footer-logo: max(clamp(7.5rem, calc(5.6429rem + 7.619vw), 12.5rem), min(13.8889vw, 16.6667rem));
   --size-footer-top: max(clamp(3.5rem, calc(2.9429rem + 2.2857vw), 5rem), min(5.5556vw, 6.6667rem));
   --size-footer-height: max(37.5rem, min(41.6667vw, 50rem));
+  --size-page-top: max(clamp(7rem, calc(5.8857rem + 4.5714vw), 10rem), min(11.1111vw, 13.3333rem));
+  --size-grid-gap: max(clamp(0.625rem, calc(0.5786rem + 0.1905vw), 0.75rem), min(0.8333vw, 1rem));
+  --size-toggle-bottom: max(clamp(1.5rem, calc(1.3143rem + 0.7619vw), 2rem), min(2.2222vw, 2.6667rem));
+  --size-project-thumb: max(clamp(5.5rem, calc(4.0607rem + 5.9048vw), 9.375rem), min(10.4167vw, 12.5rem));
+  --size-hero-square: max(clamp(8.75rem, calc(7.3571rem + 5.7143vw), 12.5rem), min(13.8889vw, 16.6667rem));
+  --size-intro-width: max(clamp(20.875rem, calc(13.7714rem + 29.1429vw), 40rem), min(44.4444vw, 53.3333rem));
+  --size-intro-body-width: max(clamp(20.875rem, calc(16.5571rem + 17.7143vw), 32.5rem), min(36.1111vw, 43.3333rem));
+  --size-intro-top: max(clamp(20.125rem, calc(14.8321rem + 21.7143vw), 34.375rem), min(38.1944vw, 45.8333rem));
+  --size-intro-bottom: max(clamp(12.375rem, calc(9.1482rem + 13.2381vw), 21.0625rem), min(23.4028vw, 28.0833rem));
+  --size-card-who-height: max(clamp(15rem, calc(10.3571rem + 19.0476vw), 27.5rem), min(30.5556vw, 36.6667rem));
+  --size-capability-tile: max(clamp(6.875rem, calc(4.6232rem + 9.2381vw), 12.9375rem), min(14.375vw, 17.25rem));
+  --size-capability-tile-near: max(clamp(10rem, calc(8.9089rem + 4.4762vw), 12.9375rem), min(14.375vw, 17.25rem));
+  --size-capability-tile-active: max(clamp(16.25rem, calc(12.7679rem + 14.2857vw), 25.625rem), min(28.4722vw, 34.1667rem));
+  --size-capability-track: max(clamp(16.875rem, calc(13.1607rem + 15.2381vw), 26.875rem), min(29.8611vw, 35.8333rem));
   /* GENERATED:END */
 }

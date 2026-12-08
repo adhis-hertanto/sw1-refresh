@@ -1,0 +1,124 @@
+---
+/**
+ * GalleryModal: the full-screen project gallery (ui/Modal size="full"). Top bar: full title,
+ * counter ("01 / 16") and Close; below it the current image (contained, never cropped) between
+ * previous/next buttons, then a thumbnail strip that scrolls horizontally when it does not fit.
+ * The active thumbnail has a 2px white border.
+ *
+ * The current image is shared with the ProjectHero and opened by any [data-gallery-open] element
+ * (hero button, photo grid). Behaviour: islands/gallery-modal.ts. On narrow screens the arrow
+ * buttons are hidden and a horizontal swipe on the image (or a thumbnail tap) changes it.
+ * With a single image the arrows, counter and thumbnails are omitted. Renders nothing without images.
+ *
+ * Props
+ *   project   Project (slug is the gallery id and the dialog id prefix, gallery, title, fullTitle)
+ */
+import Button from '@/components/ui/Button.astro';
+import Counter from '@/components/ui/Counter.astro';
+import Image from '@/components/ui/Image.astro';
+import Modal from '@/components/ui/Modal.astro';
+import Text from '@/components/ui/Text.astro';
+import type { Project } from '@/lib/types';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { gallery } = project;
+const several = gallery.length > 1;
+const arrow = 'max-sm:hidden';
+---
+
+{gallery.length > 0 && (
+  <Modal id={`${project.slug}-gallery`} size="full" label={`${project.title} gallery`}>
+    <div slot="header" class="flex items-center justify-between gap-sm">
+      <Text size="label" weight="medium" tone="white" class="min-w-0 truncate">
+        {project.fullTitle}
+      </Text>
+      {several && (
+        <div data-gallery-counter={project.slug}>
+          <Counter total={gallery.length} tone="dark" />
+        </div>
+      )}
+    </div>
+    <div data-gallery-modal={project.slug} class="flex h-full flex-col">
+      <div class="flex min-h-0 flex-1 items-center gap-sm px-sm sm:px-lg">
+        {several && (
+          <Button
+            variant="square"
+            tone="dark"
+            icon="arrow-left"
+            label="Previous image"
+            class={arrow}
+            data-gallery-prev
+          />
+        )}
+        <div data-gallery-stage class="relative h-full min-w-0 flex-1 touch-pan-y">
+          {gallery.map((image, index) => (
+            <div
+              data-gallery-slide
+              data-active={index === 0 ? '' : undefined}
+              aria-hidden={index === 0 ? undefined : 'true'}
+              class="invisible absolute inset-0 data-active:visible"
+            >
+              <Image
+                src={image.src}
+                width={image.width}
+                height={image.height}
+                alt={image.alt}
+                fill
+                fit="contain"
+                tone="dark"
+                sizes="100vw"
+              />
+            </div>
+          ))}
+        </div>
+        {several && (
+          <Button
+            variant="square"
+            tone="dark"
+            icon="arrow-right"
+            label="Next image"
+            class={arrow}
+            data-gallery-next
+          />
+        )}
+      </div>
+      {several && (
+        <div class="no-scrollbar flex shrink-0 overflow-x-auto px-sm pt-sm pb-md sm:px-lg">
+          <ul class="mx-auto flex gap-2xs">
+            {gallery.map((image, index) => (
+              <li class="shrink-0">
+                <button
+                  type="button"
+                  data-gallery-thumb={index}
+                  data-active={index === 0 ? '' : undefined}
+                  aria-current={index === 0 ? 'true' : 'false'}
+                  aria-label={`Image ${index + 1}`}
+                  class="relative block size-(--size-gallery-thumb) cursor-pointer overflow-hidden border-2 border-transparent bg-placeholder-dark p-0 data-active:border-white"
+                >
+                  <Image
+                    src={image.src}
+                    width={image.width}
+                    height={image.height}
+                    alt=""
+                    fill
+                    tone="dark"
+                    sizes="144px"
+                  />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </Modal>
+)}
+
+<script>
+  import { initGalleryModals } from '@/islands/gallery-modal';
+  initGalleryModals();
+</script>

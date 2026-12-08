@@ -1,0 +1,63 @@
+---
+/**
+ * NextProject: "Next project" heading, a rule, then one large card linking to the next project in
+ * the list (the last project wraps to the first). Image (dark placeholder until supplied) with a
+ * slow zoom on hover; name and year on the sides at mid-height (bottom corners on mobile) and a
+ * large up-right arrow in the centre.
+ *
+ * Props
+ *   next   ProjectSummary of the project to link to
+ */
+import Section from '@/components/layout/Section.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Image from '@/components/ui/Image.astro';
+import Rule from '@/components/ui/Rule.astro';
+import Text from '@/components/ui/Text.astro';
+import { withBase } from '@/lib/paths';
+import type { ProjectSummary } from '@/lib/types';
+
+interface Props {
+  next: ProjectSummary;
+}
+
+const { next } = Astro.props;
+---
+
+<Section top="sm" bottom="md" labelledby="next-project">
+  <Heading id="next-project" size="heading-lg">
+    Next project
+  </Heading>
+  <Rule class="mt-sm mb-md" />
+  <a
+    href={withBase(`/projects/${next.slug}`)}
+    class="group relative block aspect-square overflow-hidden bg-placeholder-dark text-white sm:aspect-21/10"
+  >
+    <Image
+      src={next.thumbnail?.src}
+      width={next.thumbnail?.width}
+      height={next.thumbnail?.height}
+      alt=""
+      fill
+      tone="dark"
+      sizes="100vw"
+      imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-103"
+    />
+    <div class="absolute inset-0 flex items-end justify-between p-sm lg:items-center lg:px-md">
+      <Text as="span" size="title" tone="white">
+        {next.title}
+      </Text>
+      <Text as="span" size="title" tone="white">
+        {next.year}
+      </Text>
+    </div>
+    <Icon
+      name="arrow-up-right"
+      size={96}
+      class="absolute top-1/2 left-1/2 size-3xl -translate-x-1/2 -translate-y-1/2 stroke-1"
+    />
+    <span class="sr-only">
+      Next project: {next.title}, {next.year}
+    </span>
+  </a>
+</Section>
