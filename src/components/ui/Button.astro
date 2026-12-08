@@ -1,0 +1,118 @@
+---
+/**
+ * Button: every button and button-styled link on the site.
+ *
+ * variant
+ *   block      Solid black block, label bottom-left, arrow bottom-right. Hover #333.
+ *   outline    Bordered, label + optional icon. Hover inverts. size="sm" for compact controls (Close).
+ *   square     Square icon-only control (carousel prev/next). Hover inverts. Needs `label`.
+ *   underline  Text button with a bottom rule and trailing icon (e.g. View Gallery +).
+ *
+ * Renders <a> when `href` is set, otherwise <button>. With `inert`, renders a
+ * non-interactive <span> that looks identical (for links not wired up yet).
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+import { withBase } from '@/lib/paths';
+
+type Variant = 'block' | 'outline' | 'square' | 'underline';
+
+interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
+  variant?: Variant;
+  size?: 'md' | 'sm';
+  tone?: 'light' | 'dark';
+  href?: string | undefined;
+  icon?: IconName | false;
+  /** Accessible label; required for square buttons. */
+  label?: string;
+  /** Stretch to the container width (block and underline). */
+  stretch?: boolean;
+  inert?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'block',
+  size = 'md',
+  tone = 'light',
+  href,
+  icon,
+  label,
+  stretch = false,
+  inert = false,
+  type = 'button',
+  class: className,
+  ...rest
+} = Astro.props;
+
+const dark = tone === 'dark';
+const defaultIcon: Record<Variant, IconName | false> = {
+  block: 'arrow-right',
+  outline: false,
+  square: 'arrow-right',
+  underline: 'plus',
+};
+const iconName = icon === undefined ? defaultIcon[variant] : icon;
+
+const base = 'relative inline-flex shrink-0 cursor-pointer select-none font-sans no-underline';
+const variants: Record<Variant, string> = {
+  block: [
+    'text-button items-end justify-between bg-ink text-white transition-colors duration-(--duration-fast) hover:bg-ink-hover',
+    'h-(--size-button-block-height) p-[18px_18px_16px_20px]',
+    stretch ? 'w-full' : 'w-(--size-button-block-width)',
+  ].join(' '),
+  outline: [
+    'items-center gap-[12px] border transition-colors duration-(--duration-fast)',
+    size === 'sm'
+      ? 'text-micro h-[40px] px-[16px] font-semibold tracking-[1.5px] uppercase'
+      : 'text-label h-(--size-button-height) px-[20px]',
+    dark
+      ? 'border-white bg-transparent text-white hover:bg-white hover:text-ink'
+      : 'border-ink bg-white text-ink hover:bg-ink hover:text-white',
+  ].join(' '),
+  square: [
+    'size-(--size-icon-button) items-center justify-center border transition-colors duration-(--duration-fast)',
+    dark
+      ? 'border-white bg-transparent text-white hover:bg-white hover:text-ink'
+      : 'border-ink bg-white text-ink hover:bg-ink hover:text-white',
+  ].join(' '),
+  underline: [
+    'text-eyebrow items-center justify-between gap-[12px] border-b bg-transparent pb-[10px] uppercase',
+    dark ? 'border-white text-white' : 'border-ink text-ink',
+    stretch ? 'w-full' : '',
+  ].join(' '),
+};
+
+const classes = [base, variants[variant], inert && 'pointer-events-none cursor-default', className];
+const iconSize = variant === 'square' ? 18 : variant === 'underline' ? 16 : 24;
+const ariaLabel = variant === 'square' ? label : undefined;
+---
+
+{inert ? (
+  <span class:list={classes} aria-label={ariaLabel}>
+    {variant !== 'square' && (
+      <span>
+        <slot />
+      </span>
+    )}
+    {iconName && <Icon name={iconName} size={iconSize} />}
+  </span>
+) : href ? (
+  <a href={withBase(href)} class:list={classes} aria-label={ariaLabel}>
+    {variant !== 'square' && (
+      <span>
+        <slot />
+      </span>
+    )}
+    {iconName && <Icon name={iconName} size={iconSize} />}
+  </a>
+) : (
+  <button type={type} class:list={classes} aria-label={ariaLabel} {...rest}>
+    {variant !== 'square' && (
+      <span>
+        <slot />
+      </span>
+    )}
+    {iconName && <Icon name={iconName} size={iconSize} />}
+  </button>
+)}

@@ -1,0 +1,25 @@
+---
+/**
+ * Lead: the large intro statement used at the top of sections.
+ * Always wraps with text-wrap: pretty to avoid widows.
+ */
+interface Props {
+  as?: 'p' | 'h2' | 'div';
+  align?: 'start' | 'center';
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { as: Tag = 'p', align = 'start', tone = 'light', class: className } = Astro.props;
+---
+
+<Tag
+  class:list={[
+    'text-lead m-0 [text-wrap:pretty]',
+    align === 'center' && 'text-center',
+    tone === 'dark' ? 'text-white' : 'text-ink',
+    className,
+  ]}
+>
+  <slot />
+</Tag>

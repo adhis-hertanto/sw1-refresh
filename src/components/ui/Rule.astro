@@ -1,0 +1,11 @@
+---
+/** Rule: 1px hairline divider in the rule colour for the section's tone. */
+interface Props {
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { tone = 'light', class: className } = Astro.props;
+---
+
+<hr class:list={['m-0 h-px border-0', tone === 'dark' ? 'bg-rule-dark' : 'bg-rule', className]} />

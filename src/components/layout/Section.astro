@@ -1,0 +1,73 @@
+---
+import Container from './Container.astro';
+
+/**
+ * Section: a full-width band with a background tone and vertical rhythm.
+ * Content goes inside a Container (added automatically unless `contained={false}`).
+ *
+ * tone    white | grey (#F7F7F7) | black
+ * top / bottom  vertical padding steps from the fluid spacing scale:
+ *   none 0 · sm 72→32 · md 96→48 · lg 120→56 · xl 160→72 · page 200→128 (pages with no hero)
+ */
+type Space = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'page';
+
+interface Props {
+  tone?: 'white' | 'grey' | 'black';
+  top?: Space;
+  bottom?: Space;
+  contained?: boolean;
+  as?: 'section' | 'div' | 'article' | 'aside';
+  id?: string;
+  labelledby?: string;
+  label?: string;
+  class?: string;
+}
+
+const {
+  tone = 'white',
+  top = 'lg',
+  bottom = 'md',
+  contained = true,
+  as: Tag = 'section',
+  id,
+  labelledby,
+  label,
+  class: className,
+} = Astro.props;
+
+const pt: Record<Space, string> = {
+  none: 'pt-0',
+  xs: 'pt-lg',
+  sm: 'pt-2xl',
+  md: 'pt-3xl',
+  lg: 'pt-4xl',
+  xl: 'pt-5xl',
+  page: 'pt-6xl',
+};
+const pb: Record<Space, string> = {
+  none: 'pb-0',
+  xs: 'pb-lg',
+  sm: 'pb-2xl',
+  md: 'pb-3xl',
+  lg: 'pb-4xl',
+  xl: 'pb-5xl',
+  page: 'pb-6xl',
+};
+const tones = { white: 'bg-white text-ink', grey: 'bg-grey-50 text-ink', black: 'bg-ink text-white' };
+---
+
+<Tag
+  id={id}
+  aria-labelledby={labelledby}
+  aria-label={label}
+  data-tone={tone === 'black' ? 'dark' : undefined}
+  class:list={[tones[tone], pt[top], pb[bottom], className]}
+>
+  {contained ? (
+    <Container>
+      <slot />
+    </Container>
+  ) : (
+    <slot />
+  )}
+</Tag>

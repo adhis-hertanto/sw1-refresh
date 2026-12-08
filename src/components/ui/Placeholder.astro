@@ -1,0 +1,31 @@
+---
+/**
+ * Placeholder: a solid grey block standing in for an image that isn't supplied yet.
+ * Light tone on light sections, dark tone on dark ones. Keeps the slot's aspect ratio.
+ */
+interface Props {
+  ratio?: string;
+  tone?: 'light' | 'dark';
+  fill?: boolean;
+  label?: string;
+  class?: string;
+}
+
+const { ratio, tone = 'light', fill = false, label = 'Image', class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    'relative overflow-hidden',
+    tone === 'dark' ? 'bg-placeholder-dark text-white-muted' : 'bg-placeholder-light text-ink-muted',
+    fill && 'absolute inset-0 h-full w-full',
+    className,
+  ]}
+  style={ratio && !fill ? { aspectRatio: ratio } : undefined}
+  role="img"
+  aria-label="Image placeholder"
+>
+  <span class="text-micro absolute top-xs left-xs" aria-hidden="true">
+    {label}
+  </span>
+</div>

@@ -1,0 +1,17 @@
+---
+/**
+ * Container: applies the fluid page margins (16px mobile to 48px desktop) and
+ * caps the layout at 1920px. `bleed` drops the side margins for full-bleed content.
+ */
+interface Props {
+  as?: 'div' | 'section' | 'header' | 'footer' | 'nav' | 'article';
+  bleed?: boolean;
+  class?: string;
+}
+
+const { as: Tag = 'div', bleed = false, class: className } = Astro.props;
+---
+
+<Tag class:list={['mx-auto w-full max-w-[120rem]', !bleed && 'px-(--size-margin-page)', className]}>
+  <slot />
+</Tag>

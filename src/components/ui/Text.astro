@@ -1,0 +1,73 @@
+---
+/**
+ * Text: running text at every step of the type scale, with tone and weight variants.
+ * Use Lead for large intro statements.
+ */
+export type TextSize =
+  | 'intro'
+  | 'quote'
+  | 'body-xl'
+  | 'body-lg'
+  | 'nav'
+  | 'body'
+  | 'body-sm'
+  | 'label'
+  | 'small'
+  | 'caption'
+  | 'micro';
+
+export type TextTone = 'ink' | 'body' | 'muted' | 'soft' | 'white' | 'white-body' | 'white-muted';
+
+interface Props {
+  as?: 'p' | 'span' | 'div' | 'li' | 'figcaption' | 'cite' | 'address' | 'blockquote' | 'dd' | 'dt';
+  size?: TextSize;
+  tone?: TextTone;
+  weight?: 'light' | 'regular' | 'medium' | 'semibold';
+  pretty?: boolean;
+  class?: string;
+}
+
+const { as: Tag = 'p', size = 'body', tone = 'ink', weight, pretty = false, class: className } = Astro.props;
+
+const sizes: Record<TextSize, string> = {
+  intro: 'text-intro',
+  quote: 'text-quote',
+  'body-xl': 'text-body-xl',
+  'body-lg': 'text-body-lg',
+  nav: 'text-nav',
+  body: 'text-body',
+  'body-sm': 'text-body-sm',
+  label: 'text-label',
+  small: 'text-small',
+  caption: 'text-caption',
+  micro: 'text-micro',
+};
+const tones: Record<TextTone, string> = {
+  ink: 'text-ink',
+  body: 'text-ink-body',
+  muted: 'text-ink-muted',
+  soft: 'text-ink-soft',
+  white: 'text-white',
+  'white-body': 'text-white-body',
+  'white-muted': 'text-white-muted',
+};
+const weights = {
+  light: 'font-light',
+  regular: 'font-regular',
+  medium: 'font-medium',
+  semibold: 'font-semibold',
+};
+---
+
+<Tag
+  class:list={[
+    'm-0 not-italic',
+    sizes[size],
+    tones[tone],
+    weight && weights[weight],
+    pretty && '[text-wrap:pretty]',
+    className,
+  ]}
+>
+  <slot />
+</Tag>

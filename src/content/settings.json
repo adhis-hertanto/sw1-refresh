@@ -1,0 +1,79 @@
+{
+  "id": 1,
+  "slug": "site-settings",
+  "title": {
+    "rendered": "SW1 Solutions"
+  },
+  "acf": {
+    "email": "hello@sw1solutions.com",
+    "phone_display": "+603 6204 9198",
+    "phone_href": "tel:+60362049198",
+    "address": [
+      "SW1 Solutions Sdn Bhd",
+      "Suite 22-1, Level 22, Premier Suite, Menara 1MK",
+      "1 Jalan Kiara, Mont’ Kiara, 50480 Kuala Lumpur, Malaysia"
+    ],
+    "footer_heading": "Let’s start a conversation.",
+    "copyright": "© 2026 SW1 Solutions Sdn Bhd",
+    "nav_groups": [
+      {
+        "heading": "What we do",
+        "items": [
+          {
+            "label": "Projects",
+            "url": "/projects"
+          },
+          {
+            "label": "Capabilities",
+            "url": "/capabilities"
+          },
+          {
+            "label": "Sustainability",
+            "url": "/sustainability"
+          },
+          {
+            "label": "Futurescape",
+            "url": "/digital-future"
+          },
+          {
+            "label": "Insights",
+            "url": null
+          }
+        ]
+      },
+      {
+        "heading": "Who we are",
+        "items": [
+          {
+            "label": "Studio",
+            "url": "/studio"
+          },
+          {
+            "label": "About",
+            "url": "/about"
+          },
+          {
+            "label": "Join us",
+            "url": "/join-us"
+          },
+          {
+            "label": "Contact us",
+            "url": "/contact"
+          }
+        ]
+      }
+    ],
+    "socials": [
+      {
+        "label": "SW1 on LinkedIn",
+        "network": "linkedin",
+        "url": null
+      },
+      {
+        "label": "SW1 on Instagram",
+        "network": "instagram",
+        "url": null
+      }
+    ]
+  }
+}

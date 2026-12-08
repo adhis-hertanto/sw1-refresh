@@ -1,0 +1,164 @@
+/**
+ * Fluid scale generator.
+ *
+ * Every size in the design comes as a pair: the value on the mobile board (390px)
+ * and the value on the desktop board (1440px). `fluid()` turns a pair into one CSS
+ * expression that:
+ *   - holds the mobile value at and below 390px,
+ *   - interpolates linearly between 390px and 1440px,
+ *   - keeps growing proportionally above 1440px,
+ *   - stops growing at 1920px.
+ *
+ * Results are written into src/styles/tokens.css by `npm run tokens`.
+ * Components never call this at runtime; they read the generated custom properties.
+ */
+
+export const VIEWPORT_MIN = 390;
+export const VIEWPORT_MAX = 1440;
+export const VIEWPORT_CAP = 1920;
+
+const ROOT_PX = 16;
+
+const round = (n: number, places = 4): number => Number(n.toFixed(places));
+const rem = (px: number): string => `${round(px / ROOT_PX)}rem`;
+
+/** One fluid length from a mobile and a desktop pixel value. */
+export function fluid(mobilePx: number, desktopPx: number): string {
+  // Negative values (letter-spacing) grow downwards, so the outer comparisons flip.
+  const negative = desktopPx < 0;
+  const [outer, inner] = negative ? ['min', 'max'] : ['max', 'min'];
+  const capPx = (desktopPx * VIEWPORT_CAP) / VIEWPORT_MAX;
+  const growAbove = `${inner}(${round((desktopPx / VIEWPORT_MAX) * 100)}vw, ${rem(capPx)})`;
+
+  if (mobilePx === desktopPx) {
+    return `${outer}(${rem(desktopPx)}, ${growAbove})`;
+  }
+
+  const slope = (desktopPx - mobilePx) / (VIEWPORT_MAX - VIEWPORT_MIN);
+  const intercept = mobilePx - slope * VIEWPORT_MIN;
+  const [lo, hi] = mobilePx < desktopPx ? [mobilePx, desktopPx] : [desktopPx, mobilePx];
+  const between = `clamp(${rem(lo)}, calc(${rem(intercept)} + ${round(slope * 100)}vw), ${rem(hi)})`;
+
+  return `${outer}(${between}, ${growAbove})`;
+}
+
+/* ---------------------------------------------------------------------------
+ * Scale definitions: [mobile, desktop] pairs taken from the boards.
+ * ------------------------------------------------------------------------- */
+
+type Pair = readonly [mobile: number, desktop: number];
+
+export interface TypeStep {
+  size: Pair;
+  lineHeight: Pair;
+  tracking?: Pair;
+  weight: 300 | 400 | 500 | 600;
+}
+
+export const typeScale = {
+  'numeral-xl': { size: [120, 320], lineHeight: [120, 320], tracking: [-4, -12], weight: 400 },
+  ghost: { size: [120, 260], lineHeight: [120, 260], tracking: [-3, -8], weight: 400 },
+  'numeral-lg': { size: [56, 96], lineHeight: [56, 88], tracking: [-1, -2], weight: 500 },
+  display: { size: [44, 72], lineHeight: [48, 76], tracking: [-1, -1.5], weight: 400 },
+  'heading-panel': { size: [36, 72], lineHeight: [40, 76], tracking: [-0.75, -1.5], weight: 400 },
+  'heading-xl': { size: [32, 64], lineHeight: [36, 68], tracking: [-0.5, -1.25], weight: 400 },
+  'heading-lg': { size: [32, 56], lineHeight: [36, 60], tracking: [-0.5, -1], weight: 400 },
+  lead: { size: [26, 42], lineHeight: [34, 52], tracking: [-0.25, -0.75], weight: 400 },
+  intro: { size: [26, 40], lineHeight: [32, 48], tracking: [-0.25, -0.5], weight: 400 },
+  quote: { size: [24, 40], lineHeight: [32, 50], tracking: [-0.25, -0.75], weight: 300 },
+  'heading-md': { size: [28, 36], lineHeight: [34, 42], tracking: [-0.25, -0.5], weight: 400 },
+  'heading-sm': { size: [24, 32], lineHeight: [30, 38], tracking: [0, -0.5], weight: 400 },
+  'heading-xs': { size: [22, 28], lineHeight: [28, 34], weight: 400 },
+  'body-xl': { size: [18, 24], lineHeight: [27, 34], weight: 400 },
+  title: { size: [18, 22], lineHeight: [24, 28], weight: 400 },
+  'body-lg': { size: [16, 20], lineHeight: [25, 30], weight: 400 },
+  'title-sm': { size: [16, 20], lineHeight: [22, 26], weight: 400 },
+  nav: { size: [17, 19], lineHeight: [24, 26], weight: 400 },
+  body: { size: [16, 18], lineHeight: [25, 28], weight: 400 },
+  'body-sm': { size: [15, 17], lineHeight: [23, 26], weight: 400 },
+  button: { size: [17, 17], lineHeight: [22, 22], weight: 500 },
+  label: { size: [14, 15], lineHeight: [20, 20], weight: 500 },
+  small: { size: [13, 14], lineHeight: [20, 20], weight: 400 },
+  caption: { size: [13, 13], lineHeight: [18, 18], weight: 500 },
+  eyebrow: { size: [12, 13], lineHeight: [16, 16], tracking: [1.5, 1.5], weight: 600 },
+  micro: { size: [12, 12], lineHeight: [16, 16], weight: 500 },
+  chip: { size: [10, 11], lineHeight: [14, 14], tracking: [1, 1], weight: 500 },
+} as const satisfies Record<string, TypeStep>;
+
+/** Spacing steps (gaps, paddings, margins). */
+export const spaceScale = {
+  '3xs': [4, 4],
+  '2xs': [8, 8],
+  xs: [10, 16],
+  sm: [16, 24],
+  md: [20, 40],
+  lg: [24, 48],
+  xl: [28, 64],
+  '2xl': [32, 72],
+  '3xl': [48, 96],
+  '4xl': [56, 120],
+  '5xl': [72, 160],
+  '6xl': [128, 200],
+} as const satisfies Record<string, Pair>;
+
+/** Layout lengths and component dimensions. */
+export const sizeScale = {
+  'margin-page': [16, 48],
+  'inset-hero': [24, 96],
+  'inset-hero-bottom': [48, 120],
+  'header-top': [16, 20],
+  'header-width': [200, 220],
+  'header-height': [56, 56],
+  'header-logo': [40, 40],
+  'menu-width': [358, 440],
+  'button-block-width': [240, 280],
+  'button-block-height': [96, 112],
+  'button-height': [44, 48],
+  'icon-button': [44, 48],
+  'social-tile': [44, 50],
+  'cursor-circle': [104, 104],
+  'eyebrow-square': [7, 7],
+  'hero-height': [720, 900],
+  'card-related-width': [340, 664],
+  'card-related-height': [300, 560],
+  'card-portrait-width': [280, 437],
+  'card-value-width': [280, 318],
+  'footer-logo': [120, 200],
+} as const satisfies Record<string, Pair>;
+
+/* ---------------------------------------------------------------------------
+ * CSS output
+ * ------------------------------------------------------------------------- */
+
+const px = (n: number): string => `${n}px`;
+
+function trackingValue([m, d]: Pair): string {
+  return m === d ? px(d) : fluid(m, d);
+}
+
+export function renderTokenBlock(): string {
+  const lines: string[] = [];
+
+  lines.push('  /* Fluid type scale: --text-{step} + line-height, tracking, weight */');
+  for (const [name, raw] of Object.entries(typeScale)) {
+    const step = raw as TypeStep;
+    lines.push(`  --text-${name}: ${fluid(...step.size)};`);
+    lines.push(`  --text-${name}--line-height: ${fluid(...step.lineHeight)};`);
+    lines.push(`  --text-${name}--letter-spacing: ${step.tracking ? trackingValue(step.tracking) : '0px'};`);
+    lines.push(`  --text-${name}--font-weight: ${step.weight};`);
+  }
+
+  lines.push('');
+  lines.push('  /* Fluid spacing scale: --spacing-{step} */');
+  for (const [name, [mobile, desktop]] of Object.entries(spaceScale)) {
+    lines.push(`  --spacing-${name}: ${fluid(mobile, desktop)};`);
+  }
+
+  lines.push('');
+  lines.push('  /* Layout lengths and component sizes: --size-{name} */');
+  for (const [name, [mobile, desktop]] of Object.entries(sizeScale)) {
+    lines.push(`  --size-${name}: ${fluid(mobile, desktop)};`);
+  }
+
+  return lines.join('\n');
+}

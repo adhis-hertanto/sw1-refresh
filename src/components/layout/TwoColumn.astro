@@ -1,0 +1,42 @@
+---
+/**
+ * TwoColumn: the boards' asymmetric 12-column splits. Stacks below 1024px.
+ * Use slot="start" and slot="end". `reverse` swaps the columns on wide screens only.
+ *
+ * ratio  4/8 (eyebrow + content) · 5/7 · 6/6
+ * gap    md 64→28 · lg 96→48
+ */
+interface Props {
+  ratio?: '4/8' | '5/7' | '6/6';
+  gap?: 'md' | 'lg';
+  reverse?: boolean;
+  align?: 'start' | 'center' | 'end' | 'stretch';
+  class?: string;
+}
+
+const { ratio = '4/8', gap = 'md', reverse = false, align = 'start', class: className } = Astro.props;
+
+const cols = {
+  '4/8': 'lg:grid-cols-[4fr_8fr]',
+  '5/7': 'lg:grid-cols-[5fr_7fr]',
+  '6/6': 'lg:grid-cols-2',
+};
+const aligns = { start: 'items-start', center: 'items-center', end: 'items-end', stretch: 'items-stretch' };
+---
+
+<div
+  class:list={[
+    'grid grid-cols-1',
+    cols[ratio],
+    gap === 'lg' ? 'gap-x-3xl gap-y-lg' : 'gap-x-xl gap-y-md',
+    aligns[align],
+    className,
+  ]}
+>
+  <div class:list={['min-w-0', reverse && 'lg:order-2']}>
+    <slot name="start" />
+  </div>
+  <div class:list={['min-w-0', reverse && 'lg:order-1']}>
+    <slot name="end" />
+  </div>
+</div>

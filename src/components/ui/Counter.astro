@@ -1,0 +1,23 @@
+---
+/**
+ * Counter: "01 / 05" position readout for carousels and galleries.
+ * Islands update the [data-counter-current] text; the total is static.
+ */
+interface Props {
+  current?: number;
+  total: number;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { current = 1, total, tone = 'light', class: className } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<p
+  class:list={['text-label m-0 tabular-nums', tone === 'dark' ? 'text-white' : 'text-ink', className]}
+  aria-live="polite"
+>
+  <span data-counter-current>{pad(current)}</span>
+  <span class:list={tone === 'dark' ? 'text-white-muted' : 'text-ink-faint'}> / {pad(total)}</span>
+</p>

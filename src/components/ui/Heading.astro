@@ -1,0 +1,53 @@
+---
+/**
+ * Heading: every heading. `level` sets the semantic element, `size` the visual step,
+ * so document outline and visual scale stay independent.
+ */
+export type HeadingSize =
+  | 'display'
+  | 'heading-panel'
+  | 'heading-xl'
+  | 'heading-lg'
+  | 'heading-md'
+  | 'heading-sm'
+  | 'heading-xs'
+  | 'title'
+  | 'title-sm';
+
+interface Props {
+  level?: 1 | 2 | 3 | 4;
+  size?: HeadingSize;
+  tone?: 'light' | 'dark';
+  pretty?: boolean;
+  class?: string;
+  id?: string;
+}
+
+const { level = 2, size = 'heading-lg', tone = 'light', pretty = false, class: className, id } = Astro.props;
+const Tag = `h${level}` as const;
+
+const sizes: Record<HeadingSize, string> = {
+  display: 'text-display',
+  'heading-panel': 'text-heading-panel',
+  'heading-xl': 'text-heading-xl',
+  'heading-lg': 'text-heading-lg',
+  'heading-md': 'text-heading-md',
+  'heading-sm': 'text-heading-sm',
+  'heading-xs': 'text-heading-xs',
+  title: 'text-title',
+  'title-sm': 'text-title-sm',
+};
+---
+
+<Tag
+  id={id}
+  class:list={[
+    'm-0',
+    sizes[size],
+    tone === 'dark' ? 'text-white' : 'text-ink',
+    pretty && '[text-wrap:pretty]',
+    className,
+  ]}
+>
+  <slot />
+</Tag>

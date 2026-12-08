@@ -1,0 +1,422 @@
+{
+  "/images/about/founder.webp": {
+    "width": 1920,
+    "height": 1099
+  },
+  "/images/about/hero.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/arup/01.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/02.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/03.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/04.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/05.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/06.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/07.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/08.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/09.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/10.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/11.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/12.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/13.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/14.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/15.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/arup/16.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/capabilities/branded-environments.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/capabilities/build.webp": {
+    "width": 1600,
+    "height": 778
+  },
+  "/images/capabilities/change-management.webp": {
+    "width": 1600,
+    "height": 778
+  },
+  "/images/capabilities/design-build.webp": {
+    "width": 1600,
+    "height": 778
+  },
+  "/images/capabilities/design-implementation.webp": {
+    "width": 1600,
+    "height": 778
+  },
+  "/images/capabilities/digital.webp": {
+    "width": 1600,
+    "height": 778
+  },
+  "/images/capabilities/interior-design.webp": {
+    "width": 1600,
+    "height": 778
+  },
+  "/images/capabilities/pcm.webp": {
+    "width": 1600,
+    "height": 778
+  },
+  "/images/capabilities/post-handover.webp": {
+    "width": 1600,
+    "height": 778
+  },
+  "/images/capabilities/strategic-planning.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/design-build/1.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/design-build/2.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/design-build/3.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/design-build/4.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/design-build/hero.webp": {
+    "width": 1920,
+    "height": 933
+  },
+  "/images/home/hero.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/home/projects-1.webp": {
+    "width": 1196,
+    "height": 708
+  },
+  "/images/home/projects-2.webp": {
+    "width": 866,
+    "height": 708
+  },
+  "/images/home/projects-3.webp": {
+    "width": 750,
+    "height": 708
+  },
+  "/images/home/projects-4.webp": {
+    "width": 754,
+    "height": 1448
+  },
+  "/images/home/whoweare-1.webp": {
+    "width": 900,
+    "height": 1714
+  },
+  "/images/home/whoweare-2.webp": {
+    "width": 976,
+    "height": 700
+  },
+  "/images/home/whoweare-3.webp": {
+    "width": 1200,
+    "height": 675
+  },
+  "/images/home/whoweare-4.webp": {
+    "width": 1600,
+    "height": 990
+  },
+  "/images/join/culture-1.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/join/culture-2.webp": {
+    "width": 1088,
+    "height": 1432
+  },
+  "/images/join/culture-3.webp": {
+    "width": 1088,
+    "height": 1432
+  },
+  "/images/join/culture-4.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/join/culture-5.webp": {
+    "width": 1200,
+    "height": 725
+  },
+  "/images/join/culture-6.webp": {
+    "width": 1200,
+    "height": 742
+  },
+  "/images/join/hero.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/join/intro.webp": {
+    "width": 1920,
+    "height": 1160
+  },
+  "/images/studio/afiey.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/aiden.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/aiman.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/alia-natasha.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/alif.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/aliya.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/allen.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/assila.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/atikah.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/caylen.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/cecilia.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/choon-chiok.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/christine.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/daniel.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/david.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/donny.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/emily.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/fahmi.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/fairus.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/fakhri.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/farah.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/faridah.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/fatin.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/hanis.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/hans.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/heng.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/hero.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/studio/iqmal.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/isabelle.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/kenny.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/mazrul.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/mishkat.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/nazneen.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/pamelah.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/pek-er.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/peter.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/sathia.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/shahrul.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/shaira.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/shanmugavel.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/shawn.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/shazleen.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/sherron.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/siti.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/steffi.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/suriani.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/swami.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/then.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/william.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/studio/wilson.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/sustainability/1.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/sustainability/2.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/sustainability/3.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/sustainability/4.webp": {
+    "width": 1088,
+    "height": 700
+  },
+  "/images/sustainability/hero.webp": {
+    "width": 1920,
+    "height": 933
+  }
+}

@@ -1,0 +1,40 @@
+---
+/**
+ * Link: inline text links.
+ * hover       No underline until hover (footer and menu navigation).
+ * underlined  Always underlined (email, phone).
+ * With no `href` (a destination that doesn't exist yet) it renders plain text.
+ */
+import { withBase } from '@/lib/paths';
+
+interface Props {
+  href?: string | undefined;
+  variant?: 'hover' | 'underlined';
+  external?: boolean;
+  current?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'hover', external = false, current = false, class: className } = Astro.props;
+const classes = [
+  'underline-offset-4 decoration-1',
+  variant === 'underlined' ? 'underline' : href && 'hover:underline',
+  className,
+];
+---
+
+{href ? (
+  <a
+    href={withBase(href)}
+    class:list={classes}
+    aria-current={current ? 'page' : undefined}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+  >
+    <slot />
+  </a>
+) : (
+  <span class:list={classes}>
+    <slot />
+  </span>
+)}

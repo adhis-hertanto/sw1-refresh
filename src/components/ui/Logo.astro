@@ -1,0 +1,35 @@
+---
+/**
+ * Logo: the SW1 mark, drawn from the master artwork paths.
+ * primary = red frame, ink letters. dark = all ink. light = all white.
+ */
+interface Props {
+  variant?: 'primary' | 'dark' | 'light';
+  size?: string;
+  label?: string;
+  class?: string;
+}
+
+const { variant = 'primary', size = '2.5rem', label = 'SW1 Solutions', class: className } = Astro.props;
+
+const ink = {
+  primary: { frame: 'var(--color-logo-red)', letters: 'var(--color-logo-ink)' },
+  dark: { frame: 'var(--color-logo-ink)', letters: 'var(--color-logo-ink)' },
+  light: { frame: 'var(--color-white)', letters: 'var(--color-white)' },
+}[variant];
+---
+
+<svg
+  class:list={['block shrink-0', className]}
+  style={{ width: size, height: size }}
+  viewBox="0 0 113 113"
+  role="img"
+  aria-label={label}
+>
+  <path d="M103.56 9.29V103.56H9.29V9.29H103.56ZM112.85 0H0V112.85H112.85V0Z" fill={ink.frame}></path>
+  <g fill={ink.letters}>
+    <path d="M57.4599 20.14C57.3499 19.39 56.7299 18.1 54.7599 18.1C53.4099 18.1 52.5399 18.95 52.5399 19.84C52.5399 20.62 53.0199 21.19 54.1399 21.4L56.3199 21.81C59.4099 22.38 61.0199 24.38 61.0199 26.69C61.0199 29.23 58.8899 31.82 55.0199 31.82C50.5299 31.82 48.5999 28.91 48.3799 26.62L51.6999 25.82C51.8399 27.31 52.8399 28.62 55.0699 28.62C56.4899 28.62 57.3599 27.93 57.3599 26.92C57.3599 26.1 56.6999 25.5 55.6199 25.29L53.3999 24.88C50.6499 24.35 48.9799 22.52 48.9799 20.11C48.9799 17.04 51.6899 14.89 54.7999 14.89C58.8499 14.89 60.3899 17.32 60.7299 19.22L57.4799 20.14H57.4599Z"></path>
+    <path d="M82.4699 15.24H86.1799L81.7599 31.49H78.0199L74.5599 20.72L71.0799 31.49H67.2799L62.8599 15.24H66.7099L69.3899 25.64L72.7599 15.24H76.4699L79.8399 25.67L82.4699 15.24Z"></path>
+    <path d="M92.5499 31.49V21.08H88.6299V18.16C91.0899 18.13 92.8299 16.74 93.1099 15.07H96.7299V31.49H92.5499Z"></path>
+  </g>
+</svg>
