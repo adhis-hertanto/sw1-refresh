@@ -1,0 +1,65 @@
+---
+/**
+ * StackPanel: one full-bleed panel of a sticky stack (Capabilities). Every panel pins at the top
+ * of the viewport and the next one slides over it; a black overlay darkens the covered panel
+ * (islands/sticky-stack.ts drives its opacity from the scroll position).
+ *
+ * Wrap the panels in an element with `data-sticky-stack`. Panel height: the viewport below 1024px,
+ * `min(viewport, 900px)` from 1024px up, so no sliver of a neighbour shows on phones. When the
+ * stack is not live (reduced motion, or a viewport under 640px tall) the panels are plain static
+ * blocks with natural height and the overlay stays transparent.
+ *
+ * Layout: stacked on narrow screens (title, then body with its last child pushed to the bottom,
+ * numeral top right behind the content); from 1024px a two-column grid (title with the numeral at
+ * its foot on the left, body on the right). The body shrinks to fit: give flexible children
+ * `min-h-0` so they give way instead of clipping.
+ *
+ * Props
+ *   order       1-based position; becomes the z-index, so later panels cover earlier ones
+ *   labelledby  id of the panel's heading
+ * Slots
+ *   title       the heading
+ *   numeral     the large decorative number (hidden from assistive tech)
+ *   default     the body column
+ */
+import Container from '@/components/layout/Container.astro';
+
+interface Props {
+  order: number;
+  labelledby: string;
+}
+
+const { order, labelledby } = Astro.props;
+---
+
+<section
+  data-stack-panel
+  aria-labelledby={labelledby}
+  style={{ zIndex: order }}
+  class="relative overflow-hidden border-t border-rule bg-white stack:sticky stack:top-0 stack:h-dvh lg:stack:h-[min(100dvh,56.25rem)]"
+>
+  <Container class="flex flex-col gap-sm pt-(--size-panel-top) pb-(--size-panel-bottom) stack:h-full lg:grid lg:grid-cols-2 lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-x-lg lg:gap-y-0">
+    <div class="relative z-10 lg:col-start-1 lg:row-start-1">
+      <slot name="title" />
+    </div>
+    <div
+      aria-hidden="true"
+      class="absolute top-4xl right-xs z-0 lg:static lg:col-start-1 lg:row-start-2 lg:-mb-sm lg:-ml-2xs lg:self-end"
+    >
+      <slot name="numeral" />
+    </div>
+    <div class="relative z-10 flex min-h-0 flex-1 flex-col gap-sm lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex-none">
+      <slot />
+    </div>
+  </Container>
+  <div
+    data-stack-overlay
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-20 bg-ink opacity-0"
+  ></div>
+</section>
+
+<script>
+  import { initStickyStacks } from '@/islands/sticky-stack';
+  initStickyStacks();
+</script>

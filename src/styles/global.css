@@ -8,6 +8,7 @@
 /*
  * State variants driven by flags on <html> (set by tiny inline scripts before first paint).
  *   stage         Home's scroll-pinned stage is live: JS ran, viewport >= 1024px, motion allowed.
+ *   stack         Capabilities' sticky stacking panels are live: viewport at least 640px tall, motion allowed.
  *   splash        The intro splash is playing (any phase); splash-load / splash-fly are its phases.
  */
 @custom-variant stage {
@@ -15,6 +16,11 @@
     html[data-js] & {
       @slot;
     }
+  }
+}
+@custom-variant stack {
+  @media (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+    @slot;
   }
 }
 @custom-variant splash (html[data-splash] &);

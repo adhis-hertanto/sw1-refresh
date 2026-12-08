@@ -1,0 +1,57 @@
+---
+/**
+ * CapabilitiesApproach: the two closing sections of the Capabilities page, in the 4/8 layout.
+ * "Our Approach" (eyebrow, large heading, paragraph) and "Methodology" (eyebrow, paragraph under a
+ * hairline: above the eyebrow on narrow screens, above the paragraph on wide ones).
+ *
+ * Props
+ *   approach     { eyebrow, heading, body }
+ *   methodology  { eyebrow, body }
+ */
+import Section from '@/components/layout/Section.astro';
+import TwoColumn from '@/components/layout/TwoColumn.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Text from '@/components/ui/Text.astro';
+import type { CapabilitiesPage } from '@/lib/types';
+
+interface Props {
+  approach: CapabilitiesPage['approach'];
+  methodology: CapabilitiesPage['methodology'];
+}
+
+const { approach, methodology } = Astro.props;
+---
+
+<Section labelledby="capabilities-approach" top="lg" bottom="md">
+  <TwoColumn>
+    <div slot="start">{approach.eyebrow && <Eyebrow class="lg:mt-2xs">{approach.eyebrow}</Eyebrow>}</div>
+    <div slot="end">
+      <Heading level={2} size="heading-panel" id="capabilities-approach">
+        {approach.heading}
+      </Heading>
+      <Text size="body-xl" class="mt-md lg:max-w-11/12">
+        {approach.body}
+      </Text>
+    </div>
+  </TwoColumn>
+</Section>
+
+<Section labelledby="capabilities-methodology" top="none" bottom="lg">
+  <div class="border-t border-rule pt-2xl lg:border-t-0 lg:pt-0">
+    <TwoColumn>
+      <div slot="start">
+        {methodology.eyebrow && (
+          <Eyebrow as="h2" class="lg:mt-2xs">
+            <span id="capabilities-methodology">{methodology.eyebrow}</span>
+          </Eyebrow>
+        )}
+      </div>
+      <div slot="end">
+        <Text size="body-xl" class="lg:max-w-11/12 lg:border-t lg:border-rule lg:pt-md">
+          {methodology.body}
+        </Text>
+      </div>
+    </TwoColumn>
+  </div>
+</Section>
