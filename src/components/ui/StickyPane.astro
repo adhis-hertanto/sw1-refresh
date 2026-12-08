@@ -1,0 +1,38 @@
+---
+/**
+ * StickyPane: a single-image slideshow stage: a 4:5 frame with a controls row beneath it.
+ * Below 1024px it is a normal block. From 1024px it sticks under the header while the neighbouring
+ * column scrolls, and its width is capped so the frame and controls always fit the viewport
+ * height (the image gets smaller on short screens, keeping its 4:5 shape, instead of the controls
+ * sliding off the bottom).
+ *
+ * Put `data-slideshow` on it (rest attributes land on the root) and Slide items (layer="cover")
+ * in the `frame` slot; a horizontal swipe on the frame steps the slideshow.
+ *
+ * Slots
+ *   frame     the slides
+ *   controls  counter and buttons, laid out space-between
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'div'>, 'class'> {
+  class?: string;
+}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div
+  class:list={[
+    'lg:sticky lg:top-(--size-sticky-top) lg:w-[max(16rem,min(100%,calc((100dvh-var(--size-sticky-top)-var(--size-icon-button)-var(--spacing-sm)*2)*0.8)))]',
+    className,
+  ]}
+  {...rest}
+>
+  <div data-slideshow-swipe class="relative aspect-4/5 touch-pan-y overflow-hidden bg-placeholder-light">
+    <slot name="frame" />
+  </div>
+  <div class="mt-sm flex items-center justify-between">
+    <slot name="controls" />
+  </div>
+</div>

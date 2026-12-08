@@ -1,0 +1,42 @@
+---
+/**
+ * Slide: one item of a slideshow (the root carries `data-slideshow`; see islands/slideshow.ts).
+ * Only the active slide is visible; the island moves `data-active` and aria-hidden.
+ *
+ * layer
+ *   cover  fills a positioned frame (images stacked in a fixed-ratio box)
+ *   cell   shares one grid cell with its siblings (text), so the parent is as tall as the tallest
+ *          slide and the layout never jumps between short and long content. The parent must be `grid`.
+ * fade    Crossfade: the incoming slide fades in over the outgoing one. Without it, the swap is instant.
+ *         Reduced motion is always instant.
+ */
+interface Props {
+  active?: boolean;
+  layer?: 'cover' | 'cell';
+  fade?: boolean;
+  class?: string;
+}
+
+const { active = false, layer = 'cell', fade = false, class: className } = Astro.props;
+---
+
+<div
+  data-slide
+  data-active={active ? '' : undefined}
+  aria-hidden={active ? undefined : 'true'}
+  class:list={[
+    'invisible opacity-0 data-active:visible data-active:opacity-100',
+    layer === 'cover' ? 'absolute inset-0' : 'relative col-start-1 row-start-1',
+    fade
+      ? 'z-0 transition-[opacity,visibility] delay-(--duration-base) duration-(--duration-base) ease-(--ease-out) data-active:z-10 data-active:delay-0'
+      : 'transition-none',
+    className,
+  ]}
+>
+  <slot />
+</div>
+
+<script>
+  import { initSlideshows } from '@/islands/slideshow';
+  initSlideshows();
+</script>

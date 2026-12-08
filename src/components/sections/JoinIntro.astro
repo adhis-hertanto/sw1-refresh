@@ -1,0 +1,41 @@
+---
+/**
+ * JoinIntro: the centred intro statement of the Join Us page, then a wide image inside the page
+ * margins (4:3 on phones, 16:9 from 640px up).
+ *
+ * Props
+ *   intro  the statement
+ *   image  Media | null
+ */
+import Container from '@/components/layout/Container.astro';
+import Section from '@/components/layout/Section.astro';
+import Image from '@/components/ui/Image.astro';
+import Lead from '@/components/ui/Lead.astro';
+import type { Media } from '@/lib/types';
+
+interface Props {
+  intro: string;
+  image: Media | null;
+}
+
+const { intro, image } = Astro.props;
+---
+
+<Section top="xl" bottom="xl">
+  <Lead align="center" class="mx-auto lg:max-w-3/4">
+    {intro}
+  </Lead>
+</Section>
+<Container>
+  <div class="relative aspect-4/3 sm:aspect-16/9">
+    <Image
+      src={image?.src}
+      width={image?.width}
+      height={image?.height}
+      alt={image?.alt ?? ''}
+      fill
+      tone="dark"
+      sizes="(min-width: 1920px) 1824px, 100vw"
+    />
+  </div>
+</Container>

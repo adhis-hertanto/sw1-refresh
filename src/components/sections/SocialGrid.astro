@@ -1,0 +1,63 @@
+---
+/**
+ * SocialGrid: "behind the renders" heading with the Instagram handle, over a grid of post tiles:
+ * 4 columns x 2 rows from 1024px, 2 columns x 3 rows below (the last two are hidden). Tiles are
+ * plain images (posts carry no links yet); on fine pointers hovering one dims it and shows the
+ * Instagram icon. The handle is a link only when the profile URL exists.
+ *
+ * Props
+ *   social  { eyebrow, heading, handle, href, posts }; a post is Media or null (grey placeholder)
+ */
+import Section from '@/components/layout/Section.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Image from '@/components/ui/Image.astro';
+import Link from '@/components/ui/Link.astro';
+import Text from '@/components/ui/Text.astro';
+import type { JoinUsPage } from '@/lib/types';
+
+interface Props {
+  social: JoinUsPage['social'];
+}
+
+const { social } = Astro.props;
+const desktopTiles = 8;
+const mobileTiles = 6;
+---
+
+<Section top="xl" bottom="lg" labelledby="join-social">
+  {social.eyebrow && <Eyebrow class="mb-sm">{social.eyebrow}</Eyebrow>}
+  <div class="flex flex-col gap-sm sm:flex-row sm:items-end sm:justify-between sm:gap-xl">
+    <Heading level={2} size="heading-lg" id="join-social" pretty>
+      {social.heading}
+    </Heading>
+    <Link href={social.href ?? undefined} external class="flex shrink-0 items-center gap-2xs">
+      <Icon name="instagram" size={22} />
+      <Text as="span" size="nav" weight="medium">
+        {social.handle}
+      </Text>
+    </Link>
+  </div>
+  <div class="mt-lg grid grid-cols-2 gap-(--size-grid-gap) lg:grid-cols-4">
+    {social.posts.slice(0, desktopTiles).map((post, index) => (
+      <div class:list={['group relative aspect-square', index >= mobileTiles && 'hidden lg:block']}>
+        <Image
+          src={post?.src}
+          width={post?.width}
+          height={post?.height}
+          alt=""
+          fill
+          placeholderLabel=""
+          sizes="(min-width: 1024px) 25vw, 50vw"
+        />
+        <span
+          aria-hidden="true"
+          class="absolute inset-0 hidden items-center justify-center bg-scrim text-white opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:flex pointer-fine:group-hover:opacity-100"
+        >
+          <Icon name="instagram" size={22} />
+        </span>
+      </div>
+    ))}
+  </div>
+</Section>

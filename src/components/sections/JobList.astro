@@ -1,0 +1,78 @@
+---
+/**
+ * JobList: "Join us." with an intro on the left (4/8 layout) and the open roles on the right, each
+ * a ruled row: title, "View Role" and a square arrow. A role with a link is one whole-row link
+ * (title underlines, arrow inverts on hover); without one the row looks the same but is not
+ * interactive. The application terms sit below the list.
+ *
+ * Props
+ *   jobs  Job[] (title, href, linkLabel)
+ *   copy  page copy { eyebrow, heading, intro, termsHeading, terms }
+ */
+import Section from '@/components/layout/Section.astro';
+import TwoColumn from '@/components/layout/TwoColumn.astro';
+import Button from '@/components/ui/Button.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Text from '@/components/ui/Text.astro';
+import { withBase } from '@/lib/paths';
+import type { Job, JoinUsPage } from '@/lib/types';
+
+interface Props {
+  jobs: Job[];
+  copy: JoinUsPage['jobs'];
+}
+
+const { jobs, copy } = Astro.props;
+---
+
+<Section top="xs" bottom="xl" labelledby="join-jobs">
+  <TwoColumn>
+    <div slot="start">
+      {copy.eyebrow && <Eyebrow class="mb-md">{copy.eyebrow}</Eyebrow>}
+      <Heading level={2} size="heading-lg" id="join-jobs">
+        {copy.heading}
+      </Heading>
+      <Text class="mt-md lg:max-w-5/6">{copy.intro}</Text>
+    </div>
+    <div slot="end">
+      <ul class="m-0 list-none border-b border-rule p-0">
+        {jobs.map((job) => {
+          const Row = job.href ? 'a' : 'div';
+          return (
+            <li class="border-t border-rule">
+              <Row
+                href={job.href ? withBase(job.href) : undefined}
+                class="group flex items-center justify-between gap-sm py-sm"
+              >
+                <Heading
+                  level={3}
+                  size="heading-sm"
+                  class:list={[job.href && 'underline-offset-4 decoration-1 group-hover:underline']}
+                >
+                  {job.title}
+                </Heading>
+                <span class="flex shrink-0 items-center gap-xs">
+                  <Text as="span" size="label" class="hidden sm:block">
+                    {job.linkLabel}
+                  </Text>
+                  <Button
+                    variant="square"
+                    inert
+                    class:list={[job.href && 'group-hover:bg-ink group-hover:text-white']}
+                  />
+                </span>
+              </Row>
+            </li>
+          );
+        })}
+      </ul>
+      <Eyebrow as="h3" class="mt-lg mb-2xs">
+        {copy.termsHeading}
+      </Eyebrow>
+      <Text size="small" tone="muted" class="lg:max-w-5/6">
+        {copy.terms}
+      </Text>
+    </div>
+  </TwoColumn>
+</Section>

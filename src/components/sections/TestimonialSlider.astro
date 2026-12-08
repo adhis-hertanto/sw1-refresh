@@ -1,0 +1,70 @@
+---
+/**
+ * TestimonialSlider: team quotes on a grey band, centred. One quote at a time (instant swap, all
+ * quotes share one grid cell so the height never jumps), with a "01 / 04" counter between square
+ * previous/next buttons that wrap around. Swipe on touch. The counter is a live region.
+ *
+ * Props
+ *   eyebrow  string | null
+ *   items    { quote, name, role }[]
+ */
+import Section from '@/components/layout/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Counter from '@/components/ui/Counter.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Placeholder from '@/components/ui/Placeholder.astro';
+import Slide from '@/components/ui/Slide.astro';
+import Text from '@/components/ui/Text.astro';
+import type { Testimonial } from '@/lib/types';
+
+interface Props {
+  eyebrow: string | null;
+  items: Testimonial[];
+}
+
+const { eyebrow, items } = Astro.props;
+const stepping = items.length > 1;
+---
+
+<Section
+  tone="grey"
+  top="xl"
+  bottom="lg"
+  labelledby={eyebrow ? 'testimonials-title' : undefined}
+  label={eyebrow ? undefined : 'Testimonials'}
+>
+  <div data-slideshow class="text-center">
+    {eyebrow && (
+      <Eyebrow as="h2" class="mb-lg justify-center">
+        <span id="testimonials-title">{eyebrow}</span>
+      </Eyebrow>
+    )}
+    <div data-slideshow-swipe class="mx-auto grid touch-pan-y lg:max-w-3/4">
+      {items.map((item, index) => (
+        <Slide active={index === 0}>
+          <figure class="m-0 flex flex-col items-center">
+            <Text as="blockquote" size="quote" pretty>
+              &ldquo;{item.quote}&rdquo;
+            </Text>
+            <figcaption class="mt-lg flex flex-col items-center gap-xs">
+              <Placeholder label="" decorative class="size-(--size-gallery-thumb)" />
+              <Text as="span" size="title" weight="medium">
+                {item.name}
+              </Text>
+              <Text as="span" size="label" weight="regular" tone="soft" class="-mt-2xs">
+                {item.role}
+              </Text>
+            </figcaption>
+          </figure>
+        </Slide>
+      ))}
+    </div>
+    {stepping && (
+      <div class="mt-lg flex items-center justify-center gap-sm">
+        <Button variant="square" icon="arrow-left" label="Previous testimonial" data-slideshow-prev />
+        <Counter total={items.length} class="min-w-2xl" />
+        <Button variant="square" icon="arrow-right" label="Next testimonial" data-slideshow-next />
+      </div>
+    )}
+  </div>
+</Section>

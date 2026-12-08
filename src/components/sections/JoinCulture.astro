@@ -1,0 +1,83 @@
+---
+/**
+ * JoinCulture: "Our Culture, Values & Benefits". Two columns from 1024px: on the left a sticky
+ * single-image stage (4:5 frame, crossfading slideshow with "01 / 05" counter and square
+ * previous/next buttons that wrap, swipe on touch), on the right the heading, paragraphs and the
+ * "What you'll find here" list. On narrow screens the stage comes first, unstuck.
+ *
+ * Props
+ *   culture  { eyebrow, heading, paragraphs, gallery, findHeading, find }
+ */
+import Section from '@/components/layout/Section.astro';
+import TwoColumn from '@/components/layout/TwoColumn.astro';
+import Button from '@/components/ui/Button.astro';
+import Counter from '@/components/ui/Counter.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Slide from '@/components/ui/Slide.astro';
+import StickyPane from '@/components/ui/StickyPane.astro';
+import Text from '@/components/ui/Text.astro';
+import type { JoinUsPage } from '@/lib/types';
+
+interface Props {
+  culture: JoinUsPage['culture'];
+}
+
+const { culture } = Astro.props;
+const slides = culture.gallery.length > 0 ? culture.gallery : [null];
+const stepping = slides.length > 1;
+---
+
+<Section top="xl" bottom="xl" labelledby="join-culture">
+  <TwoColumn ratio="6/6" gap="lg" align="stretch">
+    <StickyPane slot="start" data-slideshow>
+      <Fragment slot="frame">
+        {slides.map((image, index) => (
+          <Slide layer="cover" fade active={index === 0}>
+            <Image
+              src={image?.src}
+              width={image?.width}
+              height={image?.height}
+              alt={image?.alt ?? ''}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+          </Slide>
+        ))}
+      </Fragment>
+      <Fragment slot="controls">
+        {stepping && (
+          <>
+            <Counter total={slides.length} />
+            <div class="flex gap-2xs">
+              <Button variant="square" icon="arrow-left" label="Previous image" data-slideshow-prev />
+              <Button variant="square" icon="arrow-right" label="Next image" data-slideshow-next />
+            </div>
+          </>
+        )}
+      </Fragment>
+    </StickyPane>
+    <div slot="end">
+      {culture.eyebrow && <Eyebrow class="mb-sm">{culture.eyebrow}</Eyebrow>}
+      <Heading level={2} size="heading-lg" id="join-culture" pretty>
+        {culture.heading}
+      </Heading>
+      <div class="mt-md flex flex-col gap-sm">
+        {culture.paragraphs.map((paragraph) => (
+          <Text>{paragraph}</Text>
+        ))}
+      </div>
+      <Eyebrow as="h3" class="mt-2xl mb-xs">
+        {culture.findHeading}
+      </Eyebrow>
+      <ul class="m-0 list-none border-b border-rule p-0">
+        {culture.find.map((item) => (
+          <Text as="li" class="border-t border-rule py-xs">
+            {item}
+          </Text>
+        ))}
+      </ul>
+    </div>
+  </TwoColumn>
+</Section>
