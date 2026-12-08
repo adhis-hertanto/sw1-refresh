@@ -79,10 +79,26 @@
         "alt": ""
       },
       "hero": null,
-      "intro": null,
-      "overview": [],
-      "gallery": [],
-      "methodology": [],
+      "intro": "We design interiors that support how people work, move, meet — and feel. From spatial flow to material detail, every decision is intentional. The result is not just a beautiful space, but a purposeful one: functional, flexible, and people-centred.",
+      "overview": [
+        "Interior design is where culture and capability meet. We craft spaces that reflect the identity of a business while supporting its day-to-day performance.",
+        "Our approach blends strategy and intuition — balancing space planning, acoustics, lighting, and ergonomics with brand expression and wellbeing principles.",
+        "Whether you’re creating a new office or revitalising an existing one, our interiors are designed to support productivity, connection, and focus. Every detail matters — because people notice the difference."
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "methodology": [
+        "In-depth briefing sessions with key stakeholders",
+        "Concept design rooted in brand, culture, and purpose",
+        "Space planning for zoning, collaboration, and focus",
+        "Finishes, materials, and furniture selection",
+        "Design documentation for seamless execution",
+        "Integration with build or construction teams"
+      ],
       "related_projects": []
     }
   },
@@ -104,10 +120,26 @@
         "alt": ""
       },
       "hero": null,
-      "intro": null,
-      "overview": [],
-      "gallery": [],
-      "methodology": [],
+      "intro": "Branded environments are where design becomes identity. We create workplaces that express who you are, what you stand for, and how you work — through material choices, spatial language, and visual storytelling. It’s not decoration. It’s strategy.",
+      "overview": [
+        "Your workplace is one of your most powerful communication tools. It can inspire teams, impress visitors, and bring brand values to life.",
+        "We design environments that align physical space with company purpose — from subtle cues to bold statements. Whether it’s an immersive arrival experience, a thoughtfully themed collaboration zone, or locally inspired design elements, everything is intentional.",
+        "It’s about more than aesthetics — it’s about creating places where people feel the culture the moment they walk in."
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "methodology": [
+        "Deep dive into brand values, tone, and visual identity",
+        "Narrative development to guide spatial design",
+        "Integration of signage, graphics, materials, and messaging",
+        "Collaborative design with internal brand teams",
+        "Localised storytelling where appropriate",
+        "Execution-ready documentation"
+      ],
       "related_projects": []
     }
   },
@@ -129,10 +161,26 @@
         "alt": ""
       },
       "hero": null,
-      "intro": null,
-      "overview": [],
-      "gallery": [],
-      "methodology": [],
+      "intro": "Great workplace design starts long before drawings begin. Strategic planning lays the foundation — aligning space with business goals, employee needs, and the realities of how people work today (and tomorrow). It’s how we help clients make confident, future-focused decisions.",
+      "overview": [
+        "We partner with clients at the earliest stage to define what their workplace needs to achieve — from spatial requirements and workforce trends to cultural priorities and long-term vision.",
+        "By combining data, behavioural insight, and experience across industries, we map out how your space should perform — and how to make the most of every square metre.",
+        "Whether you’re planning a move, consolidating locations, or rethinking hybrid work, we’ll help you find clarity before you commit."
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "methodology": [
+        "Workplace assessments and utilisation studies",
+        "Leadership interviews and employee engagement",
+        "Space forecasting and headcount modelling",
+        "Scenario planning for hybrid and agile teams",
+        "Alignment with HR, brand, and business strategy",
+        "Strategy report and roadmap for next-stage design"
+      ],
       "related_projects": []
     }
   },
@@ -154,10 +202,25 @@
         "alt": ""
       },
       "hero": null,
-      "intro": null,
-      "overview": [],
-      "gallery": [],
-      "methodology": [],
+      "intro": "From timeline to handover, we manage every detail with precision and transparency. Our project and construction management team integrates seamlessly into your organisation — operating like another department you can trust.",
+      "overview": [
+        "Effective project management is more than tracking progress — it’s about anticipating challenges before they become problems, keeping teams aligned, and making clear, informed decisions under pressure.",
+        "We represent your interests across contractors, consultants, and timelines. From procurement and scheduling to quality control and site safety, we act as a single point of accountability — maintaining momentum while protecting your budget, your brand, and your peace of mind."
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "methodology": [
+        "End-to-end project coordination and programme management",
+        "Procurement strategy and contract administration",
+        "On-site supervision and quality assurance",
+        "Safety compliance and risk management",
+        "Budget control and value engineering",
+        "Stakeholder reporting and communication"
+      ],
       "related_projects": []
     }
   },
@@ -179,10 +242,25 @@
         "alt": ""
       },
       "hero": null,
-      "intro": null,
-      "overview": [],
-      "gallery": [],
-      "methodology": [],
+      "intro": "Even the best-designed workplace won’t succeed without the people who use it. We support organisations through the transition — guiding teams, managing expectations, and making sure the change feels not just manageable, but meaningful.",
+      "overview": [
+        "Workplace change isn’t just about moving into a new space — it’s about shifting how people work, connect, and show up every day. We help clients communicate the ‘why’, prepare teams for the ‘how’, and create a sense of ownership from day one.",
+        "Whether you’re moving to a new office, adopting new ways of working, or shifting to hybrid, we offer the tools, strategies, and human insight to make the transition smooth and successful."
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "methodology": [
+        "Change readiness assessments and stakeholder mapping",
+        "Communication planning and leadership alignment",
+        "Transition guides, toolkits, and rollout campaigns",
+        "Workshops and engagement sessions",
+        "Post-move support and feedback loops",
+        "Alignment with HR and workplace strategy"
+      ],
       "related_projects": []
     }
   },
@@ -204,10 +282,25 @@
         "alt": ""
       },
       "hero": null,
-      "intro": null,
-      "overview": [],
-      "gallery": [],
-      "methodology": [],
+      "intro": "We translate creative intent into buildable solutions, ensuring that every detail is delivered as designed. From finishes and specifications to shop drawings and approvals, we manage the complex handoff between design and construction with clarity and control.",
+      "overview": [
+        "Design Implementation is where precision meets execution. It’s the work of turning vision into reality — making sure that the design integrity is protected through documentation, coordination, and technical delivery.",
+        "We act as the bridge between the design and construction teams, resolving details before they become delays, and aligning expectations across all stakeholders. When done right, it’s seamless."
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "methodology": [
+        "Review and refinement of concept design packages",
+        "Technical detailing and construction documentation",
+        "Material and specification coordination",
+        "Value engineering support",
+        "Liaison between design and build teams",
+        "Oversight through mock-ups, samples, and site inspection"
+      ],
       "related_projects": []
     }
   },
@@ -229,10 +322,26 @@
         "alt": ""
       },
       "hero": null,
-      "intro": null,
-      "overview": [],
-      "gallery": [],
-      "methodology": [],
+      "intro": "Our construction teams bring spaces to life with precision, care, and full visibility. Whether it’s a fast-track fit-out or a full-scale build, we manage every step with clear communication, trusted partners, and a commitment to quality.",
+      "overview": [
+        "From ground to handover, we build with intent. We focus on delivering high-quality spaces, safely and efficiently — with no drama, no gaps, and no surprises.",
+        "We handle procurement, site management, compliance, and coordination across trades — ensuring the finished space meets design intent, functional requirements, and commercial targets.",
+        "It’s not just about delivering the job. It’s about how we deliver it."
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "methodology": [
+        "Site preparation and mobilisation",
+        "Contractor coordination and procurement",
+        "Programme and cost management",
+        "On-site supervision and quality control",
+        "Health, safety, and environmental compliance",
+        "Final walkthroughs, testing, and handover"
+      ],
       "related_projects": []
     }
   },
@@ -254,10 +363,25 @@
         "alt": ""
       },
       "hero": null,
-      "intro": null,
-      "overview": [],
-      "gallery": [],
-      "methodology": [],
+      "intro": "We stay involved after the project is complete — to fine-tune, troubleshoot, and make sure your space continues to perform. From defect resolution to small works and system checks, we’re here to support a smooth transition into day-to-day use.",
+      "overview": [
+        "A successful project doesn’t end when the keys are handed over. We offer post-completion services that ensure everything works as intended — and keeps working.",
+        "Whether it’s addressing snags, adjusting layouts, onboarding vendors, or advising on future upgrades, our post-handover support is designed to give you peace of mind and operational continuity. Because great delivery includes what comes after."
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "methodology": [
+        "Defects tracking and resolution",
+        "Vendor coordination and soft landing support",
+        "Minor works and layout adjustments",
+        "System reviews and tuning",
+        "Operational readiness and closeout documentation",
+        "Ongoing advisory as needed"
+      ],
       "related_projects": []
     }
   },
@@ -279,10 +403,25 @@
         "alt": ""
       },
       "hero": null,
-      "intro": null,
-      "overview": [],
-      "gallery": [],
-      "methodology": [],
+      "intro": "The nature of space is changing. Architecture is no longer the only language of the built environment. Screens, interactive walls, digital installations and immersive technologies have become part of the places we inhabit, shaping how organisations communicate, express their identity and connect with the people who work in and visit their spaces.",
+      "overview": [
+        "Together, these technologies allow us to develop experiences that become part of the physical environment. By bringing technology, content and interaction together, SW1 X+ creates digital experiences that transform the relationship between people and the spaces around them — creating content that gives space purpose."
+      ],
+      "gallery": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "methodology": [
+        "Digital environment strategy",
+        "Architecture, content & technology integration",
+        "Spatial experience design",
+        "Ambient media & digital communications",
+        "Immersive environments & interactive experiences",
+        "Digital wayfinding & information systems",
+        "Content ecosystems"
+      ],
       "related_projects": []
     }
   }

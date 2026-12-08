@@ -182,7 +182,7 @@ async function toService(post: WPService): Promise<Service> {
     hero: toMedia(acf.hero),
     intro: acf.intro,
     overview: acf.overview,
-    gallery: toMediaList(acf.gallery),
+    gallery: acf.gallery.map((ref) => toMedia(ref)),
     methodology: acf.methodology,
     related: await resolveProjects(acf.related_projects),
   };

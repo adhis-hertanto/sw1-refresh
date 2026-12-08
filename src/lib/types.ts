@@ -70,7 +70,7 @@ export interface Service {
   /** Large lead statement in the overview. */
   intro: string | null;
   overview: string[];
-  gallery: Media[];
+  gallery: (Media | null)[];
   methodology: string[];
   related: ProjectSummary[];
 }
@@ -337,7 +337,8 @@ export interface WPServiceAcf {
   hero: WPMediaRef | null;
   intro: string | null;
   overview: string[];
-  gallery: WPMediaRef[];
+  /** A null entry renders an image placeholder. */
+  gallery: (WPMediaRef | null)[];
   methodology: string[];
   /** Slugs of related "project" posts (ACF relationship field). */
   related_projects: string[];

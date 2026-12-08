@@ -1,8 +1,9 @@
 ---
 /**
- * Service details: one page per capability (Design + Build is the full template). A service with
- * no hero image shows the placeholder hero, uses its one-liner as the overview lead, and omits the
- * gallery, methodology and related-projects sections until it has content for them.
+ * Service details: one page per capability, all following the Design + Build template. A service
+ * with no hero image shows the placeholder hero; null gallery entries show image placeholders. It
+ * uses its one-liner as the overview lead when it has no intro, and omits the gallery, methodology
+ * and related-projects sections when it has none of them.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import NumberedRows from '@/components/sections/NumberedRows.astro';
