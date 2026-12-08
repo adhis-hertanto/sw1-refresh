@@ -29,5 +29,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [libraryRoute],
+  devToolbar: { enabled: false },
   vite: { plugins: [tailwindcss()] },
 });
