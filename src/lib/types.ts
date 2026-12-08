@@ -150,24 +150,24 @@ export interface HomePage {
   hero: { title: string; image: Media | null };
   projects: { heading: string; body: string; cta: NavLink; images: Media[] };
   whoWeAre: {
-    eyebrow: string;
+    eyebrow: string | null;
     heading: string;
     cards: { label: string; href: string | null; image: Media | null }[];
   };
-  capabilities: { eyebrow: string; heading: string };
+  capabilities: { eyebrow: string | null; heading: string };
 }
 
 export interface AboutPage {
   title: string;
   hero: Media | null;
-  storyEyebrow: string;
+  storyEyebrow: string | null;
   intro: string;
   story: string[];
   founder: Media | null;
-  valuesEyebrow: string;
+  valuesEyebrow: string | null;
   valuesHeading: string;
   values: { title: string; body: string }[];
-  certificationsEyebrow: string;
+  certificationsEyebrow: string | null;
   certificationsHeading: string;
   certificationsIntro: string;
   certifications: Certification[];
@@ -176,7 +176,7 @@ export interface AboutPage {
 export interface StudioPage {
   title: string;
   hero: Media | null;
-  eyebrow: string;
+  eyebrow: string | null;
   lead: string;
   sub: string;
 }
@@ -205,43 +205,49 @@ export interface JoinUsPage {
   intro: string;
   image: Media | null;
   culture: {
-    eyebrow: string;
+    eyebrow: string | null;
     heading: string;
     paragraphs: string[];
     gallery: Media[];
     findHeading: string;
     find: string[];
   };
-  testimonials: { eyebrow: string; items: Testimonial[] };
-  social: { eyebrow: string; heading: string; handle: string; href: string | null; posts: (Media | null)[] };
-  jobs: { eyebrow: string; heading: string; intro: string; termsHeading: string; terms: string };
+  testimonials: { eyebrow: string | null; items: Testimonial[] };
+  social: {
+    eyebrow: string | null;
+    heading: string;
+    handle: string;
+    href: string | null;
+    posts: (Media | null)[];
+  };
+  jobs: { eyebrow: string | null; heading: string; intro: string; termsHeading: string; terms: string };
 }
 
 /** Sustainability and Futurescape share one structure. */
 export interface TopicPage {
   title: string;
   hero: Media | null;
-  eyebrow: string;
+  eyebrow: string | null;
   intro: string;
   overview: string[];
   gallery: (Media | null)[];
   features: FeatureBlock[];
-  impact: { eyebrow: string; heading: string; rows: ImpactRow[] } | null;
-  related: { eyebrow: string; heading: string; projects: ProjectSummary[] } | null;
+  impact: { eyebrow: string | null; heading: string; rows: ImpactRow[] } | null;
+  related: { eyebrow: string | null; heading: string; projects: ProjectSummary[] } | null;
 }
 
 export interface CapabilitiesPage {
   title: string;
   hero: Media | null;
-  approach: { eyebrow: string; heading: string; body: string };
-  methodology: { eyebrow: string; body: string };
+  approach: { eyebrow: string | null; heading: string; body: string };
+  methodology: { eyebrow: string | null; body: string };
 }
 
 export interface ServiceTemplateCopy {
-  overviewEyebrow: string;
-  methodologyEyebrow: string;
+  overviewEyebrow: string | null;
+  methodologyEyebrow: string | null;
   methodologyHeading: string;
-  relatedEyebrow: string;
+  relatedEyebrow: string | null;
   relatedHeading: string;
 }
 

@@ -279,7 +279,7 @@ async function toTopicPage(acf: WPTopicAcf): Promise<TopicPage> {
   return {
     title: acf.hero_title,
     hero: toMedia(acf.hero_image),
-    eyebrow: acf.eyebrow,
+    eyebrow: orNull(acf.eyebrow),
     intro: acf.intro,
     overview: acf.overview,
     gallery: acf.gallery.map((ref) => toMedia(ref)),
@@ -287,7 +287,7 @@ async function toTopicPage(acf: WPTopicAcf): Promise<TopicPage> {
     impact: acf.impact,
     related: acf.related
       ? {
-          eyebrow: acf.related.eyebrow,
+          eyebrow: orNull(acf.related.eyebrow),
           heading: acf.related.heading,
           projects: await resolveProjects(acf.related.projects),
         }
@@ -307,7 +307,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
       images: toMediaList(acf.projects_images),
     },
     whoWeAre: {
-      eyebrow: acf.who_eyebrow,
+      eyebrow: orNull(acf.who_eyebrow),
       heading: acf.who_heading,
       cards: acf.who_cards.map((card) => ({
         label: card.label,
@@ -315,20 +315,20 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
         image: toMedia(card.image),
       })),
     },
-    capabilities: { eyebrow: acf.capabilities_eyebrow, heading: acf.capabilities_heading },
+    capabilities: { eyebrow: orNull(acf.capabilities_eyebrow), heading: acf.capabilities_heading },
   }),
 
   about: (acf) => ({
     title: acf.hero_title,
     hero: toMedia(acf.hero_image),
-    storyEyebrow: acf.story_eyebrow,
+    storyEyebrow: orNull(acf.story_eyebrow),
     intro: acf.intro,
     story: acf.story,
     founder: toMedia(acf.founder_image),
-    valuesEyebrow: acf.values_eyebrow,
+    valuesEyebrow: orNull(acf.values_eyebrow),
     valuesHeading: acf.values_heading,
     values: acf.values,
-    certificationsEyebrow: acf.certifications_eyebrow,
+    certificationsEyebrow: orNull(acf.certifications_eyebrow),
     certificationsHeading: acf.certifications_heading,
     certificationsIntro: acf.certifications_intro,
     certifications: acf.certifications.map((cert): Certification => ({
@@ -343,7 +343,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
   studio: (acf) => ({
     title: acf.hero_title,
     hero: toMedia(acf.hero_image),
-    eyebrow: acf.eyebrow,
+    eyebrow: orNull(acf.eyebrow),
     lead: acf.lead,
     sub: acf.sub,
   }),
@@ -372,23 +372,23 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
     intro: acf.intro,
     image: toMedia(acf.intro_image),
     culture: {
-      eyebrow: acf.culture_eyebrow,
+      eyebrow: orNull(acf.culture_eyebrow),
       heading: acf.culture_heading,
       paragraphs: acf.culture_paragraphs,
       gallery: toMediaList(acf.culture_gallery),
       findHeading: acf.find_heading,
       find: acf.find,
     },
-    testimonials: { eyebrow: acf.testimonials_eyebrow, items: acf.testimonials },
+    testimonials: { eyebrow: orNull(acf.testimonials_eyebrow), items: acf.testimonials },
     social: {
-      eyebrow: acf.social_eyebrow,
+      eyebrow: orNull(acf.social_eyebrow),
       heading: acf.social_heading,
       handle: acf.social_handle,
       href: acf.social_url,
       posts: acf.social_posts.map((ref) => toMedia(ref)),
     },
     jobs: {
-      eyebrow: acf.jobs_eyebrow,
+      eyebrow: orNull(acf.jobs_eyebrow),
       heading: acf.jobs_heading,
       intro: acf.jobs_intro,
       termsHeading: acf.terms_heading,
@@ -403,18 +403,18 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
     title: acf.hero_title,
     hero: toMedia(acf.hero_image),
     approach: {
-      eyebrow: acf.approach_eyebrow,
+      eyebrow: orNull(acf.approach_eyebrow),
       heading: acf.approach_heading,
       body: acf.approach_body,
     },
-    methodology: { eyebrow: acf.methodology_eyebrow, body: acf.methodology_body },
+    methodology: { eyebrow: orNull(acf.methodology_eyebrow), body: acf.methodology_body },
   }),
 
   'service-template': (acf) => ({
-    overviewEyebrow: acf.overview_eyebrow,
-    methodologyEyebrow: acf.methodology_eyebrow,
+    overviewEyebrow: orNull(acf.overview_eyebrow),
+    methodologyEyebrow: orNull(acf.methodology_eyebrow),
     methodologyHeading: acf.methodology_heading,
-    relatedEyebrow: acf.related_eyebrow,
+    relatedEyebrow: orNull(acf.related_eyebrow),
     relatedHeading: acf.related_heading,
   }),
 };
@@ -425,6 +425,9 @@ export async function getPage<K extends PageSlug>(slug: K): Promise<PageMap[K]> 
   const mapPage = pageMappers[slug] as PageMapper<K>;
   return mapPage(page.acf as WPPageAcfMap[K]);
 }
+
+/** Empty strings from WordPress fields become null, so components can omit the element. */
+const orNull = (value: string): string | null => value || null;
 
 /* ---------------------------------------------------------------------------
  * Site settings (header, menu, footer). WordPress: an ACF options page.
