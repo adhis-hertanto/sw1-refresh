@@ -1,0 +1,41 @@
+---
+/**
+ * ProgressBar: a 2px rail with a thumb showing which share of a scrolling track is in view
+ * (thumb width = visible share, thumb position = scroll position). It stretches to fill its
+ * flex row. src/islands/carousel-progress.ts drives it and the optional counter.
+ *
+ * Props
+ *   for   id of the scrolling track (a Carousel).
+ *   tone  light | dark (white rail and thumb on black).
+ *
+ * Counter hook: a `[data-progress-counter="<id>"]` element containing `[data-counter-current]`
+ * receives the visible range, e.g. "01–06".
+ */
+interface Props {
+  for: string;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { for: trackId, tone = 'light', class: className } = Astro.props;
+const dark = tone === 'dark';
+---
+
+<div
+  data-carousel-progress={trackId}
+  aria-hidden="true"
+  class:list={['relative h-[2px] min-w-0 flex-1', dark ? 'bg-white/20' : 'bg-ink/20', className]}
+>
+  <span
+    data-progress-thumb
+    class:list={[
+      'absolute top-0 left-0 h-[2px] w-full transition-[left] duration-150 ease-linear',
+      dark ? 'bg-white' : 'bg-ink',
+    ]}
+  ></span>
+</div>
+
+<script>
+  import { initCarouselProgress } from '@/islands/carousel-progress';
+  initCarouselProgress();
+</script>

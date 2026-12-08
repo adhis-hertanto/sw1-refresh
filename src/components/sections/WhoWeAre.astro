@@ -1,0 +1,64 @@
+---
+/**
+ * WhoWeAre: grey section with eyebrow, large heading, a rule and four image cards with labels.
+ * Cards link to their pages; a card with no destination (href null) renders as a plain,
+ * non-interactive tile. Below 640px the cards stack, 640px+ 2-up, 1024px+ 4-up.
+ * The image zooms slightly on hover (hover-capable devices only).
+ *
+ * Props
+ *   eyebrow  Optional eyebrow text.
+ *   heading  Section heading.
+ *   cards    Label, destination (or null) and image for each card.
+ */
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Rule from '@/components/ui/Rule.astro';
+import Text from '@/components/ui/Text.astro';
+import Section from '@/components/layout/Section.astro';
+import { withBase } from '@/lib/paths';
+import type { Media } from '@/lib/types';
+
+interface Props {
+  eyebrow: string | null;
+  heading: string;
+  cards: { label: string; href: string | null; image: Media | null }[];
+}
+
+const { eyebrow, heading, cards } = Astro.props;
+---
+
+<Section tone="grey" top="lg" bottom="lg" labelledby="home-who-title">
+  {eyebrow && <Eyebrow class="mb-sm">{eyebrow}</Eyebrow>}
+  <Heading level={2} size="heading-xl" id="home-who-title" pretty class="lg:max-w-5/6">
+    {heading}
+  </Heading>
+  <Rule class="mt-2xl mb-lg" />
+  <ul class="m-0 grid list-none grid-cols-1 gap-xs p-0 sm:grid-cols-2 lg:grid-cols-4">
+    {cards.map((card) => {
+      const Tag = card.href ? 'a' : 'div';
+      return (
+        <li>
+          <Tag
+            href={card.href ? withBase(card.href) : undefined}
+            class="group relative block h-(--size-card-who-height) overflow-hidden bg-placeholder-dark"
+          >
+            <Image
+              src={card.image?.src}
+              alt=""
+              width={card.image?.width}
+              height={card.image?.height}
+              fill
+              tone="dark"
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-104"
+            />
+            <Text as="span" size="title" weight="medium" tone="white" class="absolute bottom-sm left-sm">
+              {card.label}
+            </Text>
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+</Section>

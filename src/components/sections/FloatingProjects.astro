@@ -1,0 +1,137 @@
+---
+/**
+ * FloatingProjects: the project thumbnails around the intro copy. 17 project links (name,
+ * stage position and parallax depth below); images are the project's own thumbnail where it has
+ * one, else the four home placeholder images cycled in card order, as on the board.
+ *
+ * Static layout (phones, reduced motion, no JS): the first 7 thumbs sit around the copy as on the
+ * mobile board (side insets, 3 above the text band and 3 below plus one centred at the bottom);
+ * the rest are hidden.
+ * Stage mode: all 17 are placed in a 5-column field by src/islands/home-stage.ts, which reads the
+ * data-x (column, % of width), data-y (top, x viewport height), data-k (scroll parallax) and
+ * data-d (cursor depth) attributes; names appear below a card on hover/focus.
+ *
+ * Props
+ *   projects  All projects (matched by slug).
+ *   images    Placeholder images to cycle.
+ */
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import { withBase } from '@/lib/paths';
+import type { Media, ProjectSummary } from '@/lib/types';
+
+interface Props {
+  projects: ProjectSummary[];
+  images: Media[];
+}
+
+const { projects, images } = Astro.props;
+
+/** Columns: left (% of width), scroll parallax k, cursor depth d. */
+const columns = {
+  A: { x: 2, k: 0.3, d: 1.5 },
+  B: { x: 16, k: 0, d: 1 },
+  C: { x: 74, k: 0, d: 1 },
+  D: { x: 88, k: 0.3, d: 1.5 },
+  M: { x: 44.8, k: 0.12, d: 0.6 },
+} as const;
+
+/** Mobile board placement in px at 390 wide: distance from the top (or bottom) of the band. */
+type Spot = { side: 'left' | 'right' | 'center'; top?: number; bottom?: number };
+
+const cards: { slug: string; column: keyof typeof columns; y: number; spot?: Spot }[] = [
+  { slug: 'celcom', column: 'B', y: 1.45, spot: { side: 'left', top: 40 } },
+  { slug: 'arup', column: 'C', y: 1.45, spot: { side: 'right', top: 28 } },
+  { slug: 'execujet', column: 'A', y: 1.62, spot: { side: 'left', top: 180 } },
+  { slug: 'cbre-gws', column: 'D', y: 1.62, spot: { side: 'right', top: 196 } },
+  { slug: 'kimberly-clark', column: 'B', y: 1.9, spot: { side: 'left', bottom: 72 } },
+  { slug: 'unilever', column: 'C', y: 1.9, spot: { side: 'right', bottom: 48 } },
+  { slug: 'tenaga-nasional-berhad', column: 'A', y: 2.07, spot: { side: 'center', bottom: 0 } },
+  { slug: 'modec-execution-centre-malaysia', column: 'D', y: 2.07 },
+  { slug: 'prudential-hq', column: 'B', y: 2.35 },
+  { slug: 'islamic-bank-office', column: 'C', y: 2.35 },
+  { slug: 'collins-aerospace', column: 'A', y: 2.52 },
+  { slug: 'etiqa-twins', column: 'D', y: 2.52 },
+  { slug: 'foreign-embassy', column: 'B', y: 2.8 },
+  { slug: 'kenvue', column: 'C', y: 2.8 },
+  { slug: 'prudential-the-exchange', column: 'M', y: 2.75 },
+  { slug: 'rapid-manufacturing', column: 'A', y: 2.97 },
+  { slug: 'wall-s-magnum', column: 'D', y: 2.97 },
+];
+
+/** Board px to a length that scales with the thumb size (88px on the mobile board). */
+const units = (px: number) => `calc(var(--size-project-thumb) * ${(px / 88).toFixed(4)})`;
+
+const items = cards.flatMap((card, index) => {
+  const project = projects.find((p) => p.slug === card.slug);
+  if (!project) return [];
+  const { spot } = card;
+  const style: Record<string, string> = {};
+  if (spot) {
+    if (spot.side === 'left') style['--left'] = 'var(--size-margin-page)';
+    if (spot.side === 'right') style['--right'] = 'var(--size-margin-page)';
+    if (spot.side === 'center') style['--left'] = 'calc(50% - var(--size-project-thumb) / 2)';
+    if (spot.top !== undefined) style['--top'] = `calc(var(--size-hero-height) + ${units(spot.top)})`;
+    if (spot.bottom !== undefined) style['--bottom'] = units(spot.bottom);
+  }
+  return [
+    {
+      project,
+      image: project.thumbnail ?? images[index % images.length] ?? null,
+      column: columns[card.column],
+      alignEnd: columns[card.column].x > 80,
+      y: card.y,
+      style,
+      visibleStatic: spot !== undefined,
+    },
+  ];
+});
+---
+
+<ul class="pointer-events-none absolute inset-0 z-10 m-0 list-none p-0 stage:invisible">
+  {items.map(({ project, image, column, alignEnd, y, style, visibleStatic }) => (
+    <li
+      data-stage-card
+      data-x={column.x}
+      data-y={y}
+      data-k={column.k}
+      data-d={column.d}
+      style={style}
+      class:list={[
+        'pointer-events-auto absolute size-(--size-project-thumb)',
+        'top-(--top) right-(--right) bottom-(--bottom) left-(--left)',
+        'stage:top-auto stage:right-auto stage:bottom-auto stage:left-auto stage:will-change-transform',
+        !visibleStatic && 'hidden stage:block',
+      ]}
+    >
+      <a
+        href={withBase(`/projects/${project.slug}`)}
+        aria-label={project.title}
+        class="group block size-full"
+      >
+        <span class="relative block size-full overflow-hidden bg-placeholder-light">
+          <Image
+            src={image?.src}
+            alt=""
+            width={image?.width}
+            height={image?.height}
+            fill
+            sizes="150px"
+            imgClass="transition-transform duration-(--duration-base) ease-(--ease-out) group-hover:scale-105"
+          />
+        </span>
+        <span
+          aria-hidden="true"
+          class:list={[
+            'invisible absolute top-full mt-2xs w-(--size-hero-square) translate-y-3xs opacity-0 transition-all duration-(--duration-fast) group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 stage:visible',
+            alignEnd ? 'right-0 text-right' : 'left-0',
+          ]}
+        >
+          <Text size="caption" as="span" class="block">
+            {project.title}
+          </Text>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

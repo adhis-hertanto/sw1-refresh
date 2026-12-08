@@ -1,0 +1,41 @@
+---
+/**
+ * Home: splash, hero that collapses into the pinned projects stage, Who we are, Capabilities.
+ * Content from the "home" page, the projects and the services; the footer comes from BaseLayout.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PinStage from '@/components/ui/PinStage.astro';
+import CapabilityRow from '@/components/sections/CapabilityRow.astro';
+import FloatingProjects from '@/components/sections/FloatingProjects.astro';
+import HomeHero from '@/components/sections/HomeHero.astro';
+import ProjectsIntro from '@/components/sections/ProjectsIntro.astro';
+import Splash from '@/components/sections/Splash.astro';
+import SplashBoot from '@/components/sections/SplashBoot.astro';
+import WhoWeAre from '@/components/sections/WhoWeAre.astro';
+import { getPage, getProjects, getServices } from '@/lib/content';
+
+const [home, projects, services] = await Promise.all([getPage('home'), getProjects(), getServices()]);
+---
+
+<BaseLayout>
+  <SplashBoot slot="head" />
+  <Splash />
+  <PinStage>
+    <Fragment slot="pin">
+      <HomeHero title={home.hero.title} image={home.hero.image} />
+      <ProjectsIntro
+        heading={home.projects.heading}
+        body={home.projects.body}
+        cta={home.projects.cta}
+        square={home.hero.image}
+      />
+    </Fragment>
+    <FloatingProjects projects={projects} images={home.projects.images} />
+  </PinStage>
+  <WhoWeAre eyebrow={home.whoWeAre.eyebrow} heading={home.whoWeAre.heading} cards={home.whoWeAre.cards} />
+  <CapabilityRow
+    eyebrow={home.capabilities.eyebrow}
+    heading={home.capabilities.heading}
+    services={services}
+  />
+</BaseLayout>

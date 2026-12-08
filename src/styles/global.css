@@ -5,6 +5,22 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
+/*
+ * State variants driven by flags on <html> (set by tiny inline scripts before first paint).
+ *   stage         Home's scroll-pinned stage is live: JS ran, viewport >= 1024px, motion allowed.
+ *   splash        The intro splash is playing (any phase); splash-load / splash-fly are its phases.
+ */
+@custom-variant stage {
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    html[data-js] & {
+      @slot;
+    }
+  }
+}
+@custom-variant splash (html[data-splash] &);
+@custom-variant splash-load (html[data-splash='load'] &);
+@custom-variant splash-fly (html[data-splash='fly'] &);
+
 @font-face {
   font-family: 'HK Grotesk';
   src: url('/fonts/HKGrotesk-Light.woff2') format('woff2');
@@ -71,6 +87,13 @@
 
   [data-tone='dark'] :focus-visible {
     outline-color: var(--color-white);
+  }
+
+  /* Intro splash: page is locked and the root shows red behind any scrollbar gutter */
+  html[data-splash] {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+    background: var(--color-red);
   }
 
   ::selection {

@@ -1,0 +1,135 @@
+---
+/**
+ * CapabilityRow: black section with eyebrow, heading, a rule and a draggable row of capability
+ * tiles (image, 35% scrim, centred label), then a progress bar, "01–06 / 10" counter and
+ * previous/next arrows. Each tile links to its capability page. Reuses Carousel (drag, swipe,
+ * keyboard) and the carousel-progress island; prototype bugs (wrong active-tile scroll target,
+ * swallowed click after a drag, desktop-only drag) are not carried over.
+ *
+ * Tile sizes (fluid tokens): below 1024px, or without a hover-capable fine pointer, the first tile
+ * is expanded with its label showing, the second a little smaller and the rest small, as on the
+ * mobile board. With a mouse at 1024px+ all tiles start equal and the tile under the pointer or
+ * keyboard focus expands and shows its label. Expanding never moves tiles left of it, so the
+ * pointer stays on the tile it opened.
+ *
+ * Props
+ *   eyebrow   Optional eyebrow text.
+ *   heading   Section heading.
+ *   services  Capabilities, in order (title, slug, image).
+ */
+import Section from '@/components/layout/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Carousel from '@/components/ui/Carousel.astro';
+import Counter from '@/components/ui/Counter.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import ProgressBar from '@/components/ui/ProgressBar.astro';
+import Rule from '@/components/ui/Rule.astro';
+import Text from '@/components/ui/Text.astro';
+import { withBase } from '@/lib/paths';
+import type { Service } from '@/lib/types';
+
+interface Props {
+  eyebrow: string | null;
+  heading: string;
+  services: Service[];
+}
+
+const { eyebrow, heading, services } = Astro.props;
+const trackId = 'home-capabilities';
+
+/** Size classes for the tile at `index` (see the doc comment for the states). */
+const tileSize = (index: number): string =>
+  [
+    index === 0
+      ? 'size-(--size-capability-tile-active)'
+      : index === 1
+        ? 'size-(--size-capability-tile-near)'
+        : 'size-(--size-capability-tile)',
+    'lg:pointer-fine:size-(--size-capability-tile)',
+    'lg:pointer-fine:hover:size-(--size-capability-tile-active)',
+    'lg:pointer-fine:focus-visible:size-(--size-capability-tile-active)',
+    'lg:pointer-fine:transition-all lg:pointer-fine:duration-(--duration-base) lg:pointer-fine:ease-(--ease-out)',
+  ].join(' ');
+
+const labelState = (index: number): string =>
+  [
+    index === 0 ? 'opacity-100 lg:pointer-fine:opacity-0' : 'opacity-0',
+    'lg:pointer-fine:group-hover:opacity-100 lg:pointer-fine:group-focus-visible:opacity-100',
+  ].join(' ');
+---
+
+<Section tone="black" top="lg" bottom="lg" labelledby="home-capabilities-title">
+  {eyebrow && (
+    <Eyebrow tone="dark" class="mb-sm">
+      {eyebrow}
+    </Eyebrow>
+  )}
+  <Heading level={2} size="heading-xl" tone="dark" id="home-capabilities-title" pretty class="lg:max-w-5/6">
+    {heading}
+  </Heading>
+  <Rule tone="dark" class="mt-2xl mb-lg" />
+
+  <Carousel
+    id={trackId}
+    label="Capabilities"
+    bleed="both"
+    snap={false}
+    class="h-(--size-capability-track) items-center"
+  >
+    {services.map((service, index) => (
+      <a
+        href={withBase(`/capabilities/${service.slug}`)}
+        aria-label={service.title}
+        draggable="false"
+        class:list={['group relative block overflow-hidden bg-placeholder-dark text-white', tileSize(index)]}
+      >
+        <Image
+          src={service.image?.src}
+          alt=""
+          width={service.image?.width}
+          height={service.image?.height}
+          fill
+          tone="dark"
+          sizes="(min-width: 1024px) 410px, 260px"
+        />
+        <span aria-hidden="true" class="absolute inset-0 bg-ink/35"></span>
+        <span
+          aria-hidden="true"
+          class:list={[
+            'absolute inset-0 flex items-center justify-center p-sm text-center transition-opacity duration-(--duration-fast)',
+            labelState(index),
+          ]}
+        >
+          <Text as="span" size="title" tone="white">
+            {service.title}
+          </Text>
+        </span>
+      </a>
+    ))}
+  </Carousel>
+
+  <div class="mt-md flex items-center gap-sm" data-tone="dark">
+    <ProgressBar for={trackId} tone="dark" />
+    <div data-progress-counter={trackId}>
+      <Counter total={services.length} tone="dark" class="whitespace-nowrap" />
+    </div>
+    <div class="hidden gap-2xs sm:flex">
+      <Button
+        variant="square"
+        tone="dark"
+        icon="arrow-left"
+        label="Previous capabilities"
+        data-carousel-prev={trackId}
+      />
+      <Button
+        variant="square"
+        tone="dark"
+        icon="arrow-right"
+        label="Next capabilities"
+        data-carousel-next={trackId}
+      />
+    </div>
+  </div>
+</Section>

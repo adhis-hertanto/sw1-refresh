@@ -1,0 +1,72 @@
+---
+/**
+ * ProjectsIntro: the centred intro copy of the projects stage (heading, body, "View All
+ * Projects" block button).
+ *
+ * Static layout (phones, reduced motion, no JS): a block padded top and bottom so the floating
+ * project thumbs (FloatingProjects) sit above and below it, with the hero image as a small centre
+ * square above the text, as on the mobile board.
+ * Stage mode: fills the pinned stage behind the hero; the hero shrinks to the square and
+ * src/islands/home-stage.ts fades the copy in (data-stage-copy), so the static square is hidden.
+ *
+ * Props
+ *   heading  Intro heading.
+ *   body     Intro paragraph.
+ *   cta      Button label and destination (null href renders an inert button).
+ *   square   The image shown in the static centre square (the hero image).
+ */
+import Button from '@/components/ui/Button.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import type { Media, NavLink } from '@/lib/types';
+
+interface Props {
+  heading: string;
+  body: string;
+  cta: NavLink;
+  square: Media | null;
+}
+
+const { heading, body, cta, square } = Astro.props;
+
+/** Mobile board: the centre square sits 150px from the top of the section, thumbs are 88px. */
+const squareTop = `calc(var(--size-project-thumb) * ${(150 / 88).toFixed(4)})`;
+---
+
+<section
+  aria-labelledby="home-projects-title"
+  class="relative px-(--size-margin-page) pt-(--size-intro-top) pb-(--size-intro-bottom) stage:absolute stage:inset-0 stage:p-0"
+>
+  <div
+    aria-hidden="true"
+    class="absolute left-1/2 top-(--square-top) size-(--size-hero-square) -translate-x-1/2 overflow-hidden bg-placeholder-dark stage:hidden"
+    style={{ '--square-top': squareTop }}
+  >
+    <Image
+      src={square?.src}
+      alt=""
+      width={square?.width}
+      height={square?.height}
+      fill
+      tone="dark"
+      sizes="200px"
+    />
+  </div>
+  <div
+    data-stage-copy
+    class="mx-auto max-w-(--size-intro-width) text-center stage:absolute stage:left-1/2 stage:w-(--size-intro-width) stage:max-w-none stage:-translate-x-1/2"
+  >
+    <Heading level={2} id="home-projects-title" size="intro">
+      {heading}
+    </Heading>
+    <Text size="body" tone="muted" class="mx-auto mt-sm max-w-(--size-intro-body-width)">
+      {body}
+    </Text>
+    <div class="mt-md flex justify-center">
+      <Button href={cta.href ?? undefined} inert={!cta.href}>
+        {cta.label}
+      </Button>
+    </div>
+  </div>
+</section>

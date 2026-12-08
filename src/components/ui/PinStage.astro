@@ -1,0 +1,30 @@
+---
+/**
+ * PinStage: the scroll-pinned stage behind Home's hero. Three nested boxes:
+ *   outer  3.4 viewport heights tall (stage mode), positioning context for everything
+ *   wrap   2 viewport heights tall; its sticky child is pinned for the first viewport of scroll
+ *   pin    one viewport tall, `position: sticky` (no scroll-jacking): the `pin` slot goes here
+ * The default slot (floating cards) sits over the wrap and scrolls with the page.
+ *
+ * "Stage mode" is the `stage` variant (global.css): JavaScript running, viewport >= 1024px and no
+ * reduced-motion preference. Outside it (phones, reduced motion, no JS) the three boxes are plain
+ * blocks and the content flows in a static layout.
+ *
+ * Hooks for src/islands/home-stage.ts: data-pin-stage, data-pin-wrap, data-pin.
+ * Slots: pin (hero + intro copy), default (floating cards).
+ */
+---
+
+<div data-pin-stage class="relative overflow-x-clip stage:h-[340dvh]">
+  <div data-pin-wrap class="relative stage:h-[200dvh]">
+    <div data-pin class="stage:sticky stage:top-0 stage:h-dvh stage:overflow-hidden">
+      <slot name="pin" />
+    </div>
+    <slot />
+  </div>
+</div>
+
+<script>
+  import { initHomeStage } from '@/islands/home-stage';
+  initHomeStage();
+</script>

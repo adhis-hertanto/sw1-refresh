@@ -1,0 +1,49 @@
+---
+/**
+ * HomeHero: the full-bleed hero image with the white H1 (the page's only H1), no scrim.
+ *
+ * Static layout (phones, reduced motion, no JS): a block --size-hero-height tall.
+ * Stage mode: fills the pinned stage (one viewport); src/islands/home-stage.ts then shrinks it
+ * to an inset frame and to a small square as the page scrolls, fading the H1 out.
+ * Hooks: data-stage-hero (the box the island resizes), data-stage-title (the H1).
+ *
+ * Props
+ *   title  The H1 copy.
+ *   image  Hero image (null falls back to the dark placeholder).
+ */
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import type { Media } from '@/lib/types';
+
+interface Props {
+  title: string;
+  image: Media | null;
+}
+
+const { title, image } = Astro.props;
+---
+
+<section
+  aria-label="Hero"
+  data-stage-hero
+  class="relative h-(--size-hero-height) overflow-hidden bg-placeholder-dark stage:absolute stage:inset-0 stage:z-2 stage:h-auto"
+>
+  <Image
+    src={image?.src}
+    alt={image?.alt ?? ''}
+    width={image?.width}
+    height={image?.height}
+    fill
+    priority
+    tone="dark"
+    sizes="100vw"
+  />
+  <div
+    data-stage-title
+    class="absolute right-(--size-inset-hero) bottom-(--size-inset-hero-bottom) left-(--size-inset-hero) lg:right-auto lg:w-4/7"
+  >
+    <Heading level={1} size="display" tone="dark">
+      {title}
+    </Heading>
+  </div>
+</section>

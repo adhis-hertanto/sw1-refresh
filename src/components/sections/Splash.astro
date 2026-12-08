@@ -1,0 +1,39 @@
+---
+/**
+ * Splash: the Home intro overlay. A full-viewport red layer, a white frame drawn clockwise
+ * round the viewport edge in step with a percentage counter, and at 100% the number turns
+ * into the SW1 letters; the frame and letters then fly into the header logo slot.
+ *
+ * The overlay is hidden unless SplashBoot flagged <html data-splash>, so the page renders
+ * normally without JavaScript. All geometry is set by src/islands/splash.ts; this file holds
+ * the structure and the static styling only. Purely decorative: aria-hidden.
+ */
+import Logo from '@/components/ui/Logo.astro';
+---
+
+<div data-splash-overlay aria-hidden="true" class="fixed inset-0 z-(--z-splash) hidden splash:block">
+  <div data-splash-bg class="absolute inset-0 bg-red"></div>
+  <div data-splash-frame class="absolute">
+    <span data-splash-bar="top" class="absolute top-0 left-0 bg-white"></span>
+    <span data-splash-bar="right" class="absolute top-0 right-0 bg-white"></span>
+    <span data-splash-bar="bottom" class="absolute right-0 bottom-0 bg-white"></span>
+    <span data-splash-bar="left" class="absolute bottom-0 left-0 bg-white"></span>
+    <div
+      data-splash-mark
+      class="absolute top-0 right-0 text-white opacity-0 transition-opacity duration-(--duration-fast)"
+    >
+      <Logo variant="current" letters size="100%" />
+    </div>
+    <p
+      data-splash-counter
+      class="absolute m-0 leading-none font-regular text-white tabular-nums transition-opacity duration-(--duration-fast)"
+    >
+      0%
+    </p>
+  </div>
+</div>
+
+<script>
+  import { initSplash } from '@/islands/splash';
+  initSplash();
+</script>

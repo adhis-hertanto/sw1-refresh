@@ -1,0 +1,29 @@
+---
+/**
+ * SplashBoot: the tiny inline script that decides, before first paint, whether the Home intro
+ * splash plays. Goes in BaseLayout's head slot. It sets two flags on <html>:
+ *   data-js      JavaScript is running (lets the pinned Home stage and other enhancements opt in).
+ *   data-splash  "load" when the splash will play. Hides the header pill and locks scroll via CSS
+ *                so there is no flash; src/islands/splash.ts takes over from here.
+ * The splash plays once per browser session and never under prefers-reduced-motion.
+ * A safety timer drops the flag if the island never starts, so content can't stay hidden.
+ */
+---
+
+<script is:inline>
+  (function () {
+    const root = document.documentElement;
+    root.setAttribute('data-js', '');
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.sessionStorage.getItem('sw1-splash-seen')) return;
+      window.sessionStorage.setItem('sw1-splash-seen', '1');
+    } catch {
+      return;
+    }
+    root.setAttribute('data-splash', 'load');
+    window.setTimeout(function () {
+      root.removeAttribute('data-splash');
+    }, 12000);
+  })();
+</script>

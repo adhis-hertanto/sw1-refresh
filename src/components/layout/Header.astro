@@ -5,7 +5,8 @@
  * the button opens.
  *
  * Hooks for other scripts: `data-header` on the pill, `data-header-logo` on the logo link
- * (the home splash hides the pill and measures the logo slot).
+ * (the home splash hides the pill and measures the logo slot; while it plays, the
+ * splash-load / splash-fly variants hide the pill and then the logo link).
  *
  * Props
  *   current  Path of the current page, used for the menu's current-page marker.
@@ -24,9 +25,14 @@ const { current } = Astro.props;
 
 <header
   data-header
-  class="fixed top-(--size-header-top) left-1/2 z-(--z-header) flex -translate-x-1/2 h-(--size-header-height) w-(--size-header-width) items-center justify-between border border-rule bg-white pr-3xs pl-(--size-header-inset)"
+  class="fixed top-(--size-header-top) left-1/2 z-(--z-header) flex -translate-x-1/2 h-(--size-header-height) w-(--size-header-width) items-center justify-between border border-rule bg-white pr-3xs pl-(--size-header-inset) splash-load:opacity-0"
 >
-  <a href={withBase('/')} aria-label="SW1 Solutions home" data-header-logo class="flex items-center">
+  <a
+    href={withBase('/')}
+    aria-label="SW1 Solutions home"
+    data-header-logo
+    class="flex items-center splash-fly:opacity-0"
+  >
     <Logo variant="primary" size="var(--size-header-logo)" />
   </a>
   <button
