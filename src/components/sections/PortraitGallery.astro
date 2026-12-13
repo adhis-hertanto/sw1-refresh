@@ -34,7 +34,7 @@ const { id, label, images, variant = 'drag' } = Astro.props;
 const stepping = variant === 'step';
 ---
 
-<Section top="none" bottom="none" contained={false} class="pb-(--size-grid-bottom)">
+<Section top="none" bottom="grid" contained={false}>
   <CircleCursor variant={stepping ? 'solid' : 'drag'} for={stepping ? id : undefined}>
     <Carousel
       id={id}

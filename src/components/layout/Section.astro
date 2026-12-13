@@ -8,8 +8,9 @@ import Container from './Container.astro';
  * tone    white | grey (#F7F7F7) | black
  * top / bottom  vertical padding steps from the fluid spacing scale:
  *   none 0 · sm 72→32 · md 96→48 · lg 120→56 · xl 160→72 · page 200→128 (pages with no hero)
+ *   section 72→120 (below a hero) · grid 64→120 (below a gallery, grid or feature)
  */
-type Space = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'page';
+type Space = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'page' | 'section' | 'grid';
 
 interface Props {
   tone?: 'white' | 'grey' | 'black';
@@ -43,6 +44,8 @@ const pt: Record<Space, string> = {
   lg: 'pt-4xl',
   xl: 'pt-5xl',
   page: 'pt-6xl',
+  section: 'pt-(--size-section-top)',
+  grid: 'pt-(--size-grid-bottom)',
 };
 const pb: Record<Space, string> = {
   none: 'pb-0',
@@ -52,6 +55,8 @@ const pb: Record<Space, string> = {
   lg: 'pb-4xl',
   xl: 'pb-5xl',
   page: 'pb-6xl',
+  section: 'pb-(--size-section-top)',
+  grid: 'pb-(--size-grid-bottom)',
 };
 const tones = { white: 'bg-white text-ink', grey: 'bg-grey-50 text-ink', black: 'bg-ink text-white' };
 ---

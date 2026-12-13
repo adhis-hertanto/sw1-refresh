@@ -10,6 +10,8 @@
  *   heading   Section heading
  *   projects  ProjectSummary[] in display order (only the first three are shown)
  *   id        Unique id (names the section heading)
+ *   spacing   'default' (project pages): 40→72 above the heading, 56→120 below
+ *             'tight' (Sustainability, Futurescape): 8→24 above, 64→120 below
  */
 import Container from '@/components/layout/Container.astro';
 import Heading from '@/components/ui/Heading.astro';
@@ -22,15 +24,17 @@ interface Props {
   heading: string;
   projects: ProjectSummary[];
   id: string;
+  spacing?: 'default' | 'tight';
 }
 
-const { heading, projects, id } = Astro.props;
+const { heading, projects, id, spacing = 'default' } = Astro.props;
+const tight = spacing === 'tight';
 const shown = projects.slice(0, 3);
 ---
 
 {shown.length > 0 && (
-  <section aria-labelledby={`${id}-title`} class="bg-white pb-4xl">
-    <Container class="pt-(--size-related-top)">
+  <section aria-labelledby={`${id}-title`} class:list={['bg-white', tight ? 'pb-(--size-grid-bottom)' : 'pb-4xl']}>
+    <Container class={tight ? 'pt-(--size-related-top-tight)' : 'pt-(--size-related-top)'}>
       <div class="grid grid-cols-1 gap-x-sm lg:grid-cols-[1fr_auto] lg:items-center">
         <Heading id={`${id}-title`} size="heading-lg">
           {heading}

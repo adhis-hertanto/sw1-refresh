@@ -20,6 +20,6 @@ const { related } = page;
     <SplitFeature feature={feature} reverse={index % 2 === 1} />
   ))}
   {related && (
-    <RelatedProjects id="futurescape-related" heading={related.heading} projects={related.projects} />
+    <RelatedProjects id="futurescape-related" heading={related.heading} projects={related.projects} spacing="tight" />
   )}
 </BaseLayout>
