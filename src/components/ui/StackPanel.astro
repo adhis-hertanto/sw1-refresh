@@ -3,10 +3,12 @@
  * StackPanel: one full-bleed capability panel of a sticky stack (Capabilities). A photo fills the
  * panel under a dark gradient; text sits on top in white. Every panel pins at the top of the
  * viewport and the next one slides up over it while its content holds still, so the new panel is
- * revealed from the bottom like a curtain (islands/sticky-stack.ts moves [data-stack-inner]).
+ * revealed from the bottom like a curtain. [data-stack-inner] is moved by a CSS scroll-driven
+ * animation (compositor-only, no scroll handler) where supported, else by islands/sticky-stack.ts.
  *
  * Wrap the panels in an element with `data-sticky-stack`. Panel height: `min(viewport, 760px)`
- * (at least 600px) below 1024px, `min(viewport, 900px)` (at least 640px) from 1024px up. When the
+ * (at least 600px) below 1024px, `min(viewport, 900px)` (at least 640px) from 1024px up, as --stack-h
+ * (small viewport height, so it does not jump when a phone's address bar shows or hides). When the
  * stack is not live (reduced motion, or a viewport under 640px tall) the panels are plain blocks
  * of that height in normal flow.
  *
@@ -45,8 +47,8 @@ const { order, labelledby, image, priority = false, fade = false } = Astro.props
 <section
   data-stack-panel
   aria-labelledby={labelledby}
-  style={{ zIndex: order }}
-  class="relative h-[min(100dvh,47.5rem)] min-h-[37.5rem] overflow-hidden bg-placeholder-dark text-white lg:h-[min(100dvh,56.25rem)] lg:min-h-[40rem] stack:sticky stack:top-0"
+  style={{ zIndex: order, '--stack-i': order - 1 }}
+  class="relative h-(--stack-h) overflow-hidden bg-placeholder-dark text-white [--stack-h:clamp(37.5rem,100svh,47.5rem)] lg:[--stack-h:clamp(40rem,100svh,56.25rem)] stack:sticky stack:top-0"
 >
   <div data-stack-inner class="absolute inset-0">
     <div class="absolute inset-0">
@@ -92,6 +94,38 @@ const { order, labelledby, image, priority = false, fade = false } = Astro.props
     </Container>
   </div>
 </section>
+
+<style>
+  /*
+   * Curtain reveal on the scroll timeline of the page: panel n (0-based, panels stacked from the top
+   * of the page, each --stack-h tall) rises from the viewport bottom while the scroll offset goes
+   * from (n-1)*h to n*h; over that distance its content is held at the viewport top by moving up
+   * from -h to 0. Lengths only (no layout reads), so it runs on the compositor and tracks
+   * scrolling exactly, even for touch fling. Needs the stack to start at the top of the page.
+   */
+  @media (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      [data-stack-inner] {
+        animation-name: stack-reveal;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root block);
+        animation-range: calc((var(--stack-i) - 1) * var(--stack-h)) calc(var(--stack-i) * var(--stack-h));
+      }
+      [data-stack-panel]:first-child > [data-stack-inner] {
+        animation-name: none;
+      }
+    }
+  }
+  @keyframes stack-reveal {
+    from {
+      transform: translate3d(0, calc(var(--stack-h) * -1), 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+</style>
 
 <script>
   import { initStickyStacks } from '@/islands/sticky-stack';
