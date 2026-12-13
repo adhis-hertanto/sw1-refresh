@@ -42,8 +42,44 @@
       ],
       "services": ["Branded Environments", "Interior Design", "Digital Solutions", "Post Handover"],
       "testimonial": null,
-      "gallery": [],
-      "thumbnail": null
+      "gallery": [
+        {
+          "url": "/images/projects/modec-offshore-production-systems-singapore/01.webp",
+          "alt": "MODEC Offshore Production Systems (Singapore), image 1"
+        },
+        {
+          "url": "/images/projects/modec-offshore-production-systems-singapore/02.webp",
+          "alt": "MODEC Offshore Production Systems (Singapore), image 2"
+        },
+        {
+          "url": "/images/projects/modec-offshore-production-systems-singapore/03.webp",
+          "alt": "MODEC Offshore Production Systems (Singapore), image 3"
+        },
+        {
+          "url": "/images/projects/modec-offshore-production-systems-singapore/04.webp",
+          "alt": "MODEC Offshore Production Systems (Singapore), image 4"
+        },
+        {
+          "url": "/images/projects/modec-offshore-production-systems-singapore/05.webp",
+          "alt": "MODEC Offshore Production Systems (Singapore), image 5"
+        },
+        {
+          "url": "/images/projects/modec-offshore-production-systems-singapore/06.webp",
+          "alt": "MODEC Offshore Production Systems (Singapore), image 6"
+        },
+        {
+          "url": "/images/projects/modec-offshore-production-systems-singapore/07.webp",
+          "alt": "MODEC Offshore Production Systems (Singapore), image 7"
+        },
+        {
+          "url": "/images/projects/modec-offshore-production-systems-singapore/08.webp",
+          "alt": "MODEC Offshore Production Systems (Singapore), image 8"
+        }
+      ],
+      "thumbnail": {
+        "url": "/images/projects/modec-offshore-production-systems-singapore/main.webp",
+        "alt": "MODEC Offshore Production Systems (Singapore)"
+      }
     }
   },
   {
@@ -121,62 +157,10 @@
         {
           "url": "/images/projects/islamic-bank-office/08.webp",
           "alt": "Islamic Bank Headquarters, image 8"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/09.webp",
-          "alt": "Islamic Bank Headquarters, image 9"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/10.webp",
-          "alt": "Islamic Bank Headquarters, image 10"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/11.webp",
-          "alt": "Islamic Bank Headquarters, image 11"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/12.webp",
-          "alt": "Islamic Bank Headquarters, image 12"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/13.webp",
-          "alt": "Islamic Bank Headquarters, image 13"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/14.webp",
-          "alt": "Islamic Bank Headquarters, image 14"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/15.webp",
-          "alt": "Islamic Bank Headquarters, image 15"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/16.webp",
-          "alt": "Islamic Bank Headquarters, image 16"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/17.webp",
-          "alt": "Islamic Bank Headquarters, image 17"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/18.webp",
-          "alt": "Islamic Bank Headquarters, image 18"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/19.webp",
-          "alt": "Islamic Bank Headquarters, image 19"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/20.webp",
-          "alt": "Islamic Bank Headquarters, image 20"
-        },
-        {
-          "url": "/images/projects/islamic-bank-office/21.webp",
-          "alt": "Islamic Bank Headquarters, image 21"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/islamic-bank-office/cover.webp",
+        "url": "/images/projects/islamic-bank-office/main.webp",
         "alt": "Islamic Bank Headquarters"
       }
     }
@@ -251,7 +235,7 @@
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/wall-s-magnum/cover.webp",
+        "url": "/images/projects/wall-s-magnum/main.webp",
         "alt": "Wall’s Magnum Corporate Office"
       }
     }
@@ -326,7 +310,7 @@
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/foreign-embassy/cover.webp",
+        "url": "/images/projects/foreign-embassy/main.webp",
         "alt": "Embassy Headquarters"
       }
     }
@@ -406,14 +390,10 @@
         {
           "url": "/images/projects/kenvue/08.webp",
           "alt": "Kenvue Workplace, image 8"
-        },
-        {
-          "url": "/images/projects/kenvue/09.webp",
-          "alt": "Kenvue Workplace, image 9"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/kenvue/cover.webp",
+        "url": "/images/projects/kenvue/main.webp",
         "alt": "Kenvue Workplace"
       }
     }
@@ -493,38 +473,10 @@
         {
           "url": "/images/projects/modec-execution-centre-malaysia/08.webp",
           "alt": "MODEC Regional Hub, Kuala Lumpur, image 8"
-        },
-        {
-          "url": "/images/projects/modec-execution-centre-malaysia/09.webp",
-          "alt": "MODEC Regional Hub, Kuala Lumpur, image 9"
-        },
-        {
-          "url": "/images/projects/modec-execution-centre-malaysia/10.webp",
-          "alt": "MODEC Regional Hub, Kuala Lumpur, image 10"
-        },
-        {
-          "url": "/images/projects/modec-execution-centre-malaysia/11.webp",
-          "alt": "MODEC Regional Hub, Kuala Lumpur, image 11"
-        },
-        {
-          "url": "/images/projects/modec-execution-centre-malaysia/12.webp",
-          "alt": "MODEC Regional Hub, Kuala Lumpur, image 12"
-        },
-        {
-          "url": "/images/projects/modec-execution-centre-malaysia/13.webp",
-          "alt": "MODEC Regional Hub, Kuala Lumpur, image 13"
-        },
-        {
-          "url": "/images/projects/modec-execution-centre-malaysia/14.webp",
-          "alt": "MODEC Regional Hub, Kuala Lumpur, image 14"
-        },
-        {
-          "url": "/images/projects/modec-execution-centre-malaysia/15.webp",
-          "alt": "MODEC Regional Hub, Kuala Lumpur, image 15"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/modec-execution-centre-malaysia/cover.webp",
+        "url": "/images/projects/modec-execution-centre-malaysia/main.webp",
         "alt": "MODEC Regional Hub, Kuala Lumpur"
       }
     }
@@ -604,18 +556,10 @@
         {
           "url": "/images/projects/collins-aerospace/08.webp",
           "alt": "Collins Aerospace Corporate Office, image 8"
-        },
-        {
-          "url": "/images/projects/collins-aerospace/09.webp",
-          "alt": "Collins Aerospace Corporate Office, image 9"
-        },
-        {
-          "url": "/images/projects/collins-aerospace/10.webp",
-          "alt": "Collins Aerospace Corporate Office, image 10"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/collins-aerospace/cover.webp",
+        "url": "/images/projects/collins-aerospace/main.webp",
         "alt": "Collins Aerospace Corporate Office"
       }
     }
@@ -698,7 +642,7 @@
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/endeavour/cover.webp",
+        "url": "/images/projects/endeavour/main.webp",
         "alt": "Endeavour Chambers"
       }
     }
@@ -778,50 +722,10 @@
         {
           "url": "/images/projects/rapid-manufacturing/08.webp",
           "alt": "Rapid Manufacturing Campus, image 8"
-        },
-        {
-          "url": "/images/projects/rapid-manufacturing/09.webp",
-          "alt": "Rapid Manufacturing Campus, image 9"
-        },
-        {
-          "url": "/images/projects/rapid-manufacturing/10.webp",
-          "alt": "Rapid Manufacturing Campus, image 10"
-        },
-        {
-          "url": "/images/projects/rapid-manufacturing/11.webp",
-          "alt": "Rapid Manufacturing Campus, image 11"
-        },
-        {
-          "url": "/images/projects/rapid-manufacturing/12.webp",
-          "alt": "Rapid Manufacturing Campus, image 12"
-        },
-        {
-          "url": "/images/projects/rapid-manufacturing/13.webp",
-          "alt": "Rapid Manufacturing Campus, image 13"
-        },
-        {
-          "url": "/images/projects/rapid-manufacturing/14.webp",
-          "alt": "Rapid Manufacturing Campus, image 14"
-        },
-        {
-          "url": "/images/projects/rapid-manufacturing/15.webp",
-          "alt": "Rapid Manufacturing Campus, image 15"
-        },
-        {
-          "url": "/images/projects/rapid-manufacturing/16.webp",
-          "alt": "Rapid Manufacturing Campus, image 16"
-        },
-        {
-          "url": "/images/projects/rapid-manufacturing/17.webp",
-          "alt": "Rapid Manufacturing Campus, image 17"
-        },
-        {
-          "url": "/images/projects/rapid-manufacturing/18.webp",
-          "alt": "Rapid Manufacturing Campus, image 18"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/rapid-manufacturing/cover.webp",
+        "url": "/images/projects/rapid-manufacturing/main.webp",
         "alt": "Rapid Manufacturing Campus"
       }
     }
@@ -901,26 +805,10 @@
         {
           "url": "/images/projects/execujet/08.webp",
           "alt": "ExecuJet Workplace, image 8"
-        },
-        {
-          "url": "/images/projects/execujet/09.webp",
-          "alt": "ExecuJet Workplace, image 9"
-        },
-        {
-          "url": "/images/projects/execujet/10.webp",
-          "alt": "ExecuJet Workplace, image 10"
-        },
-        {
-          "url": "/images/projects/execujet/11.webp",
-          "alt": "ExecuJet Workplace, image 11"
-        },
-        {
-          "url": "/images/projects/execujet/12.webp",
-          "alt": "ExecuJet Workplace, image 12"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/execujet/cover.webp",
+        "url": "/images/projects/execujet/main.webp",
         "alt": "ExecuJet Workplace"
       }
     }
@@ -1000,14 +888,10 @@
         {
           "url": "/images/projects/kimberly-clark/08.webp",
           "alt": "Kimberly-Clark Workplace Design, image 8"
-        },
-        {
-          "url": "/images/projects/kimberly-clark/09.webp",
-          "alt": "Kimberly-Clark Workplace Design, image 9"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/kimberly-clark/cover.webp",
+        "url": "/images/projects/kimberly-clark/main.webp",
         "alt": "Kimberly-Clark Workplace Design"
       }
     }
@@ -1087,58 +971,10 @@
         {
           "url": "/images/projects/tenaga-nasional-berhad/08.webp",
           "alt": "TNB Platinum, image 8"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/09.webp",
-          "alt": "TNB Platinum, image 9"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/10.webp",
-          "alt": "TNB Platinum, image 10"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/11.webp",
-          "alt": "TNB Platinum, image 11"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/12.webp",
-          "alt": "TNB Platinum, image 12"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/13.webp",
-          "alt": "TNB Platinum, image 13"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/14.webp",
-          "alt": "TNB Platinum, image 14"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/15.webp",
-          "alt": "TNB Platinum, image 15"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/16.webp",
-          "alt": "TNB Platinum, image 16"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/17.webp",
-          "alt": "TNB Platinum, image 17"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/18.webp",
-          "alt": "TNB Platinum, image 18"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/19.webp",
-          "alt": "TNB Platinum, image 19"
-        },
-        {
-          "url": "/images/projects/tenaga-nasional-berhad/20.webp",
-          "alt": "TNB Platinum, image 20"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/tenaga-nasional-berhad/cover.webp",
+        "url": "/images/projects/tenaga-nasional-berhad/main.webp",
         "alt": "TNB Platinum"
       }
     }
@@ -1217,7 +1053,7 @@
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/etiqa-twins/cover.webp",
+        "url": "/images/projects/etiqa-twins/main.webp",
         "alt": "Etiqa Twins Lobby & Common Areas"
       }
     }
@@ -1412,42 +1248,10 @@
         {
           "url": "/images/projects/esports-hub/08.webp",
           "alt": "Esports Hub, image 8"
-        },
-        {
-          "url": "/images/projects/esports-hub/09.webp",
-          "alt": "Esports Hub, image 9"
-        },
-        {
-          "url": "/images/projects/esports-hub/10.webp",
-          "alt": "Esports Hub, image 10"
-        },
-        {
-          "url": "/images/projects/esports-hub/11.webp",
-          "alt": "Esports Hub, image 11"
-        },
-        {
-          "url": "/images/projects/esports-hub/12.webp",
-          "alt": "Esports Hub, image 12"
-        },
-        {
-          "url": "/images/projects/esports-hub/13.webp",
-          "alt": "Esports Hub, image 13"
-        },
-        {
-          "url": "/images/projects/esports-hub/14.webp",
-          "alt": "Esports Hub, image 14"
-        },
-        {
-          "url": "/images/projects/esports-hub/15.webp",
-          "alt": "Esports Hub, image 15"
-        },
-        {
-          "url": "/images/projects/esports-hub/16.webp",
-          "alt": "Esports Hub, image 16"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/esports-hub/cover.webp",
+        "url": "/images/projects/esports-hub/main.webp",
         "alt": "Esports Hub"
       }
     }
@@ -1527,34 +1331,10 @@
         {
           "url": "/images/projects/unilever/08.webp",
           "alt": "Unilever Kuala Lumpur Workplace, image 8"
-        },
-        {
-          "url": "/images/projects/unilever/09.webp",
-          "alt": "Unilever Kuala Lumpur Workplace, image 9"
-        },
-        {
-          "url": "/images/projects/unilever/10.webp",
-          "alt": "Unilever Kuala Lumpur Workplace, image 10"
-        },
-        {
-          "url": "/images/projects/unilever/11.webp",
-          "alt": "Unilever Kuala Lumpur Workplace, image 11"
-        },
-        {
-          "url": "/images/projects/unilever/12.webp",
-          "alt": "Unilever Kuala Lumpur Workplace, image 12"
-        },
-        {
-          "url": "/images/projects/unilever/13.webp",
-          "alt": "Unilever Kuala Lumpur Workplace, image 13"
-        },
-        {
-          "url": "/images/projects/unilever/14.webp",
-          "alt": "Unilever Kuala Lumpur Workplace, image 14"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/unilever/cover.webp",
+        "url": "/images/projects/unilever/main.webp",
         "alt": "Unilever Kuala Lumpur Workplace"
       }
     }
@@ -1611,72 +1391,40 @@
       },
       "gallery": [
         {
-          "url": "/images/arup/01.webp",
+          "url": "/images/projects/arup/01.webp",
           "alt": "Arup Kuala Lumpur Office, image 1"
         },
         {
-          "url": "/images/arup/02.webp",
+          "url": "/images/projects/arup/02.webp",
           "alt": "Arup Kuala Lumpur Office, image 2"
         },
         {
-          "url": "/images/arup/03.webp",
+          "url": "/images/projects/arup/03.webp",
           "alt": "Arup Kuala Lumpur Office, image 3"
         },
         {
-          "url": "/images/arup/04.webp",
+          "url": "/images/projects/arup/04.webp",
           "alt": "Arup Kuala Lumpur Office, image 4"
         },
         {
-          "url": "/images/arup/05.webp",
+          "url": "/images/projects/arup/05.webp",
           "alt": "Arup Kuala Lumpur Office, image 5"
         },
         {
-          "url": "/images/arup/06.webp",
+          "url": "/images/projects/arup/06.webp",
           "alt": "Arup Kuala Lumpur Office, image 6"
         },
         {
-          "url": "/images/arup/07.webp",
+          "url": "/images/projects/arup/07.webp",
           "alt": "Arup Kuala Lumpur Office, image 7"
         },
         {
-          "url": "/images/arup/08.webp",
+          "url": "/images/projects/arup/08.webp",
           "alt": "Arup Kuala Lumpur Office, image 8"
-        },
-        {
-          "url": "/images/arup/09.webp",
-          "alt": "Arup Kuala Lumpur Office, image 9"
-        },
-        {
-          "url": "/images/arup/10.webp",
-          "alt": "Arup Kuala Lumpur Office, image 10"
-        },
-        {
-          "url": "/images/arup/11.webp",
-          "alt": "Arup Kuala Lumpur Office, image 11"
-        },
-        {
-          "url": "/images/arup/12.webp",
-          "alt": "Arup Kuala Lumpur Office, image 12"
-        },
-        {
-          "url": "/images/arup/13.webp",
-          "alt": "Arup Kuala Lumpur Office, image 13"
-        },
-        {
-          "url": "/images/arup/14.webp",
-          "alt": "Arup Kuala Lumpur Office, image 14"
-        },
-        {
-          "url": "/images/arup/15.webp",
-          "alt": "Arup Kuala Lumpur Office, image 15"
-        },
-        {
-          "url": "/images/arup/16.webp",
-          "alt": "Arup Kuala Lumpur Office, image 16"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/arup/cover.webp",
+        "url": "/images/projects/arup/01.webp",
         "alt": "Arup Kuala Lumpur Office"
       }
     }
@@ -1756,30 +1504,10 @@
         {
           "url": "/images/projects/cbre-gws/08.webp",
           "alt": "CBRE GWS Malaysia HQ, image 8"
-        },
-        {
-          "url": "/images/projects/cbre-gws/09.webp",
-          "alt": "CBRE GWS Malaysia HQ, image 9"
-        },
-        {
-          "url": "/images/projects/cbre-gws/10.webp",
-          "alt": "CBRE GWS Malaysia HQ, image 10"
-        },
-        {
-          "url": "/images/projects/cbre-gws/11.webp",
-          "alt": "CBRE GWS Malaysia HQ, image 11"
-        },
-        {
-          "url": "/images/projects/cbre-gws/12.webp",
-          "alt": "CBRE GWS Malaysia HQ, image 12"
-        },
-        {
-          "url": "/images/projects/cbre-gws/13.webp",
-          "alt": "CBRE GWS Malaysia HQ, image 13"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/cbre-gws/cover.webp",
+        "url": "/images/projects/cbre-gws/main.webp",
         "alt": "CBRE GWS Malaysia HQ"
       }
     }
@@ -1854,7 +1582,7 @@
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/prudential-the-exchange/cover.webp",
+        "url": "/images/projects/prudential-the-exchange/main.webp",
         "alt": "Prudential Regional Training and Conference Centre"
       }
     }
@@ -1926,18 +1654,10 @@
         {
           "url": "/images/projects/lfkl/06.webp",
           "alt": "LFKL Science Laboratories, image 6"
-        },
-        {
-          "url": "/images/projects/lfkl/07.webp",
-          "alt": "LFKL Science Laboratories, image 7"
-        },
-        {
-          "url": "/images/projects/lfkl/08.webp",
-          "alt": "LFKL Science Laboratories, image 8"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/lfkl/cover.webp",
+        "url": "/images/projects/lfkl/main.webp",
         "alt": "LFKL Science Laboratories"
       }
     }
@@ -2017,58 +1737,10 @@
         {
           "url": "/images/projects/prudential-hq/08.webp",
           "alt": "Prudential Headquarters, image 8"
-        },
-        {
-          "url": "/images/projects/prudential-hq/09.webp",
-          "alt": "Prudential Headquarters, image 9"
-        },
-        {
-          "url": "/images/projects/prudential-hq/10.webp",
-          "alt": "Prudential Headquarters, image 10"
-        },
-        {
-          "url": "/images/projects/prudential-hq/11.webp",
-          "alt": "Prudential Headquarters, image 11"
-        },
-        {
-          "url": "/images/projects/prudential-hq/12.webp",
-          "alt": "Prudential Headquarters, image 12"
-        },
-        {
-          "url": "/images/projects/prudential-hq/13.webp",
-          "alt": "Prudential Headquarters, image 13"
-        },
-        {
-          "url": "/images/projects/prudential-hq/14.webp",
-          "alt": "Prudential Headquarters, image 14"
-        },
-        {
-          "url": "/images/projects/prudential-hq/15.webp",
-          "alt": "Prudential Headquarters, image 15"
-        },
-        {
-          "url": "/images/projects/prudential-hq/16.webp",
-          "alt": "Prudential Headquarters, image 16"
-        },
-        {
-          "url": "/images/projects/prudential-hq/17.webp",
-          "alt": "Prudential Headquarters, image 17"
-        },
-        {
-          "url": "/images/projects/prudential-hq/18.webp",
-          "alt": "Prudential Headquarters, image 18"
-        },
-        {
-          "url": "/images/projects/prudential-hq/19.webp",
-          "alt": "Prudential Headquarters, image 19"
-        },
-        {
-          "url": "/images/projects/prudential-hq/20.webp",
-          "alt": "Prudential Headquarters, image 20"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/prudential-hq/cover.webp",
+        "url": "/images/projects/prudential-hq/main.webp",
         "alt": "Prudential Headquarters"
       }
     }
@@ -2137,7 +1809,7 @@
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/prudential-retail/cover.webp",
+        "url": "/images/projects/prudential-retail/main.webp",
         "alt": "Prudential Retail Flagship Store"
       }
     }
@@ -2217,58 +1889,10 @@
         {
           "url": "/images/projects/celcom/08.webp",
           "alt": "Celcom Regional HQ, image 8"
-        },
-        {
-          "url": "/images/projects/celcom/09.webp",
-          "alt": "Celcom Regional HQ, image 9"
-        },
-        {
-          "url": "/images/projects/celcom/10.webp",
-          "alt": "Celcom Regional HQ, image 10"
-        },
-        {
-          "url": "/images/projects/celcom/11.webp",
-          "alt": "Celcom Regional HQ, image 11"
-        },
-        {
-          "url": "/images/projects/celcom/12.webp",
-          "alt": "Celcom Regional HQ, image 12"
-        },
-        {
-          "url": "/images/projects/celcom/13.webp",
-          "alt": "Celcom Regional HQ, image 13"
-        },
-        {
-          "url": "/images/projects/celcom/14.webp",
-          "alt": "Celcom Regional HQ, image 14"
-        },
-        {
-          "url": "/images/projects/celcom/15.webp",
-          "alt": "Celcom Regional HQ, image 15"
-        },
-        {
-          "url": "/images/projects/celcom/16.webp",
-          "alt": "Celcom Regional HQ, image 16"
-        },
-        {
-          "url": "/images/projects/celcom/17.webp",
-          "alt": "Celcom Regional HQ, image 17"
-        },
-        {
-          "url": "/images/projects/celcom/18.webp",
-          "alt": "Celcom Regional HQ, image 18"
-        },
-        {
-          "url": "/images/projects/celcom/19.webp",
-          "alt": "Celcom Regional HQ, image 19"
-        },
-        {
-          "url": "/images/projects/celcom/20.webp",
-          "alt": "Celcom Regional HQ, image 20"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/celcom/cover.webp",
+        "url": "/images/projects/celcom/main.webp",
         "alt": "Celcom Regional HQ"
       }
     }
@@ -2470,30 +2094,10 @@
         {
           "url": "/images/projects/multinational-pharmaceutical-company/08.webp",
           "alt": "Shared Services Center (Asia Pacific), image 8"
-        },
-        {
-          "url": "/images/projects/multinational-pharmaceutical-company/09.webp",
-          "alt": "Shared Services Center (Asia Pacific), image 9"
-        },
-        {
-          "url": "/images/projects/multinational-pharmaceutical-company/10.webp",
-          "alt": "Shared Services Center (Asia Pacific), image 10"
-        },
-        {
-          "url": "/images/projects/multinational-pharmaceutical-company/11.webp",
-          "alt": "Shared Services Center (Asia Pacific), image 11"
-        },
-        {
-          "url": "/images/projects/multinational-pharmaceutical-company/12.webp",
-          "alt": "Shared Services Center (Asia Pacific), image 12"
-        },
-        {
-          "url": "/images/projects/multinational-pharmaceutical-company/13.webp",
-          "alt": "Shared Services Center (Asia Pacific), image 13"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/multinational-pharmaceutical-company/cover.webp",
+        "url": "/images/projects/multinational-pharmaceutical-company/main.webp",
         "alt": "Shared Services Center (Asia Pacific)"
       }
     }

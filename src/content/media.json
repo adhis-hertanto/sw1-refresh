@@ -1,4 +1,20 @@
 {
+  "/images/about/cert-cidb.webp": {
+    "width": 1396,
+    "height": 1124
+  },
+  "/images/about/cert-dnv.webp": {
+    "width": 1396,
+    "height": 1124
+  },
+  "/images/about/cert-finas.webp": {
+    "width": 1396,
+    "height": 1124
+  },
+  "/images/about/cert-mof.webp": {
+    "width": 1396,
+    "height": 1124
+  },
   "/images/about/founder.webp": {
     "width": 1920,
     "height": 1099
@@ -6,70 +22,6 @@
   "/images/about/hero.webp": {
     "width": 1920,
     "height": 1080
-  },
-  "/images/arup/01.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/02.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/03.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/04.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/05.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/06.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/07.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/08.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/09.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/10.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/11.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/12.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/13.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/14.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/15.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/arup/16.webp": {
-    "width": 1920,
-    "height": 1280
   },
   "/images/capabilities/branded-environments.webp": {
     "width": 1088,
@@ -184,164 +136,124 @@
     "height": 700
   },
   "/images/join/culture-5.webp": {
-    "width": 1200,
-    "height": 725
+    "width": 1920,
+    "height": 1009
   },
   "/images/join/culture-6.webp": {
-    "width": 1200,
-    "height": 742
+    "width": 1088,
+    "height": 700
   },
   "/images/join/hero.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 1088,
+    "height": 700
   },
   "/images/join/intro.webp": {
     "width": 1920,
-    "height": 1160
+    "height": 1009
   },
-  "/images/projects/arup/cover.webp": {
-    "width": 1200,
-    "height": 800
+  "/images/projects/arup/01.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/projects/arup/02.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/projects/arup/03.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/projects/arup/04.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/projects/arup/05.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/projects/arup/06.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/projects/arup/07.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/images/projects/arup/08.webp": {
+    "width": 1920,
+    "height": 1280
   },
   "/images/projects/cbre-gws/01.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1334
   },
   "/images/projects/cbre-gws/02.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/cbre-gws/03.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/cbre-gws/04.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/cbre-gws/05.webp": {
-    "width": 1920,
-    "height": 1160
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/cbre-gws/06.webp": {
-    "width": 1920,
-    "height": 1279
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/cbre-gws/07.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1410
   },
   "/images/projects/cbre-gws/08.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1223
   },
-  "/images/projects/cbre-gws/09.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/cbre-gws/10.webp": {
-    "width": 1920,
-    "height": 1260
-  },
-  "/images/projects/cbre-gws/11.webp": {
-    "width": 1920,
-    "height": 1354
-  },
-  "/images/projects/cbre-gws/12.webp": {
-    "width": 1920,
-    "height": 1281
-  },
-  "/images/projects/cbre-gws/13.webp": {
-    "width": 1920,
-    "height": 1173
-  },
-  "/images/projects/cbre-gws/cover.webp": {
-    "width": 1200,
-    "height": 800
-  },
-  "/images/projects/celcom/01.webp": {
-    "width": 1920,
-    "height": 1396
-  },
-  "/images/projects/celcom/02.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/celcom/03.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/celcom/04.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/celcom/05.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/celcom/06.webp": {
-    "width": 1920,
+  "/images/projects/cbre-gws/main.webp": {
+    "width": 1600,
     "height": 1067
   },
+  "/images/projects/celcom/01.webp": {
+    "width": 2000,
+    "height": 995
+  },
+  "/images/projects/celcom/02.webp": {
+    "width": 2000,
+    "height": 1111
+  },
+  "/images/projects/celcom/03.webp": {
+    "width": 2000,
+    "height": 1709
+  },
+  "/images/projects/celcom/04.webp": {
+    "width": 2000,
+    "height": 1333
+  },
+  "/images/projects/celcom/05.webp": {
+    "width": 2000,
+    "height": 1128
+  },
+  "/images/projects/celcom/06.webp": {
+    "width": 2000,
+    "height": 1191
+  },
   "/images/projects/celcom/07.webp": {
-    "width": 1920,
-    "height": 1641
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/celcom/08.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1047
   },
-  "/images/projects/celcom/09.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/celcom/10.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/celcom/11.webp": {
-    "width": 1920,
-    "height": 1290
-  },
-  "/images/projects/celcom/12.webp": {
-    "width": 1920,
-    "height": 887
-  },
-  "/images/projects/celcom/13.webp": {
-    "width": 1920,
-    "height": 1235
-  },
-  "/images/projects/celcom/14.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/celcom/15.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/celcom/16.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/celcom/17.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/celcom/18.webp": {
-    "width": 1920,
-    "height": 1219
-  },
-  "/images/projects/celcom/19.webp": {
-    "width": 1920,
-    "height": 1000
-  },
-  "/images/projects/celcom/20.webp": {
-    "width": 1920,
-    "height": 1005
-  },
-  "/images/projects/celcom/cover.webp": {
-    "width": 1200,
-    "height": 873
+  "/images/projects/celcom/main.webp": {
+    "width": 1600,
+    "height": 796
   },
   "/images/projects/co-working-space/01.webp": {
     "width": 1920,
@@ -416,344 +328,236 @@
     "height": 807
   },
   "/images/projects/collins-aerospace/01.webp": {
-    "width": 1920,
-    "height": 1134
+    "width": 2000,
+    "height": 1181
   },
   "/images/projects/collins-aerospace/02.webp": {
-    "width": 1920,
-    "height": 1155
+    "width": 2000,
+    "height": 1203
   },
   "/images/projects/collins-aerospace/03.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 780
   },
   "/images/projects/collins-aerospace/04.webp": {
-    "width": 1920,
-    "height": 749
+    "width": 2000,
+    "height": 1316
   },
   "/images/projects/collins-aerospace/05.webp": {
-    "width": 1920,
-    "height": 1264
+    "width": 2000,
+    "height": 2363
   },
   "/images/projects/collins-aerospace/06.webp": {
-    "width": 1625,
-    "height": 1920
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/collins-aerospace/07.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1298
   },
   "/images/projects/collins-aerospace/08.webp": {
-    "width": 1920,
-    "height": 968
+    "width": 2000,
+    "height": 1130
   },
-  "/images/projects/collins-aerospace/09.webp": {
-    "width": 1920,
-    "height": 1246
-  },
-  "/images/projects/collins-aerospace/10.webp": {
-    "width": 1920,
-    "height": 1085
-  },
-  "/images/projects/collins-aerospace/cover.webp": {
-    "width": 1200,
-    "height": 709
+  "/images/projects/collins-aerospace/main.webp": {
+    "width": 1600,
+    "height": 945
   },
   "/images/projects/endeavour/01.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/endeavour/02.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/endeavour/03.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/endeavour/04.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/endeavour/05.webp": {
-    "width": 1920,
-    "height": 1284
+    "width": 2000,
+    "height": 1337
   },
   "/images/projects/endeavour/06.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/endeavour/07.webp": {
-    "width": 1920,
-    "height": 967
+    "width": 2000,
+    "height": 1008
   },
-  "/images/projects/endeavour/cover.webp": {
-    "width": 1200,
-    "height": 675
+  "/images/projects/endeavour/main.webp": {
+    "width": 1600,
+    "height": 900
   },
   "/images/projects/esports-hub/01.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/esports-hub/02.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/esports-hub/03.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/esports-hub/04.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/esports-hub/05.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/esports-hub/06.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/esports-hub/07.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/esports-hub/08.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
-  "/images/projects/esports-hub/09.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/esports-hub/10.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/esports-hub/11.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/esports-hub/12.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/esports-hub/13.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/esports-hub/14.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/esports-hub/15.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/esports-hub/16.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/esports-hub/cover.webp": {
-    "width": 1200,
-    "height": 800
+  "/images/projects/esports-hub/main.webp": {
+    "width": 957,
+    "height": 1600
   },
   "/images/projects/etiqa-twins/01.webp": {
-    "width": 1920,
-    "height": 1281
+    "width": 2000,
+    "height": 1334
   },
   "/images/projects/etiqa-twins/02.webp": {
-    "width": 1920,
-    "height": 1281
+    "width": 2000,
+    "height": 1334
   },
   "/images/projects/etiqa-twins/03.webp": {
-    "width": 1920,
-    "height": 1281
+    "width": 2000,
+    "height": 2999
   },
   "/images/projects/etiqa-twins/04.webp": {
-    "width": 1281,
-    "height": 1920
+    "width": 2000,
+    "height": 2999
   },
   "/images/projects/etiqa-twins/05.webp": {
-    "width": 1281,
-    "height": 1920
+    "width": 2000,
+    "height": 1334
   },
   "/images/projects/etiqa-twins/06.webp": {
-    "width": 1920,
-    "height": 1281
+    "width": 2000,
+    "height": 1334
   },
-  "/images/projects/etiqa-twins/cover.webp": {
-    "width": 1200,
-    "height": 800
+  "/images/projects/etiqa-twins/main.webp": {
+    "width": 1600,
+    "height": 1067
   },
   "/images/projects/execujet/01.webp": {
-    "width": 1920,
-    "height": 1265
+    "width": 2000,
+    "height": 1500
   },
   "/images/projects/execujet/02.webp": {
-    "width": 1920,
-    "height": 1440
+    "width": 2000,
+    "height": 1241
   },
   "/images/projects/execujet/03.webp": {
-    "width": 1920,
-    "height": 1191
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/execujet/04.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/execujet/05.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/execujet/06.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1500
   },
   "/images/projects/execujet/07.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1292
   },
   "/images/projects/execujet/08.webp": {
-    "width": 1920,
-    "height": 1492
+    "width": 2000,
+    "height": 1686
   },
-  "/images/projects/execujet/09.webp": {
-    "width": 1920,
-    "height": 1440
-  },
-  "/images/projects/execujet/10.webp": {
-    "width": 1920,
-    "height": 1240
-  },
-  "/images/projects/execujet/11.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/execujet/12.webp": {
-    "width": 1920,
-    "height": 1618
-  },
-  "/images/projects/execujet/cover.webp": {
-    "width": 1200,
-    "height": 790
+  "/images/projects/execujet/main.webp": {
+    "width": 1600,
+    "height": 1200
   },
   "/images/projects/foreign-embassy/01.webp": {
-    "width": 1920,
-    "height": 1150
+    "width": 2000,
+    "height": 874
   },
   "/images/projects/foreign-embassy/02.webp": {
-    "width": 1920,
-    "height": 839
+    "width": 2000,
+    "height": 1280
   },
   "/images/projects/foreign-embassy/03.webp": {
-    "width": 1920,
-    "height": 1229
+    "width": 2000,
+    "height": 1025
   },
   "/images/projects/foreign-embassy/04.webp": {
-    "width": 1920,
-    "height": 984
+    "width": 2000,
+    "height": 1198
   },
   "/images/projects/foreign-embassy/05.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/foreign-embassy/06.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1125
   },
-  "/images/projects/foreign-embassy/cover.webp": {
-    "width": 1200,
-    "height": 719
+  "/images/projects/foreign-embassy/main.webp": {
+    "width": 1600,
+    "height": 1024
   },
   "/images/projects/islamic-bank-office/01.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1124
   },
   "/images/projects/islamic-bank-office/02.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1124
   },
   "/images/projects/islamic-bank-office/03.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1124
   },
   "/images/projects/islamic-bank-office/04.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1124
   },
   "/images/projects/islamic-bank-office/05.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1124
   },
   "/images/projects/islamic-bank-office/06.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1124
   },
   "/images/projects/islamic-bank-office/07.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1124
   },
   "/images/projects/islamic-bank-office/08.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1124
   },
-  "/images/projects/islamic-bank-office/09.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/10.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/11.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/12.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/13.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/14.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/15.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/16.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/17.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/18.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/19.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/20.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/21.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/islamic-bank-office/cover.webp": {
-    "width": 1200,
-    "height": 675
+  "/images/projects/islamic-bank-office/main.webp": {
+    "width": 1872,
+    "height": 800
   },
   "/images/projects/japanese-multinational-corporation/01.webp": {
     "width": 1920,
@@ -824,616 +628,428 @@
     "height": 800
   },
   "/images/projects/kenvue/01.webp": {
-    "width": 1920,
-    "height": 1111
+    "width": 2000,
+    "height": 991
   },
   "/images/projects/kenvue/02.webp": {
-    "width": 1920,
-    "height": 951
+    "width": 2000,
+    "height": 1157
   },
   "/images/projects/kenvue/03.webp": {
-    "width": 1920,
-    "height": 1452
+    "width": 2000,
+    "height": 1513
   },
   "/images/projects/kenvue/04.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/kenvue/05.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/kenvue/06.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/kenvue/07.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1251
   },
   "/images/projects/kenvue/08.webp": {
-    "width": 1920,
-    "height": 1201
+    "width": 2000,
+    "height": 1221
   },
-  "/images/projects/kenvue/09.webp": {
-    "width": 1920,
-    "height": 1172
-  },
-  "/images/projects/kenvue/cover.webp": {
-    "width": 1200,
-    "height": 694
-  },
-  "/images/projects/kimberly-clark/01.webp": {
-    "width": 1920,
-    "height": 1069
-  },
-  "/images/projects/kimberly-clark/02.webp": {
-    "width": 1920,
-    "height": 1042
-  },
-  "/images/projects/kimberly-clark/03.webp": {
-    "width": 1920,
-    "height": 1136
-  },
-  "/images/projects/kimberly-clark/04.webp": {
-    "width": 1920,
-    "height": 969
-  },
-  "/images/projects/kimberly-clark/05.webp": {
-    "width": 1600,
-    "height": 807
-  },
-  "/images/projects/kimberly-clark/06.webp": {
-    "width": 1920,
-    "height": 1218
-  },
-  "/images/projects/kimberly-clark/07.webp": {
-    "width": 1920,
-    "height": 960
-  },
-  "/images/projects/kimberly-clark/08.webp": {
-    "width": 1920,
-    "height": 1175
-  },
-  "/images/projects/kimberly-clark/09.webp": {
-    "width": 1920,
-    "height": 952
-  },
-  "/images/projects/kimberly-clark/cover.webp": {
-    "width": 1200,
-    "height": 668
-  },
-  "/images/projects/lfkl/01.webp": {
-    "width": 1920,
-    "height": 1018
-  },
-  "/images/projects/lfkl/02.webp": {
-    "width": 1920,
-    "height": 1340
-  },
-  "/images/projects/lfkl/03.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/lfkl/04.webp": {
-    "width": 1920,
-    "height": 1070
-  },
-  "/images/projects/lfkl/05.webp": {
-    "width": 1920,
-    "height": 949
-  },
-  "/images/projects/lfkl/06.webp": {
-    "width": 1920,
-    "height": 1034
-  },
-  "/images/projects/lfkl/07.webp": {
-    "width": 1920,
-    "height": 1147
-  },
-  "/images/projects/lfkl/08.webp": {
-    "width": 1920,
-    "height": 1174
-  },
-  "/images/projects/lfkl/cover.webp": {
-    "width": 1200,
-    "height": 636
-  },
-  "/images/projects/modec-execution-centre-malaysia/01.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/modec-execution-centre-malaysia/02.webp": {
-    "width": 1920,
-    "height": 1005
-  },
-  "/images/projects/modec-execution-centre-malaysia/03.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/modec-execution-centre-malaysia/04.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/modec-execution-centre-malaysia/05.webp": {
-    "width": 1920,
-    "height": 871
-  },
-  "/images/projects/modec-execution-centre-malaysia/06.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/modec-execution-centre-malaysia/07.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/modec-execution-centre-malaysia/08.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/modec-execution-centre-malaysia/09.webp": {
-    "width": 1920,
-    "height": 1224
-  },
-  "/images/projects/modec-execution-centre-malaysia/10.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/modec-execution-centre-malaysia/11.webp": {
-    "width": 1920,
-    "height": 1285
-  },
-  "/images/projects/modec-execution-centre-malaysia/12.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/modec-execution-centre-malaysia/13.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/modec-execution-centre-malaysia/14.webp": {
-    "width": 1920,
-    "height": 1025
-  },
-  "/images/projects/modec-execution-centre-malaysia/15.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/modec-execution-centre-malaysia/cover.webp": {
-    "width": 1200,
+  "/images/projects/kenvue/main.webp": {
+    "width": 976,
     "height": 800
   },
+  "/images/projects/kimberly-clark/01.webp": {
+    "width": 2000,
+    "height": 1113
+  },
+  "/images/projects/kimberly-clark/02.webp": {
+    "width": 2000,
+    "height": 1085
+  },
+  "/images/projects/kimberly-clark/03.webp": {
+    "width": 2000,
+    "height": 1183
+  },
+  "/images/projects/kimberly-clark/04.webp": {
+    "width": 2000,
+    "height": 1009
+  },
+  "/images/projects/kimberly-clark/05.webp": {
+    "width": 2000,
+    "height": 1268
+  },
+  "/images/projects/kimberly-clark/06.webp": {
+    "width": 2000,
+    "height": 1000
+  },
+  "/images/projects/kimberly-clark/07.webp": {
+    "width": 2000,
+    "height": 1224
+  },
+  "/images/projects/kimberly-clark/08.webp": {
+    "width": 2000,
+    "height": 992
+  },
+  "/images/projects/kimberly-clark/main.webp": {
+    "width": 1600,
+    "height": 891
+  },
+  "/images/projects/lfkl/01.webp": {
+    "width": 2000,
+    "height": 1115
+  },
+  "/images/projects/lfkl/02.webp": {
+    "width": 2000,
+    "height": 988
+  },
+  "/images/projects/lfkl/03.webp": {
+    "width": 2000,
+    "height": 1077
+  },
+  "/images/projects/lfkl/04.webp": {
+    "width": 2000,
+    "height": 1060
+  },
+  "/images/projects/lfkl/05.webp": {
+    "width": 2000,
+    "height": 1195
+  },
+  "/images/projects/lfkl/06.webp": {
+    "width": 2000,
+    "height": 1223
+  },
+  "/images/projects/lfkl/main.webp": {
+    "width": 1600,
+    "height": 892
+  },
+  "/images/projects/modec-execution-centre-malaysia/01.webp": {
+    "width": 2000,
+    "height": 1047
+  },
+  "/images/projects/modec-execution-centre-malaysia/02.webp": {
+    "width": 2000,
+    "height": 1125
+  },
+  "/images/projects/modec-execution-centre-malaysia/03.webp": {
+    "width": 2000,
+    "height": 1125
+  },
+  "/images/projects/modec-execution-centre-malaysia/04.webp": {
+    "width": 2000,
+    "height": 1125
+  },
+  "/images/projects/modec-execution-centre-malaysia/05.webp": {
+    "width": 2000,
+    "height": 1125
+  },
+  "/images/projects/modec-execution-centre-malaysia/06.webp": {
+    "width": 2000,
+    "height": 1333
+  },
+  "/images/projects/modec-execution-centre-malaysia/07.webp": {
+    "width": 2000,
+    "height": 1125
+  },
+  "/images/projects/modec-execution-centre-malaysia/08.webp": {
+    "width": 2000,
+    "height": 1125
+  },
+  "/images/projects/modec-execution-centre-malaysia/main.webp": {
+    "width": 1600,
+    "height": 684
+  },
+  "/images/projects/modec-offshore-production-systems-singapore/01.webp": {
+    "width": 2000,
+    "height": 1317
+  },
+  "/images/projects/modec-offshore-production-systems-singapore/02.webp": {
+    "width": 2000,
+    "height": 1355
+  },
+  "/images/projects/modec-offshore-production-systems-singapore/03.webp": {
+    "width": 2000,
+    "height": 1328
+  },
+  "/images/projects/modec-offshore-production-systems-singapore/04.webp": {
+    "width": 2000,
+    "height": 1328
+  },
+  "/images/projects/modec-offshore-production-systems-singapore/05.webp": {
+    "width": 2000,
+    "height": 1328
+  },
+  "/images/projects/modec-offshore-production-systems-singapore/06.webp": {
+    "width": 2000,
+    "height": 1345
+  },
+  "/images/projects/modec-offshore-production-systems-singapore/07.webp": {
+    "width": 2000,
+    "height": 1328
+  },
+  "/images/projects/modec-offshore-production-systems-singapore/08.webp": {
+    "width": 2000,
+    "height": 1328
+  },
+  "/images/projects/modec-offshore-production-systems-singapore/main.webp": {
+    "width": 1600,
+    "height": 1054
+  },
   "/images/projects/multinational-pharmaceutical-company/01.webp": {
-    "width": 1920,
-    "height": 1206
+    "width": 2000,
+    "height": 1350
   },
   "/images/projects/multinational-pharmaceutical-company/02.webp": {
-    "width": 1920,
-    "height": 1296
+    "width": 2000,
+    "height": 1257
   },
   "/images/projects/multinational-pharmaceutical-company/03.webp": {
-    "width": 1920,
-    "height": 945
+    "width": 2000,
+    "height": 993
   },
   "/images/projects/multinational-pharmaceutical-company/04.webp": {
-    "width": 1920,
-    "height": 954
+    "width": 2000,
+    "height": 920
   },
   "/images/projects/multinational-pharmaceutical-company/05.webp": {
-    "width": 1920,
-    "height": 1103
+    "width": 2000,
+    "height": 1112
   },
   "/images/projects/multinational-pharmaceutical-company/06.webp": {
-    "width": 1920,
-    "height": 883
+    "width": 2000,
+    "height": 1069
   },
   "/images/projects/multinational-pharmaceutical-company/07.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1209
   },
   "/images/projects/multinational-pharmaceutical-company/08.webp": {
-    "width": 1920,
-    "height": 1068
+    "width": 2000,
+    "height": 1054
   },
-  "/images/projects/multinational-pharmaceutical-company/09.webp": {
-    "width": 1920,
-    "height": 1260
-  },
-  "/images/projects/multinational-pharmaceutical-company/10.webp": {
-    "width": 1920,
-    "height": 1026
-  },
-  "/images/projects/multinational-pharmaceutical-company/11.webp": {
-    "width": 1920,
-    "height": 1160
-  },
-  "/images/projects/multinational-pharmaceutical-company/12.webp": {
-    "width": 1920,
-    "height": 899
-  },
-  "/images/projects/multinational-pharmaceutical-company/13.webp": {
-    "width": 1920,
-    "height": 1012
-  },
-  "/images/projects/multinational-pharmaceutical-company/cover.webp": {
-    "width": 1200,
-    "height": 754
+  "/images/projects/multinational-pharmaceutical-company/main.webp": {
+    "width": 1600,
+    "height": 1080
   },
   "/images/projects/prudential-hq/01.webp": {
-    "width": 1920,
-    "height": 1142
+    "width": 2000,
+    "height": 1262
   },
   "/images/projects/prudential-hq/02.webp": {
-    "width": 1920,
-    "height": 1215
+    "width": 2000,
+    "height": 1024
   },
   "/images/projects/prudential-hq/03.webp": {
-    "width": 1920,
-    "height": 1212
+    "width": 2000,
+    "height": 1088
   },
   "/images/projects/prudential-hq/04.webp": {
-    "width": 1920,
-    "height": 1089
+    "width": 2000,
+    "height": 1240
   },
   "/images/projects/prudential-hq/05.webp": {
-    "width": 1920,
-    "height": 1117
+    "width": 2000,
+    "height": 1106
   },
   "/images/projects/prudential-hq/06.webp": {
-    "width": 1920,
-    "height": 983
+    "width": 2000,
+    "height": 1182
   },
   "/images/projects/prudential-hq/07.webp": {
-    "width": 1920,
-    "height": 1271
-  },
-  "/images/projects/prudential-hq/08.webp": {
-    "width": 1920,
-    "height": 1135
-  },
-  "/images/projects/prudential-hq/09.webp": {
-    "width": 1920,
-    "height": 1091
-  },
-  "/images/projects/prudential-hq/10.webp": {
-    "width": 1920,
-    "height": 1391
-  },
-  "/images/projects/prudential-hq/11.webp": {
-    "width": 1920,
-    "height": 1045
-  },
-  "/images/projects/prudential-hq/12.webp": {
-    "width": 1920,
-    "height": 1150
-  },
-  "/images/projects/prudential-hq/13.webp": {
-    "width": 1920,
-    "height": 1191
-  },
-  "/images/projects/prudential-hq/14.webp": {
-    "width": 1920,
-    "height": 1001
-  },
-  "/images/projects/prudential-hq/15.webp": {
-    "width": 1920,
-    "height": 997
-  },
-  "/images/projects/prudential-hq/16.webp": {
-    "width": 1920,
-    "height": 1062
-  },
-  "/images/projects/prudential-hq/17.webp": {
     "width": 1216,
     "height": 811
   },
-  "/images/projects/prudential-hq/18.webp": {
-    "width": 1252,
-    "height": 835
+  "/images/projects/prudential-hq/08.webp": {
+    "width": 2000,
+    "height": 1300
   },
-  "/images/projects/prudential-hq/19.webp": {
-    "width": 1252,
-    "height": 835
-  },
-  "/images/projects/prudential-hq/20.webp": {
-    "width": 1920,
-    "height": 1248
-  },
-  "/images/projects/prudential-hq/cover.webp": {
-    "width": 1200,
-    "height": 714
+  "/images/projects/prudential-hq/main.webp": {
+    "width": 1600,
+    "height": 1010
   },
   "/images/projects/prudential-retail/01.webp": {
-    "width": 1920,
-    "height": 1215
+    "width": 2000,
+    "height": 1280
   },
   "/images/projects/prudential-retail/02.webp": {
-    "width": 1920,
-    "height": 1228
+    "width": 2000,
+    "height": 1266
   },
   "/images/projects/prudential-retail/03.webp": {
-    "width": 1920,
-    "height": 1226
+    "width": 2000,
+    "height": 1278
   },
-  "/images/projects/prudential-retail/cover.webp": {
-    "width": 1200,
-    "height": 760
+  "/images/projects/prudential-retail/main.webp": {
+    "width": 1600,
+    "height": 1024
   },
   "/images/projects/prudential-the-exchange/01.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 777
   },
   "/images/projects/prudential-the-exchange/02.webp": {
-    "width": 1920,
-    "height": 746
+    "width": 2000,
+    "height": 1080
   },
   "/images/projects/prudential-the-exchange/03.webp": {
-    "width": 1920,
-    "height": 1037
+    "width": 2000,
+    "height": 1168
   },
   "/images/projects/prudential-the-exchange/04.webp": {
-    "width": 1920,
-    "height": 1121
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/prudential-the-exchange/05.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/prudential-the-exchange/06.webp": {
-    "width": 1920,
-    "height": 976
+    "width": 2000,
+    "height": 1017
   },
-  "/images/projects/prudential-the-exchange/cover.webp": {
-    "width": 1200,
-    "height": 800
+  "/images/projects/prudential-the-exchange/main.webp": {
+    "width": 1600,
+    "height": 621
   },
   "/images/projects/rapid-manufacturing/01.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/rapid-manufacturing/02.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1339
   },
   "/images/projects/rapid-manufacturing/03.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/rapid-manufacturing/04.webp": {
-    "width": 1920,
-    "height": 1285
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/rapid-manufacturing/05.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/rapid-manufacturing/06.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/rapid-manufacturing/07.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/rapid-manufacturing/08.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
-  "/images/projects/rapid-manufacturing/09.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/rapid-manufacturing/10.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/rapid-manufacturing/11.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/rapid-manufacturing/12.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/rapid-manufacturing/13.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/rapid-manufacturing/14.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/rapid-manufacturing/15.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/rapid-manufacturing/16.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/rapid-manufacturing/17.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/rapid-manufacturing/18.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/rapid-manufacturing/cover.webp": {
-    "width": 1200,
+  "/images/projects/rapid-manufacturing/main.webp": {
+    "width": 976,
     "height": 800
   },
   "/images/projects/tenaga-nasional-berhad/01.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/tenaga-nasional-berhad/02.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/tenaga-nasional-berhad/03.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/tenaga-nasional-berhad/04.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/tenaga-nasional-berhad/05.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/tenaga-nasional-berhad/06.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/tenaga-nasional-berhad/07.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/tenaga-nasional-berhad/08.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
-  "/images/projects/tenaga-nasional-berhad/09.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/tenaga-nasional-berhad/10.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/tenaga-nasional-berhad/11.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/tenaga-nasional-berhad/12.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/tenaga-nasional-berhad/13.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/tenaga-nasional-berhad/14.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/tenaga-nasional-berhad/15.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/tenaga-nasional-berhad/16.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/tenaga-nasional-berhad/17.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/tenaga-nasional-berhad/18.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/tenaga-nasional-berhad/19.webp": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/images/projects/tenaga-nasional-berhad/20.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/tenaga-nasional-berhad/cover.webp": {
-    "width": 1200,
-    "height": 800
+  "/images/projects/tenaga-nasional-berhad/main.webp": {
+    "width": 1600,
+    "height": 1067
   },
   "/images/projects/unilever/01.webp": {
-    "width": 1920,
-    "height": 1279
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/unilever/02.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/unilever/03.webp": {
-    "width": 1920,
-    "height": 1232
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/unilever/04.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/unilever/05.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/unilever/06.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1334
   },
   "/images/projects/unilever/07.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1333
   },
   "/images/projects/unilever/08.webp": {
-    "width": 1920,
-    "height": 1280
+    "width": 2000,
+    "height": 1334
   },
-  "/images/projects/unilever/09.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/unilever/10.webp": {
-    "width": 1920,
-    "height": 1281
-  },
-  "/images/projects/unilever/11.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/unilever/12.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/unilever/13.webp": {
-    "width": 1920,
-    "height": 1280
-  },
-  "/images/projects/unilever/14.webp": {
-    "width": 1920,
-    "height": 1281
-  },
-  "/images/projects/unilever/cover.webp": {
-    "width": 1200,
-    "height": 800
+  "/images/projects/unilever/main.webp": {
+    "width": 1600,
+    "height": 1067
   },
   "/images/projects/wall-s-magnum/01.webp": {
-    "width": 1920,
-    "height": 1153
+    "width": 2000,
+    "height": 966
   },
   "/images/projects/wall-s-magnum/02.webp": {
-    "width": 1920,
-    "height": 928
+    "width": 2000,
+    "height": 1201
   },
   "/images/projects/wall-s-magnum/03.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 2000,
+    "height": 1125
   },
   "/images/projects/wall-s-magnum/04.webp": {
-    "width": 1920,
-    "height": 1037
-  },
-  "/images/projects/wall-s-magnum/05.webp": {
-    "width": 1920,
-    "height": 1210
-  },
-  "/images/projects/wall-s-magnum/06.webp": {
-    "width": 1920,
+    "width": 2000,
     "height": 1080
   },
-  "/images/projects/wall-s-magnum/cover.webp": {
-    "width": 1200,
-    "height": 720
+  "/images/projects/wall-s-magnum/05.webp": {
+    "width": 2000,
+    "height": 1261
+  },
+  "/images/projects/wall-s-magnum/06.webp": {
+    "width": 2000,
+    "height": 1125
+  },
+  "/images/projects/wall-s-magnum/main.webp": {
+    "width": 1600,
+    "height": 773
   },
   "/images/services/branded-environments/1.webp": {
     "width": 1088,
@@ -1452,8 +1068,8 @@
     "height": 700
   },
   "/images/services/branded-environments/hero.webp": {
-    "width": 1600,
-    "height": 900
+    "width": 1088,
+    "height": 700
   },
   "/images/services/build/1.webp": {
     "width": 1088,
@@ -1612,8 +1228,8 @@
     "height": 700
   },
   "/images/services/strategic-planning/hero.webp": {
-    "width": 1600,
-    "height": 902
+    "width": 1088,
+    "height": 700
   },
   "/images/studio/afiey.webp": {
     "width": 718,
