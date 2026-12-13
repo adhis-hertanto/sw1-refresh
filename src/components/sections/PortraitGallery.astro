@@ -1,14 +1,21 @@
 ---
 /**
- * PortraitGallery: a row of portrait images (22:25), 3.4 across on wide screens so the next one
- * peeks in, running edge to edge of the page. It is dragged (mouse), swiped (touch, snapping to
- * each image) or stepped with the arrow keys (the track is focusable). Mouse users see a dark
- * "Drag" circle cursor. Images may be null (a neutral placeholder is shown).
+ * PortraitGallery: a row of portrait images. It is dragged (mouse), swiped (touch, snapping to
+ * each image) or stepped with the arrow keys (the track is focusable). Images may be null (a
+ * neutral placeholder is shown).
+ *
+ * variant
+ *   drag  (default, service pages) 22:25 images, 3.4 across on wide screens so the next one peeks
+ *         in, running edge to edge of the page. Mouse users see a dark "Drag" circle cursor.
+ *   step  (Sustainability, Futurescape) 4:5 images, exactly 3 across within the page margins on wide
+ *         screens (280px wide on phones). Mouse users see a white circle that reads "Prev" or
+ *         "Next" and steps one image per click; dragging still works.
  *
  * Props
- *   id      Unique id of the track
- *   label   Accessible name of the gallery, e.g. "Service images"
- *   images  Media | null for each portrait
+ *   id       Unique id of the track
+ *   label    Accessible name of the gallery, e.g. "Service images"
+ *   images   Media | null for each portrait
+ *   variant  'drag' | 'step'
  */
 import Section from '@/components/layout/Section.astro';
 import Carousel from '@/components/ui/Carousel.astro';
@@ -20,20 +27,26 @@ interface Props {
   id: string;
   label: string;
   images: (Media | null)[];
+  variant?: 'drag' | 'step';
 }
 
-const { id, label, images } = Astro.props;
+const { id, label, images, variant = 'drag' } = Astro.props;
+const stepping = variant === 'step';
 ---
 
 <Section top="none" bottom="none" contained={false} class="pb-(--size-grid-bottom)">
-  <CircleCursor variant="drag">
+  <CircleCursor variant={stepping ? 'solid' : 'drag'} for={stepping ? id : undefined}>
     <Carousel
       id={id}
       label={label}
-      itemWidth="gallery"
-      gap="tight"
-      snap={false}
-      class="max-lg:snap-x max-lg:snap-mandatory max-lg:data-dragging:snap-none max-lg:[&>*]:snap-start"
+      itemWidth={stepping ? 'third' : 'gallery'}
+      gap={stepping ? 'sm' : 'tight'}
+      snap={stepping}
+      class:list={
+        stepping
+          ? 'px-(--size-margin-page) scroll-pl-(--size-margin-page)'
+          : 'max-lg:snap-x max-lg:snap-mandatory max-lg:data-dragging:snap-none max-lg:[&>*]:snap-start'
+      }
     >
       {images.map((image) => (
         <Image
@@ -41,9 +54,9 @@ const { id, label, images } = Astro.props;
           width={image?.width}
           height={image?.height}
           alt={image?.alt ?? ''}
-          ratio="22 / 25"
+          ratio={stepping ? '4 / 5' : '22 / 25'}
           placeholderLabel=""
-          sizes="(min-width: 1024px) 30vw, 300px"
+          sizes={stepping ? '(min-width: 1024px) 31vw, 280px' : '(min-width: 1024px) 30vw, 300px'}
         />
       ))}
     </Carousel>

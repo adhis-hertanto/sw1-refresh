@@ -119,6 +119,13 @@ export const typeScale = {
   micro: { size: [12, 12], lineHeight: [16, 16], weight: 500 },
   control: { size: [12, 13], lineHeight: [16, 16], weight: 600 },
   chip: { size: [10, 11], lineHeight: [14, 14], tracking: [1, 1], weight: 500 },
+  'insight-date': { size: [13, 15], lineHeight: [18, 22], weight: 400 },
+  'insight-summary': { size: [15, 20], lineHeight: [22, 26], weight: 400 },
+  'article-title': { size: [40, 72], lineHeight: [44, 76], tracking: [-1, -1.5], weight: 400 },
+  'article-body': { size: [17, 20], lineHeight: [27, 32], weight: 400 },
+  'article-related': { size: [24, 24], lineHeight: [30, 30], weight: 400 },
+  'article-card-title': { size: [20, 24], lineHeight: [26, 30], weight: 400 },
+  'article-card-text': { size: [15, 16], lineHeight: [22, 24], weight: 400 },
 } as const satisfies Record<string, TypeStep>;
 
 /** Spacing steps (gaps, paddings, margins). */
@@ -225,6 +232,16 @@ export const sizeScale = {
   'related-gap': [10, 20],
   'related-link-icon': [40, 48],
   'related-link-gap': [12, 16],
+  'insight-row-top': [20, 24],
+  'insight-row-bottom': [28, 24],
+  'article-top': [104, 168],
+  'article-gap': [24, 32],
+  'article-date-gap': [20, 32],
+  'article-image-top': [32, 64],
+  'article-image-height': [320, 760],
+  'article-body-top': [40, 96],
+  'article-related-top': [24, 32],
+  'article-card-gap': [10, 12],
 } as const satisfies Record<string, Pair>;
 
 /* ---------------------------------------------------------------------------

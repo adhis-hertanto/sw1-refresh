@@ -20,6 +20,7 @@
  * Gallery images (ACF)        Modula galleries where the client manages them there
  */
 import type {
+  ArticleBlock,
   Certification,
   FeatureBlock,
   HomePage,
@@ -219,28 +220,44 @@ export async function getTeam(): Promise<TeamMember[]> {
 }
 
 /* ---------------------------------------------------------------------------
- * Blog posts (Insights). There is no blog yet: the list is empty.
+ * Blog posts (Insights). WordPress: /wp/v2/posts?categories=<insights id>&_embed
  * ------------------------------------------------------------------------- */
+
+/** Splits a WordPress rendered body into paragraphs and images, in reading order. */
+function articleBlocks(html: string): ArticleBlock[] {
+  return Array.from(html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>|<img\b[^>]*>/g)).flatMap((match): ArticleBlock[] => {
+    if (match[1] !== undefined) return [{ type: 'text', html: match[1].trim() }];
+    const src = /\bsrc="([^"]+)"/.exec(match[0])?.[1];
+    const alt = /\balt="([^"]*)"/.exec(match[0])?.[1];
+    const media = toMedia(src ? { url: src, ...(alt !== undefined && { alt }) } : null);
+    return media ? [{ type: 'image', media }] : [];
+  });
+}
 
 function toPost(post: WPBlogPost): Post {
   const embedded = post._embedded;
   const featured = embedded?.['wp:featuredmedia']?.[0];
+  const published = new Date(post.date);
   return {
     id: post.id,
     slug: post.slug,
     title: post.title.rendered,
     date: post.date,
+    dateLabel:
+      post.acf.date_label ||
+      published.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
     excerpt: post.excerpt.rendered.replace(/<[^>]+>/g, '').trim(),
     content: post.content.rendered,
+    body: articleBlocks(post.content.rendered),
     featuredImage: featured
       ? toMedia({
           url: featured.source_url,
           alt: featured.alt_text,
-          width: featured.media_details.width,
-          height: featured.media_details.height,
+          ...featured.media_details,
         })
       : null,
     categories: embedded?.['wp:term']?.[0]?.map((term) => term.name) ?? [],
+    relatedSlugs: post.acf.related_posts,
   };
 }
 
@@ -251,6 +268,12 @@ export async function getPosts(): Promise<Post[]> {
 export async function getPost(slug: string): Promise<Post | undefined> {
   const post = (await readPosts()).find((item) => item.slug === slug);
   return post ? toPost(post) : undefined;
+}
+
+/** Resolves a post's related slugs to posts, keeping order. */
+export async function getRelatedPosts(post: Post): Promise<Post[]> {
+  const posts = await getPosts();
+  return post.relatedSlugs.flatMap((slug) => posts.find((item) => item.slug === slug) ?? []);
 }
 
 /* ---------------------------------------------------------------------------
@@ -401,6 +424,13 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
       body: acf.approach_body,
     },
     methodology: { eyebrow: orNull(acf.methodology_eyebrow), body: acf.methodology_body },
+  }),
+
+  insights: (acf) => ({
+    title: acf.hero_title,
+    backLabel: acf.back_label,
+    relatedHeading: acf.related_heading,
+    readLabel: acf.read_label,
   }),
 
   'service-template': (acf) => ({

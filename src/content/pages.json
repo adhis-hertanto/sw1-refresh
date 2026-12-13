@@ -38,7 +38,7 @@
         },
         {
           "label": "Insights",
-          "url": null,
+          "url": "/insights",
           "image": {
             "url": "/images/home/whoweare-4.webp",
             "alt": ""
@@ -560,6 +560,20 @@
       "approach_body": "From the first insight to final handover, we work in close partnership with our clients — making sure every decision moves the project forward. It’s how we stay aligned, keep timelines on track, and deliver on time and with confidence.",
       "methodology_eyebrow": "Methodology",
       "methodology_body": "Our methodology is the engine behind our creativity. It’s a disciplined framework designed to turn insights into action without losing momentum. By combining data-driven logic with a flexible mindset, we stay nimble enough to pivot when needed and focused enough to hit every milestone with precision."
+    }
+  },
+  {
+    "id": 510,
+    "slug": "insights",
+    "type": "page",
+    "title": {
+      "rendered": "Insights"
+    },
+    "acf": {
+      "hero_title": "Insights",
+      "back_label": "Back to articles",
+      "related_heading": "Related articles",
+      "read_label": "Read article"
     }
   },
   {

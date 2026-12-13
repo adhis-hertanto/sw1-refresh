@@ -1,0 +1,12 @@
+---
+/** Insights: the list of articles. Articles with a body link to /insights/<slug>. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import InsightsList from '@/components/sections/InsightsList.astro';
+import { getPage, getPosts } from '@/lib/content';
+
+const [page, posts] = await Promise.all([getPage('insights'), getPosts()]);
+---
+
+<BaseLayout headerTone="dark" title={page.title}>
+  <InsightsList title={page.title} posts={posts} />
+</BaseLayout>

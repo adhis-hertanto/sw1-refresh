@@ -1,0 +1,26 @@
+---
+/** Article: one page per post that has a body. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleBody from '@/components/sections/ArticleBody.astro';
+import ArticleHero from '@/components/sections/ArticleHero.astro';
+import RelatedArticles from '@/components/sections/RelatedArticles.astro';
+import { getPage, getPost, getPosts, getRelatedPosts } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.filter((post) => post.body.length > 0).map((post) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+const post = slug ? await getPost(slug) : undefined;
+if (!post) throw new Error(`Unknown post: ${slug}`);
+const [page, related] = await Promise.all([getPage('insights'), getRelatedPosts(post)]);
+---
+
+<BaseLayout headerTone="dark" title={post.title} description={post.excerpt}>
+  <article>
+    <ArticleHero post={post} />
+    <ArticleBody post={post} backLabel={page.backLabel} />
+  </article>
+  <RelatedArticles id="related-articles" heading={page.relatedHeading} posts={related} readLabel={page.readLabel} />
+</BaseLayout>

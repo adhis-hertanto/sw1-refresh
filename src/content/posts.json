@@ -1,1 +1,234 @@
-[]
+[
+  {
+    "id": 601,
+    "slug": "article-headline-goes-here",
+    "type": "post",
+    "date": "2026-01-01T09:00:00",
+    "title": {
+      "rendered": "Article headline goes here"
+    },
+    "excerpt": {
+      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+    },
+    "content": {
+      "rendered": "<p>Article body copy goes here. This is placeholder text for the body of the article, set at a comfortable reading width within the grid.</p>\n<p>Additional placeholder paragraph. Replace with the final article copy once it is available.</p>\n<figure class=\"wp-block-image\"><img src=\"/images/home/projects-2.webp\" alt=\"\"></figure>\n<p>Additional placeholder paragraph. Replace with the final article copy once it is available.</p>"
+    },
+    "categories": [11],
+    "featured_media": 701,
+    "acf": {
+      "date_label": "Month 2026",
+      "related_posts": [
+        "article-headline-goes-here-4",
+        "article-headline-goes-here-5",
+        "article-headline-goes-here-6"
+      ]
+    },
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "/images/home/projects-1.webp",
+          "alt_text": ""
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 11,
+            "name": "Category",
+            "slug": "category"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 602,
+    "slug": "article-headline-goes-here-2",
+    "type": "post",
+    "date": "2026-01-01T09:00:00",
+    "title": {
+      "rendered": "Article headline goes here"
+    },
+    "excerpt": {
+      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "categories": [11],
+    "featured_media": 702,
+    "acf": {
+      "date_label": "Month 2026",
+      "related_posts": []
+    },
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "/images/home/projects-2.webp",
+          "alt_text": ""
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 11,
+            "name": "Category",
+            "slug": "category"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 603,
+    "slug": "article-headline-goes-here-3",
+    "type": "post",
+    "date": "2026-01-01T09:00:00",
+    "title": {
+      "rendered": "Article headline goes here"
+    },
+    "excerpt": {
+      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "categories": [11],
+    "featured_media": 703,
+    "acf": {
+      "date_label": "Month 2026",
+      "related_posts": []
+    },
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "/images/home/projects-3.webp",
+          "alt_text": ""
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 11,
+            "name": "Category",
+            "slug": "category"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 604,
+    "slug": "article-headline-goes-here-4",
+    "type": "post",
+    "date": "2026-01-01T09:00:00",
+    "title": {
+      "rendered": "Article headline goes here"
+    },
+    "excerpt": {
+      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "categories": [11],
+    "featured_media": 704,
+    "acf": {
+      "date_label": "Month 2026",
+      "related_posts": []
+    },
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "/images/capabilities/build.webp",
+          "alt_text": ""
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 11,
+            "name": "Category",
+            "slug": "category"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 605,
+    "slug": "article-headline-goes-here-5",
+    "type": "post",
+    "date": "2026-01-01T09:00:00",
+    "title": {
+      "rendered": "Article headline goes here"
+    },
+    "excerpt": {
+      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "categories": [11],
+    "featured_media": 705,
+    "acf": {
+      "date_label": "Month 2026",
+      "related_posts": []
+    },
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "/images/capabilities/interior-design.webp",
+          "alt_text": ""
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 11,
+            "name": "Category",
+            "slug": "category"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 606,
+    "slug": "article-headline-goes-here-6",
+    "type": "post",
+    "date": "2026-01-01T09:00:00",
+    "title": {
+      "rendered": "Article headline goes here"
+    },
+    "excerpt": {
+      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+    },
+    "content": {
+      "rendered": ""
+    },
+    "categories": [11],
+    "featured_media": 706,
+    "acf": {
+      "date_label": "Month 2026",
+      "related_posts": []
+    },
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "/images/capabilities/pcm.webp",
+          "alt_text": ""
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 11,
+            "name": "Category",
+            "slug": "category"
+          }
+        ]
+      ]
+    }
+  }
+]

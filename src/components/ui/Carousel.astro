@@ -10,7 +10,9 @@
  *             (8px mobile / 10px desktop).
  * itemWidth   'value' | 'portrait' | 'related' use --size-card-{value,portrait,related}-width;
  *             'gallery' is the portrait width on narrow screens and, from 1024px, 3.4 items across
- *             the track (a fourth image peeks in); 'auto' leaves widths to the items.
+ *             the track (a fourth image peeks in); 'third' is 280px on narrow screens and, from
+ *             1024px, exactly three items across the track's content box (nothing peeks in);
+ *             'auto' leaves widths to the items.
  * bleed       false: track stays inside its container. true / 'right': runs to the viewport's
  *             right edge while starting at the page margin. 'both': runs to both edges, with the
  *             first item still starting at the page margin. Assumes the parent is padded with
@@ -26,7 +28,7 @@ interface Props {
   id?: string;
   label: string;
   gap?: 'sm' | 'md' | 'tight';
-  itemWidth?: 'value' | 'portrait' | 'gallery' | 'related' | 'auto';
+  itemWidth?: 'value' | 'portrait' | 'gallery' | 'third' | 'related' | 'auto';
   bleed?: boolean | 'right' | 'both';
   snap?: boolean;
   class?: string;
@@ -49,6 +51,7 @@ const widths = {
   value: '[&>*]:w-(--size-card-value-width)',
   portrait: '[&>*]:w-(--size-card-portrait-width)',
   gallery: '[&>*]:w-(--size-card-portrait-width) lg:[&>*]:w-[calc((100%-1.25rem)/3.4)]',
+  third: '[&>*]:w-[17.5rem] lg:[&>*]:w-[calc((100%-2rem)/3)]',
   related: '[&>*]:w-(--size-card-related-width)',
   auto: '',
 };

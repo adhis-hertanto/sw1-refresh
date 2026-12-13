@@ -342,6 +342,34 @@
   --text-chip--line-height: max(0.875rem, min(0.9722vw, 1.1667rem));
   --text-chip--letter-spacing: 1px;
   --text-chip--font-weight: 500;
+  --text-insight-date: max(clamp(0.8125rem, calc(0.7661rem + 0.1905vw), 0.9375rem), min(1.0417vw, 1.25rem));
+  --text-insight-date--line-height: max(clamp(1.125rem, calc(1.0321rem + 0.381vw), 1.375rem), min(1.5278vw, 1.8333rem));
+  --text-insight-date--letter-spacing: 0px;
+  --text-insight-date--font-weight: 400;
+  --text-insight-summary: max(clamp(0.9375rem, calc(0.8214rem + 0.4762vw), 1.25rem), min(1.3889vw, 1.6667rem));
+  --text-insight-summary--line-height: max(clamp(1.375rem, calc(1.2821rem + 0.381vw), 1.625rem), min(1.8056vw, 2.1667rem));
+  --text-insight-summary--letter-spacing: 0px;
+  --text-insight-summary--font-weight: 400;
+  --text-article-title: max(clamp(2.5rem, calc(1.7571rem + 3.0476vw), 4.5rem), min(5vw, 6rem));
+  --text-article-title--line-height: max(clamp(2.75rem, calc(2.0071rem + 3.0476vw), 4.75rem), min(5.2778vw, 6.3333rem));
+  --text-article-title--letter-spacing: min(clamp(-0.0938rem, calc(-0.0509rem + -0.0476vw), -0.0625rem), max(-0.1042vw, -0.125rem));
+  --text-article-title--font-weight: 400;
+  --text-article-body: max(clamp(1.0625rem, calc(0.9929rem + 0.2857vw), 1.25rem), min(1.3889vw, 1.6667rem));
+  --text-article-body--line-height: max(clamp(1.6875rem, calc(1.5714rem + 0.4762vw), 2rem), min(2.2222vw, 2.6667rem));
+  --text-article-body--letter-spacing: 0px;
+  --text-article-body--font-weight: 400;
+  --text-article-related: max(1.5rem, min(1.6667vw, 2rem));
+  --text-article-related--line-height: max(1.875rem, min(2.0833vw, 2.5rem));
+  --text-article-related--letter-spacing: 0px;
+  --text-article-related--font-weight: 400;
+  --text-article-card-title: max(clamp(1.25rem, calc(1.1571rem + 0.381vw), 1.5rem), min(1.6667vw, 2rem));
+  --text-article-card-title--line-height: max(clamp(1.625rem, calc(1.5321rem + 0.381vw), 1.875rem), min(2.0833vw, 2.5rem));
+  --text-article-card-title--letter-spacing: 0px;
+  --text-article-card-title--font-weight: 400;
+  --text-article-card-text: max(clamp(0.9375rem, calc(0.9143rem + 0.0952vw), 1rem), min(1.1111vw, 1.3333rem));
+  --text-article-card-text--line-height: max(clamp(1.375rem, calc(1.3286rem + 0.1905vw), 1.5rem), min(1.6667vw, 2rem));
+  --text-article-card-text--letter-spacing: 0px;
+  --text-article-card-text--font-weight: 400;
 
   /* Fluid spacing scale: --spacing-{step} */
   --spacing-3xs: max(0.25rem, min(0.2778vw, 0.3333rem));
@@ -444,5 +472,15 @@
   --size-related-gap: max(clamp(0.625rem, calc(0.3929rem + 0.9524vw), 1.25rem), min(1.3889vw, 1.6667rem));
   --size-related-link-icon: max(clamp(2.5rem, calc(2.3143rem + 0.7619vw), 3rem), min(3.3333vw, 4rem));
   --size-related-link-gap: max(clamp(0.75rem, calc(0.6571rem + 0.381vw), 1rem), min(1.1111vw, 1.3333rem));
+  --size-insight-row-top: max(clamp(1.25rem, calc(1.1571rem + 0.381vw), 1.5rem), min(1.6667vw, 2rem));
+  --size-insight-row-bottom: max(clamp(1.5rem, calc(1.8429rem + -0.381vw), 1.75rem), min(1.6667vw, 2rem));
+  --size-article-top: max(clamp(6.5rem, calc(5.0143rem + 6.0952vw), 10.5rem), min(11.6667vw, 14rem));
+  --size-article-gap: max(clamp(1.5rem, calc(1.3143rem + 0.7619vw), 2rem), min(2.2222vw, 2.6667rem));
+  --size-article-date-gap: max(clamp(1.25rem, calc(0.9714rem + 1.1429vw), 2rem), min(2.2222vw, 2.6667rem));
+  --size-article-image-top: max(clamp(2rem, calc(1.2571rem + 3.0476vw), 4rem), min(4.4444vw, 5.3333rem));
+  --size-article-image-height: max(clamp(20rem, calc(9.7857rem + 41.9048vw), 47.5rem), min(52.7778vw, 63.3333rem));
+  --size-article-body-top: max(clamp(2.5rem, calc(1.2rem + 5.3333vw), 6rem), min(6.6667vw, 8rem));
+  --size-article-related-top: max(clamp(1.5rem, calc(1.3143rem + 0.7619vw), 2rem), min(2.2222vw, 2.6667rem));
+  --size-article-card-gap: max(clamp(0.625rem, calc(0.5786rem + 0.1905vw), 0.75rem), min(0.8333vw, 1rem));
   /* GENERATED:END */
 }

@@ -85,16 +85,25 @@ export interface TeamMember {
   photo: Media | null;
 }
 
+/** One block of an article body, in reading order. */
+export type ArticleBlock = { type: 'text'; html: string } | { type: 'image'; media: Media };
+
 export interface Post {
   id: number;
   slug: string;
   title: string;
   date: string;
+  /** Date as shown on cards and the article ("Month 2026"). */
+  dateLabel: string;
   excerpt: string;
-  /** Full body as HTML. */
+  /** Full body as HTML. Empty for a post that is only a card (no article page). */
   content: string;
+  /** The body split into paragraphs and images. Empty when there is no article. */
+  body: ArticleBlock[];
   featuredImage: Media | null;
   categories: string[];
+  /** Slugs of related posts, in display order. */
+  relatedSlugs: string[];
 }
 
 export interface Job {
@@ -230,6 +239,13 @@ export interface TopicPage {
   related: { heading: string; projects: ProjectSummary[] } | null;
 }
 
+export interface InsightsPage {
+  title: string;
+  backLabel: string;
+  relatedHeading: string;
+  readLabel: string;
+}
+
 export interface CapabilitiesPage {
   title: string;
   approach: { eyebrow: string | null; heading: string; body: string };
@@ -252,6 +268,7 @@ export interface PageMap {
   sustainability: TopicPage;
   futurescape: TopicPage;
   capabilities: CapabilitiesPage;
+  insights: InsightsPage;
   'service-template': ServiceTemplateCopy;
 }
 
@@ -362,7 +379,15 @@ export interface WPTerm {
 export interface WPEmbeddedMedia {
   source_url: string;
   alt_text: string;
-  media_details: { width: number; height: number };
+  /** Omitted for local files: the size then comes from media.json. */
+  media_details?: { width: number; height: number };
+}
+
+export interface WPPostAcf {
+  /** Date as the boards show it ("Month 2026"); empty: derived from `date`. */
+  date_label: string;
+  /** Slugs of related posts (ACF relationship field). */
+  related_posts: string[];
 }
 
 /** A blog post as returned by /wp/v2/posts?_embed. */
@@ -375,6 +400,7 @@ export interface WPBlogPost {
   content: WPRendered;
   categories: number[];
   featured_media: number;
+  acf: WPPostAcf;
   _embedded?: {
     'wp:featuredmedia'?: WPEmbeddedMedia[];
     'wp:term'?: WPTerm[][];
@@ -497,6 +523,13 @@ export interface WPCapabilitiesAcf {
   methodology_body: string;
 }
 
+export interface WPInsightsAcf {
+  hero_title: string;
+  back_label: string;
+  related_heading: string;
+  read_label: string;
+}
+
 export interface WPServiceTemplateAcf {
   overview_eyebrow: string;
   methodology_eyebrow: string;
@@ -513,6 +546,7 @@ export interface WPPageAcfMap {
   sustainability: WPTopicAcf;
   futurescape: WPTopicAcf;
   capabilities: WPCapabilitiesAcf;
+  insights: WPInsightsAcf;
   'service-template': WPServiceTemplateAcf;
 }
 

@@ -26,7 +26,10 @@ export type HeadingSize =
   | 'details-title'
   | 'title'
   | 'title-sm'
-  | 'team-title';
+  | 'team-title'
+  | 'article-title'
+  | 'article-related'
+  | 'article-card-title';
 
 interface Props {
   level?: 1 | 2 | 3 | 4;
@@ -64,6 +67,9 @@ const sizes: Record<HeadingSize, string> = {
   title: 'text-title',
   'title-sm': 'text-title-sm',
   'team-title': 'text-team-title',
+  'article-title': 'text-article-title',
+  'article-related': 'text-article-related',
+  'article-card-title': 'text-article-card-title',
 };
 ---
 

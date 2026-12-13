@@ -1,0 +1,68 @@
+---
+/**
+ * InsightRow: one article in the Insights list. Phones stack date, headline, summary and category.
+ * From 1024px it is a 12-column row: date (1-2), a 16:9 image (3-4) that fades in on hover or focus,
+ * headline (5-7), then category at the top and summary at the bottom of the last five columns.
+ * A row with an article (`href`) is a link: grey background and underlined headline on hover.
+ * A row without one is a plain, non-interactive row (only the image still fades in).
+ * Rows draw their own top rule; the list draws the closing rule.
+ *
+ * Props
+ *   post  Post to show (title, dateLabel, excerpt, first category, featured image)
+ *   href  Destination, or null/omitted for a row with no article yet
+ */
+import Chip from '@/components/ui/Chip.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import { withBase } from '@/lib/paths';
+import type { Post } from '@/lib/types';
+
+interface Props {
+  post: Post;
+  href?: string | null;
+}
+
+const { post, href = null } = Astro.props;
+const Tag = href ? 'a' : 'div';
+const category = post.categories[0];
+const image = post.featuredImage;
+---
+
+<li class="border-t border-rule">
+  <Tag
+    href={href ? withBase(href) : undefined}
+    class:list={[
+      'group flex flex-col gap-[0.75rem] pt-(--size-insight-row-top) pb-(--size-insight-row-bottom) text-ink',
+      'lg:grid lg:min-h-[10.5rem] lg:grid-cols-12 lg:items-stretch lg:gap-x-[1.5rem] lg:gap-y-0',
+      href && 'transition-colors duration-(--duration-fast) hover:bg-grey-50',
+    ]}
+  >
+    <Text as="span" size="insight-date" tone="faint" class="lg:col-span-2">{post.dateLabel}</Text>
+    <span
+      aria-hidden="true"
+      class="relative hidden aspect-video self-start overflow-hidden opacity-0 transition-opacity duration-(--duration-fast) group-focus-visible:opacity-100 group-hover:opacity-100 lg:col-span-2 lg:block"
+    >
+      <Image
+        src={image?.src}
+        width={image?.width}
+        height={image?.height}
+        alt=""
+        fill
+        placeholderLabel=""
+        sizes="(min-width: 1024px) 17vw, 1px"
+      />
+    </span>
+    <Heading
+      level={2}
+      size="heading-xs"
+      class:list={['underline-offset-[0.3125rem] lg:col-span-3', href && 'group-hover:underline']}
+    >
+      {post.title}
+    </Heading>
+    <span class="flex flex-col-reverse gap-[0.75rem] lg:col-span-5 lg:flex-col lg:items-start lg:justify-between lg:gap-[1.5rem]">
+      {category && <Chip class="self-start">{category}</Chip>}
+      <Text as="span" size="insight-summary" tone="body" class="lg:text-ink">{post.excerpt}</Text>
+    </span>
+  </Tag>
+</li>

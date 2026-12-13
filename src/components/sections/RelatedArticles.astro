@@ -1,0 +1,53 @@
+---
+/**
+ * RelatedArticles: "Related articles" under a hairline rule at the end of an article page. The
+ * heading takes the first four columns and up to three ArticleCards the last eight on wide
+ * screens; on phones they stack. Cards for posts without an article are plain (no link). Renders
+ * nothing without posts.
+ *
+ * Props
+ *   id         Unique id (names the section heading)
+ *   heading    Section heading
+ *   posts      Related posts in display order (first three shown)
+ *   readLabel  Label of each card's link line
+ */
+import Container from '@/components/layout/Container.astro';
+import ArticleCard from '@/components/ui/ArticleCard.astro';
+import Heading from '@/components/ui/Heading.astro';
+import type { Post } from '@/lib/types';
+
+interface Props {
+  id: string;
+  heading: string;
+  posts: Post[];
+  readLabel: string;
+}
+
+const { id, heading, posts, readLabel } = Astro.props;
+const shown = posts.slice(0, 3);
+---
+
+{shown.length > 0 && (
+  <section aria-labelledby={`${id}-title`}>
+    <Container class="pb-(--size-grid-bottom)">
+      <div class="border-t border-rule pt-(--size-article-related-top) lg:grid lg:grid-cols-12 lg:gap-x-[1.5rem]">
+        <Heading id={`${id}-title`} level={2} size="article-related" class="mb-(--size-article-gap) lg:col-span-4 lg:mb-0">
+          {heading}
+        </Heading>
+        <ul role="list" class="m-0 grid list-none grid-cols-1 gap-y-[2rem] p-0 lg:col-span-8 lg:col-start-5 lg:grid-cols-3 lg:gap-x-[1.5rem]">
+          {shown.map((post) => (
+            <li class="flex">
+              <div class="w-full">
+                <ArticleCard
+                  post={post}
+                  href={post.body.length > 0 ? `/insights/${post.slug}` : null}
+                  readLabel={readLabel}
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Container>
+  </section>
+)}

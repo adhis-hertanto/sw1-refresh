@@ -7,6 +7,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/layout/Section.astro';
 import TwoColumn from '@/components/layout/TwoColumn.astro';
+import ArticleCard from '@/components/ui/ArticleCard.astro';
 import Button from '@/components/ui/Button.astro';
 import Carousel from '@/components/ui/Carousel.astro';
 import Chip from '@/components/ui/Chip.astro';
@@ -17,6 +18,7 @@ import FormField from '@/components/ui/FormField.astro';
 import Heading, { type HeadingSize } from '@/components/ui/Heading.astro';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import Image from '@/components/ui/Image.astro';
+import InsightRow from '@/components/ui/InsightRow.astro';
 import Lead from '@/components/ui/Lead.astro';
 import Link from '@/components/ui/Link.astro';
 import Logo from '@/components/ui/Logo.astro';
@@ -25,10 +27,13 @@ import Placeholder from '@/components/ui/Placeholder.astro';
 import Rule from '@/components/ui/Rule.astro';
 import Text, { type TextSize } from '@/components/ui/Text.astro';
 import { sizeScale, spaceScale, typeScale } from '@/lib/fluid';
-import { getProject } from '@/lib/content';
+import { getPosts, getProject } from '@/lib/content';
 
 const arup = await getProject('arup');
 const photos = arup?.gallery ?? [];
+const posts = await getPosts();
+const article = posts[0];
+const cardOnly = posts[3];
 
 const colours = [
   'ink',
@@ -318,6 +323,25 @@ const pair = ([m, d]: readonly [number, number]) => `${m} → ${d}px`;
       </div>
     </TwoColumn>
     <Rule class="my-lg" />
+
+    {article && cardOnly && (
+      <>
+        <TwoColumn>
+          <Eyebrow slot="start">Insight row · article card</Eyebrow>
+          <div slot="end" class="flex flex-col gap-lg">
+            <ul role="list" class="m-0 list-none border-b border-rule p-0">
+              <InsightRow post={article} href={`/insights/${article.slug}`} />
+              <InsightRow post={cardOnly} />
+            </ul>
+            <div class="grid max-w-[40rem] grid-cols-2 gap-sm">
+              <ArticleCard post={article} href={`/insights/${article.slug}`} readLabel="Read article" />
+              <ArticleCard post={cardOnly} readLabel="Read article" />
+            </div>
+          </div>
+        </TwoColumn>
+        <Rule class="my-lg" />
+      </>
+    )}
 
     <TwoColumn>
       <Eyebrow slot="start">Counter · Rule</Eyebrow>

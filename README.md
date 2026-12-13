@@ -55,7 +55,8 @@ src/
   islands/               Vanilla TS behaviour (menu, modal, carousels, splash, sticky stack, contact form, ...)
   layouts/BaseLayout.astro
   pages/                 index, about, studio, contact, join-us, sustainability, digital-future,
-                         capabilities/index, capabilities/[slug], projects/index, projects/[slug], _library
+                         capabilities/index, capabilities/[slug], projects/index, projects/[slug],
+                         insights/index, insights/[slug], _library
 ```
 
 `/_library` shows every token and component. It is injected only by `astro dev` and never built.

@@ -1,0 +1,44 @@
+---
+/**
+ * ArticleHero: the opening of an article page (no photo hero): category chip, headline and date
+ * on white, then the featured image full bleed (320px tall on phones, 760px on desktop).
+ *
+ * Props
+ *   post  The article (first category, title, dateLabel, featured image)
+ */
+import Container from '@/components/layout/Container.astro';
+import Chip from '@/components/ui/Chip.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import type { Post } from '@/lib/types';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const category = post.categories[0];
+const image = post.featuredImage;
+---
+
+<header>
+  <Container class="pt-(--size-article-top)">
+    {category && <Chip>{category}</Chip>}
+    <Heading level={1} size="article-title" class="mt-(--size-article-gap) max-w-[68.75rem]">
+      {post.title}
+    </Heading>
+    <Text size="insight-date" tone="faint" class="mt-(--size-article-date-gap)">{post.dateLabel}</Text>
+  </Container>
+  <div class="relative mt-(--size-article-image-top) h-(--size-article-image-height) overflow-hidden bg-placeholder-light">
+    <Image
+      src={image?.src}
+      width={image?.width}
+      height={image?.height}
+      alt={image?.alt ?? ''}
+      fill
+      priority
+      placeholderLabel=""
+    />
+  </div>
+</header>

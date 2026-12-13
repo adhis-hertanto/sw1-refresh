@@ -1,0 +1,37 @@
+---
+/**
+ * InsightsList: the Insights page. A large "Insights" title with the article count as a
+ * superscript (same treatment as the Projects grid title), then one row per article between hairline
+ * rules. Articles with a body link to their page; the others are plain rows.
+ *
+ * Props
+ *   title  Page title
+ *   posts  All posts, in list order
+ */
+import Container from '@/components/layout/Container.astro';
+import Heading from '@/components/ui/Heading.astro';
+import InsightRow from '@/components/ui/InsightRow.astro';
+import type { Post } from '@/lib/types';
+
+interface Props {
+  title: string;
+  posts: Post[];
+}
+
+const { title, posts } = Astro.props;
+---
+
+<Container as="section" class="pt-(--size-page-top) pb-(--size-grid-bottom)">
+  <Heading level={1} size="grid-title" class="mb-(--size-grid-row-gap)">
+    {title}<sup class="relative top-[0.25rem] ml-[0.25rem] align-top text-stage-count tracking-normal lg:top-[0.875rem] lg:ml-[0.625rem]">
+      ({posts.length})
+    </sup>
+  </Heading>
+  {posts.length > 0 && (
+    <ul role="list" class="m-0 list-none border-b border-rule p-0">
+      {posts.map((post) => (
+        <InsightRow post={post} href={post.body.length > 0 ? `/insights/${post.slug}` : null} />
+      ))}
+    </ul>
+  )}
+</Container>

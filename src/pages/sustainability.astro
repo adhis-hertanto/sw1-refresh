@@ -16,7 +16,7 @@ const { impact, related } = page;
 <BaseLayout title="Sustainability" description={page.intro}>
   <PageHero title={page.title} subtitle={page.tagline} image={page.hero} />
   <Overview lead={page.intro} />
-  <PortraitGallery id="sustainability-gallery" label="Sustainability images" images={page.gallery} />
+  <PortraitGallery id="sustainability-gallery" label="Sustainability images" images={page.gallery} variant="step" />
   {page.features.map((feature, index) => (
     <SplitFeature feature={feature} reverse={index % 2 === 1} />
   ))}

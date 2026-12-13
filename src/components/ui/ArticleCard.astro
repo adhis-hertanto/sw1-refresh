@@ -1,0 +1,62 @@
+---
+/**
+ * ArticleCard: an article as a 3:2 image, headline, summary and "Read article" arrow link.
+ * With an article (`href`) the whole card is a link and the headline underlines on hover. Without
+ * one it is a plain card: no link, no "Read article" line.
+ *
+ * Props
+ *   post       Post to show (title, excerpt, featured image)
+ *   href       Destination, or null/omitted for a card with no article yet
+ *   readLabel  Label of the link line ("Read article")
+ *   sizes      `sizes` for the image
+ */
+import Heading from '@/components/ui/Heading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import { withBase } from '@/lib/paths';
+import type { Post } from '@/lib/types';
+
+interface Props {
+  post: Post;
+  href?: string | null;
+  readLabel: string;
+  sizes?: string;
+}
+
+const { post, href = null, readLabel, sizes = '(min-width: 1024px) 22vw, 100vw' } = Astro.props;
+const Tag = href ? 'a' : 'div';
+const image = post.featuredImage;
+---
+
+<Tag
+  href={href ? withBase(href) : undefined}
+  draggable={href ? 'false' : undefined}
+  class="group flex flex-col gap-(--size-article-card-gap) text-ink"
+>
+  <span class="relative block aspect-3/2 overflow-hidden bg-placeholder-light">
+    <Image
+      src={image?.src}
+      width={image?.width}
+      height={image?.height}
+      alt=""
+      fill
+      placeholderLabel=""
+      sizes={sizes}
+    />
+  </span>
+  <Heading
+    level={3}
+    size="article-card-title"
+    class:list={['underline-offset-4', href && 'group-hover:underline']}
+  >
+    {post.title}
+  </Heading>
+  <Text as="span" size="article-card-text" tone="body">{post.excerpt}</Text>
+  {href && (
+    <span class="flex items-center gap-[0.75rem] text-article-card-text">
+      {readLabel}
+      <Icon name="arrow-right" size={20} />
+    </span>
+  )}
+</Tag>
