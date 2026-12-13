@@ -57,50 +57,109 @@
 }
 
 /*
- * Page transition: cross-document View Transitions. The old page fades out quickly while the new one
- * fades in with a small lift; browsers without support (and reduced motion) just navigate.
+ * Page transition: cross-document View Transitions. The old page drifts up and dims while the new
+ * one wipes up from the bottom over a black ground. Browsers without support (and reduced motion)
+ * just navigate. islands/page-transition.ts adds the `header-stays` type when the old page is at
+ * its top, and the header then holds still (it is absolute and scrolls away, so a header taken
+ * from a scrolled page would fly in from above).
  */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
+  html:active-view-transition-type(header-stays) [data-header] {
+    view-transition-name: site-header;
+  }
+  ::view-transition-group(root) {
+    background: var(--color-ink, #000);
+  }
   ::view-transition-old(root) {
-    animation: page-out var(--duration-fast) var(--ease-in-out) both;
+    animation: page-out 0.7s var(--ease-mask) both;
   }
   ::view-transition-new(root) {
-    animation: page-in var(--duration-base) var(--ease-out) both;
+    animation: page-in 0.8s var(--ease-mask) both;
+  }
+  ::view-transition-group(site-header) {
+    animation-duration: 0.4s;
   }
 }
 @keyframes page-out {
   to {
-    opacity: 0;
+    opacity: 0.35;
+    transform: translateY(-8%);
   }
 }
 @keyframes page-in {
   from {
-    opacity: 0;
-    transform: translateY(0.75rem);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
 /*
- * On-scroll appear: elements marked data-reveal are hidden only when JS is running (<html data-js>)
- * and motion is allowed; islands/reveal.ts adds data-revealed as they enter the viewport, and
- * --reveal-index staggers siblings revealed together.
+ * Appear on scroll: islands/appear.ts finds the content blocks and tags them with data-appear,
+ * so nothing is hidden without JavaScript or under reduced motion (the rules sit in the media
+ * query and only match tagged elements).
+ *   words  text: split into .appear-word > .appear-word-in; each word rises 0.45em and fades in
+ *          on its own delay (--appear-delay). The element itself is never moved or faded, so a
+ *          transform or opacity that a script or a scroll-driven animation gives it still works.
+ *   block  anything else (media frames, buttons, form fields, text holding an icon): rises one
+ *          step and fades in.
+ *   fade   full-bleed media: fades in only, so no gap opens at the edge of its frame.
+ * `.is-appearing` swaps the hidden state for the animation (backwards fill holds the first frame
+ * through the delay); when it ends the island removes the markers and the words are joined back.
  */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-js] [data-reveal]:not([data-revealed]) {
+  /* The page's h1 stays hidden until the island has split it (no flash of the full title first). */
+  html[data-js]:not([data-appear-ready]) main h1 {
     opacity: 0;
-    transform: translateY(1.5rem);
   }
-  [data-reveal][data-revealed] {
-    animation: reveal-in var(--duration-base) var(--ease-out) calc(var(--reveal-index, 0) * 70ms) backwards;
+  [data-appear='block']:not(.is-appearing) {
+    opacity: 0;
+    transform: translateY(var(--spacing-md));
+  }
+  [data-appear='fade']:not(.is-appearing) {
+    opacity: 0;
+  }
+  [data-appear='block'].is-appearing {
+    animation:
+      appear-rise 1300ms var(--ease-out-expo) var(--appear-delay, 0ms) backwards,
+      appear-fade 1100ms var(--ease-standard) var(--appear-delay, 0ms) backwards;
+  }
+  [data-appear='fade'].is-appearing {
+    animation: appear-fade 1100ms var(--ease-standard) var(--appear-delay, 0ms) backwards;
+  }
+  /* text-decoration does not reach inline-block children, so words repeat their parent's. */
+  .appear-word,
+  .appear-word-in {
+    display: inline-block;
+    text-decoration: inherit;
+  }
+  [data-appear='words']:not(.is-appearing) .appear-word-in {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  [data-appear='words'].is-appearing .appear-word-in {
+    animation:
+      appear-word-rise 1300ms var(--ease-out-expo) var(--appear-delay, 0ms) backwards,
+      appear-fade 1100ms var(--ease-standard) var(--appear-delay, 0ms) backwards;
   }
 }
-@keyframes reveal-in {
+@keyframes appear-rise {
+  from {
+    transform: translateY(var(--spacing-md));
+  }
+}
+@keyframes appear-word-rise {
+  from {
+    transform: translateY(0.45em);
+  }
+}
+@keyframes appear-fade {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
   }
 }
 

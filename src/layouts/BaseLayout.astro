@@ -1,8 +1,9 @@
 ---
 /**
  * BaseLayout: the HTML shell every page uses. Head tags, skip link, header + menu,
- * the main landmark and the footer. Also sets <html data-js> early and loads the on-scroll reveal
- * island (islands/reveal.ts) for elements marked `data-reveal`.
+ * the main landmark and the footer. Also sets <html data-js> early, tracks when the page has been
+ * revealed after a view transition (lib/page-ready.ts), and loads the appear-on-scroll island
+ * (islands/appear.ts) and the page-transition island (islands/page-transition.ts).
  *
  * Props
  *   title        Page title. Document title is "<title> | SW1 Solutions"; omit for Home ("SW1 Solutions").
@@ -53,7 +54,38 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
       <link rel="preload" href={withBase(`/fonts/${font}.woff2`)} as="font" type="font/woff2" crossorigin />
     ))}
     <script is:inline>
-      document.documentElement.setAttribute('data-js', '');
+      (function () {
+        const root = document.documentElement;
+        root.setAttribute('data-js', '');
+        // window.__swPageReady resolves once the page is on screen for good: at once without a view
+        // transition, after it with one. Registered here so it is in place before the first reveal.
+        let settle;
+        window.__swPageReady = new Promise((resolve) => {
+          settle = resolve;
+        });
+        if (!('onpagereveal' in window)) settle();
+        window.addEventListener('pagereveal', (event) => {
+          const transition = event.viewTransition;
+          if (!transition) {
+            settle();
+            return;
+          }
+          // View transition types are not carried over from the old page: the old page leaves a note
+          // (islands/page-transition.ts) when it was at its top, so the header holds still on both sides.
+          try {
+            if (sessionStorage.getItem('sw1-header-stays')) transition.types.add('header-stays');
+            sessionStorage.removeItem('sw1-header-stays');
+          } catch {
+            // Storage blocked: the header simply goes with the page.
+          }
+          transition.finished.then(settle, settle);
+        });
+        // Safety nets: never leave the page waiting or its title hidden if a script fails to load.
+        window.setTimeout(settle, 3000);
+        window.setTimeout(() => {
+          root.setAttribute('data-appear-ready', '');
+        }, 4000);
+      })();
     </script>
     <slot name="head" />
   </head>
@@ -70,8 +102,10 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
     </main>
     {footer && <Footer />}
     <script>
-      import { initReveal } from '@/islands/reveal';
-      initReveal();
+      import { initAppear } from '@/islands/appear';
+      import { initPageTransition } from '@/islands/page-transition';
+      initAppear();
+      initPageTransition();
     </script>
   </body>
 </html>

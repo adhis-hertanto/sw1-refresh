@@ -6,3 +6,8 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+interface Window {
+  /** Set by BaseLayout's head script: resolves once the page has been revealed (see lib/page-ready.ts). */
+  __swPageReady?: Promise<void>;
+}

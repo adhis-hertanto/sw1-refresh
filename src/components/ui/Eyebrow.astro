@@ -3,23 +3,22 @@
  * Eyebrow: short label above a heading or section. SemiBold sentence case (no capitals, no
  * tracking), 64% ink (72% white on dark; `dark-quiet` is 64% white). `size="sm"` steps the phone size
  * down from 14px to 13px (Capabilities approach). The text sits in its own span so a parent can centre
- * or align it with flex utilities. `reveal` fades it up on scroll (islands/reveal.ts).
+ * or align it with flex utilities. Its words rise in on scroll (islands/appear.ts), ahead of the body text.
  */
 interface Props {
   tone?: 'light' | 'dark' | 'dark-quiet';
   size?: 'default' | 'sm';
   as?: 'p' | 'h2' | 'h3' | 'span';
-  reveal?: boolean;
   class?: string;
 }
 
-const { tone = 'light', size = 'default', as: Tag = 'p', reveal = false, class: className } = Astro.props;
+const { tone = 'light', size = 'default', as: Tag = 'p', class: className } = Astro.props;
 
 const tones = { light: 'text-ink-muted', dark: 'text-white-muted', 'dark-quiet': 'text-white-quiet' };
 ---
 
 <Tag
-  data-reveal={reveal ? '' : undefined}
+  data-appear-lead
   class:list={[
     'm-0 flex items-baseline',
     size === 'sm' ? 'text-eyebrow-label-sm' : 'text-eyebrow-label',

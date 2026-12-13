@@ -37,7 +37,7 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
     class="flex min-h-(--size-footer-height) flex-col justify-between gap-2xl px-(--size-margin-page) pt-(--size-footer-top) pb-(--size-footer-bottom)"
   >
     <div class="grid grid-cols-1 gap-lg lg:grid-cols-12 lg:gap-sm">
-      <div data-reveal class="lg:col-span-6">
+      <div class="lg:col-span-6">
         <Heading level={2} size="intro" class="text-ink/30!">
           {settings.footerHeading}
         </Heading>
@@ -51,7 +51,7 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
         )}
       </div>
 
-      <nav aria-label="Footer" data-reveal class="grid grid-cols-2 gap-sm lg:col-span-3">
+      <nav aria-label="Footer" class="grid grid-cols-2 gap-sm lg:col-span-3">
         {columns.map((column) => (
           <ul class="m-0 flex list-none flex-col p-0">
             {column.map((item) => (
@@ -65,7 +65,7 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
         ))}
       </nav>
 
-      <div data-reveal class="lg:col-span-3">
+      <div class="lg:col-span-3">
         <Text size="body-sm">{address}</Text>
         <Text size="body-sm" class="mt-sm">
           <Link href={`mailto:${settings.email}`}>{settings.email}</Link>

@@ -31,12 +31,12 @@ const shown = posts.slice(0, 3);
   <section aria-labelledby={`${id}-title`}>
     <Container class="pb-(--size-grid-bottom)">
       <div class="border-t border-rule pt-(--size-article-related-top) lg:grid lg:grid-cols-12 lg:gap-x-[1.5rem]">
-        <Heading id={`${id}-title`} level={2} size="article-related" reveal class="mb-(--size-article-gap) lg:col-span-4 lg:mb-0">
+        <Heading id={`${id}-title`} level={2} size="article-related" class="mb-(--size-article-gap) lg:col-span-4 lg:mb-0">
           {heading}
         </Heading>
         <ul role="list" class="m-0 grid list-none grid-cols-1 gap-y-[2rem] p-0 lg:col-span-8 lg:col-start-5 lg:grid-cols-3 lg:gap-x-[1.5rem]">
           {shown.map((post) => (
-            <li data-reveal class="flex">
+            <li class="flex">
               <div class="w-full">
                 <ArticleCard
                   post={post}

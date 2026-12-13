@@ -36,7 +36,7 @@ const shown = projects.slice(0, 3);
   <section aria-labelledby={`${id}-title`} class:list={['bg-white', tight ? 'pb-(--size-grid-bottom)' : 'pb-4xl']}>
     <Container class={tight ? 'pt-(--size-related-top-tight)' : 'pt-(--size-related-top)'}>
       <div class="grid grid-cols-1 gap-x-sm lg:grid-cols-[1fr_auto] lg:items-center">
-        <Heading id={`${id}-title`} size="heading-lg" reveal>
+        <Heading id={`${id}-title`} size="heading-lg">
           {heading}
         </Heading>
         <a

@@ -34,16 +34,16 @@ const { eyebrow, lead, paragraphs, founder } = Astro.props;
   label={eyebrow ? undefined : 'Our story'}
 >
   {eyebrow && (
-    <Eyebrow as="h2" reveal>
+    <Eyebrow as="h2">
       <span id="about-story-title">{eyebrow}</span>
     </Eyebrow>
   )}
   <div class="mt-sm mb-(--size-block-gap) h-px bg-rule"></div>
-  <Text size="story-lead" pretty reveal>
+  <Text size="story-lead" pretty>
     {lead}
   </Text>
   <div class="mt-(--size-story-row-top) flex flex-col gap-[3.5rem] lg:grid lg:grid-cols-[4fr_8fr] lg:items-end lg:gap-x-[4rem]">
-    <div data-reveal class="lg:order-2 lg:max-w-[56.25rem] lg:columns-2 lg:gap-x-[2.5rem]">
+    <div class="lg:order-2 lg:max-w-[56.25rem] lg:columns-2 lg:gap-x-[2.5rem]">
       {paragraphs.map((html) => (
         <Text class="mb-[1rem] max-lg:last:mb-0 lg:mb-[1.125rem]">
           <Fragment set:html={html} />

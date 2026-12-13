@@ -35,10 +35,10 @@ const hasRight = body.length > 0 || testimonial !== null;
       <div class="min-w-0 lg:col-span-3">
         {specs.length > 0 && (
           <>
-            <Heading level={2} size="details-title" reveal class="mb-[20px]">
+            <Heading level={2} size="details-title" class="mb-[20px]">
               Project details
             </Heading>
-            <dl data-reveal class="m-0 border-t border-rule">
+            <dl class="m-0 border-t border-rule">
               {specs.map((spec) => (
                 <div class="grid grid-cols-2 gap-x-sm border-b border-rule py-(--size-spec-row-pad) lg:grid-cols-3">
                   <Text as="dt" size="spec-row" tone="faint">
@@ -57,12 +57,11 @@ const hasRight = body.length > 0 || testimonial !== null;
             <Heading
               level={3}
               size="details-title"
-              reveal
               class:list={['mb-[20px]', specs.length > 0 && 'mt-(--size-info-block-gap)']}
             >
               Services
             </Heading>
-            <div data-reveal class="border-t border-rule pt-(--size-info-chips-pad)">
+            <div class="border-t border-rule pt-(--size-info-chips-pad)">
               <ul class="m-0 flex list-none flex-wrap gap-2xs p-0">
                 {services.map((service) => (
                   <Chip as="li" variant="service">
@@ -78,12 +77,12 @@ const hasRight = body.length > 0 || testimonial !== null;
         {body.length > 0 && (
           <div class="flex flex-col gap-(--size-info-para-gap)">
             {body.map((paragraph) => (
-              <Text size="project-body" reveal set:html={paragraph} />
+              <Text size="project-body" set:html={paragraph} />
             ))}
           </div>
         )}
         {testimonial && (
-          <figure data-reveal class:list={['m-0 border-l-2 border-red py-3xs pl-sm', body.length > 0 && 'mt-md']}>
+          <figure class:list={['m-0 border-l-2 border-red py-3xs pl-sm', body.length > 0 && 'mt-md']}>
             <Text as="blockquote" size="body-lg" class="max-lg:font-light">
               {testimonial.quote}
             </Text>

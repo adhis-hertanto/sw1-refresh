@@ -6,7 +6,8 @@
  * - Focus moves to the first link on open and returns to the Menu button on close; Tab is
  *   trapped inside the panel and the rest of the page is made inert while open.
  * - Page scroll is locked while open (the panel scrolls inside itself).
- * - The panel fades in and out; reduced motion skips it.
+ * - The panel fades in and out; reduced motion skips it. Leaving the page (a link in the panel, or
+ *   restoring the page from the back/forward cache) always leaves it closed.
  *
  * Markup contract: `[data-menu]` root (id referenced by the toggle's aria-controls) containing
  * `[data-menu-panel]` and `[data-menu-close]`.
@@ -131,6 +132,20 @@ function setupMenu(root: HTMLElement): void {
   });
   desktop.addEventListener('change', () => {
     if (desktop.matches) close(false, true);
+  });
+  // A link in the menu starts closing it as the page is left. Make sure the page the view transition
+  // photographs (and the one the back button restores) is without the panel.
+  const settle = (): void => {
+    if (isOpen) close(false, true);
+    else if (!root.hidden) {
+      animation?.cancel();
+      root.hidden = true;
+      root.inert = true;
+    }
+  };
+  window.addEventListener('pageswap', settle);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) settle();
   });
   document.addEventListener('keydown', (event) => {
     if (!isOpen) return;

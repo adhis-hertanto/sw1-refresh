@@ -100,7 +100,7 @@ const ariaLabel = variant === 'square' ? label : undefined;
 ---
 
 {inert ? (
-  <span class:list={classes} aria-label={ariaLabel}>
+  <span data-appear-block class:list={classes} aria-label={ariaLabel}>
     {variant !== 'square' && (
       <span>
         <slot />
@@ -109,7 +109,7 @@ const ariaLabel = variant === 'square' ? label : undefined;
     {iconName && <Icon name={iconName} size={iconSize} />}
   </span>
 ) : href ? (
-  <a href={withBase(href)} class:list={classes} aria-label={ariaLabel}>
+  <a href={withBase(href)} data-appear-block class:list={classes} aria-label={ariaLabel}>
     {variant !== 'square' && (
       <span>
         <slot />
@@ -118,7 +118,7 @@ const ariaLabel = variant === 'square' ? label : undefined;
     {iconName && <Icon name={iconName} size={iconSize} />}
   </a>
 ) : (
-  <button type={type} class:list={classes} aria-label={ariaLabel} {...rest}>
+  <button type={type} data-appear-block class:list={classes} aria-label={ariaLabel} {...rest}>
     {variant !== 'square' && (
       <span>
         <slot />

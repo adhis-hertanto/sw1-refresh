@@ -1,7 +1,7 @@
 ---
 /**
  * Text: running text at every step of the type scale, with tone and weight variants.
- * Use Lead for large intro statements. `reveal` fades it up on scroll (islands/reveal.ts).
+ * Use Lead for large intro statements. Its words rise in on scroll (islands/appear.ts).
  */
 export type TextSize =
   | 'intro'
@@ -45,11 +45,10 @@ interface Props {
   tone?: TextTone;
   weight?: 'light' | 'regular' | 'medium' | 'semibold';
   pretty?: boolean;
-  reveal?: boolean;
   class?: string;
 }
 
-const { as: Tag = 'p', size = 'body', tone = 'ink', weight, pretty = false, reveal = false, class: className } = Astro.props;
+const { as: Tag = 'p', size = 'body', tone = 'ink', weight, pretty = false, class: className } = Astro.props;
 
 const sizes: Record<TextSize, string> = {
   intro: 'text-intro',
@@ -104,7 +103,6 @@ const weights = {
 ---
 
 <Tag
-  data-reveal={reveal ? '' : undefined}
   class:list={[
     'm-0 not-italic',
     sizes[size],

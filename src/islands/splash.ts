@@ -10,7 +10,13 @@
  *   +250ms       after the counter ends: the panel slides up off the screen (1s, ease-in-out)
  *                and the header fades in 450ms later (500ms)
  *   +1300ms      overlay removed, flags cleared
+ *
+ * When Home is reached through a page transition (first visit this session, arriving from another
+ * page), the timeline starts once the transition has finished, so the count is not played behind
+ * the wipe.
  */
+
+import { whenPageReady } from '@/lib/page-ready';
 
 const COUNT_MS = 2600;
 const SLIDE_DELAY_MS = 250;
@@ -52,7 +58,7 @@ export function initSplash(): void {
     header?.animate([{ opacity: 0 }, { opacity: 1 }], { ...HEADER_FADE, easing: 'ease', fill: 'backwards' });
   };
 
-  const start = performance.now();
+  let start = 0;
   const tick = (now: number): void => {
     const elapsed = Math.min(1, (now - start) / COUNT_MS);
     counter.textContent = `${Math.round(easeInOut(elapsed) * 100)}%`;
@@ -63,5 +69,8 @@ export function initSplash(): void {
     window.setTimeout(slide, SLIDE_DELAY_MS);
     window.setTimeout(finish, DONE_DELAY_MS);
   };
-  requestAnimationFrame(tick);
+  void whenPageReady().then(() => {
+    start = performance.now();
+    requestAnimationFrame(tick);
+  });
 }

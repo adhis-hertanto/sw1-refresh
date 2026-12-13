@@ -34,11 +34,11 @@ const { post, backLabel } = Astro.props;
   <div class="flex flex-col gap-(--size-article-gap) lg:col-span-7 lg:col-start-5">
     {post.body.map((block) =>
       block.type === 'text' ? (
-        <Text size="article-body" reveal>
+        <Text size="article-body">
           <Fragment set:html={block.html} />
         </Text>
       ) : (
-        <div data-reveal class="relative aspect-3/2 overflow-hidden bg-placeholder-light">
+        <div class="relative aspect-3/2 overflow-hidden bg-placeholder-light">
           <Image
             src={block.media.src}
             width={block.media.width}

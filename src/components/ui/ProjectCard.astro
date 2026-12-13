@@ -28,7 +28,7 @@ const frames = {
 };
 ---
 
-<a href={withBase(`/projects/${project.slug}`)} draggable="false" data-reveal class="group block text-ink">
+<a href={withBase(`/projects/${project.slug}`)} draggable="false" class="group block text-ink">
   <div class:list={['relative overflow-hidden bg-placeholder-light', frames[variant]]}>
     <Image
       src={thumbnail?.src}

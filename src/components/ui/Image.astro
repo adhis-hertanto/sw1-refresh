@@ -58,6 +58,7 @@ const aspect = ratio ?? (width && height ? `${width} / ${height}` : undefined);
 
 {src && width && height ? (
   <div
+    data-appear-media={fill ? 'fill' : 'flow'}
     class:list={[
       'overflow-hidden',
       fill ? 'absolute inset-0 h-full w-full' : 'relative',

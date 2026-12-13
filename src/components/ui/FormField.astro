@@ -47,7 +47,7 @@ const control = [
 ].join(' ');
 ---
 
-<div data-field={name} class:list={['group flex flex-col gap-[10px]', className]}>
+<div data-field={name} data-appear-block class:list={['group flex flex-col gap-[10px]', className]}>
   <label for={id} class="text-label text-ink">
     {label}
     {optional && <span class="font-normal text-ink-soft"> (optional)</span>}
