@@ -1,12 +1,13 @@
 ---
 /**
  * JoinStage: the opening of Join Us. A white screen with "Join us", the intro and a hero photo;
- * scrolling lifts them away while eight culture photos rise through the screen at two speeds, and
- * the last one grows to fill it (blurred and dimmed) under the "Our Culture, Values & Benefits"
- * heading. Phones and desktop run the same scroll story, like the Home projects stage; phone cards
- * are 60% of the desktop size.
+ * scrolling lifts them away while the culture photos (each used once) rise through the screen at two
+ * speeds, and the last one grows to fill it (blurred and dimmed) under the "Our Culture, Values &
+ * Benefits" heading. Phones and desktop run the same scroll story, like the Home projects stage;
+ * phone cards are 60% of the desktop size and start rising right behind the hero photo.
  *
- * Live (JavaScript on, motion allowed): the outer box is 5.65 screens tall and the panel sticks to
+ * Live (JavaScript on, motion allowed): the outer box is 5.2 screens tall on phones and 5.65 on
+ * desktop, and the panel sticks to
  * the top while src/islands/join-stage.ts writes every card's position, opacity, size and the
  * heading overlay from the scroll position (formulas in that file). The board values (left as % of
  * the width, width in px at 1440px, or at 390px on phones, z layer, speed s, entry e) are set here
@@ -16,13 +17,17 @@
  * Static (reduced motion, no JS): the panel is one screen tall (640px to 900px) with just the
  * hero text and photo, followed by the culture card (blurred photo, copy, list).
  *
- * The culture copy lives once in the card section below the stage. That card is visible on phones
- * (the stage's end frame shows only the heading) and in the static layout; with the stage live on
- * desktop it is visually hidden and the stage's own copy (aria-hidden) is what you see.
+ * The culture copy lives once in the card section below the stage. With the stage live on desktop
+ * that card is visually hidden and the stage's own copy (aria-hidden) is what you see. With the
+ * stage live on phones the card is pulled up behind the panel so it starts exactly where the
+ * expanded photo ends: the expanded card IS the culture card (same photo, same heading position),
+ * and once the panel releases, its copy and list simply keep scrolling in the same card. In the
+ * static layout it is an ordinary card after the hero.
  *
  * Hooks for the island: data-join-stage (outer), data-join-pin (panel), data-join-hero (text),
  * data-join-photo (hero photo), data-join-card with data-s / data-e, data-join-big (the last
- * card) with data-join-big-media and data-join-dim inside, data-join-frame (end-frame overlay).
+ * card) with data-join-big-media and data-join-dim inside, data-join-frame (end-frame overlay),
+ * data-join-culture (the culture card, read on phones to size the photo as one).
  *
  * Props
  *   page  { title, intro, hero, image (the last card and the culture card's photo), culture }
@@ -40,16 +45,18 @@ interface Props {
 const { page } = Astro.props;
 const { culture } = page;
 
-/** Board values per card: left (% of width), width at 1440px and at 390px, z layer (1 behind the hero text, 4 over it), speed, entry. */
+/**
+ * Board values per card: left (% of width), width at 1440px and at 390px, z layer (1 behind the hero
+ * text, 4 over it), speed, entry. One slot per culture photo; a slot with no photo is not drawn, so
+ * no photo ever repeats.
+ */
 const spots = [
   { x: 6, w: 220, mw: 132, z: 4, s: 1.15, e: 0.02 },
-  { x: 66, w: 200, mw: 120, z: 1, s: 0.85, e: 0.2 },
-  { x: 32, w: 280, mw: 168, z: 4, s: 1.15, e: 0.4 },
-  { x: 80, w: 190, mw: 114, z: 1, s: 0.85, e: 0.62 },
-  { x: 12, w: 180, mw: 108, z: 1, s: 0.85, e: 0.85 },
-  { x: 52, w: 240, mw: 144, z: 4, s: 1.15, e: 1.08 },
-  { x: 72, w: 210, mw: 126, z: 1, s: 0.85, e: 1.32 },
-  { x: 4, w: 260, mw: 156, z: 4, s: 1.15, e: 1.55 },
+  { x: 66, w: 200, mw: 120, z: 1, s: 0.85, e: 0.3 },
+  { x: 32, w: 280, mw: 168, z: 4, s: 1.15, e: 0.58 },
+  { x: 80, w: 190, mw: 114, z: 1, s: 0.85, e: 0.86 },
+  { x: 52, w: 240, mw: 144, z: 4, s: 1.15, e: 1.14 },
+  { x: 12, w: 180, mw: 108, z: 1, s: 0.85, e: 1.42 },
 ] as const;
 const bigSpot = { x: 38, w: 380, mw: 228, z: 6, s: 1.0, e: 1.74 } as const;
 
@@ -62,7 +69,7 @@ const cardStyle = (spot: { x: number; w: number; mw: number; z: number }) => ({
 const cardClass =
   'absolute top-0 left-[clamp(var(--size-margin-page),var(--x),calc(100%-var(--cw)-var(--size-margin-page)))] z-(--z) w-(--cw) [--cw:calc(var(--mw)*var(--u))] lg:[--cw:calc(var(--w)*var(--u))] will-change-[transform,opacity]';
 
-const gallery = culture.gallery;
+const gallery = culture.gallery.slice(0, spots.length);
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
@@ -70,11 +77,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
   document.documentElement.setAttribute('data-js', '');
 </script>
 
-<div data-join-stage class="relative stage:h-[565svh]">
+<div data-join-stage class="relative stage:h-[520svh] lg:stage:h-[565svh]">
   <section
     data-join-pin
     aria-labelledby="join-hero"
-    class="relative isolate h-[clamp(40rem,100svh,56.25rem)] overflow-hidden bg-white [--u:calc(min(100vw,40rem)/390)] lg:[--u:calc(min(100vw,120rem)/1440)] stage:sticky stage:top-0 stage:h-svh"
+    class="relative isolate h-[clamp(40rem,100svh,56.25rem)] overflow-hidden bg-white [--u:calc(min(100vw,40rem)/390)] lg:[--u:calc(min(100vw,120rem)/1440)] stage:sticky stage:top-0 stage:z-10 stage:h-svh"
   >
     <div
       data-join-hero
@@ -105,8 +112,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
 
     <div aria-hidden="true" class="pointer-events-none hidden stage:invisible stage:block">
-      {spots.map((spot, index) => {
-        const photo = gallery.length > 0 ? gallery[index % gallery.length] : null;
+      {gallery.map((photo, index) => {
+        const spot = spots[index]!;
         return (
           <div
             data-join-card
@@ -154,7 +161,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       data-join-frame
       aria-hidden="true"
       data-tone="dark"
-      class="pointer-events-none absolute inset-(--size-margin-page) z-7 hidden flex-col justify-end px-(--size-stage-pad-x) pt-(--size-stage-pad-top) pb-(--size-stage-pad-bottom) text-white opacity-0 stage:flex lg:justify-between"
+      class="pointer-events-none absolute inset-x-(--size-margin-page) top-(--size-margin-page) bottom-0 z-7 hidden flex-col justify-end px-(--size-stage-pad-x) pt-(--size-stage-pad-top) pb-(--size-stage-pad-bottom) text-white opacity-0 stage:flex lg:bottom-(--size-margin-page) lg:justify-between"
     >
       <div class="lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-[1.5rem]">
         <Heading level={2} size="stage-heading" tone="dark" class="lg:col-span-6">
@@ -185,10 +192,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </section>
 </div>
 
-<section aria-labelledby="join-culture" class="lg:stage:sr-only">
+<section
+  aria-labelledby="join-culture"
+  class="lg:stage:sr-only max-lg:stage:-mt-[calc(100svh-var(--size-margin-page))]"
+>
   <div class="px-(--size-margin-page) pb-(--size-culture-bottom) lg:h-[clamp(40rem,100svh,56.25rem)] lg:py-(--size-margin-page)">
-    <div data-tone="dark" class="relative h-full overflow-hidden bg-grey-900 text-white">
-      <span aria-hidden="true" class="absolute inset-0 block scale-105 blur-[4px] lg:blur-[5px]">
+    <div
+      data-join-culture
+      data-tone="dark"
+      class="relative h-full overflow-hidden bg-grey-900 text-white max-lg:stage:min-h-[calc(100svh-var(--size-margin-page))]"
+    >
+      <span aria-hidden="true" class="absolute inset-0 block scale-105 blur-[4px] max-lg:stage:blur-[5px] lg:blur-[5px]">
         <Image
           src={page.image?.src}
           width={page.image?.width}
@@ -200,10 +214,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
           sizes="100vw"
         />
       </span>
-      <span aria-hidden="true" class="absolute inset-0 bg-ink/60 lg:bg-ink/58"></span>
-      <div class="relative flex h-full flex-col justify-between px-(--size-card-pad-x) pt-(--size-stage-pad-top) pb-(--size-card-pad-bottom)">
+      <span aria-hidden="true" class="absolute inset-0 bg-ink/60 max-lg:stage:bg-ink/58 lg:bg-ink/58"></span>
+      <div class="relative flex h-full flex-col justify-between px-(--size-card-pad-x) pt-(--size-stage-pad-top) pb-(--size-card-pad-bottom) max-lg:stage:px-(--size-stage-pad-x)">
         <div class="lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-[1.5rem]">
-          <Heading id="join-culture" level={2} size="culture-title" tone="dark" class="lg:col-span-6">
+          <Heading
+            id="join-culture"
+            level={2}
+            size="culture-title"
+            tone="dark"
+            class="max-lg:stage:flex max-lg:stage:min-h-[calc(100svh-var(--size-margin-page)-var(--size-stage-pad-top)-var(--size-stage-pad-bottom))] max-lg:stage:items-end max-lg:stage:text-stage-heading lg:col-span-6"
+          >
             {culture.heading}
           </Heading>
           <div class="mt-md flex flex-col gap-[0.875rem] lg:col-span-5 lg:col-start-8 lg:mt-0 lg:gap-[1rem]">

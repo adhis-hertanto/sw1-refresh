@@ -58,7 +58,11 @@ const aspect = ratio ?? (width && height ? `${width} / ${height}` : undefined);
 
 {src && width && height ? (
   <div
-    class:list={['relative overflow-hidden', fill && 'absolute inset-0 h-full w-full', className]}
+    class:list={[
+      'overflow-hidden',
+      fill ? 'absolute inset-0 h-full w-full' : 'relative',
+      className,
+    ]}
     style={aspect && !fill ? { aspectRatio: aspect } : undefined}
   >
     <AstroImage
