@@ -1,6 +1,6 @@
 ---
 /**
- * CapabilityList: dark section with a large indented heading, then the ten capabilities as a list
+ * CapabilityList: dark section with a large heading, then the ten capabilities as a list
  * of big names (separated by hairlines) beside a sticky photo. The row that has scrolled to the
  * middle of the screen is the active one: its name turns white (the others stay dim), a round plus
  * button appears at its end and the photo changes to that capability's image (a cross-fade).
@@ -45,7 +45,7 @@ const { heading, services } = Astro.props;
       tone="dark"
       id="home-capabilities-title"
       pretty
-      class="indent-[12%] lg:max-w-[73.75rem]"
+      class="lg:max-w-[73.75rem]"
     >
       {heading}
     </Heading>

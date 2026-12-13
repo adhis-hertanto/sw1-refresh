@@ -4,7 +4,7 @@
  *
  * Props
  *   lead        the large statement (the whole copy of the section)
- *   layout      'statement' (default): one large heading with its first line indented 12%, on the
+ *   layout      'statement' (default): one large heading with no indent, on the
  *               page margins (Studio, Sustainability, Futurescape)
  *               'stacked': eyebrow, a hairline, the full-width lead, then `paragraphs` in two text
  *               columns across the right 8/12 (one column on narrow screens), in full black (Services)
@@ -58,7 +58,7 @@ const { lead, layout = 'statement', eyebrow = null, paragraphs = [], id = 'overv
   </Section>
 ) : (
   <Section top="section" bottom="grid" labelledby={id}>
-    <Heading level={2} size="statement" id={id} class="indent-[12%] lg:[text-wrap:pretty] lg:max-w-[73.75rem]">
+    <Heading level={2} size="statement" id={id} class="lg:[text-wrap:pretty] lg:max-w-[73.75rem]">
       {lead}
     </Heading>
   </Section>
