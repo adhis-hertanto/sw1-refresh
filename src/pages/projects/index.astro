@@ -13,7 +13,7 @@ import { getPage, getProjects } from '@/lib/content';
 const [projects, home] = await Promise.all([getProjects(), getPage('home')]);
 ---
 
-<BaseLayout title="Projects" description={home.projects.body} footer={false}>
+<BaseLayout headerTone="dark" title="Projects" description={home.projects.body} footer={false}>
   <script is:inline slot="head">
     if (new URLSearchParams(location.search).get('view') === 'grid') {
       document.documentElement.setAttribute('data-view-grid', '');

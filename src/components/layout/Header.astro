@@ -1,49 +1,94 @@
 ---
 /**
- * Header: the floating white pill, fixed and centred at every width, with the logo
- * (links home) on the left and the menu button on the right. Renders the Menu that
- * the button opens.
+ * Header: text navigation laid over the top of the page (absolute, scrolls away with it).
+ * From 1024px it is a four-column row: logo, "SW1 Solutions" (home), the "What we do" links and
+ * the "Who we are" links with Contact us at the far right. Below 1024px it is the logo and a
+ * "Menu" text button that opens the Menu.
  *
- * Hooks for other scripts: `data-header` on the pill, `data-header-logo` on the logo link
- * (the home splash hides the pill and measures the logo slot; while it plays, the
- * splash-load / splash-fly variants hide the pill and then the logo link).
+ * Hooks for other scripts: `data-header` on the bar, `data-header-logo` on the logo link
+ * (the home splash hides the bar and measures the logo slot; while it plays, the
+ * splash-load / splash-fly variants hide the bar and then the logo link).
  *
  * Props
  *   current  Path of the current page, used for the menu's current-page marker.
+ *   tone     'light' (white text and logo, for photo heroes; default) or 'dark' (black text and
+ *            the red/black logo, for pages that open on white).
  */
-import Icon from '@/components/ui/Icon.astro';
+import Link from '@/components/ui/Link.astro';
 import Logo from '@/components/ui/Logo.astro';
 import Menu from './Menu.astro';
+import { getSiteSettings } from '@/lib/content';
 import { withBase } from '@/lib/paths';
 
 interface Props {
   current: string;
+  tone?: 'light' | 'dark';
 }
 
-const { current } = Astro.props;
+const { current, tone = 'light' } = Astro.props;
+const settings = await getSiteSettings();
+
+const [whatWeDo, whoWeAre] = settings.navGroups;
+const contact = whoWeAre?.items.find((item) => item.href === '/contact');
+const whoLinks = whoWeAre?.items.filter((item) => item !== contact) ?? [];
+const link = 'block text-label font-regular';
 ---
 
 <header
   data-header
-  class="fixed top-(--size-header-top) left-1/2 z-(--z-header) flex -translate-x-1/2 h-(--size-header-height) w-(--size-header-width) items-center justify-between border border-rule bg-white pr-3xs pl-(--size-header-inset) splash-load:opacity-0"
+  class:list={[
+    'pointer-events-none absolute top-0 right-0 left-0 z-(--z-header) flex items-center justify-between px-(--size-margin-page) pt-sm splash-load:opacity-0 lg:grid lg:grid-cols-4 lg:items-start lg:gap-sm lg:pt-lg',
+    tone === 'light' ? 'text-white' : 'text-ink',
+  ]}
 >
   <a
     href={withBase('/')}
     aria-label="SW1 Solutions home"
     data-header-logo
-    class="flex items-center splash-fly:opacity-0"
+    class="pointer-events-auto block splash-fly:opacity-0"
   >
-    <Logo variant="primary" size="var(--size-header-logo)" />
+    <Logo variant={tone === 'light' ? 'light' : 'primary'} size="var(--size-header-logo)" />
   </a>
+
   <button
     type="button"
-    aria-label="Open menu"
     aria-expanded="false"
     aria-controls="site-menu"
     data-menu-toggle
-    class="flex size-(--size-icon-button) cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-ink"
+    class="pointer-events-auto cursor-pointer border-0 bg-transparent py-2xs text-label font-regular text-inherit lg:hidden"
   >
-    <Icon name="menu" size={22} />
+    Menu
   </button>
+
+  <Link href="/" class="pointer-events-auto hidden self-start justify-self-start text-label font-regular lg:block">
+    {settings.name}
+  </Link>
+
+  {whatWeDo && (
+    <nav aria-label={whatWeDo.heading} class="pointer-events-auto hidden flex-col items-start lg:flex">
+      {whatWeDo.items.map((item) => (
+        <Link href={item.href ?? undefined} class={link}>
+          {item.label}
+        </Link>
+      ))}
+    </nav>
+  )}
+
+  {whoWeAre && (
+    <div class="pointer-events-auto hidden justify-between gap-sm lg:flex">
+      <nav aria-label={whoWeAre.heading} class="flex flex-col items-start">
+        {whoLinks.map((item) => (
+          <Link href={item.href ?? undefined} class={link}>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+      {contact && (
+        <Link href={contact.href ?? undefined} class={link}>
+          {contact.label}
+        </Link>
+      )}
+    </div>
+  )}
 </header>
 <Menu current={current} />

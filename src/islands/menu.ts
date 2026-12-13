@@ -1,15 +1,15 @@
 /**
- * Menu island: opens and closes the panel the header pill expands into.
+ * Menu island: opens and closes the panel the header's Menu button expands into.
  *
- * - Hamburger (`[data-menu-toggle]`) opens; close button, Esc, a click outside the panel
+ * - The Menu button (`[data-menu-toggle]`) opens; close button, Esc, a click outside the panel
  *   or a click on a link closes.
- * - Focus moves to the first link on open and returns to the hamburger on close; Tab is
+ * - Focus moves to the first link on open and returns to the Menu button on close; Tab is
  *   trapped inside the panel and the rest of the page is made inert while open.
  * - Page scroll is locked while open.
- * - The panel animates from the pill's size to its own (and back); reduced motion skips it.
+ * - The panel animates from the Menu button's size to its own (and back); reduced motion skips it.
  *
  * Markup contract: `[data-menu]` root (id referenced by the toggle's aria-controls) containing
- * `[data-menu-panel]` and `[data-menu-close]`; the pill is `[data-header]`.
+ * `[data-menu-panel]` and `[data-menu-close]`.
  */
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
@@ -32,8 +32,8 @@ function setupMenu(root: HTMLElement): void {
   const panel = root.querySelector<HTMLElement>('[data-menu-panel]');
   const closeButton = root.querySelector<HTMLElement>('[data-menu-close]');
   const toggles = document.querySelectorAll<HTMLElement>(`[data-menu-toggle][aria-controls="${root.id}"]`);
-  const pill = document.querySelector<HTMLElement>('[data-header]');
-  if (!panel || !closeButton || toggles.length === 0 || !pill) return;
+  const origin = toggles[0];
+  if (!panel || !closeButton || !origin) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const lockedStyles = { overflow: '', scrollbarGutter: '' };
@@ -99,7 +99,7 @@ function setupMenu(root: HTMLElement): void {
     root.inert = false;
     setExpanded(true);
     lockPage();
-    void resize(sizeOf(pill), sizeOf(panel));
+    void resize(sizeOf(origin), sizeOf(panel));
     (panel.querySelector<HTMLElement>('nav a[href]') ?? closeButton).focus({ preventScroll: true });
   };
 
@@ -109,7 +109,7 @@ function setupMenu(root: HTMLElement): void {
     setExpanded(false);
     unlockPage();
     if (restoreFocus) toggles[0]?.focus();
-    void resize(sizeOf(panel), sizeOf(pill)).then(() => {
+    void resize(sizeOf(panel), sizeOf(origin)).then(() => {
       if (isOpen) return;
       root.hidden = true;
       root.inert = true;

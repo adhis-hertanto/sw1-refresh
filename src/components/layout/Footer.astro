@@ -1,99 +1,97 @@
 ---
 /**
  * Footer: light grey (#F7F7F7) block shown on every page (except where a page opts out
- * in BaseLayout). Heading and contact line, two nav groups, social tiles, copyright and a
- * large decorative logo. All copy comes from the site settings.
+ * in BaseLayout). Top: greyed "start a conversation" heading over a large underlined Contact
+ * link, a two-column list of page links, then address, email and phone. Bottom: copyright,
+ * Back to top and the social links. All copy comes from the site settings.
  *
- * Layout: below 640px everything stacks (nav groups in two columns); 640-1023px puts the
- * heading and contact on their own row, then nav groups and socials side by side; from 1024px
- * the heading block, nav groups and socials share one row over a bottom row holding the
- * copyright and the logo.
+ * Layout: below 1024px everything stacks and the bottom row reads socials + Back to top, then
+ * the copyright; from 1024px the heading, links and address (6/3/3 columns) sit over a bottom
+ * row holding the copyright, Back to top and socials in the same columns.
  */
 import Container from './Container.astro';
-import Eyebrow from '@/components/ui/Eyebrow.astro';
 import Heading from '@/components/ui/Heading.astro';
-import Icon from '@/components/ui/Icon.astro';
 import Link from '@/components/ui/Link.astro';
-import Logo from '@/components/ui/Logo.astro';
 import Text from '@/components/ui/Text.astro';
 import { getSiteSettings } from '@/lib/content';
 
 const settings = await getSiteSettings();
-const tile =
-  'flex size-(--size-social-tile) items-center justify-center bg-white text-ink transition-colors duration-(--duration-fast)';
+
+const items = [
+  { label: 'Home', href: '/' },
+  ...settings.navGroups.flatMap((group) => group.items),
+];
+/** Page links in the order the design lists them: first column, then second. */
+const order = ['Home', 'Projects', 'Capabilities', 'Studio', 'About', 'Join us', 'Sustainability', 'Futurescape', 'Insights'];
+const links = order.flatMap((label) => items.filter((item) => item.label === label));
+const columns = [links.slice(0, 5), links.slice(5)];
+
+const contact = items.find((item) => item.href === '/contact');
+const address = settings.address.slice(1).join(', ');
+const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
 ---
 
 <footer class="bg-grey-50 text-ink">
-  <Container bleed class="px-(--size-inset-hero) pt-(--size-footer-top) pb-xl">
-    <div class="flex flex-col lg:min-h-(--size-footer-height)">
-      <div class="grid grid-cols-2 gap-x-sm gap-y-lg sm:grid-cols-12 sm:gap-x-md">
-        <div class="col-span-2 sm:col-span-12 lg:col-span-5">
-          <Heading level={2} size="heading-md">
-            {settings.footerHeading}
-          </Heading>
-          <Text size="body" tone="muted" weight="light" class="mt-sm">
-            <Link href={`mailto:${settings.email}`} variant="underlined" class="text-ink">
-              {settings.email}
-            </Link>
-            <span class="mx-2xs hidden sm:inline" aria-hidden="true">
-              |
-            </span>
-            <br class="sm:hidden" />
-            <Link href={settings.phone.href} variant="underlined" class="text-ink">
-              {settings.phone.display}
-            </Link>
-          </Text>
-        </div>
-
-        {settings.navGroups.map((group, index) => (
-          <nav
-            aria-label={group.heading}
-            class:list={['sm:col-span-4 lg:col-span-2', index === 0 && 'lg:col-start-7']}
+  <Container
+    bleed
+    class="flex min-h-(--size-footer-height) flex-col justify-between gap-2xl px-(--size-margin-page) pt-(--size-footer-top) pb-(--size-footer-bottom)"
+  >
+    <div class="grid grid-cols-1 gap-lg lg:grid-cols-12 lg:gap-sm">
+      <div class="lg:col-span-6">
+        <Heading level={2} size="intro" class="text-ink/30!">
+          {settings.footerHeading}
+        </Heading>
+        {contact && (
+          <Link
+            href={contact.href ?? undefined}
+            class="mt-2xs inline-block border-b-[1.5px] border-ink pb-3xs text-intro"
           >
-            <Eyebrow class="mb-xs">{group.heading}</Eyebrow>
-            <ul class="m-0 flex list-none flex-col p-0">
-              {group.items.map((item) => (
-                <li>
-                  <Link href={item.href ?? undefined} class="block py-3xs text-nav">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            {contact.label}
+          </Link>
+        )}
+      </div>
+
+      <nav aria-label="Footer" class="grid grid-cols-2 gap-sm lg:col-span-3">
+        {columns.map((column) => (
+          <ul class="m-0 flex list-none flex-col p-0">
+            {column.map((item) => (
+              <li>
+                <Link href={item.href ?? undefined} class="block text-nav">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         ))}
+      </nav>
 
-        <ul class="col-span-2 m-0 flex list-none gap-2xs self-start p-0 sm:col-span-4 sm:justify-self-end lg:col-span-2">
-          {settings.socials.map((social) => (
-            <li>
-              {social.href ? (
-                <a
-                  href={social.href}
-                  aria-label={social.label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class:list={[tile, 'hover:bg-ink hover:text-white']}
-                >
-                  <Icon name={social.network} size={20} />
-                </a>
-              ) : (
-                <span role="img" aria-label={social.label} class={tile}>
-                  <Icon name={social.network} size={20} />
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="mt-auto flex items-end justify-between gap-md pt-2xl">
-        <Text size="micro" tone="muted">
-          {settings.copyright}
+      <div class="lg:col-span-3">
+        <Text size="body-sm">{address}</Text>
+        <Text size="body-sm" class="mt-sm">
+          <Link href={`mailto:${settings.email}`}>{settings.email}</Link>
+          <br />
+          <Link href={settings.phone.href}>{settings.phone.display}</Link>
         </Text>
-        <div aria-hidden="true" class="opacity-14">
-          <Logo variant="dark" size="var(--size-footer-logo)" />
-        </div>
       </div>
+    </div>
+
+    <div class="grid grid-cols-2 items-baseline gap-x-sm gap-y-2xs text-body-sm lg:grid-cols-12">
+      <p class="order-3 col-span-2 m-0 lg:order-1 lg:col-span-6">
+        {settings.copyright}
+      </p>
+      <a href="#" class="order-2 justify-self-end text-ink/30 no-underline hover:underline underline-offset-4 lg:col-span-3 lg:justify-self-start">
+        Back to top
+      </a>
+      <ul class="order-1 m-0 flex list-none flex-wrap gap-x-2xs p-0 lg:order-3 lg:col-span-3">
+        {settings.socials.map((social, index) => (
+          <li>
+            <Link href={social.href ?? undefined} external>
+              {networkNames[social.network]}
+            </Link>
+            {index < settings.socials.length - 1 && ','}
+          </li>
+        ))}
+      </ul>
     </div>
   </Container>
 </footer>

@@ -34,10 +34,6 @@
           {
             "label": "Futurescape",
             "url": "/digital-future"
-          },
-          {
-            "label": "Insights",
-            "url": null
           }
         ]
       },
@@ -57,6 +53,10 @@
             "url": "/join-us"
           },
           {
+            "label": "Insights",
+            "url": null
+          },
+          {
             "label": "Contact us",
             "url": "/contact"
           }
@@ -65,13 +65,13 @@
     ],
     "socials": [
       {
-        "label": "SW1 on LinkedIn",
-        "network": "linkedin",
+        "label": "SW1 on Instagram",
+        "network": "instagram",
         "url": null
       },
       {
-        "label": "SW1 on Instagram",
-        "network": "instagram",
+        "label": "SW1 on LinkedIn",
+        "network": "linkedin",
         "url": null
       }
     ]
