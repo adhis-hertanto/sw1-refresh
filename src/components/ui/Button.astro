@@ -4,6 +4,7 @@
  *
  * variant
  *   block      Solid black block, label bottom-left, arrow bottom-right. Hover #333.
+ *   soft       Light grey block (#F1F1F1, darker on hover), label + icon (document downloads).
  *   outline    Bordered, label + optional icon. Hover inverts. size="sm" for compact controls (Close).
  *   square     Square icon-only control (carousel prev/next). Hover inverts. Needs `label`.
  *   underline  Text button with a bottom rule and trailing icon (e.g. View Gallery +).
@@ -15,7 +16,7 @@ import type { HTMLAttributes } from 'astro/types';
 import Icon, { type IconName } from './Icon.astro';
 import { withBase } from '@/lib/paths';
 
-type Variant = 'block' | 'outline' | 'square' | 'underline';
+type Variant = 'block' | 'soft' | 'outline' | 'square' | 'underline';
 
 interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
   variant?: Variant;
@@ -48,6 +49,7 @@ const {
 const dark = tone === 'dark';
 const defaultIcon: Record<Variant, IconName | false> = {
   block: 'arrow-right',
+  soft: false,
   outline: false,
   square: 'arrow-right',
   underline: 'plus',
@@ -61,6 +63,9 @@ const variants: Record<Variant, string> = {
     'text-button items-end justify-between bg-ink text-white transition-colors duration-(--duration-fast) hover:bg-ink-hover',
     'h-(--size-button-block-height) p-[18px_18px_16px_20px]',
     stretch ? 'w-full' : 'w-(--size-button-block-width)',
+  ].join(' '),
+  soft: [
+    'text-label h-[2.75rem] items-center gap-[10px] bg-grey-75 px-[16px] text-ink transition-colors duration-(--duration-fast) hover:bg-grey-150 lg:gap-[12px] lg:px-[18px]',
   ].join(' '),
   outline: [
     'items-center gap-[12px] border transition-colors duration-(--duration-fast)',
@@ -85,7 +90,12 @@ const variants: Record<Variant, string> = {
 };
 
 const classes = [base, variants[variant], inert && 'pointer-events-none cursor-default', className];
-const iconSize = variant === 'square' ? 18 : variant === 'underline' || variant === 'outline' ? 16 : 24;
+const iconSize =
+  variant === 'square'
+    ? 18
+    : variant === 'underline' || variant === 'outline' || variant === 'soft'
+      ? 16
+      : 24;
 const ariaLabel = variant === 'square' ? label : undefined;
 ---
 

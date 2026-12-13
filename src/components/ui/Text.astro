@@ -19,7 +19,15 @@ export type TextSize =
   | 'caption'
   | 'micro'
   | 'eyebrow'
-  | 'role';
+  | 'role'
+  | 'hero-copy'
+  | 'hero-tagline'
+  | 'story-lead'
+  | 'culture-item'
+  | 'value-body'
+  | 'cert-number'
+  | 'cert-point'
+  | 'founder-caption';
 
 export type TextTone = 'ink' | 'body' | 'muted' | 'soft' | 'faint' | 'white' | 'white-body' | 'white-muted';
 
@@ -51,6 +59,14 @@ const sizes: Record<TextSize, string> = {
   micro: 'text-micro',
   eyebrow: 'text-eyebrow',
   role: 'text-role',
+  'hero-copy': 'text-hero-copy',
+  'hero-tagline': 'text-hero-tagline',
+  'story-lead': 'text-story-lead',
+  'culture-item': 'text-culture-item',
+  'value-body': 'text-value-body',
+  'cert-number': 'text-cert-number',
+  'cert-point': 'text-cert-point',
+  'founder-caption': 'text-founder-caption',
 };
 const tones: Record<TextTone, string> = {
   ink: 'text-ink',

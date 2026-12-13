@@ -8,8 +8,7 @@
       "rendered": "Interior Designer"
     },
     "acf": {
-      "link_url": null,
-      "link_label": "View Role"
+      "link_url": null
     }
   },
   {
@@ -21,8 +20,7 @@
       "rendered": "Project Manager"
     },
     "acf": {
-      "link_url": null,
-      "link_label": "View Role"
+      "link_url": null
     }
   },
   {
@@ -34,8 +32,7 @@
       "rendered": "Workplace Strategist"
     },
     "acf": {
-      "link_url": null,
-      "link_label": "View Role"
+      "link_url": null
     }
   }
 ]

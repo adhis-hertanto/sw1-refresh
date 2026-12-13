@@ -64,12 +64,13 @@
       "rendered": "About"
     },
     "acf": {
-      "hero_title": "Design-led. Delivery-focused. People-first.",
+      "hero_title": "About",
       "hero_image": {
         "url": "/images/about/hero.webp",
         "alt": "",
         "video": "/videos/about-hero.mp4"
       },
+      "hero_tagline": "Design-led. Delivery-focused. People-first.",
       "story_eyebrow": "Our Story",
       "intro": "We create intuitive workplaces that help people and organisations thrive — with clarity, care, and purpose. Our work is driven by insight, shaped by experience, and built to perform.",
       "story": [
@@ -81,44 +82,70 @@
       ],
       "founder_image": {
         "url": "/images/about/founder.webp",
-        "alt": ""
+        "alt": "Swami Jayaraman, Founder, Managing Director"
       },
-      "values_eyebrow": "Values & Mission",
-      "values_heading": "What we believe in — and how we work",
+      "founder_name": "Swami Jayaraman",
+      "founder_role": "Founder, Managing Director",
+      "values_heading": "What we believe in\n— and how we work",
       "values": [
         {
           "title": "People-first",
-          "body": "We design for people — how they move, how they meet, how they live. Always."
+          "body": "We design for people — how they move, how they meet, how they live. Always.",
+          "image": {
+            "url": "/images/join/culture-4.webp",
+            "alt": ""
+          }
         },
         {
           "title": "Clarity matters",
-          "body": "In design, in communication, and in delivery. We keep things clear — at every stage."
+          "body": "In design, in communication, and in delivery. We keep things clear — at every stage.",
+          "image": {
+            "url": "/images/join/intro.webp",
+            "alt": ""
+          }
         },
         {
           "title": "Quality is the outcome of care",
-          "body": "Precision, pride, and process drive results that last."
+          "body": "Precision, pride, and process drive results that last.",
+          "image": {
+            "url": "/images/join/culture-6.webp",
+            "alt": ""
+          }
         },
         {
           "title": "Progress over ego",
-          "body": "We collaborate, adapt, and stay open to change — because we’re here to build better."
+          "body": "We collaborate, adapt, and stay open to change — because we’re here to build better.",
+          "image": {
+            "url": "/images/join/culture-2.webp",
+            "alt": ""
+          }
         },
         {
           "title": "Purpose-led",
-          "body": "We bring rigour, thought, and meaning to every space we create."
+          "body": "We bring rigour, thought, and meaning to every space we create.",
+          "image": {
+            "url": "/images/join/culture-3.webp",
+            "alt": ""
+          }
         },
         {
           "title": "Stay humble, do the work",
-          "body": "Ten years on, we’re still hungry to learn, grounded in our values, and committed to doing the right thing."
+          "body": "Ten years on, we’re still hungry to learn, grounded in our values, and committed to doing the right thing.",
+          "image": {
+            "url": "/images/join/hero.webp",
+            "alt": ""
+          }
         }
       ],
-      "certifications_eyebrow": "",
-      "certifications_heading": "Our Commitment to Quality and Compliance",
+      "certifications_heading": "Our Commitment to Quality\nand Compliance",
       "certifications_intro": "SW1 Solutions Sdn Bhd is dedicated to delivering high-quality, compliant, and reliable consulting, design, and construction solutions. Our commitment is affirmed by the following key accreditations and certifications:",
       "certifications": [
         {
           "title": "Quality Management System (ISO 9001:2015)",
-          "logo": null,
-          "logo_label": "DNV",
+          "logo": {
+            "url": "/images/about/cert-dnv.webp",
+            "alt": "DNV logo"
+          },
           "points": [
             "We maintain an ISO 9001:2015 certified Quality Management System, accredited for the Provision of Interior Design, Interior Fit-Out, and related Construction Works.",
             "This certification, initially obtained in July 2013, demonstrates our commitment to consistent quality standards."
@@ -132,8 +159,10 @@
         },
         {
           "title": "Construction Industry Development Board (CIDB) & Government Procurement",
-          "logo": null,
-          "logo_label": "CIDB Malaysia",
+          "logo": {
+            "url": "/images/about/cert-cidb.webp",
+            "alt": "CIDB logo"
+          },
           "points": [
             "We are an actively registered contractor with the Construction Industry Development Board (CIDB) of Malaysia.",
             "Our registration includes the highest grade, G7, for the categories of Building Construction (B), Civil Engineering Construction (CE), and Mechanical and Electrical (ME).",
@@ -152,8 +181,10 @@
         },
         {
           "title": "Ministry of Finance (MOF) Registration",
-          "logo": null,
-          "logo_label": "Ministry of Finance",
+          "logo": {
+            "url": "/images/about/cert-mof.webp",
+            "alt": "MOF logo"
+          },
           "points": [
             "We are registered with the Kementerian Kewangan Malaysia (Ministry of Finance) for the supply of services to the Malaysian government."
           ],
@@ -166,8 +197,10 @@
         },
         {
           "title": "National Film Development Corporation Malaysia (FINAS) Registration",
-          "logo": null,
-          "logo_label": "FINAS",
+          "logo": {
+            "url": "/images/about/cert-finas.webp",
+            "alt": "FINAS logo"
+          },
           "points": [
             "We are officially licensed by the National Film Development Corporation Malaysia (FINAS) for Film Production activities",
             "Our registration authorizes us to engage in professional film production services at our designated premises.",
@@ -264,7 +297,6 @@
         "url": "/images/join/intro.webp",
         "alt": ""
       },
-      "culture_eyebrow": "",
       "culture_heading": "Our Culture, Values & Benefits",
       "culture_paragraphs": [
         "We’re a cross-disciplinary team united by a shared approach: clear thinking, care in execution, and pride in the details. We work hard, take ownership, and keep it collaborative — no egos, no micromanaging, no fluff.",
@@ -289,6 +321,18 @@
         },
         {
           "url": "/images/join/culture-6.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/join/culture-1.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/join/culture-5.webp",
+          "alt": ""
+        },
+        {
+          "url": "/images/join/culture-2.webp",
           "alt": ""
         }
       ],
@@ -361,11 +405,8 @@
           "alt": ""
         }
       ],
-      "jobs_eyebrow": "Jobs",
       "jobs_heading": "Join us.",
-      "jobs_intro": "Browse open roles below — or reach out if you think you’re a fit.",
-      "terms_heading": "Application Terms & Conditions",
-      "terms": "*I hereby agree and consent to the collection, processing, and use my personal data in accordance with the Personal Data Protection Act 2010 and SW1 Solutions Sdn Bhd’s data protection policy."
+      "jobs_intro": "Browse open roles below — or reach out if you think you’re a fit."
     }
   },
   {

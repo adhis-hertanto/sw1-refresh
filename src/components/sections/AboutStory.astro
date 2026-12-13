@@ -1,0 +1,55 @@
+---
+/**
+ * AboutStory: "Our Story". Eyebrow, a hairline, the large lead statement, then the founder's
+ * portrait and the story paragraphs. Phones stack the paragraphs first, then the portrait; from
+ * 1024px the portrait takes the left 4/12 (bottom-aligned) and the paragraphs flow in two text
+ * columns on the right 8/12.
+ *
+ * Props
+ *   eyebrow     string | null
+ *   lead        the large statement
+ *   paragraphs  HTML strings (inline markup only)
+ *   founder     { image, name, role }
+ */
+import Section from '@/components/layout/Section.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Text from '@/components/ui/Text.astro';
+import FounderImage from './FounderImage.astro';
+import type { AboutPage } from '@/lib/types';
+
+interface Props {
+  eyebrow: string | null;
+  lead: string;
+  paragraphs: string[];
+  founder: AboutPage['founder'];
+}
+
+const { eyebrow, lead, paragraphs, founder } = Astro.props;
+---
+
+<Section
+  top="md"
+  bottom="lg"
+  labelledby={eyebrow ? 'about-story-title' : undefined}
+  label={eyebrow ? undefined : 'Our story'}
+>
+  {eyebrow && (
+    <Eyebrow as="h2">
+      <span id="about-story-title">{eyebrow}</span>
+    </Eyebrow>
+  )}
+  <div class="mt-sm mb-(--size-block-gap) h-px bg-rule"></div>
+  <Text size="story-lead" pretty>
+    {lead}
+  </Text>
+  <div class="mt-(--size-story-row-top) flex flex-col gap-[3.5rem] lg:grid lg:grid-cols-[4fr_8fr] lg:items-end lg:gap-x-[4rem]">
+    <div class="lg:order-2 lg:max-w-[56.25rem] lg:columns-2 lg:gap-x-[2.5rem]">
+      {paragraphs.map((html) => (
+        <Text class="mb-[1rem] max-lg:last:mb-0 lg:mb-[1.125rem]">
+          <Fragment set:html={html} />
+        </Text>
+      ))}
+    </div>
+    <FounderImage image={founder.image} name={founder.name} role={founder.role} />
+  </div>
+</Section>

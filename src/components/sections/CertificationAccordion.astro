@@ -1,0 +1,97 @@
+---
+/**
+ * CertificationAccordion: white section with heading, paragraph and the four accreditations as a
+ * ruled list. Each row is a native <details> (one open at a time, the first open to start): number,
+ * title and a plus that turns to a cross. Open, it shows the logo, the bullet points and the
+ * document buttons; the logo sits first on phones and in the right-hand four columns from 1024px.
+ * A document with no link yet renders as an inert button.
+ *
+ * Props
+ *   heading         Section heading. A "\n" is a line break from 1024px up (a space on phones).
+ *   intro           Paragraph under the heading.
+ *   certifications  Title, logo, bullet points and documents per accreditation.
+ */
+import Section from '@/components/layout/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Text from '@/components/ui/Text.astro';
+import CertificationLogo from './CertificationLogo.astro';
+import type { Certification } from '@/lib/types';
+
+interface Props {
+  heading: string;
+  intro: string;
+  certifications: Certification[];
+}
+
+const { heading, intro, certifications } = Astro.props;
+const lines = heading.split('\n');
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Section top="lg" bottom="lg" labelledby="about-certs-title">
+  <Heading id="about-certs-title" level={2} size="certs-title" class="lg:max-w-[51.25rem]">
+    {lines.map((line, index) => (
+      <Fragment>
+        {index > 0 && (
+          <>
+            <br class="max-lg:hidden" />{' '}
+          </>
+        )}
+        {line}
+      </Fragment>
+    ))}
+  </Heading>
+  <Text size="body-lg" tone="body" class="mt-sm lg:mt-[1.75rem] lg:max-w-[45rem]">
+    {intro}
+  </Text>
+  <div class="mt-(--size-cert-list-top) border-b border-rule">
+    {certifications.map((cert, index) => (
+      <details name="certifications" open={index === 0} class="group border-t border-rule">
+        <summary class="group/row flex cursor-pointer list-none items-start gap-[14px] py-(--size-cert-row-pad) lg:grid lg:grid-cols-12 lg:gap-x-[1.5rem] [&::-webkit-details-marker]:hidden">
+          <Text
+            as="span"
+            size="cert-number"
+            tone="faint"
+            class="w-[1.5rem] shrink-0 lg:col-span-1 lg:w-auto lg:text-ink"
+          >
+            {pad(index + 1)}
+          </Text>
+          <Heading
+            level={3}
+            size="cert-title"
+            class="min-w-0 flex-1 underline-offset-[6px] decoration-1 group-hover/row:underline lg:col-span-9 lg:col-start-2"
+          >
+            {cert.title}
+          </Heading>
+          <Icon
+            name="plus"
+            class="mt-px size-(--size-cap-icon) shrink-0 transition-transform duration-(--duration-fast) group-open:rotate-45 lg:col-start-12 lg:mt-0 lg:justify-self-end"
+          />
+        </summary>
+        <div class="flex flex-col gap-sm pb-(--size-cert-panel-bottom) lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-[1.5rem]">
+          <CertificationLogo logo={cert.logo} class="w-full lg:col-span-4 lg:col-start-9 lg:row-start-1" />
+          <div class="flex flex-col gap-sm lg:col-span-6 lg:col-start-2 lg:row-start-1 lg:gap-[1.75rem]">
+            <ul class="m-0 flex list-disc flex-col gap-[0.625rem] pl-[1.125rem] lg:gap-[0.875rem] lg:pl-5">
+              {cert.points.map((point) => (
+                <Text as="li" size="cert-point" tone="body">
+                  {point}
+                </Text>
+              ))}
+            </ul>
+            {cert.documents.length > 0 && (
+              <div class="flex flex-wrap gap-[0.625rem] lg:gap-[0.75rem]">
+                {cert.documents.map((doc) => (
+                  <Button variant="soft" icon="download" href={doc.href ?? undefined} inert={!doc.href}>
+                    {doc.label}
+                  </Button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </details>
+    ))}
+  </div>
+</Section>

@@ -104,7 +104,6 @@ export interface Job {
   slug: string;
   title: string;
   href: string | null;
-  linkLabel: string;
 }
 
 /* ---------------------------------------------------------------------------
@@ -143,8 +142,6 @@ export interface FeatureBlock {
 export interface Certification {
   title: string;
   logo: Media | null;
-  /** Placeholder label shown until the logo is supplied, e.g. "DNV". */
-  logoLabel: string;
   points: string[];
   documents: NavLink[];
 }
@@ -161,15 +158,15 @@ export interface HomePage {
 
 export interface AboutPage {
   title: string;
+  tagline: string;
   hero: Media | null;
   storyEyebrow: string | null;
   intro: string;
   story: string[];
-  founder: Media | null;
-  valuesEyebrow: string | null;
+  founder: { image: Media | null; name: string; role: string };
+  /** Headings may hold a "\n" where the desktop board breaks the line. */
   valuesHeading: string;
-  values: { title: string; body: string }[];
-  certificationsEyebrow: string | null;
+  values: { title: string; body: string; image: Media | null }[];
   certificationsHeading: string;
   certificationsIntro: string;
   certifications: Certification[];
@@ -207,7 +204,6 @@ export interface JoinUsPage {
   intro: string;
   image: Media | null;
   culture: {
-    eyebrow: string | null;
     heading: string;
     paragraphs: string[];
     gallery: Media[];
@@ -222,7 +218,7 @@ export interface JoinUsPage {
     href: string | null;
     posts: (Media | null)[];
   };
-  jobs: { eyebrow: string | null; heading: string; intro: string; termsHeading: string; terms: string };
+  jobs: { heading: string; intro: string };
 }
 
 /** Sustainability and Futurescape share one structure. */
@@ -360,7 +356,6 @@ export type WPTeamMember = WPDatedEntity<WPTeamMemberAcf>;
 
 export interface WPJobAcf {
   link_url: string | null;
-  link_label: string;
 }
 /** Custom post type "job". */
 export type WPJob = WPDatedEntity<WPJobAcf>;
@@ -425,20 +420,20 @@ export interface WPHomeAcf {
 export interface WPAboutAcf {
   hero_title: string;
   hero_image: WPMediaRef | null;
+  hero_tagline: string;
   story_eyebrow: string;
   intro: string;
   story: string[];
   founder_image: WPMediaRef | null;
-  values_eyebrow: string;
+  founder_name: string;
+  founder_role: string;
   values_heading: string;
-  values: { title: string; body: string }[];
-  certifications_eyebrow: string;
+  values: { title: string; body: string; image: WPMediaRef | null }[];
   certifications_heading: string;
   certifications_intro: string;
   certifications: {
     title: string;
     logo: WPMediaRef | null;
-    logo_label: string;
     points: string[];
     documents: WPLinkRef[];
   }[];
@@ -472,7 +467,6 @@ export interface WPJoinUsAcf {
   hero_image: WPMediaRef | null;
   intro: string;
   intro_image: WPMediaRef | null;
-  culture_eyebrow: string;
   culture_heading: string;
   culture_paragraphs: string[];
   culture_gallery: WPMediaRef[];
@@ -485,11 +479,8 @@ export interface WPJoinUsAcf {
   social_handle: string;
   social_url: string | null;
   social_posts: (WPMediaRef | null)[];
-  jobs_eyebrow: string;
   jobs_heading: string;
   jobs_intro: string;
-  terms_heading: string;
-  terms: string;
 }
 
 /** Shared by the Sustainability and Futurescape pages. */

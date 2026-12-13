@@ -1,0 +1,238 @@
+---
+/**
+ * JoinStage: the opening of Join Us. A white screen with "Join us", the intro and a hero photo;
+ * scrolling lifts them away while eight culture photos rise through the screen at two speeds, and
+ * the last one grows to fill it (blurred and dimmed) under the "Our Culture, Values & Benefits"
+ * heading. Phones and desktop run the same scroll story, like the Home projects stage; phone cards
+ * are 60% of the desktop size.
+ *
+ * Live (JavaScript on, motion allowed): the outer box is 5.65 screens tall and the panel sticks to
+ * the top while src/islands/join-stage.ts writes every card's position, opacity, size and the
+ * heading overlay from the scroll position (formulas in that file). The board values (left as % of
+ * the width, width in px at 1440px, or at 390px on phones, z layer, speed s, entry e) are set here
+ * and turned into a unit --u, as on the Home stage.
+ * The stage CSS (`stage:` variant) needs <html data-js>; Home sets it in SplashBoot, this page sets
+ * it with a one-line inline script just before the markup.
+ * Static (reduced motion, no JS): the panel is one screen tall (640px to 900px) with just the
+ * hero text and photo, followed by the culture card (blurred photo, copy, list).
+ *
+ * The culture copy lives once in the card section below the stage. That card is visible on phones
+ * (the stage's end frame shows only the heading) and in the static layout; with the stage live on
+ * desktop it is visually hidden and the stage's own copy (aria-hidden) is what you see.
+ *
+ * Hooks for the island: data-join-stage (outer), data-join-pin (panel), data-join-hero (text),
+ * data-join-photo (hero photo), data-join-card with data-s / data-e, data-join-big (the last
+ * card) with data-join-big-media and data-join-dim inside, data-join-frame (end-frame overlay).
+ *
+ * Props
+ *   page  { title, intro, hero, image (the last card and the culture card's photo), culture }
+ */
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Text from '@/components/ui/Text.astro';
+import type { JoinUsPage } from '@/lib/types';
+
+interface Props {
+  page: JoinUsPage;
+}
+
+const { page } = Astro.props;
+const { culture } = page;
+
+/** Board values per card: left (% of width), width at 1440px and at 390px, z layer (1 behind the hero text, 4 over it), speed, entry. */
+const spots = [
+  { x: 6, w: 220, mw: 132, z: 4, s: 1.15, e: 0.02 },
+  { x: 66, w: 200, mw: 120, z: 1, s: 0.85, e: 0.2 },
+  { x: 32, w: 280, mw: 168, z: 4, s: 1.15, e: 0.4 },
+  { x: 80, w: 190, mw: 114, z: 1, s: 0.85, e: 0.62 },
+  { x: 12, w: 180, mw: 108, z: 1, s: 0.85, e: 0.85 },
+  { x: 52, w: 240, mw: 144, z: 4, s: 1.15, e: 1.08 },
+  { x: 72, w: 210, mw: 126, z: 1, s: 0.85, e: 1.32 },
+  { x: 4, w: 260, mw: 156, z: 4, s: 1.15, e: 1.55 },
+] as const;
+const bigSpot = { x: 38, w: 380, mw: 228, z: 6, s: 1.0, e: 1.74 } as const;
+
+const cardStyle = (spot: { x: number; w: number; mw: number; z: number }) => ({
+  '--x': `${spot.x}%`,
+  '--w': `${spot.w}`,
+  '--mw': `${spot.mw}`,
+  '--z': `${spot.z}`,
+});
+const cardClass =
+  'absolute top-0 left-[clamp(var(--size-margin-page),var(--x),calc(100%-var(--cw)-var(--size-margin-page)))] z-(--z) w-(--cw) [--cw:calc(var(--mw)*var(--u))] lg:[--cw:calc(var(--w)*var(--u))] will-change-[transform,opacity]';
+
+const gallery = culture.gallery;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<script is:inline>
+  document.documentElement.setAttribute('data-js', '');
+</script>
+
+<div data-join-stage class="relative stage:h-[565svh]">
+  <section
+    data-join-pin
+    aria-labelledby="join-hero"
+    class="relative isolate h-[clamp(40rem,100svh,56.25rem)] overflow-hidden bg-white [--u:calc(min(100vw,40rem)/390)] lg:[--u:calc(min(100vw,120rem)/1440)] stage:sticky stage:top-0 stage:h-svh"
+  >
+    <div
+      data-join-hero
+      class="absolute inset-x-(--size-margin-page) top-(--size-join-hero-top) z-2 flex flex-col items-center text-center will-change-[transform,opacity]"
+    >
+      <Heading level={1} size="grid-title" id="join-hero">
+        {page.title}
+      </Heading>
+      <Text size="hero-copy" tone="body" pretty class="mt-(--size-join-hero-gap) max-w-[42.5rem]">
+        {page.intro}
+      </Text>
+    </div>
+    <div
+      data-join-photo
+      class="absolute top-[max(calc(100%-var(--size-join-photo-inset)),var(--size-join-photo-min))] left-[14%] z-3 aspect-4/3 w-[72%] overflow-hidden bg-placeholder-dark will-change-[transform,opacity] lg:left-[29%] lg:w-[42%]"
+    >
+      <Image
+        src={page.hero?.src}
+        width={page.hero?.width}
+        height={page.hero?.height}
+        alt={page.hero?.alt ?? ''}
+        fill
+        priority
+        tone="dark"
+        placeholderLabel=""
+        sizes="(min-width: 1024px) 42vw, 72vw"
+      />
+    </div>
+
+    <div aria-hidden="true" class="pointer-events-none hidden stage:invisible stage:block">
+      {spots.map((spot, index) => {
+        const photo = gallery.length > 0 ? gallery[index % gallery.length] : null;
+        return (
+          <div
+            data-join-card
+            data-s={spot.s}
+            data-e={spot.e}
+            style={cardStyle(spot)}
+            class:list={[cardClass, 'aspect-3/4 overflow-hidden bg-placeholder-light']}
+          >
+            <Image
+              src={photo?.src}
+              width={photo?.width}
+              height={photo?.height}
+              alt=""
+              fill
+              placeholderLabel=""
+              sizes="(min-width: 1024px) 300px, 170px"
+            />
+          </div>
+        );
+      })}
+      <div
+        data-join-big
+        data-s={bigSpot.s}
+        data-e={bigSpot.e}
+        style={cardStyle(bigSpot)}
+        class:list={[cardClass, 'aspect-[380/480] overflow-hidden bg-placeholder-dark']}
+      >
+        <span data-join-big-media class="absolute inset-0 block will-change-[transform,filter]">
+          <Image
+            src={page.image?.src}
+            width={page.image?.width}
+            height={page.image?.height}
+            alt=""
+            fill
+            tone="dark"
+            placeholderLabel=""
+            sizes="100vw"
+          />
+        </span>
+        <span data-join-dim class="absolute inset-0 bg-ink opacity-0"></span>
+      </div>
+    </div>
+
+    <div
+      data-join-frame
+      aria-hidden="true"
+      data-tone="dark"
+      class="pointer-events-none absolute inset-(--size-margin-page) z-7 hidden flex-col justify-end px-(--size-stage-pad-x) pt-(--size-stage-pad-top) pb-(--size-stage-pad-bottom) text-white opacity-0 stage:flex lg:justify-between"
+    >
+      <div class="lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-[1.5rem]">
+        <Heading level={2} size="stage-heading" tone="dark" class="lg:col-span-6">
+          {culture.heading}
+        </Heading>
+        <div class="hidden flex-col gap-[1rem] lg:col-span-5 lg:col-start-8 lg:flex">
+          {culture.paragraphs.map((paragraph) => (
+            <Text size="body-sm" tone="white-body">
+              {paragraph}
+            </Text>
+          ))}
+        </div>
+      </div>
+      <div class="hidden lg:block">
+        <Eyebrow as="p" tone="dark" class="mb-[0.875rem]">
+          {culture.findHeading}
+        </Eyebrow>
+        <ul class="m-0 list-none border-b border-rule-dark p-0">
+          {culture.find.map((item, index) => (
+            <li class="grid grid-cols-12 gap-x-[1.5rem] border-t border-rule-dark py-[0.875rem] text-culture-item">
+              <span class="col-span-7">{pad(index + 1)}.</span>
+              <span class="col-span-5">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section aria-labelledby="join-culture" class="lg:stage:sr-only">
+  <div class="px-(--size-margin-page) pb-(--size-culture-bottom) lg:h-[clamp(40rem,100svh,56.25rem)] lg:py-(--size-margin-page)">
+    <div data-tone="dark" class="relative h-full overflow-hidden bg-grey-900 text-white">
+      <span aria-hidden="true" class="absolute inset-0 block scale-105 blur-[4px] lg:blur-[5px]">
+        <Image
+          src={page.image?.src}
+          width={page.image?.width}
+          height={page.image?.height}
+          alt=""
+          fill
+          tone="dark"
+          placeholderLabel=""
+          sizes="100vw"
+        />
+      </span>
+      <span aria-hidden="true" class="absolute inset-0 bg-ink/60 lg:bg-ink/58"></span>
+      <div class="relative flex h-full flex-col justify-between px-(--size-card-pad-x) pt-(--size-stage-pad-top) pb-(--size-card-pad-bottom)">
+        <div class="lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-[1.5rem]">
+          <Heading id="join-culture" level={2} size="culture-title" tone="dark" class="lg:col-span-6">
+            {culture.heading}
+          </Heading>
+          <div class="mt-md flex flex-col gap-[0.875rem] lg:col-span-5 lg:col-start-8 lg:mt-0 lg:gap-[1rem]">
+            {culture.paragraphs.map((paragraph) => (
+              <Text size="body-sm" tone="white-body">
+                {paragraph}
+              </Text>
+            ))}
+          </div>
+        </div>
+        <div class="mt-[3rem] lg:mt-0">
+          <Eyebrow as="h3" tone="dark" class="mb-[0.75rem] lg:mb-[0.875rem]">
+            {culture.findHeading}
+          </Eyebrow>
+          <ul class="m-0 list-none border-b border-rule-dark p-0">
+            {culture.find.map((item, index) => (
+              <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] border-t border-rule-dark py-[0.75rem] text-culture-item lg:grid-cols-12 lg:gap-x-[1.5rem] lg:py-[0.875rem]">
+                <span class="lg:col-span-7">{pad(index + 1)}.</span>
+                <span class="lg:col-span-5">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initJoinStage } from '@/islands/join-stage';
+  initJoinStage();
+</script>

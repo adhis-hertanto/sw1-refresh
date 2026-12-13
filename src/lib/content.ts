@@ -264,7 +264,6 @@ export async function getJobs(): Promise<Job[]> {
     slug: post.slug,
     title: post.title.rendered,
     href: post.acf.link_url,
-    linkLabel: post.acf.link_label,
   }));
 }
 
@@ -325,21 +324,19 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
 
   about: (acf) => ({
     title: acf.hero_title,
+    tagline: acf.hero_tagline,
     hero: toMedia(acf.hero_image),
     storyEyebrow: orNull(acf.story_eyebrow),
     intro: acf.intro,
     story: acf.story,
-    founder: toMedia(acf.founder_image),
-    valuesEyebrow: orNull(acf.values_eyebrow),
+    founder: { image: toMedia(acf.founder_image), name: acf.founder_name, role: acf.founder_role },
     valuesHeading: acf.values_heading,
-    values: acf.values,
-    certificationsEyebrow: orNull(acf.certifications_eyebrow),
+    values: acf.values.map((value) => ({ ...value, image: toMedia(value.image) })),
     certificationsHeading: acf.certifications_heading,
     certificationsIntro: acf.certifications_intro,
     certifications: acf.certifications.map((cert): Certification => ({
       title: cert.title,
       logo: toMedia(cert.logo, cert.title),
-      logoLabel: cert.logo_label,
       points: cert.points,
       documents: cert.documents.map((doc) => ({ label: doc.label, href: doc.url })),
     })),
@@ -377,7 +374,6 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
     intro: acf.intro,
     image: toMedia(acf.intro_image),
     culture: {
-      eyebrow: orNull(acf.culture_eyebrow),
       heading: acf.culture_heading,
       paragraphs: acf.culture_paragraphs,
       gallery: toMediaList(acf.culture_gallery),
@@ -395,13 +391,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
       href: acf.social_url,
       posts: acf.social_posts.map((ref) => toMedia(ref)),
     },
-    jobs: {
-      eyebrow: orNull(acf.jobs_eyebrow),
-      heading: acf.jobs_heading,
-      intro: acf.jobs_intro,
-      termsHeading: acf.terms_heading,
-      terms: acf.terms,
-    },
+    jobs: { heading: acf.jobs_heading, intro: acf.jobs_intro },
   }),
 
   sustainability: toTopicPage,

@@ -7,7 +7,7 @@
  *   [data-counter-current]          shows the active position, zero-padded ("01"); the total is static markup
  *   [data-slideshow-swipe]          optional: a horizontal swipe (touch or pen) steps next/previous
  *
- * Fading is CSS (see ui/Slide.astro); under reduced motion it is instant. Idempotent.
+ * Idempotent.
  */
 
 const SWIPE_DISTANCE = 40;

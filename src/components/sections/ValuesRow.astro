@@ -1,58 +1,102 @@
 ---
 /**
- * ValuesRow: grey section with eyebrow, a large heading and a draggable row of numbered value
- * cards (number, title, body). The row starts at the page margin and runs off the right edge.
- * Prev/next square buttons sit beside the heading from 1024px and below the row on narrow screens.
- * Dragging, swiping, the arrow buttons and the arrow keys (row focused) come from Carousel.
+ * ValuesRow: dark section (#141414) of the six company values. From 1024px it is two halves: the
+ * heading and a list of value names on the left, a full-height photo on the right; on phones the
+ * photo (4:3) comes first. Exactly one value is selected: its name turns white (the others stay
+ * dim until hovered), its description opens under it and its photo cross-fades in. The first is
+ * selected in the markup (so the section reads without JavaScript); src/islands/value-picker.ts
+ * moves `data-active` on click.
  *
  * Props
- *   eyebrow  Optional eyebrow text.
- *   heading  Section heading.
- *   values   Title and body of each card, in order; the number is the 1-based index.
+ *   heading  Section heading. A "\n" is a line break from 1024px up (a space on phones).
+ *   values   Title, body and photo of each value, in order.
  */
-import Section from '@/components/layout/Section.astro';
-import Button from '@/components/ui/Button.astro';
-import Carousel from '@/components/ui/Carousel.astro';
-import Eyebrow from '@/components/ui/Eyebrow.astro';
 import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
 import Text from '@/components/ui/Text.astro';
+import type { AboutPage } from '@/lib/types';
 
 interface Props {
-  eyebrow: string | null;
   heading: string;
-  values: { title: string; body: string }[];
+  values: AboutPage['values'];
 }
 
-const { eyebrow, heading, values } = Astro.props;
-const trackId = 'about-values';
+const { heading, values } = Astro.props;
+const lines = heading.split('\n');
 ---
 
-<Section tone="grey" top="lg" bottom="lg" labelledby="about-values-title">
-  {eyebrow && <Eyebrow class="mb-sm">{eyebrow}</Eyebrow>}
-  <div class="flex flex-wrap items-end justify-between gap-x-xl">
-    <Heading id="about-values-title" level={2} size="heading-xl" pretty class="order-1 w-full lg:w-3/5">
-      {heading}
+<section
+  aria-labelledby="about-values-title"
+  data-tone="dark"
+  data-value-picker
+  class="grid bg-grey-900 text-white lg:grid-cols-2"
+>
+  <div class="px-(--size-margin-page) py-(--size-values-pad)">
+    <Heading
+      id="about-values-title"
+      level={2}
+      size="values-title"
+      tone="dark"
+      class="mb-(--size-block-gap) lg:max-w-[38.75rem]"
+    >
+      {lines.map((line, index) => (
+        <Fragment>
+          {index > 0 && (
+            <>
+              <br class="max-lg:hidden" />{' '}
+            </>
+          )}
+          {line}
+        </Fragment>
+      ))}
     </Heading>
-    <div class="order-3 mt-sm flex gap-2xs lg:order-2 lg:mt-0">
-      <Button variant="square" icon="arrow-left" label="Previous values" data-carousel-prev={trackId} />
-      <Button variant="square" label="Next values" data-carousel-next={trackId} />
-    </div>
-    <div class="order-2 mt-2xl w-full">
-      <Carousel id={trackId} label="Company values" gap="md" itemWidth="value" bleed="right">
-        {values.map((value, index) => (
-          <article class="flex flex-col gap-xs border-t border-rule pt-sm">
-            <Text size="eyebrow" weight="semibold" tone="faint" class="tabular-nums">
-              {String(index + 1).padStart(2, '0')}
-            </Text>
-            <Heading level={3} size="heading-sm">
-              {value.title}
-            </Heading>
-            <Text size="body-sm" tone="body">
-              {value.body}
-            </Text>
-          </article>
-        ))}
-      </Carousel>
-    </div>
+    <ul class="m-0 list-none p-0">
+      {values.map((value, index) => (
+        <li data-value-row data-active={index === 0 ? '' : undefined} class="group border-b border-white/16">
+          <button
+            type="button"
+            aria-pressed={index === 0}
+            class="block w-full cursor-pointer border-0 bg-transparent p-0 py-(--size-value-row-pad) text-left text-value-name text-white/40 transition-colors duration-(--duration-fast) hover:text-white group-data-active:text-white"
+          >
+            {value.title}
+          </button>
+          <Text
+            size="value-body"
+            tone="white"
+            class="hidden max-w-[40rem] pb-(--size-value-body-pad) group-data-active:block lg:min-h-[3.5rem]"
+          >
+            {value.body}
+          </Text>
+        </li>
+      ))}
+    </ul>
   </div>
-</Section>
+  <div
+    aria-hidden="true"
+    class="relative aspect-4/3 overflow-hidden bg-grey-800 max-lg:order-first lg:aspect-auto"
+  >
+    {values.map((value, index) => (
+      <span
+        data-value-image
+        data-active={index === 0 ? '' : undefined}
+        class="absolute inset-0 opacity-0 transition-opacity duration-(--duration-base) ease-(--ease-out) data-active:opacity-100"
+      >
+        <Image
+          src={value.image?.src}
+          width={value.image?.width}
+          height={value.image?.height}
+          alt=""
+          fill
+          tone="dark"
+          placeholderLabel=""
+          sizes="(min-width: 1024px) 50vw, 100vw"
+        />
+      </span>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { initValuePickers } from '@/islands/value-picker';
+  initValuePickers();
+</script>
