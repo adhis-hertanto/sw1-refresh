@@ -76,7 +76,11 @@ const { heading, services } = Astro.props;
         aria-hidden="true"
         class="sticky bottom-(--size-cap-image-bottom) z-2 h-0 lg:static lg:order-1 lg:flex lg:h-auto lg:flex-col lg:justify-end"
       >
-        <div class="absolute right-0 bottom-0 aspect-9/10 w-(--size-cap-image) overflow-hidden bg-grey-800 lg:sticky lg:right-auto lg:bottom-(--size-cap-image-bottom)">
+        <div
+          data-cap-frame
+          data-active
+          class="absolute right-0 bottom-0 aspect-9/10 w-(--size-cap-image) overflow-hidden bg-grey-800 opacity-0 transition-opacity duration-(--duration-base) ease-out data-active:opacity-100 lg:sticky lg:right-auto lg:bottom-(--size-cap-image-bottom)"
+        >
           {services.map((service, index) => (
             <span
               data-cap-image
