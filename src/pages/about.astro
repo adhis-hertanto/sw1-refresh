@@ -14,7 +14,7 @@ const about = await getPage('about');
 ---
 
 <BaseLayout title={about.title} description={about.intro}>
-  <PageHero title={about.title} subtitle={about.tagline} image={about.hero} inset="split" />
+  <PageHero title={about.title} subtitle={about.tagline} image={about.hero} />
   <AboutStory
     eyebrow={about.storyEyebrow}
     lead={about.intro}

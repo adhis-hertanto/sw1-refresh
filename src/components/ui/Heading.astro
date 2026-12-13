@@ -9,6 +9,7 @@ export type HeadingSize =
   | 'display'
   | 'heading-panel'
   | 'heading-xl'
+  | 'panel-title'
   | 'panel-lead'
   | 'heading-lg'
   | 'statement'
@@ -24,7 +25,8 @@ export type HeadingSize =
   | 'heading-xs'
   | 'details-title'
   | 'title'
-  | 'title-sm';
+  | 'title-sm'
+  | 'team-title';
 
 interface Props {
   level?: 1 | 2 | 3 | 4;
@@ -44,6 +46,7 @@ const sizes: Record<HeadingSize, string> = {
   display: 'text-display',
   'heading-panel': 'text-heading-panel',
   'heading-xl': 'text-heading-xl',
+  'panel-title': 'text-panel-title',
   'panel-lead': 'text-panel-lead',
   'heading-lg': 'text-heading-lg',
   statement: 'text-statement',
@@ -60,6 +63,7 @@ const sizes: Record<HeadingSize, string> = {
   'details-title': 'text-details-title',
   title: 'text-title',
   'title-sm': 'text-title-sm',
+  'team-title': 'text-team-title',
 };
 ---
 

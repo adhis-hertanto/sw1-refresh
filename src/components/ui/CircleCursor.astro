@@ -35,7 +35,7 @@ const { for: target, variant = 'solid', as: Tag = 'div', class: className } = As
       '-mt-[calc(var(--size-cursor-circle)/2)] -ml-[calc(var(--size-cursor-circle)/2)]',
       'size-(--size-cursor-circle) items-center justify-center rounded-full',
       variant !== 'drag' && 'text-micro font-semibold',
-      variant === 'solid' && 'bg-white tracking-[1.5px] text-ink uppercase',
+      variant === 'solid' && 'bg-white text-ink',
       variant === 'ring' && 'border border-white/90 text-white',
       variant === 'drag' && 'text-button font-regular bg-[rgb(28_24_22/0.88)] text-white',
     ]}

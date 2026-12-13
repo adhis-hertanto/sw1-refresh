@@ -173,9 +173,8 @@ export interface AboutPage {
 export interface StudioPage {
   title: string;
   hero: Media | null;
-  eyebrow: string | null;
-  lead: string;
-  sub: string;
+  tagline: string;
+  intro: string;
 }
 
 export interface ContactPage {
@@ -223,9 +222,8 @@ export interface JoinUsPage {
 export interface TopicPage {
   title: string;
   hero: Media | null;
-  eyebrow: string | null;
+  tagline: string;
   intro: string;
-  overview: string[];
   gallery: (Media | null)[];
   features: FeatureBlock[];
   impact: { eyebrow: string | null; heading: string; rows: ImpactRow[] } | null;
@@ -437,9 +435,8 @@ export interface WPAboutAcf {
 export interface WPStudioAcf {
   hero_title: string;
   hero_image: WPMediaRef | null;
-  eyebrow: string;
-  lead: string;
-  sub: string;
+  hero_tagline: string;
+  intro: string;
 }
 
 export interface WPContactAcf {
@@ -482,9 +479,8 @@ export interface WPJoinUsAcf {
 export interface WPTopicAcf {
   hero_title: string;
   hero_image: WPMediaRef | null;
-  eyebrow: string;
+  hero_tagline: string;
   intro: string;
-  overview: string[];
   gallery: (WPMediaRef | null)[];
   features: WPFeatureBlock[];
   impact: { eyebrow: string; heading: string; rows: { figure: string; text: string }[] } | null;

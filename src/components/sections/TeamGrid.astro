@@ -1,12 +1,14 @@
 ---
 /**
- * TeamGrid: photo, name and role for every team member. 2 columns below 1024px, 3 from 1024px.
- * Photos are 9:10 and crop towards the top of the portrait; cards are static (no links or hover).
+ * TeamGrid: "The Team" heading with the member count, a hairline, then photo, name and role for
+ * every team member. 2 columns on phones, 3 from 768px, 6 from 1024px. Photos are 3:4 and crop
+ * towards the top of the portrait; cards are static (no links or hover).
  *
  * Props
  *   members  TeamMember[], in display order
  */
 import Section from '@/components/layout/Section.astro';
+import Heading from '@/components/ui/Heading.astro';
 import Image from '@/components/ui/Image.astro';
 import Text from '@/components/ui/Text.astro';
 import type { TeamMember } from '@/lib/types';
@@ -18,25 +20,32 @@ interface Props {
 const { members } = Astro.props;
 ---
 
-<Section top="none" bottom="lg" label="Team">
-  <ul class="m-0 grid list-none grid-cols-2 gap-x-xs gap-y-lg p-0 lg:grid-cols-3 lg:gap-x-sm">
+<Section top="none" bottom="none" labelledby="team-title" class="pb-(--size-grid-bottom)">
+  <div class="flex items-baseline justify-between gap-sm">
+    <Heading id="team-title" level={2} size="team-title">
+      The Team
+    </Heading>
+    <p class="text-team-title m-0 text-ink">({members.length})</p>
+  </div>
+  <div class="mt-sm mb-(--size-team-rule-bottom) h-px bg-ink/16"></div>
+  <ul class="m-0 grid list-none grid-cols-2 gap-x-(--size-team-col-gap) gap-y-(--size-team-row-gap) p-0 md:grid-cols-3 lg:grid-cols-6">
     {members.map((member) => (
-      <li>
-        <figure class="m-0 flex flex-col gap-xs">
+      <li class="min-w-0">
+        <figure class="m-0 flex flex-col gap-(--size-team-caption-gap)">
           <Image
             src={member.photo?.src}
             width={member.photo?.width}
             height={member.photo?.height}
             alt={member.name}
-            ratio="9 / 10"
-            position="center 30%"
-            sizes="(min-width: 1920px) 600px, (min-width: 1024px) 33vw, 50vw"
+            ratio="3 / 4"
+            position="center 25%"
+            sizes="(min-width: 1920px) 300px, (min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw"
           />
-          <figcaption class="flex flex-col gap-3xs">
-            <Text as="span" size="title-sm">
+          <figcaption class="flex flex-col">
+            <Text as="span" size="team-name">
               {member.name}
             </Text>
-            <Text as="span" size="role" tone="soft">
+            <Text as="span" size="team-role">
               {member.role}
             </Text>
           </figcaption>

@@ -1,5 +1,5 @@
 ---
-/** Sustainability: overview, image gallery, commitment and materials features, impact figures, related projects. */
+/** Sustainability: overview, image gallery, commitment and materials features, impact, related projects. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import NumberedRows from '@/components/sections/NumberedRows.astro';
 import Overview from '@/components/sections/Overview.astro';
@@ -14,8 +14,8 @@ const { impact, related } = page;
 ---
 
 <BaseLayout title="Sustainability" description={page.intro}>
-  <PageHero title={page.title} image={page.hero} inset="margin" />
-  <Overview eyebrow={page.eyebrow} lead={page.intro} paragraphs={page.overview} />
+  <PageHero title={page.title} subtitle={page.tagline} image={page.hero} />
+  <Overview lead={page.intro} />
   <PortraitGallery id="sustainability-gallery" label="Sustainability images" images={page.gallery} />
   {page.features.map((feature, index) => (
     <SplitFeature feature={feature} reverse={index % 2 === 1} />

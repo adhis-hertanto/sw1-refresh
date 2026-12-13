@@ -60,8 +60,8 @@ const { label, services } = Astro.props;
           Learn more<span class="sr-only"> about {service.title}</span>
           <Icon name="arrow-right" size={20} />
         </Link>
-        <span slot="numeral" class="text-heading-xl block">{String(index + 1).padStart(2, '0')}</span>
-        <Heading slot="title" level={2} size="heading-xl" tone="dark" id={titleId}>
+        <span slot="numeral" class="text-panel-title block">{String(index + 1).padStart(2, '0')}</span>
+        <Heading slot="title" level={2} size="panel-title" tone="dark" id={titleId}>
           <Link href={href}>{service.title}</Link>
         </Heading>
       </StackPanel>

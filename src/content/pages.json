@@ -230,9 +230,8 @@
         "alt": "",
         "video": "/videos/studio-hero.mp4"
       },
-      "eyebrow": "Who we are",
-      "lead": "We’re a team of thinkers, builders, strategists, and doers — brought together by purpose.",
-      "sub": "What we do is complex. Who we are is simple. We care about doing good work, being good people, and creating spaces that make a difference."
+      "hero_tagline": "We’re a team of thinkers, builders, strategists, and doers — brought together by purpose.",
+      "intro": "What we do is complex. Who we are is simple. We care about doing good work, being good people, and creating spaces that make a difference."
     }
   },
   {
@@ -417,16 +416,13 @@
       "rendered": "Sustainability"
     },
     "acf": {
-      "hero_title": "Design with intention. Build with impact.",
+      "hero_title": "Sustainability",
       "hero_image": {
         "url": "/images/sustainability/hero.webp",
         "alt": ""
       },
-      "eyebrow": "Sustainability",
-      "intro": "We believe great workplaces shouldn’t cost the planet.",
-      "overview": [
-        "At SW1, sustainability isn’t a layer we add — it’s built into how we think, plan, and deliver. From early strategy to final fit-out, we help clients make better choices: for people, for business, and for the environment."
-      ],
+      "hero_tagline": "Design with intention. Build with impact.",
+      "intro": "We believe great workplaces shouldn’t cost the planet. At SW1, sustainability isn’t a layer we add — it’s built into how we think, plan, and deliver. From early strategy to final fit-out, we help clients make better choices: for people, for business, and for the environment.",
       "gallery": [
         {
           "url": "/images/sustainability/1.webp",
@@ -503,14 +499,7 @@
       },
       "related": {
         "heading": "Related projects",
-        "projects": [
-          "tenaga-nasional-berhad",
-          "kimberly-clark",
-          "islamic-bank-office",
-          "foreign-embassy",
-          "arup",
-          "rapid-manufacturing"
-        ]
+        "projects": ["tenaga-nasional-berhad", "kimberly-clark", "islamic-bank-office"]
       }
     }
   },
@@ -522,13 +511,10 @@
       "rendered": "Futurescape"
     },
     "acf": {
-      "hero_title": "AI, LLMs and the future of the built environment",
+      "hero_title": "Futurescape",
       "hero_image": null,
-      "eyebrow": "Futurescape",
-      "intro": "Artificial intelligence is reshaping how we design, plan, and deliver the spaces we live and work in.",
-      "overview": [
-        "From early-stage research to sustainability analysis and client communication, new AI tools — particularly Large Language Models (LLMs) — are accelerating the creative and strategic process across the built environment."
-      ],
+      "hero_tagline": "AI, LLMs and the future of the built environment",
+      "intro": "Artificial intelligence is reshaping how we design, plan, and deliver the spaces we live and work in. From early-stage research to sustainability analysis and client communication, new AI tools — particularly Large Language Models (LLMs) — are accelerating the creative and strategic process across the built environment.",
       "gallery": [null, null, null, null, null, null, null],
       "features": [
         {
@@ -554,7 +540,10 @@
         }
       ],
       "impact": null,
-      "related": null
+      "related": {
+        "heading": "Related projects",
+        "projects": ["tenaga-nasional-berhad", "kimberly-clark", "islamic-bank-office"]
+      }
     }
   },
   {

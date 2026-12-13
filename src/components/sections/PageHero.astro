@@ -1,21 +1,16 @@
 ---
 /**
- * PageHero: the full-bleed image hero that opens most pages, with the white H1 at the bottom.
+ * PageHero: the full-bleed image (or video, first frame as poster) hero that opens most pages. The
+ * white H1 rests on a white hairline across the vertical centre; the optional subtitle sits at the
+ * bottom edge, in the fourth of four columns on wide screens (full width on phones). Legibility
+ * layers match the Home hero: a bottom gradient, a top fade behind the header and a light veil.
  * Falls back to a dark placeholder when the image isn't supplied yet.
  *
  * Props
  *   title     H1 text
  *   image     Media | null
- *   subtitle  optional one-liner. 'margin': bottom-right on wide screens, below the title on narrow
- *             ones. 'split': in the fourth of four columns at the bottom edge (full width on phones)
- *   inset     'split'  H1 resting on a white hairline across the vertical centre, subtitle at the
- *                      bottom edge, same legibility layers as the Home hero (About, Service boards)
- *             'deep'   H1 inset from the left and bottom by the hero inset (About, Studio, Join Us
- *                      boards)
- *             'margin' H1 on the page margin, closer to the bottom (Sustainability, Futurescape
- *                      boards)
+ *   subtitle  optional one-liner
  */
-import Container from '@/components/layout/Container.astro';
 import Heading from '@/components/ui/Heading.astro';
 import Image from '@/components/ui/Image.astro';
 import Text from '@/components/ui/Text.astro';
@@ -25,10 +20,9 @@ interface Props {
   title: string;
   image: Media | null;
   subtitle?: string | null;
-  inset?: 'deep' | 'margin' | 'split';
 }
 
-const { title, image, subtitle, inset = 'deep' } = Astro.props;
+const { title, image, subtitle } = Astro.props;
 ---
 
 <section
@@ -45,51 +39,27 @@ const { title, image, subtitle, inset = 'deep' } = Astro.props;
     priority
     tone="dark"
     placeholderLabel=""
-    overlay={inset !== 'split'}
   />
-  {inset === 'split' ? (
-    <>
-      <span
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
-      ></span>
-      <span
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 top-0 h-(--size-hero-top-fade) bg-linear-to-b from-ink/42 to-ink/0"
-      ></span>
-      <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
-      <div class="absolute inset-x-(--size-margin-page) bottom-1/2 pb-[1rem] lg:pb-[1.25rem]">
-        <Heading level={1} size="display" tone="dark">
-          {title}
-        </Heading>
-      </div>
-      <span aria-hidden="true" class="absolute inset-x-(--size-margin-page) top-1/2 h-px bg-white/28"></span>
-      {subtitle && (
-        <div class="absolute inset-x-(--size-margin-page) bottom-(--size-margin-page) lg:grid lg:grid-cols-4 lg:gap-x-[1.5rem]">
-          <Text size="hero-tagline" tone="white-body" class="lg:col-start-4 lg:max-w-[16.25rem]">
-            {subtitle}
-          </Text>
-        </div>
-      )}
-    </>
-  ) : inset === 'deep' ? (
-    <div class="absolute right-(--size-inset-hero) bottom-(--size-inset-hero-bottom) left-(--size-inset-hero)">
-      <Heading level={1} size="display" tone="dark" class="lg:max-w-4/5">
-        {title}
-      </Heading>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
+  ></span>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-(--size-hero-top-fade) bg-linear-to-b from-ink/42 to-ink/0"
+  ></span>
+  <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
+  <div class="absolute inset-x-(--size-margin-page) bottom-1/2 pb-[1rem] lg:pb-[1.25rem]">
+    <Heading level={1} size="display" tone="dark">
+      {title}
+    </Heading>
+  </div>
+  <span aria-hidden="true" class="absolute inset-x-(--size-margin-page) top-1/2 h-px bg-white/28"></span>
+  {subtitle && (
+    <div class="absolute inset-x-(--size-margin-page) bottom-(--size-margin-page) lg:grid lg:grid-cols-4 lg:gap-x-[1.5rem]">
+      <Text size="hero-tagline" tone="white-body" class="lg:col-start-4 lg:max-w-[16.25rem]">
+        {subtitle}
+      </Text>
     </div>
-  ) : (
-    <Container class="absolute inset-x-0 bottom-xl">
-      <div class="flex flex-col gap-xs lg:flex-row lg:items-end lg:justify-between lg:gap-lg">
-        <Heading level={1} size="display" tone="dark" pretty class="lg:max-w-3/4">
-          {title}
-        </Heading>
-        {subtitle && (
-          <Text size="body" tone="white-body" class="lg:w-1/4">
-            {subtitle}
-          </Text>
-        )}
-      </div>
-    </Container>
   )}
 </section>

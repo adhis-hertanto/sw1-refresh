@@ -1,22 +1,27 @@
 ---
 /**
  * Eyebrow: short label above a heading or section. SemiBold sentence case (no capitals, no
- * tracking), 64% ink (72% white on dark). The text sits in its own span so a parent can centre
+ * tracking), 64% ink (72% white on dark; `dark-quiet` is 64% white). `size="sm"` steps the phone size
+ * down from 14px to 13px (Capabilities approach). The text sits in its own span so a parent can centre
  * or align it with flex utilities.
  */
 interface Props {
-  tone?: 'light' | 'dark';
+  tone?: 'light' | 'dark' | 'dark-quiet';
+  size?: 'default' | 'sm';
   as?: 'p' | 'h2' | 'h3' | 'span';
   class?: string;
 }
 
-const { tone = 'light', as: Tag = 'p', class: className } = Astro.props;
+const { tone = 'light', size = 'default', as: Tag = 'p', class: className } = Astro.props;
+
+const tones = { light: 'text-ink-muted', dark: 'text-white-muted', 'dark-quiet': 'text-white-quiet' };
 ---
 
 <Tag
   class:list={[
-    'text-eyebrow-label m-0 flex items-baseline',
-    tone === 'dark' ? 'text-white-muted' : 'text-ink-muted',
+    'm-0 flex items-baseline',
+    size === 'sm' ? 'text-eyebrow-label-sm' : 'text-eyebrow-label',
+    tones[tone],
     className,
   ]}
 >

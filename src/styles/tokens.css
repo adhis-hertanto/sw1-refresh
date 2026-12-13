@@ -37,6 +37,7 @@
   --color-ink-soft: rgb(0 0 0 / 0.6);
   --color-ink-faint: rgb(0 0 0 / 0.58);
   --color-white-muted: rgb(255 255 255 / 0.72);
+  --color-white-quiet: rgb(255 255 255 / 0.64);
   --color-white-body: rgb(255 255 255 / 0.86);
   --color-white-dim: rgb(255 255 255 / 0.22);
   --color-rule: rgb(0 0 0 / 0.2);
@@ -109,6 +110,10 @@
   --text-heading-xl--line-height: max(clamp(2.25rem, calc(1.5071rem + 3.0476vw), 4.25rem), min(4.7222vw, 5.6667rem));
   --text-heading-xl--letter-spacing: min(clamp(-0.0781rem, calc(-0.0138rem + -0.0714vw), -0.0313rem), max(-0.0868vw, -0.1042rem));
   --text-heading-xl--font-weight: 400;
+  --text-panel-title: max(clamp(2rem, calc(1.2571rem + 3.0476vw), 4rem), min(4.4444vw, 5.3333rem));
+  --text-panel-title--line-height: max(clamp(2.25rem, calc(1.5071rem + 3.0476vw), 4.25rem), min(4.7222vw, 5.6667rem));
+  --text-panel-title--letter-spacing: min(clamp(-0.0938rem, calc(-0.008rem + -0.0952vw), -0.0313rem), max(-0.1042vw, -0.125rem));
+  --text-panel-title--font-weight: 400;
   --text-statement: max(clamp(1.875rem, calc(1.2714rem + 2.4762vw), 3.5rem), min(3.8889vw, 4.6667rem));
   --text-statement--line-height: max(clamp(2.25rem, calc(1.6929rem + 2.2857vw), 3.75rem), min(4.1667vw, 5rem));
   --text-statement--letter-spacing: min(clamp(-0.0625rem, calc(-0.0196rem + -0.0476vw), -0.0313rem), max(-0.0694vw, -0.0833rem));
@@ -229,6 +234,18 @@
   --text-title-sm--line-height: max(clamp(1.375rem, calc(1.2821rem + 0.381vw), 1.625rem), min(1.8056vw, 2.1667rem));
   --text-title-sm--letter-spacing: 0px;
   --text-title-sm--font-weight: 400;
+  --text-team-title: max(clamp(1.5rem, calc(1.3607rem + 0.5714vw), 1.875rem), min(2.0833vw, 2.5rem));
+  --text-team-title--line-height: max(clamp(1.875rem, calc(1.7357rem + 0.5714vw), 2.25rem), min(2.5vw, 3rem));
+  --text-team-title--letter-spacing: -0.5px;
+  --text-team-title--font-weight: 400;
+  --text-team-name: max(clamp(0.9375rem, calc(0.8911rem + 0.1905vw), 1.0625rem), min(1.1806vw, 1.4167rem));
+  --text-team-name--line-height: max(clamp(1.25rem, calc(1.2036rem + 0.1905vw), 1.375rem), min(1.5278vw, 1.8333rem));
+  --text-team-name--letter-spacing: 0px;
+  --text-team-name--font-weight: 500;
+  --text-team-role: max(clamp(0.75rem, calc(0.7036rem + 0.1905vw), 0.875rem), min(0.9722vw, 1.1667rem));
+  --text-team-role--line-height: max(clamp(1.0625rem, calc(0.9929rem + 0.2857vw), 1.25rem), min(1.3889vw, 1.6667rem));
+  --text-team-role--letter-spacing: 0px;
+  --text-team-role--font-weight: 400;
   --text-job-title: max(clamp(1rem, calc(0.9536rem + 0.1905vw), 1.125rem), min(1.25vw, 1.5rem));
   --text-job-title--line-height: max(clamp(1.375rem, calc(1.3286rem + 0.1905vw), 1.5rem), min(1.6667vw, 2rem));
   --text-job-title--letter-spacing: 0px;
@@ -289,10 +306,6 @@
   --text-label--line-height: max(1.25rem, min(1.3889vw, 1.6667rem));
   --text-label--letter-spacing: 0px;
   --text-label--font-weight: 500;
-  --text-role: max(clamp(0.8125rem, calc(0.7196rem + 0.381vw), 1.0625rem), min(1.1806vw, 1.4167rem));
-  --text-role--line-height: max(clamp(1.125rem, calc(0.9857rem + 0.5714vw), 1.5rem), min(1.6667vw, 2rem));
-  --text-role--letter-spacing: 0px;
-  --text-role--font-weight: 400;
   --text-small: max(clamp(0.8125rem, calc(0.7893rem + 0.0952vw), 0.875rem), min(0.9722vw, 1.1667rem));
   --text-small--line-height: max(1.25rem, min(1.3889vw, 1.6667rem));
   --text-small--letter-spacing: 0px;
@@ -309,6 +322,10 @@
   --text-eyebrow-label--line-height: max(1rem, min(1.1111vw, 1.3333rem));
   --text-eyebrow-label--letter-spacing: 0px;
   --text-eyebrow-label--font-weight: 600;
+  --text-eyebrow-label-sm: max(clamp(0.8125rem, calc(0.7661rem + 0.1905vw), 0.9375rem), min(1.0417vw, 1.25rem));
+  --text-eyebrow-label-sm--line-height: max(1rem, min(1.1111vw, 1.3333rem));
+  --text-eyebrow-label-sm--letter-spacing: 0px;
+  --text-eyebrow-label-sm--font-weight: 600;
   --text-step-label: max(clamp(0.625rem, calc(0.5554rem + 0.2857vw), 0.8125rem), min(0.9028vw, 1.0833rem));
   --text-step-label--line-height: max(1rem, min(1.1111vw, 1.3333rem));
   --text-step-label--letter-spacing: 2px;
@@ -342,8 +359,6 @@
 
   /* Layout lengths and component sizes: --size-{name} */
   --size-margin-page: max(clamp(1rem, calc(0.2571rem + 3.0476vw), 3rem), min(3.3333vw, 4rem));
-  --size-inset-hero: max(clamp(1.5rem, calc(-0.1714rem + 6.8571vw), 6rem), min(6.6667vw, 8rem));
-  --size-inset-hero-bottom: max(clamp(3rem, calc(1.3286rem + 6.8571vw), 7.5rem), min(8.3333vw, 10rem));
   --size-header-top: max(clamp(1rem, calc(0.9071rem + 0.381vw), 1.25rem), min(1.3889vw, 1.6667rem));
   --size-header-width: max(clamp(12.5rem, calc(12.0357rem + 1.9048vw), 13.75rem), min(15.2778vw, 18.3333rem));
   --size-header-height: max(3.5rem, min(3.8889vw, 4.6667rem));
@@ -372,6 +387,10 @@
   --size-grid-row-gap: max(clamp(2.5rem, calc(1.2rem + 5.3333vw), 6rem), min(6.6667vw, 8rem));
   --size-grid-bottom: max(clamp(4rem, calc(2.7rem + 5.3333vw), 7.5rem), min(8.3333vw, 10rem));
   --size-grid-caption-gap: max(clamp(0.625rem, calc(0.5321rem + 0.381vw), 0.875rem), min(0.9722vw, 1.1667rem));
+  --size-team-col-gap: max(clamp(0.5rem, calc(0.4536rem + 0.1905vw), 0.625rem), min(0.6944vw, 0.8333rem));
+  --size-team-row-gap: max(clamp(1.75rem, calc(1.1rem + 2.6667vw), 3.5rem), min(3.8889vw, 4.6667rem));
+  --size-team-caption-gap: max(clamp(0.625rem, calc(0.4393rem + 0.7619vw), 1.125rem), min(1.25vw, 1.5rem));
+  --size-team-rule-bottom: max(clamp(1.5rem, calc(1.3143rem + 0.7619vw), 2rem), min(2.2222vw, 2.6667rem));
   --size-toggle-bottom: max(clamp(1.5rem, calc(1.3143rem + 0.7619vw), 2rem), min(2.2222vw, 2.6667rem));
   --size-hero-top-fade: max(clamp(8.75rem, calc(5.9643rem + 11.4286vw), 16.25rem), min(18.0556vw, 21.6667rem));
   --size-section-top: max(clamp(4.5rem, calc(3.3857rem + 4.5714vw), 7.5rem), min(8.3333vw, 10rem));

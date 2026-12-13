@@ -284,9 +284,8 @@ async function toTopicPage(acf: WPTopicAcf): Promise<TopicPage> {
   return {
     title: acf.hero_title,
     hero: toMedia(acf.hero_image),
-    eyebrow: orNull(acf.eyebrow),
+    tagline: acf.hero_tagline,
     intro: acf.intro,
-    overview: acf.overview,
     gallery: acf.gallery.map((ref) => toMedia(ref)),
     features: acf.features.map(toFeatureBlock),
     impact: acf.impact,
@@ -343,9 +342,8 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
   studio: (acf) => ({
     title: acf.hero_title,
     hero: toMedia(acf.hero_image),
-    eyebrow: orNull(acf.eyebrow),
-    lead: acf.lead,
-    sub: acf.sub,
+    tagline: acf.hero_tagline,
+    intro: acf.intro,
   }),
 
   contact: (acf) => ({

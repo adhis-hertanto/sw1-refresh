@@ -27,7 +27,7 @@ const steps = service.methodology.map((text, index) => ({ figure: String(index +
 ---
 
 <BaseLayout title={service.title} description={service.oneLiner}>
-  <PageHero title={service.title} subtitle={service.oneLiner} image={service.hero} inset="split" />
+  <PageHero title={service.title} subtitle={service.oneLiner} image={service.hero} />
   <Overview
     eyebrow={template.overviewEyebrow}
     lead={service.intro ?? service.oneLiner}

@@ -1,33 +1,31 @@
 ---
 /**
- * Overview: a large lead statement and supporting paragraphs under an eyebrow. Used at the top of
- * most content pages.
+ * Overview: the statement that opens a content page.
  *
  * Props
- *   eyebrow     string | null
- *   lead        the large statement
- *   paragraphs  HTML strings (inline markup only); rendered in body size
- *   layout      'split' (default): eyebrow on the left, lead and paragraphs on the right (4/8 split,
- *               stacked on narrow screens)
- *               'stacked': eyebrow, a hairline, the full-width lead, then the paragraphs in two text
+ *   lead        the large statement (the whole copy of the section)
+ *   layout      'statement' (default): one large heading with its first line indented 12%, on the
+ *               page margins (Studio, Sustainability, Futurescape)
+ *               'stacked': eyebrow, a hairline, the full-width lead, then `paragraphs` in two text
  *               columns across the right 8/12 (one column on narrow screens), in full black (Services)
- *   tone        'body' (72% ink, default) | 'ink' (full black); 'stacked' is always full black
+ *   eyebrow     'stacked' only: string | null
+ *   paragraphs  'stacked' only: HTML strings (inline markup only); rendered in body size
+ *   id          'statement' only: id of the heading, so a page can name the section
  */
 import Section from '@/components/layout/Section.astro';
-import TwoColumn from '@/components/layout/TwoColumn.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
-import Lead from '@/components/ui/Lead.astro';
+import Heading from '@/components/ui/Heading.astro';
 import Text from '@/components/ui/Text.astro';
 
 interface Props {
-  eyebrow: string | null;
   lead: string;
+  layout?: 'statement' | 'stacked';
+  eyebrow?: string | null;
   paragraphs?: string[];
-  layout?: 'split' | 'stacked';
-  tone?: 'body' | 'ink';
+  id?: string;
 }
 
-const { eyebrow, lead, paragraphs = [], layout = 'split', tone = 'body' } = Astro.props;
+const { lead, layout = 'statement', eyebrow = null, paragraphs = [], id = 'overview-title' } = Astro.props;
 ---
 
 {layout === 'stacked' ? (
@@ -59,21 +57,9 @@ const { eyebrow, lead, paragraphs = [], layout = 'split', tone = 'body' } = Astr
     )}
   </Section>
 ) : (
-  <Section top="lg" bottom="md">
-    <TwoColumn>
-      <div slot="start">{eyebrow && <Eyebrow as="h2">{eyebrow}</Eyebrow>}</div>
-      <div slot="end">
-        <Lead>{lead}</Lead>
-        {paragraphs.length > 0 && (
-          <div class="mt-md flex flex-col gap-sm">
-            {paragraphs.map((html) => (
-              <Text tone={tone}>
-                <Fragment set:html={html} />
-              </Text>
-            ))}
-          </div>
-        )}
-      </div>
-    </TwoColumn>
+  <Section top="none" bottom="none" labelledby={id} class="pt-(--size-section-top) pb-(--size-grid-bottom)">
+    <Heading level={2} size="statement" id={id} pretty class="indent-[12%] lg:max-w-[73.75rem]">
+      {lead}
+    </Heading>
   </Section>
 )}
