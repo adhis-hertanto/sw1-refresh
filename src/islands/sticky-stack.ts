@@ -1,47 +1,44 @@
 /**
  * Sticky stack island: behaviour for [data-sticky-stack] wrappers of StackPanel panels.
  *
- * Each panel's overlay ([data-stack-overlay]) darkens as the next panel slides over it:
- * opacity = clamp((h - nextTop) / h, 0, 1) x 0.75, where h is the panel's height and nextTop the
- * next panel's top edge in the viewport. The last panel never darkens. Updates run in
+ * While the next panel slides up over a pinned one, each panel's content ([data-stack-inner]) is
+ * moved up by the panel's own distance from the top of the viewport (clamped to its height), so
+ * the content holds still and the panel reveals it from the bottom like a curtain. Updates run in
  * requestAnimationFrame on scroll and resize.
  *
  * The effect is live only while the `stack` condition holds (viewport at least 640px tall and no
- * reduced-motion preference); otherwise listeners are removed and every overlay is reset to 0.
+ * reduced-motion preference); otherwise listeners are removed and every transform is cleared.
  * Idempotent.
  */
 
 const LIVE = '(min-height: 40rem) and (prefers-reduced-motion: no-preference)';
-const MAX_DARKNESS = 0.75;
-
-const clamp = (value: number): number => Math.min(1, Math.max(0, value));
 
 function setUpStack(stack: HTMLElement): void {
   if (stack.dataset.stackReady) return;
   stack.dataset.stackReady = 'true';
 
   const panels = Array.from(stack.querySelectorAll<HTMLElement>('[data-stack-panel]'));
-  const overlays = panels.map((panel) => panel.querySelector<HTMLElement>('[data-stack-overlay]'));
+  const inners = panels.map((panel) => panel.querySelector<HTMLElement>('[data-stack-inner]'));
   const live = window.matchMedia(LIVE);
   let frame = 0;
 
-  const paint = (opacity: (index: number) => number): void => {
-    overlays.forEach((overlay, index) => {
-      if (!overlay) return;
-      const value = String(Math.round(opacity(index) * 1000) / 1000);
-      if (overlay.style.opacity !== value) overlay.style.opacity = value;
+  const paint = (offset: (index: number) => number): void => {
+    inners.forEach((inner, index) => {
+      if (!inner) return;
+      const value = offset(index);
+      const transform = value === 0 ? '' : `translate3d(0, ${-value}px, 0)`;
+      if (inner.style.transform !== transform) inner.style.transform = transform;
+      inner.style.willChange = live.matches ? 'transform' : '';
     });
   };
 
   const update = (): void => {
     frame = 0;
     paint((index) => {
-      const next = panels[index + 1];
       const panel = panels[index];
-      if (!next || !panel) return 0;
-      const height = panel.offsetHeight;
-      if (height === 0) return 0;
-      return clamp((height - next.getBoundingClientRect().top) / height) * MAX_DARKNESS;
+      if (!panel) return 0;
+      const top = panel.getBoundingClientRect().top;
+      return Math.round(Math.min(panel.offsetHeight, Math.max(0, top)) * 10) / 10;
     });
   };
 

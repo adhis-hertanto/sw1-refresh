@@ -185,7 +185,6 @@ async function toService(post: WPService): Promise<Service> {
     slug: post.slug,
     title: post.title.rendered,
     oneLiner: acf.one_liner,
-    image: toMedia(acf.image),
     hero: toMedia(acf.hero),
     intro: acf.intro,
     overview: acf.overview,
@@ -398,7 +397,6 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
 
   capabilities: (acf) => ({
     title: acf.hero_title,
-    hero: toMedia(acf.hero_image),
     approach: {
       eyebrow: orNull(acf.approach_eyebrow),
       heading: acf.approach_heading,

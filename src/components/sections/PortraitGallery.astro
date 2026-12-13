@@ -1,16 +1,15 @@
 ---
 /**
- * PortraitGallery: a row of 4:5 portrait images, three across on wide screens, that runs past the
- * right page margin and is dragged (mouse), swiped (touch) or stepped with the arrow keys (the
- * track is focusable). Mouse users also get the white Prev / Next circle cursor: clicking the left
- * or right half of the row steps one image. Images may be null (a neutral placeholder is shown).
+ * PortraitGallery: a row of portrait images (22:25), 3.4 across on wide screens so the next one
+ * peeks in, running edge to edge of the page. It is dragged (mouse), swiped (touch, snapping to
+ * each image) or stepped with the arrow keys (the track is focusable). Mouse users see a dark
+ * "Drag" circle cursor. Images may be null (a neutral placeholder is shown).
  *
  * Props
- *   id      Unique id of the track (needed by the circle cursor)
+ *   id      Unique id of the track
  *   label   Accessible name of the gallery, e.g. "Service images"
  *   images  Media | null for each portrait
  */
-import Container from '@/components/layout/Container.astro';
 import Section from '@/components/layout/Section.astro';
 import Carousel from '@/components/ui/Carousel.astro';
 import CircleCursor from '@/components/ui/CircleCursor.astro';
@@ -26,22 +25,27 @@ interface Props {
 const { id, label, images } = Astro.props;
 ---
 
-<Section top="none" bottom="lg" contained={false}>
-  <CircleCursor for={id}>
-    <Container>
-      <Carousel id={id} label={label} itemWidth="portrait" bleed="right">
-        {images.map((image) => (
-          <Image
-            src={image?.src}
-            width={image?.width}
-            height={image?.height}
-            alt={image?.alt ?? ''}
-            ratio="4 / 5"
-            placeholderLabel=""
-            sizes="(min-width: 1024px) 30vw, 280px"
-          />
-        ))}
-      </Carousel>
-    </Container>
+<Section top="none" bottom="none" contained={false} class="pb-(--size-grid-bottom)">
+  <CircleCursor variant="drag">
+    <Carousel
+      id={id}
+      label={label}
+      itemWidth="gallery"
+      gap="tight"
+      snap={false}
+      class="max-lg:snap-x max-lg:snap-mandatory max-lg:data-dragging:snap-none max-lg:[&>*]:snap-start"
+    >
+      {images.map((image) => (
+        <Image
+          src={image?.src}
+          width={image?.width}
+          height={image?.height}
+          alt={image?.alt ?? ''}
+          ratio="22 / 25"
+          placeholderLabel=""
+          sizes="(min-width: 1024px) 30vw, 300px"
+        />
+      ))}
+    </Carousel>
   </CircleCursor>
 </Section>

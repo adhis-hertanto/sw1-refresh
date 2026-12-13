@@ -67,8 +67,6 @@ export interface Service {
   slug: string;
   title: string;
   oneLiner: string;
-  /** Card / panel image (Capabilities stack, Home capability row). */
-  image: Media | null;
   hero: Media | null;
   /** Large lead statement in the overview. */
   intro: string | null;
@@ -236,7 +234,6 @@ export interface TopicPage {
 
 export interface CapabilitiesPage {
   title: string;
-  hero: Media | null;
   approach: { eyebrow: string | null; heading: string; body: string };
   methodology: { eyebrow: string | null; body: string };
 }
@@ -332,7 +329,6 @@ export type WPProject = WPContentEntity<WPProjectAcf>;
 
 export interface WPServiceAcf {
   one_liner: string;
-  image: WPMediaRef | null;
   hero: WPMediaRef | null;
   intro: string | null;
   overview: string[];
@@ -498,7 +494,6 @@ export interface WPTopicAcf {
 
 export interface WPCapabilitiesAcf {
   hero_title: string;
-  hero_image: WPMediaRef | null;
   approach_eyebrow: string;
   approach_heading: string;
   approach_body: string;

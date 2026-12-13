@@ -12,10 +12,6 @@
     },
     "acf": {
       "one_liner": "A seamless solution — from first sketch to final handover",
-      "image": {
-        "url": "/images/capabilities/design-build.webp",
-        "alt": ""
-      },
       "hero": {
         "url": "/images/design-build/hero.webp",
         "alt": ""
@@ -54,10 +50,7 @@
       "related_projects": [
         "celcom",
         "execujet",
-        "kimberly-clark",
-        "tenaga-nasional-berhad",
-        "arup",
-        "cbre-gws"
+        "kimberly-clark"
       ]
     }
   },
@@ -74,10 +67,6 @@
     },
     "acf": {
       "one_liner": "Spaces that feel as good as they function",
-      "image": {
-        "url": "/images/capabilities/interior-design.webp",
-        "alt": ""
-      },
       "hero": {
         "url": "/images/services/interior-design/hero.webp",
         "alt": ""
@@ -85,8 +74,8 @@
       "intro": "We design interiors that support how people work, move, meet — and feel. From spatial flow to material detail, every decision is intentional. The result is not just a beautiful space, but a purposeful one: functional, flexible, and people-centred.",
       "overview": [
         "Interior design is where culture and capability meet. We craft spaces that reflect the identity of a business while supporting its day-to-day performance.",
-        "Our approach blends strategy and intuition — balancing space planning, acoustics, lighting, and ergonomics with brand expression and wellbeing principles.",
-        "Whether you’re creating a new office or revitalising an existing one, our interiors are designed to support productivity, connection, and focus. Every detail matters — because people notice the difference."
+        "Our approach blends strategy and intuition — balancing space planning, acoustics, lighting, and ergonomics with brand expression and wellbeing principles. Whether you’re creating a new office or revitalising an existing one, our interiors are designed to support productivity, connection, and focus.",
+        "Every detail matters — because people notice the difference."
       ],
       "gallery": [
         {
@@ -114,7 +103,11 @@
         "Design documentation for seamless execution",
         "Integration with build or construction teams"
       ],
-      "related_projects": []
+      "related_projects": [
+        "modec-offshore-production-systems-singapore",
+        "kenvue",
+        "lfkl"
+      ]
     }
   },
   {
@@ -130,10 +123,6 @@
     },
     "acf": {
       "one_liner": "Spaces that speak your brand — without saying a word",
-      "image": {
-        "url": "/images/capabilities/branded-environments.webp",
-        "alt": ""
-      },
       "hero": {
         "url": "/images/services/branded-environments/hero.webp",
         "alt": "",
@@ -171,7 +160,11 @@
         "Localised storytelling where appropriate",
         "Execution-ready documentation"
       ],
-      "related_projects": []
+      "related_projects": [
+        "modec-offshore-production-systems-singapore",
+        "islamic-bank-office",
+        "wall-s-magnum"
+      ]
     }
   },
   {
@@ -187,10 +180,6 @@
     },
     "acf": {
       "one_liner": "Insight-led planning for the way work is changing",
-      "image": {
-        "url": "/images/capabilities/strategic-planning.webp",
-        "alt": ""
-      },
       "hero": {
         "url": "/images/services/strategic-planning/hero.webp",
         "alt": "",
@@ -228,7 +217,10 @@
         "Alignment with HR, brand, and business strategy",
         "Strategy report and roadmap for next-stage design"
       ],
-      "related_projects": []
+      "related_projects": [
+        "lfkl",
+        "prudential-retail"
+      ]
     }
   },
   {
@@ -244,10 +236,6 @@
     },
     "acf": {
       "one_liner": "Expert coordination. No surprises.",
-      "image": {
-        "url": "/images/capabilities/pcm.webp",
-        "alt": ""
-      },
       "hero": {
         "url": "/images/services/pcm/hero.webp",
         "alt": ""
@@ -299,10 +287,6 @@
     },
     "acf": {
       "one_liner": "Helping your people embrace what’s next",
-      "image": {
-        "url": "/images/capabilities/change-management.webp",
-        "alt": ""
-      },
       "hero": {
         "url": "/images/services/change-management/hero.webp",
         "alt": ""
@@ -338,7 +322,11 @@
         "Post-move support and feedback loops",
         "Alignment with HR and workplace strategy"
       ],
-      "related_projects": []
+      "related_projects": [
+        "islamic-bank-office",
+        "rapid-manufacturing",
+        "execujet"
+      ]
     }
   },
   {
@@ -354,10 +342,6 @@
     },
     "acf": {
       "one_liner": "Where creative vision meets construction logic.",
-      "image": {
-        "url": "/images/capabilities/design-implementation.webp",
-        "alt": ""
-      },
       "hero": {
         "url": "/images/services/design-implementation/hero.webp",
         "alt": ""
@@ -365,7 +349,8 @@
       "intro": "We translate creative intent into buildable solutions, ensuring that every detail is delivered as designed. From finishes and specifications to shop drawings and approvals, we manage the complex handoff between design and construction with clarity and control.",
       "overview": [
         "Design Implementation is where precision meets execution. It’s the work of turning vision into reality — making sure that the design integrity is protected through documentation, coordination, and technical delivery.",
-        "We act as the bridge between the design and construction teams, resolving details before they become delays, and aligning expectations across all stakeholders. When done right, it’s seamless."
+        "We act as the bridge between the design and construction teams, resolving details before they become delays, and aligning expectations across all stakeholders.",
+        "When done right, it’s seamless."
       ],
       "gallery": [
         {
@@ -393,7 +378,9 @@
         "Liaison between design and build teams",
         "Oversight through mock-ups, samples, and site inspection"
       ],
-      "related_projects": []
+      "related_projects": [
+        "foreign-embassy"
+      ]
     }
   },
   {
@@ -409,10 +396,6 @@
     },
     "acf": {
       "one_liner": "Built right. Delivered well.",
-      "image": {
-        "url": "/images/capabilities/build.webp",
-        "alt": ""
-      },
       "hero": {
         "url": "/images/services/build/hero.webp",
         "alt": ""
@@ -449,7 +432,9 @@
         "Health, safety, and environmental compliance",
         "Final walkthroughs, testing, and handover"
       ],
-      "related_projects": []
+      "related_projects": [
+        "lfkl"
+      ]
     }
   },
   {
@@ -465,10 +450,6 @@
     },
     "acf": {
       "one_liner": "Our work doesn’t stop at handover.",
-      "image": {
-        "url": "/images/capabilities/post-handover.webp",
-        "alt": ""
-      },
       "hero": {
         "url": "/images/services/post-handover/hero.webp",
         "alt": ""
@@ -476,7 +457,8 @@
       "intro": "We stay involved after the project is complete — to fine-tune, troubleshoot, and make sure your space continues to perform. From defect resolution to small works and system checks, we’re here to support a smooth transition into day-to-day use.",
       "overview": [
         "A successful project doesn’t end when the keys are handed over. We offer post-completion services that ensure everything works as intended — and keeps working.",
-        "Whether it’s addressing snags, adjusting layouts, onboarding vendors, or advising on future upgrades, our post-handover support is designed to give you peace of mind and operational continuity. Because great delivery includes what comes after."
+        "Whether it’s addressing snags, adjusting layouts, onboarding vendors, or advising on future upgrades, our post-handover support is designed to give you peace of mind and operational continuity.",
+        "Because great delivery includes what comes after."
       ],
       "gallery": [
         {
@@ -504,7 +486,11 @@
         "Operational readiness and closeout documentation",
         "Ongoing advisory as needed"
       ],
-      "related_projects": []
+      "related_projects": [
+        "modec-offshore-production-systems-singapore",
+        "islamic-bank-office",
+        "wall-s-magnum"
+      ]
     }
   },
   {
@@ -520,17 +506,14 @@
     },
     "acf": {
       "one_liner": "SW1 X+ Experiential Digital Environments",
-      "image": {
-        "url": "/images/capabilities/digital.webp",
-        "alt": ""
-      },
       "hero": {
         "url": "/images/services/digital/hero.webp",
         "alt": ""
       },
       "intro": "The nature of space is changing. Architecture is no longer the only language of the built environment. Screens, interactive walls, digital installations and immersive technologies have become part of the places we inhabit, shaping how organisations communicate, express their identity and connect with the people who work in and visit their spaces.",
       "overview": [
-        "Together, these technologies allow us to develop experiences that become part of the physical environment. By bringing technology, content and interaction together, SW1 X+ creates digital experiences that transform the relationship between people and the spaces around them — creating content that gives space purpose."
+        "Together, these technologies allow us to develop experiences that become part of the physical environment.",
+        "By bringing technology, content and interaction together, SW1 X+ creates digital experiences that transform the relationship between people and the spaces around them — creating content that gives space purpose."
       ],
       "gallery": [
         {
@@ -559,7 +542,11 @@
         "Digital wayfinding & information systems",
         "Content ecosystems"
       ],
-      "related_projects": []
+      "related_projects": [
+        "modec-offshore-production-systems-singapore",
+        "islamic-bank-office",
+        "modec-execution-centre-malaysia"
+      ]
     }
   }
 ]

@@ -1,18 +1,21 @@
 ---
 /**
- * CapabilitiesApproach: the two closing sections of the Capabilities page, in the 4/8 layout.
- * "Our Approach" (eyebrow, large heading, paragraph) and "Methodology" (eyebrow, paragraph under a
- * hairline: above the eyebrow on narrow screens, above the paragraph on wide ones).
+ * CapabilitiesApproach: the dark closing section of the Capabilities page, "Our Approach" then
+ * "Methodology". Scrolling drives it (islands/approach-scroll.ts): the section pins for six
+ * screens while four arcs draw a circle with the four steps (Discover, Define, Design, Deliver)
+ * beside it, the approach paragraph fades in at its centre, then the circle closes and the
+ * methodology paragraph takes its place.
+ *
+ * When that is not live (no JavaScript, reduced motion, or a viewport under 640px tall) it is a
+ * plain dark section: the approach paragraph, then the methodology paragraph, centred.
  *
  * Props
- *   approach     { eyebrow, heading, body }
+ *   approach     { eyebrow, heading, body }; the heading is "Discover. Define. Design. Deliver." and
+ *                names the four steps (the heading itself is visually hidden)
  *   methodology  { eyebrow, body }
  */
-import Section from '@/components/layout/Section.astro';
-import TwoColumn from '@/components/layout/TwoColumn.astro';
+import Container from '@/components/layout/Container.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
-import Heading from '@/components/ui/Heading.astro';
-import Text from '@/components/ui/Text.astro';
 import type { CapabilitiesPage } from '@/lib/types';
 
 interface Props {
@@ -21,37 +24,107 @@ interface Props {
 }
 
 const { approach, methodology } = Astro.props;
+
+const steps = approach.heading
+  .split('.')
+  .map((step) => step.trim())
+  .filter(Boolean)
+  .slice(0, 4);
+const RADIUS = 380;
+const DOT_RADIUS = RADIUS - 46;
+const dots = steps.map((_, index) => {
+  const angle = (index * 90 * Math.PI) / 180;
+  return { x: (DOT_RADIUS * Math.sin(angle)).toFixed(1), y: (-DOT_RADIUS * Math.cos(angle)).toFixed(1) };
+});
+
+/* One class string per side, written out so Tailwind sees them: top, right, bottom, left. */
+const labelPlace = [
+  'top-[calc(50%_-_var(--ap-r)_-_1.875rem)] left-1/2 -translate-x-1/2 lg:top-[calc(50%_-_var(--ap-r)_-_2.75rem)]',
+  'top-1/2 left-[calc(50%_+_var(--ap-r)_+_0.4375rem)] -translate-y-1/2 [writing-mode:vertical-rl] lg:left-[calc(50%_+_var(--ap-r)_+_2rem)] lg:[writing-mode:horizontal-tb]',
+  'top-[calc(50%_+_var(--ap-r)_+_0.875rem)] left-1/2 -translate-x-1/2 lg:top-[calc(50%_+_var(--ap-r)_+_1.75rem)]',
+  'top-1/2 right-[calc(50%_+_var(--ap-r)_+_0.4375rem)] -translate-y-1/2 rotate-180 [writing-mode:vertical-rl] lg:right-[calc(50%_+_var(--ap-r)_+_2rem)] lg:rotate-0 lg:[writing-mode:horizontal-tb]',
+];
+
+const live = 'group-data-live/ap:';
+const paragraph = [
+  'm-0 text-body-xl text-white [text-wrap:pretty]',
+  `${live}[font-size:var(--ap-fs)] ${live}[line-height:calc(var(--ap-fs)*1.42)]`,
+].join(' ');
+const block = `text-center ${live}absolute ${live}top-1/2 ${live}left-1/2 ${live}w-(--ap-tw)`;
 ---
 
-<Section labelledby="capabilities-approach" top="lg" bottom="md">
-  <TwoColumn>
-    <div slot="start">{approach.eyebrow && <Eyebrow class="lg:mt-2xs">{approach.eyebrow}</Eyebrow>}</div>
-    <div slot="end">
-      <Heading level={2} size="heading-panel" id="capabilities-approach">
-        {approach.heading}
-      </Heading>
-      <Text size="body-xl" class="mt-md lg:max-w-11/12">
-        {approach.body}
-      </Text>
-    </div>
-  </TwoColumn>
-</Section>
-
-<Section labelledby="capabilities-methodology" top="none" bottom="lg">
-  <div class="border-t border-rule pt-2xl lg:border-t-0 lg:pt-0">
-    <TwoColumn>
-      <div slot="start">
-        {methodology.eyebrow && (
-          <Eyebrow as="h2" class="lg:mt-2xs">
-            <span id="capabilities-methodology">{methodology.eyebrow}</span>
+<div
+  data-approach
+  class="group/ap relative z-20 bg-grey-900 text-white [--ap-fs:0.75rem] [--ap-size:21rem] [--ap-r:calc(var(--ap-size)*0.475)] [--ap-tw:calc(var(--ap-size)*0.6)] data-live:h-[600svh] lg:[--ap-fs:clamp(0.8125rem,calc(var(--ap-size)/36),1.1875rem)] lg:[--ap-size:min(74svh,43.75rem)]"
+>
+  <section
+    aria-labelledby="capabilities-approach"
+    data-tone="dark"
+    class="relative py-4xl group-data-live/ap:sticky group-data-live/ap:top-0 group-data-live/ap:h-svh group-data-live/ap:overflow-hidden group-data-live/ap:py-0"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="-400 -400 800 800"
+      class="absolute top-1/2 left-1/2 hidden size-(--ap-size) -translate-1/2 overflow-visible group-data-live/ap:block"
+    >
+      {steps.map(() => (
+        <path
+          data-ap-arc
+          fill="none"
+          stroke-linecap="round"
+          pathLength="100"
+          stroke-dasharray="100 100"
+          stroke-dashoffset="100"
+          class="stroke-white/60 [stroke-width:2.2px] lg:[stroke-width:1.6px]"
+        />
+      ))}
+      {dots.map((dot) => (
+        <circle
+          data-ap-dot
+          cx={dot.x}
+          cy={dot.y}
+          r="7"
+          opacity="0"
+          class="fill-white/75 lg:[r:5px]"
+        />
+      ))}
+    </svg>
+    {steps.map((step, index) => (
+      <p
+        data-ap-label
+        aria-hidden="true"
+        class:list={[
+          'text-step-label absolute m-0 hidden whitespace-nowrap text-white uppercase opacity-0 group-data-live/ap:block',
+          labelPlace[index],
+        ]}
+      >
+        <span class="mr-[10px] text-white/50">{String(index + 1).padStart(2, '0')}</span>
+        {step}
+      </p>
+    ))}
+    <Container class="flex flex-col gap-3xl group-data-live/ap:block">
+      <div data-ap-approach class={block}>
+        {approach.eyebrow && (
+          <Eyebrow tone="dark" class="mb-[0.75rem] justify-center lg:mb-[1.25rem]">
+            {approach.eyebrow}
           </Eyebrow>
         )}
+        <h2 id="capabilities-approach" class="sr-only">{approach.heading}</h2>
+        <p class={paragraph}>{approach.body}</p>
       </div>
-      <div slot="end">
-        <Text size="body-xl" class="lg:max-w-11/12 lg:border-t lg:border-rule lg:pt-md">
-          {methodology.body}
-        </Text>
+      <div data-ap-method class:list={[block, `${live}opacity-0`]}>
+        {methodology.eyebrow && (
+          <Eyebrow as="h2" tone="dark" class="mb-[0.75rem] justify-center lg:mb-[1.25rem]">
+            {methodology.eyebrow}
+          </Eyebrow>
+        )}
+        <p class={paragraph}>{methodology.body}</p>
       </div>
-    </TwoColumn>
-  </div>
-</Section>
+    </Container>
+  </section>
+</div>
+
+<script>
+  import { initApproachScroll } from '@/islands/approach-scroll';
+  initApproachScroll();
+</script>

@@ -1,29 +1,30 @@
 ---
 /**
- * CapabilityStack: the ten full-bleed capability panels of the Capabilities page. Each panel pins
- * at the top as you scroll and the next slides over it, darkening the one underneath (StackPanel
- * and islands/sticky-stack.ts); with reduced motion it is a plain static stack.
+ * CapabilityStack: the ten full-bleed capability panels that make up the Capabilities page. Each
+ * panel pins at the top as you scroll and the next slides up over it, revealed like a curtain
+ * (StackPanel and islands/sticky-stack.ts); with reduced motion it is a plain static stack.
  *
- * A panel holds the title (linked to the capability page) with a large grey numeral, and on the
- * other side the one-liner, a 3:2 image and a "Learn more" button. On short or very wide
- * viewports the image gives way (it shrinks, cropping wider) so nothing clips.
+ * A panel holds the page label ("Our capabilities": the page's H1 on the first panel), the
+ * one-liner with a "Learn more" link, and the zero-padded number beside the title (linked to the
+ * capability page), over the capability's hero photo.
  *
  * Props
- *   services  Capabilities in display order (title, slug, one-liner, image); the number is the position.
+ *   label     The page label shown on every panel (page title)
+ *   services  Capabilities in display order (title, slug, one-liner, hero); the number is the position.
  */
-import Button from '@/components/ui/Button.astro';
 import Heading from '@/components/ui/Heading.astro';
-import Image from '@/components/ui/Image.astro';
+import Icon from '@/components/ui/Icon.astro';
 import Link from '@/components/ui/Link.astro';
 import StackPanel from '@/components/ui/StackPanel.astro';
 import Text from '@/components/ui/Text.astro';
 import type { Service } from '@/lib/types';
 
 interface Props {
+  label: string;
   services: Service[];
 }
 
-const { services } = Astro.props;
+const { label, services } = Astro.props;
 ---
 
 <div data-sticky-stack class="relative isolate">
@@ -31,28 +32,38 @@ const { services } = Astro.props;
     const href = `/capabilities/${service.slug}`;
     const titleId = `capability-${service.slug}`;
     return (
-      <StackPanel order={index + 1} labelledby={titleId}>
-        <Heading slot="title" level={2} size="heading-panel" id={titleId} class="lg:max-w-11/12">
-          <Link href={href}>{service.title}</Link>
-        </Heading>
-        <span slot="numeral" aria-hidden="true" class="text-numeral-xl block text-grey-100">
-          {index + 1}
-        </span>
-        <Text size="body-xl" class="lg:max-w-11/12">
+      <StackPanel
+        order={index + 1}
+        labelledby={titleId}
+        image={service.hero}
+        priority={index === 0}
+        fade={index === 0}
+      >
+        <Fragment slot="label">
+          {index === 0 ? (
+            <Heading level={1} size="panel-lead" tone="dark">
+              {label}
+            </Heading>
+          ) : (
+            <Text size="panel-lead" tone="white">
+              {label}
+            </Text>
+          )}
+        </Fragment>
+        <Text size="panel-lead" tone="white">
           {service.oneLiner}
         </Text>
-        <Image
-          src={service.image?.src}
-          width={service.image?.width}
-          height={service.image?.height}
-          alt=""
-          ratio="3 / 2"
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          class="min-h-0 w-full"
-        />
-        <Button href={href} class="mt-auto self-start lg:mt-0">
+        <Link
+          href={href}
+          class="text-button inline-flex items-center gap-[0.5rem] text-white lg:gap-[0.625rem]"
+        >
           Learn more<span class="sr-only"> about {service.title}</span>
-        </Button>
+          <Icon name="arrow-right" size={20} />
+        </Link>
+        <span slot="numeral" class="text-heading-xl block">{String(index + 1).padStart(2, '0')}</span>
+        <Heading slot="title" level={2} size="heading-xl" tone="dark" id={titleId}>
+          <Link href={href}>{service.title}</Link>
+        </Heading>
       </StackPanel>
     );
   })}

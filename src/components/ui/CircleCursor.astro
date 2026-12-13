@@ -8,7 +8,8 @@
  *           when the target is not a carousel) `cursor:prev` / `cursor:next` CustomEvents
  *           (detail { side }) bubble from the region for other islands to handle.
  * variant   'solid' white circle, black label (galleries) | 'ring' 1px white outline, white label
- *           (the project hero click-through, over a photo).
+ *           (the project hero click-through, over a photo) | 'drag' dark circle that always reads
+ *           "Drag" and takes no clicks (galleries that are only dragged, like the Service images).
  * as        Wrapper element.
  *
  * Inside the region, links, buttons, form controls and [data-cursor-ignore] elements keep the
@@ -16,7 +17,7 @@
  */
 interface Props {
   for?: string;
-  variant?: 'solid' | 'ring';
+  variant?: 'solid' | 'ring' | 'drag';
   as?: 'div' | 'section';
   class?: string;
 }
@@ -24,19 +25,22 @@ interface Props {
 const { for: target, variant = 'solid', as: Tag = 'div', class: className } = Astro.props;
 ---
 
-<Tag data-circle-cursor data-cursor-for={target} class:list={['relative', className]}>
+<Tag data-circle-cursor data-cursor-for={target} data-cursor-drag={variant === 'drag' ? '' : undefined} class:list={['relative', className]}>
   <slot />
   <div
     data-circle-cursor-dot
     aria-hidden="true"
     class:list={[
-      'text-micro pointer-events-none fixed top-0 left-0 z-(--z-cursor) hidden data-visible:flex',
+      'pointer-events-none fixed top-0 left-0 z-(--z-cursor) hidden data-visible:flex',
       '-mt-[calc(var(--size-cursor-circle)/2)] -ml-[calc(var(--size-cursor-circle)/2)]',
-      'size-(--size-cursor-circle) items-center justify-center rounded-full font-semibold',
-      variant === 'solid' ? 'bg-white tracking-[1.5px] text-ink uppercase' : 'border border-white/90 text-white',
+      'size-(--size-cursor-circle) items-center justify-center rounded-full',
+      variant !== 'drag' && 'text-micro font-semibold',
+      variant === 'solid' && 'bg-white tracking-[1.5px] text-ink uppercase',
+      variant === 'ring' && 'border border-white/90 text-white',
+      variant === 'drag' && 'text-button font-regular bg-[rgb(28_24_22/0.88)] text-white',
     ]}
   >
-    <span data-circle-cursor-label>Next</span>
+    <span data-circle-cursor-label>{variant === 'drag' ? 'Drag' : 'Next'}</span>
   </div>
 </Tag>
 

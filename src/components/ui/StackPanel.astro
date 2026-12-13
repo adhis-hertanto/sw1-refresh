@@ -1,62 +1,94 @@
 ---
 /**
- * StackPanel: one full-bleed panel of a sticky stack (Capabilities). Every panel pins at the top
- * of the viewport and the next one slides over it; a black overlay darkens the covered panel
- * (islands/sticky-stack.ts drives its opacity from the scroll position).
+ * StackPanel: one full-bleed capability panel of a sticky stack (Capabilities). A photo fills the
+ * panel under a dark gradient; text sits on top in white. Every panel pins at the top of the
+ * viewport and the next one slides up over it while its content holds still, so the new panel is
+ * revealed from the bottom like a curtain (islands/sticky-stack.ts moves [data-stack-inner]).
  *
- * Wrap the panels in an element with `data-sticky-stack`. Panel height: the viewport below 1024px,
- * `min(viewport, 900px)` from 1024px up, so no sliver of a neighbour shows on phones. When the
- * stack is not live (reduced motion, or a viewport under 640px tall) the panels are plain static
- * blocks with natural height and the overlay stays transparent.
+ * Wrap the panels in an element with `data-sticky-stack`. Panel height: `min(viewport, 760px)`
+ * (at least 600px) below 1024px, `min(viewport, 900px)` (at least 640px) from 1024px up. When the
+ * stack is not live (reduced motion, or a viewport under 640px tall) the panels are plain blocks
+ * of that height in normal flow.
  *
- * Layout: stacked on narrow screens (title, then body with its last child pushed to the bottom,
- * numeral top right behind the content); from 1024px a two-column grid (title with the numeral at
- * its foot on the left, body on the right). The body shrinks to fit: give flexible children
- * `min-h-0` so they give way instead of clipping.
+ * Layout (all positions are inside the page margins): the label sits at the left, halfway
+ * down the panel on wide screens (112px from the top on phones); the body column starts at
+ * two thirds of the width (full width on phones, 46% down); the numeral and the title share the
+ * bottom edge, the title starting a sixth of the way across (right of the numeral on phones).
  *
  * Props
  *   order       1-based position; becomes the z-index, so later panels cover earlier ones
- *   labelledby  id of the panel's heading
+ *   labelledby  id of the panel's heading (the title slot)
+ *   image       Media | null, the photo (a dark placeholder without it)
+ *   priority    load the photo eagerly (the first panel)
+ *   fade        add the soft dark fade behind the header (the first panel)
  * Slots
+ *   label       the small statement at the left
+ *   default     the body column (one-liner and link)
+ *   numeral     the decorative number (hidden from assistive tech)
  *   title       the heading
- *   numeral     the large decorative number (hidden from assistive tech)
- *   default     the body column
  */
 import Container from '@/components/layout/Container.astro';
+import Image from '@/components/ui/Image.astro';
+import type { Media } from '@/lib/types';
 
 interface Props {
   order: number;
   labelledby: string;
+  image: Media | null;
+  priority?: boolean;
+  fade?: boolean;
 }
 
-const { order, labelledby } = Astro.props;
+const { order, labelledby, image, priority = false, fade = false } = Astro.props;
 ---
 
 <section
   data-stack-panel
   aria-labelledby={labelledby}
   style={{ zIndex: order }}
-  class="relative overflow-hidden border-t border-rule bg-white stack:sticky stack:top-0 stack:h-dvh lg:stack:h-[min(100dvh,56.25rem)]"
+  class="relative h-[min(100dvh,47.5rem)] min-h-[37.5rem] overflow-hidden bg-placeholder-dark text-white lg:h-[min(100dvh,56.25rem)] lg:min-h-[40rem] stack:sticky stack:top-0"
 >
-  <Container class="flex flex-col gap-sm pt-(--size-panel-top) pb-(--size-panel-bottom) stack:h-full lg:grid lg:grid-cols-2 lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-x-lg lg:gap-y-0">
-    <div class="relative z-10 lg:col-start-1 lg:row-start-1">
-      <slot name="title" />
-    </div>
-    <div
+  <div data-stack-inner class="absolute inset-0">
+    <Image
+      src={image?.src}
+      width={image?.width}
+      height={image?.height}
+      alt=""
+      fill
+      priority={priority}
+      tone="dark"
+      placeholderLabel=""
+      sizes="100vw"
+    />
+    <span
       aria-hidden="true"
-      class="absolute top-4xl right-xs z-0 lg:static lg:col-start-1 lg:row-start-2 lg:-mb-sm lg:-ml-2xs lg:self-end"
-    >
-      <slot name="numeral" />
-    </div>
-    <div class="relative z-10 flex min-h-0 flex-1 flex-col gap-sm lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex-none">
-      <slot />
-    </div>
-  </Container>
-  <div
-    data-stack-overlay
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-0 z-20 bg-ink opacity-0"
-  ></div>
+      class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.55)_0%,rgb(0_0_0/0.22)_45%,rgb(0_0_0/0.28)_100%)]"
+    ></span>
+    {fade && (
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-0 h-(--size-hero-top-fade) bg-linear-to-b from-ink/42 to-ink/0"
+      ></span>
+    )}
+    <Container class="relative h-full">
+      <div class="relative h-full">
+        <div class="absolute top-[7rem] left-0 lg:top-1/2">
+          <slot name="label" />
+        </div>
+        <div class="absolute top-[46%] right-0 left-0 flex flex-col items-start gap-sm lg:top-1/2 lg:left-2/3 lg:max-w-[28.75rem]">
+          <slot />
+        </div>
+        <div class="absolute inset-x-0 bottom-(--size-stack-bottom) grid grid-cols-[3.75rem_1fr] items-end lg:grid-cols-[1fr_5fr]">
+          <div aria-hidden="true">
+            <slot name="numeral" />
+          </div>
+          <div>
+            <slot name="title" />
+          </div>
+        </div>
+      </div>
+    </Container>
+  </div>
 </section>
 
 <script>

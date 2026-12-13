@@ -6,6 +6,7 @@
  *   elements and [data-cursor-ignore] areas, and when the pointer leaves the region.
  * - A click on the region steps the Carousel named by data-cursor-for; otherwise it dispatches
  *   `cursor:prev` / `cursor:next` (detail { side }) on the region.
+ * - A [data-cursor-drag] region keeps its "Drag" label and takes no clicks.
  * - Touch and keyboard never use it.
  */
 import { getCarousel, stepCarousel } from './drag-carousel';
@@ -37,6 +38,7 @@ function setUpRegion(region: HTMLElement): void {
   const label = dot?.querySelector<HTMLElement>('[data-circle-cursor-label]');
   if (!dot || !label) return;
 
+  const dragOnly = region.hasAttribute('data-cursor-drag');
   let inside = false;
   let overInteractive = false;
   let dragging = false;
@@ -57,7 +59,7 @@ function setUpRegion(region: HTMLElement): void {
     dot.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
 
     side = sideAt(region, event.clientX);
-    if (label.textContent !== LABELS[side]) label.textContent = LABELS[side];
+    if (!dragOnly && label.textContent !== LABELS[side]) label.textContent = LABELS[side];
 
     if (press && !dragging && Math.hypot(event.clientX - press.x, event.clientY - press.y) > DRAG_THRESHOLD) {
       dragging = true;
@@ -98,7 +100,7 @@ function setUpRegion(region: HTMLElement): void {
 
   region.addEventListener('click', (event) => {
     // detail 0 = keyboard-initiated; touch and non-hover devices have their own controls.
-    if (event.detail === 0 || !hoverDevice.matches || isInteractive(region, event.target)) return;
+    if (dragOnly || event.detail === 0 || !hoverDevice.matches || isInteractive(region, event.target)) return;
     const clicked = sideAt(region, event.clientX);
     const carousel = region.dataset.cursorFor ? getCarousel(region.dataset.cursorFor) : null;
     if (carousel) {

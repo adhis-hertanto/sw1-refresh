@@ -3,7 +3,8 @@
  * Service details: one page per capability, all following the Design + Build template. A service
  * with no hero image shows the placeholder hero; null gallery entries show image placeholders. It
  * uses its one-liner as the overview lead when it has no intro, and omits the gallery, methodology
- * and related-projects sections when it has none of them.
+ * and related-projects sections when it has none of them (Project & Construction Management has
+ * no related projects).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import NumberedRows from '@/components/sections/NumberedRows.astro';
@@ -22,15 +23,16 @@ const { slug } = Astro.params;
 const service = slug ? await getService(slug) : undefined;
 if (!service) throw new Error(`Unknown service: ${slug}`);
 const template = await getPage('service-template');
-const steps = service.methodology.map((text, index) => ({ figure: String(index + 1), text }));
+const steps = service.methodology.map((text, index) => ({ figure: String(index + 1).padStart(2, '0'), text }));
 ---
 
 <BaseLayout title={service.title} description={service.oneLiner}>
-  <PageHero title={service.title} subtitle={service.oneLiner} image={service.hero} inset="margin" />
+  <PageHero title={service.title} subtitle={service.oneLiner} image={service.hero} inset="split" />
   <Overview
     eyebrow={template.overviewEyebrow}
     lead={service.intro ?? service.oneLiner}
     paragraphs={service.overview}
+    layout="stacked"
   />
   {service.gallery.length > 0 && (
     <PortraitGallery id="service-gallery" label="Service images" images={service.gallery} />
