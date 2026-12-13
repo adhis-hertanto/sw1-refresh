@@ -7,6 +7,7 @@
  *   soft       Light grey block (#F1F1F1, darker on hover), label + icon (document downloads).
  *   outline    Bordered, label + optional icon. Hover inverts. size="sm" for compact controls (Close).
  *   square     Square icon-only control (carousel prev/next). Hover inverts. Needs `label`.
+ *              `borderless` makes it a white block with no outline.
  *   underline  Text button with a bottom rule and trailing icon (e.g. View Gallery +).
  *
  * Renders <a> when `href` is set, otherwise <button>. With `inert`, renders a
@@ -28,6 +29,8 @@ interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
   label?: string;
   /** Stretch to the container width (block and underline). */
   stretch?: boolean;
+  /** Square only: a white block with no outline (light tone). */
+  borderless?: boolean;
   inert?: boolean;
   class?: string;
 }
@@ -40,6 +43,7 @@ const {
   icon,
   label,
   stretch = false,
+  borderless = false,
   inert = false,
   type = 'button',
   class: className,
@@ -77,10 +81,12 @@ const variants: Record<Variant, string> = {
       : 'border-ink bg-white text-ink hover:bg-ink hover:text-white',
   ].join(' '),
   square: [
-    'size-(--size-icon-button) items-center justify-center border transition-colors duration-(--duration-fast)',
-    dark
-      ? 'border-white bg-transparent text-white hover:bg-white hover:text-ink'
-      : 'border-ink bg-white text-ink hover:bg-ink hover:text-white',
+    'size-(--size-icon-button) items-center justify-center transition-colors duration-(--duration-fast)',
+    borderless
+      ? 'border-0 bg-white text-ink hover:bg-ink hover:text-white'
+      : dark
+        ? 'border border-white bg-transparent text-white hover:bg-white hover:text-ink'
+        : 'border border-ink bg-white text-ink hover:bg-ink hover:text-white',
   ].join(' '),
   underline: [
     'text-control items-center justify-between gap-[12px] border-b bg-transparent pb-[10px] max-lg:h-(--size-button-height) max-lg:pb-0',

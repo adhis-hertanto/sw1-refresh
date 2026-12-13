@@ -72,9 +72,15 @@ const stepping = items.length > 1;
     </div>
     {stepping && (
       <div class="mt-lg flex items-center justify-center gap-sm">
-        <Button variant="square" icon="arrow-left" label="Previous testimonial" data-slideshow-prev />
+        <Button
+          variant="square"
+          borderless
+          icon="arrow-left"
+          label="Previous testimonial"
+          data-slideshow-prev
+        />
         <Counter total={items.length} class="min-w-2xl" />
-        <Button variant="square" icon="arrow-right" label="Next testimonial" data-slideshow-next />
+        <Button variant="square" borderless icon="arrow-right" label="Next testimonial" data-slideshow-next />
       </div>
     )}
   </div>
