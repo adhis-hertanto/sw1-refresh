@@ -1133,42 +1133,10 @@
         {
           "url": "/images/projects/japanese-multinational-corporation/08.webp",
           "alt": "Japanese Multinational Corporation Workplace, image 8"
-        },
-        {
-          "url": "/images/projects/japanese-multinational-corporation/09.webp",
-          "alt": "Japanese Multinational Corporation Workplace, image 9"
-        },
-        {
-          "url": "/images/projects/japanese-multinational-corporation/10.webp",
-          "alt": "Japanese Multinational Corporation Workplace, image 10"
-        },
-        {
-          "url": "/images/projects/japanese-multinational-corporation/11.webp",
-          "alt": "Japanese Multinational Corporation Workplace, image 11"
-        },
-        {
-          "url": "/images/projects/japanese-multinational-corporation/12.webp",
-          "alt": "Japanese Multinational Corporation Workplace, image 12"
-        },
-        {
-          "url": "/images/projects/japanese-multinational-corporation/13.webp",
-          "alt": "Japanese Multinational Corporation Workplace, image 13"
-        },
-        {
-          "url": "/images/projects/japanese-multinational-corporation/14.webp",
-          "alt": "Japanese Multinational Corporation Workplace, image 14"
-        },
-        {
-          "url": "/images/projects/japanese-multinational-corporation/15.webp",
-          "alt": "Japanese Multinational Corporation Workplace, image 15"
-        },
-        {
-          "url": "/images/projects/japanese-multinational-corporation/16.webp",
-          "alt": "Japanese Multinational Corporation Workplace, image 16"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/japanese-multinational-corporation/cover.webp",
+        "url": "/images/projects/japanese-multinational-corporation/main.webp",
         "alt": "Japanese Multinational Corporation Workplace"
       }
     }
@@ -1972,46 +1940,10 @@
         {
           "url": "/images/projects/co-working-space/08.webp",
           "alt": "Co-working Space, image 8"
-        },
-        {
-          "url": "/images/projects/co-working-space/09.webp",
-          "alt": "Co-working Space, image 9"
-        },
-        {
-          "url": "/images/projects/co-working-space/10.webp",
-          "alt": "Co-working Space, image 10"
-        },
-        {
-          "url": "/images/projects/co-working-space/11.webp",
-          "alt": "Co-working Space, image 11"
-        },
-        {
-          "url": "/images/projects/co-working-space/12.webp",
-          "alt": "Co-working Space, image 12"
-        },
-        {
-          "url": "/images/projects/co-working-space/13.webp",
-          "alt": "Co-working Space, image 13"
-        },
-        {
-          "url": "/images/projects/co-working-space/14.webp",
-          "alt": "Co-working Space, image 14"
-        },
-        {
-          "url": "/images/projects/co-working-space/15.webp",
-          "alt": "Co-working Space, image 15"
-        },
-        {
-          "url": "/images/projects/co-working-space/16.webp",
-          "alt": "Co-working Space, image 16"
-        },
-        {
-          "url": "/images/projects/co-working-space/17.webp",
-          "alt": "Co-working Space, image 17"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/co-working-space/cover.webp",
+        "url": "/images/projects/co-working-space/main.webp",
         "alt": "Co-working Space"
       }
     }
