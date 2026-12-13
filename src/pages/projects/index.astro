@@ -2,7 +2,7 @@
 /**
  * Projects: one page, two views of the same projects. It opens on Explore (a pannable canvas);
  * the bottom toggle switches to Grid client-side and updates the URL to ?view=grid, so each
- * view can be linked. No footer on this page.
+ * view can be linked. The footer belongs to the Grid view (BaseLayout skips it).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProjectsExplore from '@/components/sections/ProjectsExplore.astro';

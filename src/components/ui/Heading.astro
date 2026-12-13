@@ -5,6 +5,7 @@
  */
 export type HeadingSize =
   | 'ghost'
+  | 'grid-title'
   | 'display'
   | 'heading-panel'
   | 'heading-xl'
@@ -31,6 +32,7 @@ const Tag = `h${level}` as const;
 
 const sizes: Record<HeadingSize, string> = {
   ghost: 'text-ghost',
+  'grid-title': 'text-grid-title',
   display: 'text-display',
   'heading-panel': 'text-heading-panel',
   'heading-xl': 'text-heading-xl',
