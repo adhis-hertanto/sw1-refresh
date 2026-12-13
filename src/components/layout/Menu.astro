@@ -1,16 +1,16 @@
 ---
 /**
- * Menu: the panel the header's Menu button (below 1024px) expands into. Anchored top-centre,
- * width --size-menu-width, full width inside the page margins on narrow screens. Contents:
- * top bar (logo, current page name, close button), a hairline-separated list of large
- * links (Home plus both settings nav groups), and email, phone and social links.
- * Links without a destination (href null) render as muted plain text.
+ * Menu: the full-page panel the header's Menu button (below 1024px) opens. It covers the whole
+ * viewport (black, white text, independent of the header's tone) and scrolls inside itself when
+ * taller than the screen. Contents: a top bar that matches the header (logo left, "Close" and an
+ * X right), each settings nav group under a grey label and a hairline rule with large links
+ * stacked, and the social links as underlined text at the bottom. Links without a destination
+ * (href null) render as plain text. Hidden from 1024px up, where the header shows the links.
  *
- * Behaviour lives in src/islands/menu.ts (open/close, focus, scroll lock, animation).
+ * Behaviour lives in src/islands/menu.ts (open/close, focus, scroll lock, fade).
  *
  * Props
- *   current  Path of the current page; its row gets the square marker and its name
- *            shows next to the logo.
+ *   current  Path of the current page; its link gets aria-current and an underline.
  */
 import Icon from '@/components/ui/Icon.astro';
 import Link from '@/components/ui/Link.astro';
@@ -31,10 +31,7 @@ const path = Astro.props.current.startsWith(base)
   : Astro.props.current;
 const currentPath = path.replace(/\/$/, '') || '/';
 
-const items: NavLink[] = [
-  { label: 'Home', href: '/' },
-  ...settings.navGroups.flatMap((group) => group.items),
-];
+const items: NavLink[] = settings.navGroups.flatMap((group) => group.items);
 
 /** The deepest nav item containing the current path (a project page marks Projects). */
 const currentItem = items
@@ -50,84 +47,63 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
   data-menu
   hidden
   inert
-  class="fixed inset-0 z-(--z-menu) flex items-start justify-center px-(--size-margin-page) py-(--size-header-top)"
+  class="fixed inset-0 z-(--z-menu) h-dvh w-full bg-ink text-white lg:hidden"
 >
   <div
     data-menu-panel
     role="dialog"
     aria-modal="true"
     aria-label="Menu"
-    class="flex max-h-full w-(--size-menu-width) max-w-full flex-col overflow-y-auto border border-rule bg-white data-animating:overflow-hidden"
+    class="flex h-full w-full flex-col overflow-x-hidden overflow-y-auto overscroll-contain px-(--size-margin-page) pt-sm pb-[max(var(--spacing-md),env(safe-area-inset-bottom))]"
   >
-    <div class="-mt-px flex h-(--size-header-height) shrink-0 items-center justify-between pr-3xs pl-(--size-header-inset)">
-      <div class="flex min-w-0 items-center">
-        <a href={withBase('/')} aria-label="SW1 Solutions home" class="flex shrink-0 items-center">
-          <Logo variant="primary" size="var(--size-header-logo)" />
-        </a>
-        {currentItem && (
-          <span class="ml-xs overflow-hidden text-eyebrow whitespace-nowrap text-ink-muted uppercase">
-            {currentItem.label}
-          </span>
-        )}
-      </div>
+    <div class="flex shrink-0 items-center justify-between">
+      <a href={withBase('/')} aria-label="SW1 Solutions home" class="block">
+        <Logo variant="light" size="var(--size-header-logo)" />
+      </a>
       <button
         type="button"
-        aria-label="Close menu"
         data-menu-close
-        class="flex size-(--size-icon-button) shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-ink"
+        class="flex cursor-pointer items-center gap-3xs border-0 bg-transparent py-2xs text-label font-regular text-white"
       >
-        <Icon name="close" size={22} />
+        Close
+        <Icon name="close" size={20} />
       </button>
     </div>
 
-    <nav aria-label="Site">
-      <ul class="m-0 list-none p-0">
-        {items.map((item) => (
-          <li class="border-t border-rule">
-            {item.href ? (
-              <Link
-                href={item.href}
-                current={item === currentItem}
-                class="flex items-center px-(--size-header-inset) py-xs text-heading-sm text-ink"
-              >
-                {item === currentItem && (
-                  <span
-                    class="mr-2xs inline-block size-(--size-eyebrow-square) shrink-0 bg-current"
-                    aria-hidden="true"
-                  />
+    <nav aria-label="Site" class="mt-lg flex flex-col">
+      {settings.navGroups.map((group) => (
+        <section class="flex flex-col gap-xs border-t border-rule-dark-soft py-sm">
+          <h2 class="m-0 text-label font-regular text-white-quiet">{group.heading}</h2>
+          <ul class="m-0 flex list-none flex-col p-0">
+            {group.items.map((item) => (
+              <li>
+                {item.href ? (
+                  <Link
+                    href={item.href}
+                    current={item === currentItem}
+                    class:list={['block py-3xs text-heading-lg text-white', item === currentItem && 'underline']}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <span class="block py-3xs text-heading-lg text-white-quiet">{item.label}</span>
                 )}
-                {item.label}
-              </Link>
-            ) : (
-              <span class="block px-(--size-header-inset) py-xs text-heading-sm text-ink-muted">
-                {item.label}
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </nav>
 
-    <div class="flex flex-col gap-xs border-t border-rule px-(--size-header-inset) py-md">
-      <Link href={`mailto:${settings.email}`} class="flex items-center gap-2xs text-body">
-        {settings.email}
-        <Icon name="arrow-up-right" size={18} />
-      </Link>
-      <Link href={settings.phone.href} class="flex items-center gap-2xs text-body">
-        {settings.phone.display}
-        <Icon name="arrow-up-right" size={18} />
-      </Link>
-      <ul class="m-0 flex list-none flex-wrap gap-x-md gap-y-xs p-0">
-        {settings.socials.map((social) => (
-          <li>
-            <Link href={social.href ?? undefined} external class="flex items-center gap-2xs text-body">
-              {networkNames[social.network]}
-              {social.href && <Icon name="arrow-up-right" size={18} />}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul class="m-0 mt-auto flex list-none flex-wrap gap-x-md gap-y-xs border-t border-rule-dark-soft p-0 pt-sm">
+      {settings.socials.map((social) => (
+        <li>
+          <Link href={social.href ?? undefined} variant="underlined" external class="text-body text-white">
+            {networkNames[social.network]}
+          </Link>
+        </li>
+      ))}
+    </ul>
   </div>
 </div>
 
