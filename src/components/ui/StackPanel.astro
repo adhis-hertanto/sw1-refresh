@@ -49,17 +49,19 @@ const { order, labelledby, image, priority = false, fade = false } = Astro.props
   class="relative h-[min(100dvh,47.5rem)] min-h-[37.5rem] overflow-hidden bg-placeholder-dark text-white lg:h-[min(100dvh,56.25rem)] lg:min-h-[40rem] stack:sticky stack:top-0"
 >
   <div data-stack-inner class="absolute inset-0">
-    <Image
-      src={image?.src}
-      width={image?.width}
-      height={image?.height}
-      alt=""
-      fill
-      priority={priority}
-      tone="dark"
-      placeholderLabel=""
-      sizes="100vw"
-    />
+    <div class="absolute inset-0">
+      <Image
+        src={image?.src}
+        width={image?.width}
+        height={image?.height}
+        alt=""
+        fill
+        priority={priority}
+        tone="dark"
+        placeholderLabel=""
+        sizes="100vw"
+      />
+    </div>
     <span
       aria-hidden="true"
       class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.55)_0%,rgb(0_0_0/0.22)_45%,rgb(0_0_0/0.28)_100%)]"

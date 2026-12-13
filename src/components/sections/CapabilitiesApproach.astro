@@ -45,12 +45,11 @@ const labelPlace = [
   'top-1/2 right-[calc(50%_+_var(--ap-r)_+_0.4375rem)] -translate-y-1/2 rotate-180 [writing-mode:vertical-rl] lg:right-[calc(50%_+_var(--ap-r)_+_2rem)] lg:rotate-0 lg:[writing-mode:horizontal-tb]',
 ];
 
-const live = 'group-data-live/ap:';
-const paragraph = [
-  'm-0 text-body-xl text-white [text-wrap:pretty]',
-  `${live}[font-size:var(--ap-fs)] ${live}[line-height:calc(var(--ap-fs)*1.42)]`,
-].join(' ');
-const block = `text-center ${live}absolute ${live}top-1/2 ${live}left-1/2 ${live}w-(--ap-tw)`;
+/* Written out in full (not built from a prefix) so Tailwind can see every class. */
+const paragraph =
+  'm-0 text-body-xl text-white [text-wrap:pretty] group-data-live/ap:[font-size:var(--ap-fs)] group-data-live/ap:[line-height:calc(var(--ap-fs)*1.42)]';
+const block =
+  'text-center group-data-live/ap:absolute group-data-live/ap:top-1/2 group-data-live/ap:left-1/2 group-data-live/ap:w-(--ap-tw)';
 ---
 
 <div
@@ -112,7 +111,7 @@ const block = `text-center ${live}absolute ${live}top-1/2 ${live}left-1/2 ${live
         <h2 id="capabilities-approach" class="sr-only">{approach.heading}</h2>
         <p class={paragraph}>{approach.body}</p>
       </div>
-      <div data-ap-method class:list={[block, `${live}opacity-0`]}>
+      <div data-ap-method class:list={[block, 'group-data-live/ap:opacity-0']}>
         {methodology.eyebrow && (
           <Eyebrow as="h2" tone="dark-quiet" size="sm" class="mb-[0.75rem] justify-center lg:mb-[1.25rem]">
             {methodology.eyebrow}
