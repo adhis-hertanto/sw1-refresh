@@ -168,7 +168,7 @@ export const sizeScale = {
   'card-arrow': [44, 64],
   'footer-logo': [120, 200],
   'footer-top': [56, 96],
-  'footer-bottom': [32, 56],
+  'footer-bottom': [32, 24],
   'footer-height': [602, 440],
   'page-top': [112, 200],
   'grid-gap': [10, 12],
