@@ -7,12 +7,12 @@
 
 /*
  * State variants driven by flags on <html> (set by tiny inline scripts before first paint).
- *   stage         Home's scroll-pinned stage is live: JS ran, viewport >= 1024px, motion allowed.
+ *   stage         Home's scroll-driven projects stage is live: JS ran, motion allowed (any viewport width).
  *   stack         Capabilities' sticky stacking panels are live: viewport at least 640px tall, motion allowed.
- *   splash        The intro splash is playing (any phase); splash-load / splash-fly are its phases.
+ *   splash        The intro splash is playing (any phase); splash-load / splash-fly are its phases (the header reads them).
  */
 @custom-variant stage {
-  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) {
     html[data-js] & {
       @slot;
     }

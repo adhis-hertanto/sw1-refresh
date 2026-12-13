@@ -1,216 +1,108 @@
 /**
- * Home stage island: the scroll-driven hero and floating project cards (see
- * components/ui/PinStage.astro and the Home sections).
+ * Home stage island: the scroll-driven project cards of the "All Projects" stage (see
+ * components/sections/ProjectsStage.astro).
  *
- * Active only in "stage mode" (>= 1024px wide, no reduced-motion preference; below that, or with
- * reduced motion, the page keeps its static layout and this script touches nothing). The stage
- * is pinned with CSS `position: sticky`; this script only reads the scroll position and writes
- * styles. With t = scrolled / viewport height (0 to 1 over the first viewport of scroll):
- *   t 0 - 0.4    hero image box eases from full-bleed to an inset frame
- *   t 0.4 - 0.85 inset frame eases to a small square (held to t = 1)
- *   t 0 - 0.15   hero H1 fades out
- *   t 0.65 - 0.95 intro copy fades in and rises 20px (inert until it is mostly visible)
- * Cards sit at top = y x viewport height in a 5-column field. Each moves by
- *   x: -mx x 50 x d              y: -(scrolled - H) x k - my x 36 x d
- * where k is the column's scroll parallax and d its cursor depth; mx, my are the mouse position
- * as -0.5..0.5 of the window. Cursor movement is smoothed (the prototype snapped); touch has
- * no cursor parallax.
+ * Active in "stage mode" (JavaScript on, no reduced-motion preference), on phones and desktop alike;
+ * otherwise the page keeps its static layout and this script touches nothing. The panel is held in
+ * place with CSS `position: sticky`; this script only reads the scroll position and writes styles.
+ * With H the panel height and `scrolled` how far the page has moved into the stage (0 at its top):
+ *   y = H + 40 + (e x H - scrolled) x s        card top, px below the panel's top edge
+ *   opacity = (H - y) / (0.45 H)               0 at the bottom edge, 1 from 55% of the way up
+ * e (entry) and s (speed) come from each card's data-e / data-s (1024px and up) or data-me /
+ * data-ms (phones; a card without them is not shown there). Cards fade in as they rise, are not
+ * clickable below 30% opacity and are hidden from keyboard and screen readers at 0.
  *
- * Markup contract: [data-pin-stage] > [data-pin-wrap] > [data-pin] holding [data-stage-hero]
- * (with [data-stage-title]) and [data-stage-copy]; cards are [data-stage-card] with data-x,
- * data-y, data-k, data-d. Idempotent; handles breakpoint changes in both directions.
+ * Markup contract: [data-projects-stage] (outer) > [data-projects-pin] (panel) > [data-stage-card].
+ * Idempotent; follows resizes and breakpoint changes in both directions.
  */
 
-const STAGE_QUERY = '(min-width: 64rem) and (prefers-reduced-motion: no-preference)';
-
-/** Hero frame keyframes, as shares of the stage (inset) and a fixed square (see sizes()). */
-const INSET = { x: 0.16, y: 0.045, w: 0.68, h: 0.91 };
-const SQUARE_TOP = 0.24;
-const PHASE_ONE_END = 0.4;
-const PHASE_TWO_END = 0.85;
-const COPY_FADE_START = 0.65;
-const COPY_FADE_LENGTH = 0.3;
-const TITLE_FADE_LENGTH = 0.15;
-const COPY_RISE = 20;
-const COLUMN_B = 0.16;
-const COLUMN_C = 0.74;
-const CURSOR_X = 50;
-const CURSOR_Y = 36;
-const CURSOR_SMOOTHING = 0.12;
-
-interface Rect {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
+const STAGE_QUERY = '(prefers-reduced-motion: no-preference)';
+const DESKTOP_QUERY = '(min-width: 64rem)';
+const ENTRY_GAP = 40;
+const FADE_SHARE = 0.45;
+const CLICKABLE_FROM = 0.3;
 
 const clamp = (value: number, min = 0, max = 1): number => Math.min(max, Math.max(min, value));
-const lerp = (a: number, b: number, u: number): number => a + (b - a) * u;
-const ease = (x: number): number => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
-const lerpRect = (a: Rect, b: Rect, u: number): Rect => ({
-  x: lerp(a.x, b.x, u),
-  y: lerp(a.y, b.y, u),
-  w: lerp(a.w, b.w, u),
-  h: lerp(a.h, b.h, u),
-});
 
-/** Resolves a CSS length expression (e.g. a fluid token) to pixels by measuring a probe. */
-function measure(host: HTMLElement, length: string): number {
-  const probe = document.createElement('div');
-  probe.style.cssText = `position:absolute;visibility:hidden;height:0;width:${length}`;
-  host.append(probe);
-  const width = probe.getBoundingClientRect().width;
-  probe.remove();
-  return width;
+interface Card {
+  el: HTMLElement;
+  desktop: { s: number; e: number };
+  phone: { s: number; e: number } | null;
+}
+
+function readCard(el: HTMLElement): Card {
+  const phone =
+    el.dataset.ms !== undefined && el.dataset.me !== undefined
+      ? { s: Number(el.dataset.ms), e: Number(el.dataset.me) }
+      : null;
+  return { el, desktop: { s: Number(el.dataset.s), e: Number(el.dataset.e) }, phone };
 }
 
 function setUpStage(outer: HTMLElement): void {
   if (outer.dataset.stageReady) return;
-  const hero = outer.querySelector<HTMLElement>('[data-stage-hero]');
-  const title = outer.querySelector<HTMLElement>('[data-stage-title]');
-  const copy = outer.querySelector<HTMLElement>('[data-stage-copy]');
-  const cards = Array.from(outer.querySelectorAll<HTMLElement>('[data-stage-card]'));
-  const field = cards[0]?.parentElement ?? null;
-  if (!hero || !title || !copy) return;
+  const pin = outer.querySelector<HTMLElement>('[data-projects-pin]');
+  if (!pin) return;
   outer.dataset.stageReady = 'true';
 
-  const media = window.matchMedia(STAGE_QUERY);
-  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+  const cards = Array.from(outer.querySelectorAll<HTMLElement>('[data-stage-card]')).map(readCard);
+  const stage = window.matchMedia(STAGE_QUERY);
+  const desktop = window.matchMedia(DESKTOP_QUERY);
   let live = false;
   let frame = 0;
-  let viewportHeight = 0;
-  let stageWidth = 0;
-  let squareSize = 0;
-  let squareGap = 0;
-  let copyWidth = 0;
-
-  const dimensions = (): void => {
-    viewportHeight = window.innerHeight;
-    stageWidth = outer.clientWidth;
-    squareSize = measure(outer, 'var(--size-hero-square)');
-    squareGap = measure(outer, 'var(--spacing-md)');
-    // The intro copy must clear the inner card columns: B (left edge at B + thumb) and C (left edge at C).
-    const thumb = measure(outer, 'var(--size-project-thumb)');
-    const clearance = measure(outer, 'var(--spacing-sm)');
-    const half = Math.min(stageWidth * (0.5 - COLUMN_B) - thumb, stageWidth * (COLUMN_C - 0.5)) - clearance;
-    copyWidth = 2 * half;
-    for (const card of cards) {
-      card.style.left = `${card.dataset.x}%`;
-      card.style.top = `${Math.round(Number(card.dataset.y) * viewportHeight)}px`;
-    }
-  };
 
   const render = (): void => {
+    frame = 0;
+    const height = pin.clientHeight;
     const scrolled = Math.max(0, -outer.getBoundingClientRect().top);
-    const t = clamp(scrolled / viewportHeight);
-    const full: Rect = { x: 0, y: 0, w: stageWidth, h: viewportHeight };
-    const inset: Rect = {
-      x: INSET.x * stageWidth,
-      y: INSET.y * viewportHeight,
-      w: INSET.w * stageWidth,
-      h: INSET.h * viewportHeight,
-    };
-    const squareY = Math.round(SQUARE_TOP * viewportHeight);
-    const square: Rect = { x: stageWidth / 2 - squareSize / 2, y: squareY, w: squareSize, h: squareSize };
-
-    let rect = lerpRect(full, inset, ease(clamp(t / PHASE_ONE_END)));
-    const phaseTwo = ease(clamp((t - PHASE_ONE_END) / (PHASE_TWO_END - PHASE_ONE_END)));
-    if (phaseTwo > 0) rect = lerpRect(inset, square, phaseTwo);
-    hero.style.left = `${Math.round(rect.x)}px`;
-    hero.style.top = `${Math.round(rect.y)}px`;
-    hero.style.width = `${Math.round(rect.w)}px`;
-    hero.style.height = `${Math.round(rect.h)}px`;
-
-    title.style.opacity = (1 - clamp(t / TITLE_FADE_LENGTH)).toFixed(3);
-
-    const copyOpacity = ease(clamp((t - COPY_FADE_START) / COPY_FADE_LENGTH));
-    copy.style.top = `${squareY + squareSize + squareGap}px`;
-    copy.style.maxWidth = `${Math.round(copyWidth)}px`;
-    copy.style.opacity = copyOpacity.toFixed(3);
-    copy.style.transform = `translateY(${Math.round((1 - copyOpacity) * COPY_RISE)}px)`;
-    copy.inert = copyOpacity <= 0.5;
-
     for (const card of cards) {
-      const k = Number(card.dataset.k);
-      const d = Number(card.dataset.d);
-      const tx = Math.round(-pointer.x * CURSOR_X * d);
-      const ty = Math.round(-(scrolled - viewportHeight) * k - pointer.y * CURSOR_Y * d);
-      card.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+      const motion = desktop.matches ? card.desktop : card.phone;
+      if (!motion) continue;
+      const y = height + ENTRY_GAP + (motion.e * height - scrolled) * motion.s;
+      const opacity = clamp((height - y) / (height * FADE_SHARE));
+      const style = card.el.style;
+      style.top = '0px';
+      style.transform = `translate3d(0, ${Math.round(y)}px, 0)`;
+      style.opacity = opacity.toFixed(3);
+      style.pointerEvents = opacity > CLICKABLE_FROM ? 'auto' : 'none';
+      style.visibility = opacity > 0 ? 'visible' : 'hidden';
     }
-    if (field) field.style.visibility = 'visible';
   };
 
-  const tick = (): void => {
-    frame = 0;
-    pointer.x += (pointer.targetX - pointer.x) * CURSOR_SMOOTHING;
-    pointer.y += (pointer.targetY - pointer.y) * CURSOR_SMOOTHING;
-    const settled =
-      Math.abs(pointer.targetX - pointer.x) < 0.0005 && Math.abs(pointer.targetY - pointer.y) < 0.0005;
-    if (settled) {
-      pointer.x = pointer.targetX;
-      pointer.y = pointer.targetY;
+  const queue = (): void => {
+    if (!frame) frame = requestAnimationFrame(render);
+  };
+
+  const reset = (): void => {
+    for (const { el } of cards) {
+      el.style.top = el.style.transform = el.style.opacity = '';
+      el.style.pointerEvents = el.style.visibility = '';
     }
-    render();
-    if (!settled) schedule();
   };
 
-  const schedule = (): void => {
-    if (live && !frame) frame = requestAnimationFrame(tick);
-  };
-
-  const onResize = (): void => {
-    dimensions();
-    schedule();
-  };
-
-  const onPointerMove = (event: PointerEvent): void => {
-    if (event.pointerType === 'touch') return;
-    pointer.targetX = event.clientX / window.innerWidth - 0.5;
-    pointer.targetY = event.clientY / window.innerHeight - 0.5;
-    schedule();
-  };
-
-  const onPointerLeave = (): void => {
-    pointer.targetX = 0;
-    pointer.targetY = 0;
-    schedule();
-  };
-
-  const enable = (): void => {
-    if (live) return;
-    live = true;
-    dimensions();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', onResize);
-    outer.addEventListener('pointermove', onPointerMove);
-    outer.addEventListener('pointerleave', onPointerLeave);
-    render();
-  };
-
-  const disable = (): void => {
-    if (!live) return;
-    live = false;
-    cancelAnimationFrame(frame);
-    frame = 0;
-    window.removeEventListener('scroll', schedule);
-    window.removeEventListener('resize', onResize);
-    outer.removeEventListener('pointermove', onPointerMove);
-    outer.removeEventListener('pointerleave', onPointerLeave);
-    pointer.x = pointer.y = pointer.targetX = pointer.targetY = 0;
-    for (const el of [hero, title, copy]) el.removeAttribute('style');
-    copy.inert = false;
-    for (const card of cards) {
-      for (const property of ['left', 'top', 'transform']) card.style.removeProperty(property);
+  const update = (): void => {
+    if (stage.matches === live) {
+      if (live) queue();
+      return;
     }
-    field?.style.removeProperty('visibility');
+    live = stage.matches;
+    if (live) {
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      render();
+    } else {
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      reset();
+    }
   };
 
-  const sync = (): void => (media.matches ? enable() : disable());
-  media.addEventListener('change', sync);
-  sync();
+  stage.addEventListener('change', update);
+  desktop.addEventListener('change', update);
+  update();
 }
 
 export function initHomeStage(): void {
-  document.querySelectorAll<HTMLElement>('[data-pin-stage]').forEach(setUpStage);
+  for (const outer of document.querySelectorAll<HTMLElement>('[data-projects-stage]')) setUpStage(outer);
 }

@@ -15,45 +15,10 @@
       },
       "projects_heading": "Spaces delivered with care, clarity, and experience — built for people to connect.",
       "projects_body": "From strategy to build, we help organisations shape environments where people and performance thrive.",
-      "projects_cta_label": "View All Projects",
+      "projects_cta_label": "All Projects",
       "projects_cta_url": "/projects",
-      "projects_images": [
-        {
-          "url": "/images/home/projects-1.webp",
-          "alt": ""
-        },
-        {
-          "url": "/images/home/projects-2.webp",
-          "alt": ""
-        },
-        {
-          "url": "/images/home/projects-3.webp",
-          "alt": ""
-        },
-        {
-          "url": "/images/home/projects-4.webp",
-          "alt": ""
-        }
-      ],
-      "who_eyebrow": "Who we are",
       "who_heading": "We’re a team of thinkers, builders, strategists, and doers — brought together by purpose.",
       "who_cards": [
-        {
-          "label": "Join us",
-          "url": "/join-us",
-          "image": {
-            "url": "/images/home/whoweare-1.webp",
-            "alt": ""
-          }
-        },
-        {
-          "label": "About",
-          "url": "/about",
-          "image": {
-            "url": "/images/home/whoweare-2.webp",
-            "alt": ""
-          }
-        },
         {
           "label": "Studio",
           "url": "/studio",
@@ -64,15 +29,30 @@
           }
         },
         {
+          "label": "Join us",
+          "url": "/join-us",
+          "image": {
+            "url": "/images/join/intro.webp",
+            "alt": ""
+          }
+        },
+        {
           "label": "Insights",
           "url": null,
           "image": {
             "url": "/images/home/whoweare-4.webp",
             "alt": ""
           }
+        },
+        {
+          "label": "About",
+          "url": "/about",
+          "image": {
+            "url": "/images/home/whoweare-2.webp",
+            "alt": ""
+          }
         }
       ],
-      "capabilities_eyebrow": "Capabilities",
       "capabilities_heading": "End-to-end workplace solutions — designed for today, built for tomorrow, and executed without compromise."
     }
   },

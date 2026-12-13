@@ -151,13 +151,12 @@ export interface Certification {
 
 export interface HomePage {
   hero: { title: string; image: Media | null };
-  projects: { heading: string; body: string; cta: NavLink; images: Media[] };
+  projects: { heading: string; body: string; cta: NavLink };
   whoWeAre: {
-    eyebrow: string | null;
     heading: string;
     cards: { label: string; href: string | null; image: Media | null }[];
   };
-  capabilities: { eyebrow: string | null; heading: string };
+  capabilities: { heading: string };
 }
 
 export interface AboutPage {
@@ -418,11 +417,8 @@ export interface WPHomeAcf {
   projects_body: string;
   projects_cta_label: string;
   projects_cta_url: string | null;
-  projects_images: WPMediaRef[];
-  who_eyebrow: string;
   who_heading: string;
   who_cards: { label: string; url: string | null; image: WPMediaRef | null }[];
-  capabilities_eyebrow: string;
   capabilities_heading: string;
 }
 

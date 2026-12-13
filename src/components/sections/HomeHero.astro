@@ -1,11 +1,9 @@
 ---
 /**
- * HomeHero: the full-bleed hero image with the white H1 (the page's only H1) over a soft bottom gradient.
- *
- * Static layout (phones, reduced motion, no JS): a block --size-hero-height tall.
- * Stage mode: fills the pinned stage (one viewport); src/islands/home-stage.ts then shrinks it
- * to an inset frame and to a small square as the page scrolls, fading the H1 out.
- * Hooks: data-stage-hero (the box the island resizes), data-stage-title (the H1).
+ * HomeHero: the full-bleed hero image with the white H1 (the page's only H1). A flat 16% dark
+ * layer, a gradient rising from the bottom edge and a gradient falling from the top edge (under
+ * the header text) keep the white text legible on any photo. The H1 sits at the vertical centre
+ * on desktop and just above it on phones. The hero is one viewport tall, 640px to 900px.
  *
  * Props
  *   title  The H1 copy.
@@ -25,8 +23,7 @@ const { title, image } = Astro.props;
 
 <section
   aria-label="Hero"
-  data-stage-hero
-  class="relative h-(--size-hero-height) overflow-hidden bg-placeholder-dark stage:absolute stage:inset-0 stage:z-2 stage:h-auto"
+  class="relative h-[clamp(40rem,100svh,56.25rem)] overflow-hidden bg-placeholder-dark"
 >
   <Image
     src={image?.src}
@@ -38,13 +35,18 @@ const { title, image } = Astro.props;
     priority
     tone="dark"
     sizes="100vw"
-    overlay
   />
-  <div
-    data-stage-title
-    class="absolute right-(--size-inset-hero) bottom-(--size-inset-hero-bottom) left-(--size-inset-hero) lg:right-auto lg:w-4/7"
-  >
-    <Heading level={1} size="display" tone="dark">
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
+  ></span>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-(--size-hero-top-fade) bg-linear-to-b from-ink/42 to-ink/0"
+  ></span>
+  <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
+  <div class="absolute right-(--size-margin-page) bottom-1/2 left-(--size-margin-page) pb-sm lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 lg:pb-0">
+    <Heading level={1} size="display" tone="dark" class="lg:max-w-[51.25rem]">
       {title}
     </Heading>
   </div>

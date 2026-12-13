@@ -311,10 +311,8 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
       heading: acf.projects_heading,
       body: acf.projects_body,
       cta: { label: acf.projects_cta_label, href: acf.projects_cta_url },
-      images: toMediaList(acf.projects_images),
     },
     whoWeAre: {
-      eyebrow: orNull(acf.who_eyebrow),
       heading: acf.who_heading,
       cards: acf.who_cards.map((card) => ({
         label: card.label,
@@ -322,7 +320,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
         image: toMedia(card.image),
       })),
     },
-    capabilities: { eyebrow: orNull(acf.capabilities_eyebrow), heading: acf.capabilities_heading },
+    capabilities: { heading: acf.capabilities_heading },
   }),
 
   about: (acf) => ({
