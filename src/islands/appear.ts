@@ -49,12 +49,12 @@ interface Item {
   group: Element;
 }
 
-const DURATION = 1300;
-const WORD_STEP = 45;
-const WORD_SPREAD = 650;
-const BLOCK_GAP = 120;
-const START_DELAY = 150;
-const MAX_WAIT = 900;
+const DURATION = 1000;
+const WORD_STEP = 35;
+const WORD_SPREAD = 500;
+const BLOCK_GAP = 90;
+const START_DELAY = 100;
+const MAX_WAIT = 700;
 const CLEAN_UP_AFTER = 150;
 const ROOT_MARGIN = '0px 0px -8% 0px';
 

@@ -125,11 +125,11 @@
   }
   [data-appear='block'].is-appearing {
     animation:
-      appear-rise 1300ms var(--ease-out-expo) var(--appear-delay, 0ms) backwards,
-      appear-fade 1100ms var(--ease-standard) var(--appear-delay, 0ms) backwards;
+      appear-rise 1000ms var(--ease-out-expo) var(--appear-delay, 0ms) backwards,
+      appear-fade 850ms var(--ease-standard) var(--appear-delay, 0ms) backwards;
   }
   [data-appear='fade'].is-appearing {
-    animation: appear-fade 1100ms var(--ease-standard) var(--appear-delay, 0ms) backwards;
+    animation: appear-fade 850ms var(--ease-standard) var(--appear-delay, 0ms) backwards;
   }
   /* text-decoration does not reach inline-block children, so words repeat their parent's. */
   .appear-word,
@@ -143,8 +143,8 @@
   }
   [data-appear='words'].is-appearing .appear-word-in {
     animation:
-      appear-word-rise 1300ms var(--ease-out-expo) var(--appear-delay, 0ms) backwards,
-      appear-fade 1100ms var(--ease-standard) var(--appear-delay, 0ms) backwards;
+      appear-word-rise 1000ms var(--ease-out-expo) var(--appear-delay, 0ms) backwards,
+      appear-fade 850ms var(--ease-standard) var(--appear-delay, 0ms) backwards;
   }
 }
 @keyframes appear-rise {
