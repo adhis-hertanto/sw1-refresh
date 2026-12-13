@@ -3,7 +3,7 @@
  * RelatedProjects: "Related projects" heading with a "View all projects" link (round grey arrow
  * button), a hairline rule, then up to three project cards. From 1024px the cards sit in one row
  * in a 2:1:1 grid and the link shares the heading row; below that the first card spans the full
- * width, the other two sit side by side and the link comes last. Cards are the shared ProjectCard
+ * width, the other two sit side by side and the link comes last, centred. Cards are the shared ProjectCard
  * (the project's main image); they link to /projects/<slug>. Renders nothing without projects.
  *
  * Props
@@ -41,7 +41,7 @@ const shown = projects.slice(0, 3);
         </Heading>
         <a
           href={withBase('/projects')}
-          class="flex items-center gap-(--size-related-link-gap) text-related-link text-ink max-lg:order-last max-lg:mt-2xl lg:col-start-2 lg:row-start-1"
+          class="flex items-center gap-(--size-related-link-gap) text-related-link text-ink max-lg:order-last max-lg:mt-2xl max-lg:justify-self-center lg:col-start-2 lg:row-start-1"
         >
           View all projects
           <span
