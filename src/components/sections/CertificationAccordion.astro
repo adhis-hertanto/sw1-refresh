@@ -1,7 +1,7 @@
 ---
 /**
  * CertificationAccordion: white section with heading, paragraph and the four accreditations as a
- * ruled list. Each row is a native <details> (one open at a time, the first open to start): number,
+ * ruled list. Each row is a native <details> (one open at a time, all collapsed to start): number,
  * title and a plus that turns to a cross. Open, it shows the logo, the bullet points and the
  * document buttons; the logo sits first on phones and in the right-hand four columns from 1024px.
  * A document with no link yet renders as an inert button.
@@ -48,7 +48,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </Text>
   <div class="mt-(--size-cert-list-top) border-b border-rule">
     {certifications.map((cert, index) => (
-      <details name="certifications" open={index === 0} class="group border-t border-rule">
+      <details name="certifications" class="group border-t border-rule">
         <summary class="group/row flex cursor-pointer list-none items-start gap-[14px] py-(--size-cert-row-pad) lg:grid lg:grid-cols-12 lg:gap-x-[1.5rem] [&::-webkit-details-marker]:hidden">
           <Text
             as="span"
