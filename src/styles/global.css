@@ -56,6 +56,54 @@
   font-display: swap;
 }
 
+/*
+ * Page transition: cross-document View Transitions. The old page fades out quickly while the new one
+ * fades in with a small lift; browsers without support (and reduced motion) just navigate.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: page-out var(--duration-fast) var(--ease-in-out) both;
+  }
+  ::view-transition-new(root) {
+    animation: page-in var(--duration-base) var(--ease-out) both;
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+/*
+ * On-scroll appear: elements marked data-reveal are hidden only when JS is running (<html data-js>)
+ * and motion is allowed; islands/reveal.ts adds data-revealed as they enter the viewport, and
+ * --reveal-index staggers siblings revealed together.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  [data-reveal][data-revealed] {
+    animation: reveal-in var(--duration-base) var(--ease-out) calc(var(--reveal-index, 0) * 70ms) backwards;
+  }
+}
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;

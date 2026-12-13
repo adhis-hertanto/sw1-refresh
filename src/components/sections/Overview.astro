@@ -36,17 +36,17 @@ const { lead, layout = 'statement', eyebrow = null, paragraphs = [], id = 'overv
     label={eyebrow ? undefined : 'Overview'}
   >
     {eyebrow && (
-      <Eyebrow as="h2">
+      <Eyebrow as="h2" reveal>
         <span id="overview-title">{eyebrow}</span>
       </Eyebrow>
     )}
     <div class="mt-sm mb-(--size-block-gap) h-px bg-rule"></div>
-    <Text size="story-lead" pretty>
+    <Text size="story-lead" pretty reveal>
       {lead}
     </Text>
     {paragraphs.length > 0 && (
       <div class="mt-(--size-story-row-top) lg:grid lg:grid-cols-[4fr_8fr] lg:gap-x-[4rem]">
-        <div class="lg:col-start-2 lg:max-w-[56.25rem] lg:columns-2 lg:gap-x-[2.5rem]">
+        <div data-reveal class="lg:col-start-2 lg:max-w-[56.25rem] lg:columns-2 lg:gap-x-[2.5rem]">
           {paragraphs.map((html) => (
             <Text class="mb-[1rem] max-lg:last:mb-0 lg:mb-[1.125rem]">
               <Fragment set:html={html} />
@@ -58,7 +58,7 @@ const { lead, layout = 'statement', eyebrow = null, paragraphs = [], id = 'overv
   </Section>
 ) : (
   <Section top="section" bottom="grid" labelledby={id}>
-    <Heading level={2} size="statement" id={id} class="lg:[text-wrap:pretty] lg:max-w-[73.75rem]">
+    <Heading level={2} size="statement" id={id} reveal class="lg:[text-wrap:pretty] lg:max-w-[73.75rem]">
       {lead}
     </Heading>
   </Section>

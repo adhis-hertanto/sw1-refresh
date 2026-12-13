@@ -29,7 +29,7 @@ const { enquiriesHeading, addressHeading, email, phone, address } = Astro.props;
   <Eyebrow as="h2" class="mb-xs">
     {enquiriesHeading}
   </Eyebrow>
-  <ul class="m-0 list-none border-t border-rule p-0">
+  <ul data-reveal class="m-0 list-none border-t border-rule p-0">
     <li class="border-b border-rule py-sm">
       <Text as="span">
         <Link href={`mailto:${email}`} class="text-ink">
@@ -49,7 +49,7 @@ const { enquiriesHeading, addressHeading, email, phone, address } = Astro.props;
   <Eyebrow as="h2" class="mt-lg mb-xs">
     {addressHeading}
   </Eyebrow>
-  <div class="border-t border-b border-rule py-sm">
+  <div data-reveal class="border-t border-b border-rule py-sm">
     <Text as="address">
       {address.map((line, index) => (
         <>

@@ -28,7 +28,7 @@ const mobileTiles = 6;
 
 <Section top="xl" bottom="lg" labelledby="join-social">
   {social.eyebrow && <Eyebrow class="mb-sm">{social.eyebrow}</Eyebrow>}
-  <div class="flex flex-col gap-sm sm:flex-row sm:items-end sm:justify-between sm:gap-xl">
+  <div data-reveal class="flex flex-col gap-sm sm:flex-row sm:items-end sm:justify-between sm:gap-xl">
     <Heading level={2} size="heading-lg" id="join-social" pretty>
       {social.heading}
     </Heading>
@@ -41,7 +41,7 @@ const mobileTiles = 6;
   </div>
   <div class="mt-lg grid grid-cols-2 gap-(--size-grid-gap) lg:grid-cols-4">
     {social.posts.slice(0, desktopTiles).map((post, index) => (
-      <div class:list={['group relative aspect-square', index >= mobileTiles && 'hidden lg:block']}>
+      <div data-reveal class:list={['group relative aspect-square', index >= mobileTiles && 'hidden lg:block']}>
         <Image
           src={post?.src}
           width={post?.width}

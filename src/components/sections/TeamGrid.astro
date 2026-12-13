@@ -21,7 +21,7 @@ const { members } = Astro.props;
 ---
 
 <Section top="none" bottom="grid" labelledby="team-title">
-  <div class="flex items-baseline justify-between gap-sm">
+  <div data-reveal class="flex items-baseline justify-between gap-sm">
     <Heading id="team-title" level={2} size="team-title">
       The Team
     </Heading>
@@ -30,7 +30,7 @@ const { members } = Astro.props;
   <div class="mt-sm mb-(--size-team-rule-bottom) h-px bg-ink/16"></div>
   <ul class="m-0 grid list-none grid-cols-2 gap-x-(--size-team-col-gap) gap-y-(--size-team-row-gap) p-0 md:grid-cols-3 lg:grid-cols-6">
     {members.map((member) => (
-      <li class="min-w-0">
+      <li data-reveal class="min-w-0">
         <figure class="m-0 flex flex-col gap-(--size-team-caption-gap)">
           <Image
             src={member.photo?.src}

@@ -1,7 +1,8 @@
 ---
 /**
  * BaseLayout: the HTML shell every page uses. Head tags, skip link, header + menu,
- * the main landmark and the footer.
+ * the main landmark and the footer. Also sets <html data-js> early and loads the on-scroll reveal
+ * island (islands/reveal.ts) for elements marked `data-reveal`.
  *
  * Props
  *   title        Page title. Document title is "<title> | SW1 Solutions"; omit for Home ("SW1 Solutions").
@@ -51,6 +52,9 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
     {fonts.map((font) => (
       <link rel="preload" href={withBase(`/fonts/${font}.woff2`)} as="font" type="font/woff2" crossorigin />
     ))}
+    <script is:inline>
+      document.documentElement.setAttribute('data-js', '');
+    </script>
     <slot name="head" />
   </head>
   <body class:list={['flex min-h-dvh flex-col', bodyClass]}>
@@ -65,5 +69,9 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
       <slot />
     </main>
     {footer && <Footer />}
+    <script>
+      import { initReveal } from '@/islands/reveal';
+      initReveal();
+    </script>
   </body>
 </html>

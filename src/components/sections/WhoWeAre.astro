@@ -42,7 +42,7 @@ const layout = [
 
 <section aria-labelledby="home-who-title" class="bg-grey-50 pt-(--size-margin-page) pb-(--size-who-bottom)">
   <Container bleed class="px-lg">
-    <Heading level={2} size="statement" id="home-who-title" class="lg:[text-wrap:pretty] lg:max-w-[73.75rem]">
+    <Heading level={2} size="statement" id="home-who-title" reveal class="lg:[text-wrap:pretty] lg:max-w-[73.75rem]">
       {heading}
     </Heading>
     <div aria-hidden="true" class="h-(--size-who-gap)"></div>
@@ -51,7 +51,7 @@ const layout = [
         const place = layout[index];
         const Tag = card.href ? 'a' : 'div';
         return (
-          <li class:list={['flex', place?.item]}>
+          <li data-reveal class:list={['flex', place?.item]}>
             <Tag
               href={card.href ? withBase(card.href) : undefined}
               class="group flex w-full flex-col gap-(--size-card-label-gap) text-ink"

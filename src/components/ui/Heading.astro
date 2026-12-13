@@ -1,7 +1,7 @@
 ---
 /**
  * Heading: every heading. `level` sets the semantic element, `size` the visual step,
- * so document outline and visual scale stay independent.
+ * so document outline and visual scale stay independent. `reveal` fades it up on scroll (islands/reveal.ts).
  */
 export type HeadingSize =
   | 'ghost'
@@ -36,11 +36,12 @@ interface Props {
   size?: HeadingSize;
   tone?: 'light' | 'dark';
   pretty?: boolean;
+  reveal?: boolean;
   class?: string;
   id?: string;
 }
 
-const { level = 2, size = 'heading-lg', tone = 'light', pretty = false, class: className, id } = Astro.props;
+const { level = 2, size = 'heading-lg', tone = 'light', pretty = false, reveal = false, class: className, id } = Astro.props;
 const Tag = `h${level}` as const;
 
 const sizes: Record<HeadingSize, string> = {
@@ -75,6 +76,7 @@ const sizes: Record<HeadingSize, string> = {
 
 <Tag
   id={id}
+  data-reveal={reveal ? '' : undefined}
   class:list={[
     'm-0',
     sizes[size],

@@ -24,7 +24,7 @@ const { jobs, copy } = Astro.props;
 ---
 
 <Section top="xs" bottom="xl" labelledby="join-jobs">
-  <div class="flex flex-col gap-xs lg:flex-row lg:items-end lg:justify-between lg:gap-3xl">
+  <div data-reveal class="flex flex-col gap-xs lg:flex-row lg:items-end lg:justify-between lg:gap-3xl">
     <Heading level={2} size="heading-lg" id="join-jobs">
       {copy.heading}
     </Heading>
@@ -34,7 +34,7 @@ const { jobs, copy } = Astro.props;
     {jobs.map((job) => {
       const Row = job.href ? 'a' : 'div';
       return (
-        <li class="border-t border-rule/80">
+        <li data-reveal class="border-t border-rule/80">
           <Row
             href={job.href ? withBase(job.href) : undefined}
             class="group flex items-center justify-between gap-sm py-(--size-job-row-pad)"

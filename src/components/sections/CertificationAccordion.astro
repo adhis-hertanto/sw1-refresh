@@ -31,7 +31,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <Section top="lg" bottom="lg" labelledby="about-certs-title">
-  <Heading id="about-certs-title" level={2} size="certs-title" class="lg:max-w-[51.25rem]">
+  <Heading id="about-certs-title" level={2} size="certs-title" reveal class="lg:max-w-[51.25rem]">
     {lines.map((line, index) => (
       <Fragment>
         {index > 0 && (
@@ -43,12 +43,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </Fragment>
     ))}
   </Heading>
-  <Text size="body-lg" tone="body" class="mt-sm lg:mt-[1.75rem] lg:max-w-[45rem]">
+  <Text size="body-lg" tone="body" reveal class="mt-sm lg:mt-[1.75rem] lg:max-w-[45rem]">
     {intro}
   </Text>
   <div class="mt-(--size-cert-list-top) border-b border-rule">
     {certifications.map((cert, index) => (
-      <details name="certifications" class="group border-t border-rule">
+      <details name="certifications" data-reveal class="group border-t border-rule">
         <summary class="group/row flex cursor-pointer list-none items-start gap-[14px] py-(--size-cert-row-pad) lg:grid lg:grid-cols-12 lg:gap-x-[1.5rem] [&::-webkit-details-marker]:hidden">
           <Text
             as="span"

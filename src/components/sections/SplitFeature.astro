@@ -28,10 +28,10 @@ const { heading, paragraphs, list, closing, image } = feature;
 <Section top="none" bottom="grid" label={heading}>
   <TwoColumn ratio="6/6" gap="md" align="stretch" reverse={!reverse}>
     <div slot="start" class="flex h-full flex-col justify-between gap-(--size-feature-head-gap) lg:py-2xs">
-      <Heading level={2} size="heading-lg" pretty class="lg:max-w-5/6">
+      <Heading level={2} size="heading-lg" pretty reveal class="lg:max-w-5/6">
         {heading}
       </Heading>
-      <div class="flex flex-col lg:max-w-5/6">
+      <div data-reveal class="flex flex-col lg:max-w-5/6">
         {paragraphs.length > 0 && (
           <div class="flex flex-col gap-(--size-feature-para-gap)">
             {paragraphs.map((html) => (
@@ -60,7 +60,7 @@ const { heading, paragraphs, list, closing, image } = feature;
         )}
       </div>
     </div>
-    <div slot="end" class="max-lg:mt-2xs">
+    <div slot="end" data-reveal class="max-lg:mt-2xs">
       <Image
         src={image?.src}
         width={image?.width}
