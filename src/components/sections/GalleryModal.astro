@@ -1,6 +1,6 @@
 ---
 /**
- * GalleryModal: the full-screen project gallery (ui/Modal size="full"). Top bar: full title,
+ * GalleryModal: the full-screen project gallery (ui/Modal size="full"). Top bar: project name,
  * counter ("01 / 16") and Close; below it the current image (contained, never cropped) between
  * previous/next buttons, then a thumbnail strip that scrolls horizontally when it does not fit.
  * The active thumbnail has a 2px white border.
@@ -34,7 +34,7 @@ const arrow = 'max-sm:hidden';
   <Modal id={`${project.slug}-gallery`} size="full" label={`${project.title} gallery`}>
     <div slot="header" class="flex items-center justify-between gap-sm">
       <Text size="label" weight="medium" tone="white" class="min-w-0 truncate">
-        {project.fullTitle}
+        {project.title}
       </Text>
       {several && (
         <div data-gallery-counter={project.slug}>

@@ -5,19 +5,17 @@
  *
  * Props
  *   project  ProjectSummary to link to
- *   variant  'next'    wide image that sizes itself by aspect ratio (Next project)
- *            'related' 16:10 image, width set by the Carousel around it (Related projects)
+ *   variant  'related' 16:10 image, sized by the Related projects grid around it
  *            'grid'    4:3 image with a larger name, sized by the Projects grid around it
  *   sizes    Optional `sizes` for the image (the grid variant varies in width)
  */
 import Image from '@/components/ui/Image.astro';
-import Text from '@/components/ui/Text.astro';
 import { withBase } from '@/lib/paths';
 import type { ProjectSummary } from '@/lib/types';
 
 interface Props {
   project: ProjectSummary;
-  variant?: 'next' | 'related' | 'grid';
+  variant?: 'related' | 'grid';
   sizes?: string;
 }
 
@@ -25,7 +23,6 @@ const { project, variant = 'related', sizes } = Astro.props;
 const { thumbnail } = project;
 
 const frames = {
-  next: 'aspect-square sm:aspect-21/10',
   related: 'aspect-16/10',
   grid: 'aspect-4/3',
 };
@@ -39,17 +36,14 @@ const frames = {
       height={thumbnail?.height}
       alt=""
       fill
-      sizes={sizes ?? (variant === 'next' ? '100vw' : '(min-width: 1024px) 50vw, 340px')}
+      sizes={sizes ?? '(min-width: 1024px) 50vw, 340px'}
       placeholderLabel=""
       imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-103"
     />
   </div>
-  {variant === 'grid' ? (
-    <span class="mt-(--size-grid-caption-gap) block text-grid-caption">{project.title}</span>
-  ) : (
-    <Text as="span" size="body-sm" class="mt-xs block">
-      {variant === 'next' && <span class="sr-only">Next project: </span>}
-      {project.title}
-    </Text>
-  )}
+  <span
+    class:list={['block text-grid-caption', variant === 'grid' ? 'mt-(--size-grid-caption-gap)' : 'mt-xs']}
+  >
+    {project.title}
+  </span>
 </a>
