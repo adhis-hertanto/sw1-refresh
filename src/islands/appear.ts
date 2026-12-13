@@ -67,15 +67,34 @@ const RAW_MEDIA = 'img, picture, video, canvas, iframe';
 const BLOCKISH =
   'div, section, article, aside, nav, header, footer, ul, ol, li, p, h1, h2, h3, h4, h5, h6, figure, form, table, dl, dt, dd, blockquote, address, details, summary, hr, button, ' +
   `${RAW_MEDIA}, ${MEDIA}, ${PIECE}`;
-const TEXT_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'P', 'LI', 'DT', 'DD', 'BLOCKQUOTE', 'ADDRESS', 'FIGCAPTION', 'SUMMARY']);
+const TEXT_TAGS = new Set([
+  'H1',
+  'H2',
+  'H3',
+  'H4',
+  'H5',
+  'H6',
+  'P',
+  'LI',
+  'DT',
+  'DD',
+  'BLOCKQUOTE',
+  'ADDRESS',
+  'FIGCAPTION',
+  'SUMMARY',
+]);
 const LEAD = 'h1, h2, h3, h4, h5, h6, [data-appear-lead]';
 
 const hasOwnText = (el: Element): boolean =>
-  Array.from(el.childNodes).some((node) => node.nodeType === Node.TEXT_NODE && /\S/.test(node.nodeValue ?? ''));
+  Array.from(el.childNodes).some(
+    (node) => node.nodeType === Node.TEXT_NODE && /\S/.test(node.nodeValue ?? ''),
+  );
 
 /** An element that holds nothing but icons (a circle or square around an arrow, a plus). */
 const isIconHolder = (el: Element): boolean =>
-  el.children.length > 0 && !hasOwnText(el) && Array.from(el.children).every((child) => child.localName === 'svg');
+  el.children.length > 0 &&
+  !hasOwnText(el) &&
+  Array.from(el.children).every((child) => child.localName === 'svg');
 
 /** Classifies one element: how it appears, or null when it is a container to look inside. */
 function classify(el: Target): Mode | null {
@@ -158,11 +177,13 @@ function unsplit(el: Target): void {
   for (const word of Array.from(el.querySelectorAll('.appear-word'))) {
     word.replaceWith(...Array.from(word.firstChild?.childNodes ?? []));
   }
-  for (const run of Array.from(el.querySelectorAll('.appear-run'))) run.replaceWith(...Array.from(run.childNodes));
+  for (const run of Array.from(el.querySelectorAll('.appear-run')))
+    run.replaceWith(...Array.from(run.childNodes));
   el.normalize();
 }
 
-const before = (a: Element, b: Element): number => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+const before = (a: Element, b: Element): number =>
+  a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 
 function setUp(): void {
   const root = document.documentElement;
@@ -208,7 +229,9 @@ function setUp(): void {
       const words = Array.from(el.querySelectorAll<HTMLElement>('.appear-word'));
       const step = Math.min(WORD_STEP, WORD_SPREAD / Math.max(words.length - 1, 1));
       const spread = Math.round(step * (words.length - 1));
-      words.forEach((word, index) => word.style.setProperty('--appear-delay', `${Math.round(delay + index * step)}ms`));
+      words.forEach((word, index) =>
+        word.style.setProperty('--appear-delay', `${Math.round(delay + index * step)}ms`),
+      );
       end += spread;
       gap += Math.round(spread * (item.rank === 0 ? 0.5 : 0.25));
     } else {
@@ -228,7 +251,9 @@ function setUp(): void {
   const playAll = (batch: Item[]): void => {
     const now = performance.now();
     batch
-      .sort((a, b) => (a.group !== b.group ? before(a.group, b.group) : a.rank - b.rank || before(a.el, b.el)))
+      .sort((a, b) =>
+        a.group !== b.group ? before(a.group, b.group) : a.rank - b.rank || before(a.el, b.el),
+      )
       .forEach((item) => play(item, now));
   };
 
@@ -263,8 +288,30 @@ function setUp(): void {
     if (!frame) frame = requestAnimationFrame(flushAtEnd);
   };
 
+  /**
+   * Everything on the first screen starts right away, margin or not: a full-height hero keeps its
+   * text near the bottom edge, inside the strip the observer's margin leaves out, and that text
+   * should appear on arrival rather than on the first scroll.
+   */
+  const playFirstScreen = (): void => {
+    const batch = Array.from(pending).filter((item) => {
+      const rect = item.el.getBoundingClientRect();
+      return (
+        rect.height > 0 &&
+        rect.bottom > 0 &&
+        rect.top < window.innerHeight &&
+        rect.right > 0 &&
+        rect.left < window.innerWidth
+      );
+    });
+    if (batch.length) playAll(batch);
+  };
+
   const start = (): void => {
-    byElement.forEach((_item, el) => observer.observe(el));
+    playFirstScreen();
+    byElement.forEach((item, el) => {
+      if (pending.has(item)) observer.observe(el);
+    });
     window.addEventListener('scroll', queueFlush, { passive: true });
     window.addEventListener('resize', queueFlush);
     queueFlush();
