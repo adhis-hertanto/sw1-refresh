@@ -84,6 +84,10 @@ export const typeScale = {
   'heading-sm': { size: [24, 32], lineHeight: [30, 38], tracking: [0, -0.5], weight: 400 },
   'heading-xs': { size: [22, 28], lineHeight: [28, 34], weight: 400 },
   'body-xl': { size: [18, 24], lineHeight: [27, 34], weight: 400 },
+  'details-title': { size: [32, 24], lineHeight: [36, 30], tracking: [-0.5, -0.25], weight: 400 },
+  'project-body': { size: [18, 17], lineHeight: [27, 26], weight: 400 },
+  'spec-row': { size: [16, 14], lineHeight: [22, 20], weight: 400 },
+  'related-link': { size: [18, 24], lineHeight: [24, 30], weight: 400 },
   title: { size: [18, 22], lineHeight: [24, 28], weight: 400 },
   'body-lg': { size: [16, 20], lineHeight: [25, 30], weight: 400 },
   'title-sm': { size: [16, 20], lineHeight: [22, 26], weight: 400 },
@@ -108,6 +112,7 @@ export const typeScale = {
   eyebrow: { size: [12, 13], lineHeight: [16, 16], tracking: [1.5, 1.5], weight: 600 },
   'eyebrow-label': { size: [14, 15], lineHeight: [16, 16], weight: 600 },
   micro: { size: [12, 12], lineHeight: [16, 16], weight: 500 },
+  control: { size: [12, 13], lineHeight: [16, 16], weight: 600 },
   chip: { size: [10, 11], lineHeight: [14, 14], tracking: [1, 1], weight: 500 },
 } as const satisfies Record<string, TypeStep>;
 
@@ -203,6 +208,15 @@ export const sizeScale = {
   'card-pad-x': [20, 48],
   'card-pad-bottom': [24, 40],
   'culture-bottom': [56, 48],
+  'spec-row-pad': [16, 14],
+  'info-block-gap': [56, 64],
+  'info-chips-pad': [16, 24],
+  'info-para-gap': [20, 22],
+  'related-top': [40, 72],
+  'related-rule-top': [20, 36],
+  'related-gap': [10, 20],
+  'related-link-icon': [40, 48],
+  'related-link-gap': [12, 16],
 } as const satisfies Record<string, Pair>;
 
 /* ---------------------------------------------------------------------------

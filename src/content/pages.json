@@ -502,7 +502,6 @@
         ]
       },
       "related": {
-        "eyebrow": "",
         "heading": "Related projects",
         "projects": [
           "tenaga-nasional-berhad",
@@ -586,7 +585,6 @@
       "overview_eyebrow": "Service Overview",
       "methodology_eyebrow": "",
       "methodology_heading": "Methodology",
-      "related_eyebrow": "",
       "related_heading": "Related projects"
     }
   }

@@ -32,8 +32,8 @@ const { for: target, variant = 'solid', as: Tag = 'div', class: className } = As
     class:list={[
       'text-micro pointer-events-none fixed top-0 left-0 z-(--z-cursor) hidden data-visible:flex',
       '-mt-[calc(var(--size-cursor-circle)/2)] -ml-[calc(var(--size-cursor-circle)/2)]',
-      'size-(--size-cursor-circle) items-center justify-center rounded-full font-semibold tracking-[1.5px] uppercase',
-      variant === 'solid' ? 'bg-white text-ink' : 'border border-white/90 text-white',
+      'size-(--size-cursor-circle) items-center justify-center rounded-full font-semibold',
+      variant === 'solid' ? 'bg-white tracking-[1.5px] text-ink uppercase' : 'border border-white/90 text-white',
     ]}
   >
     <span data-circle-cursor-label>Next</span>

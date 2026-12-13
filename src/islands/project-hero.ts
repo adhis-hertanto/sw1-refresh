@@ -6,7 +6,7 @@
  *   (left / right half); both step the shared gallery index and wrap.
  * - Touch: a tap on the left / right half steps, and so does a horizontal swipe
  *   (swipe left = next). Links, buttons and [data-cursor-ignore] areas are never treated as taps.
- * - Keyboard: with the region focused, ArrowLeft / ArrowRight step. The counter is a live region.
+ * - Keyboard: with the region focused, ArrowLeft / ArrowRight step.
  * - Slides crossfade through the `data-active` attribute (CSS decides how; instant under
  *   reduced motion). With fewer than two images nothing is wired up.
  */

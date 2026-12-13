@@ -1,20 +1,21 @@
 ---
 /**
- * ProjectInfo: project facts and story in a 4/8 TwoColumn (stacked on mobile in reading order).
- * Left: "Project details" eyebrow, spec rows (muted label, right-aligned value), then "Services"
- * with outlined chips. Right: body paragraphs, then the testimonial (quote with a 2px brand-red rule
- * on its left: the one place red appears on the page, attribution below).
+ * ProjectInfo: project facts and story. From 1024px a 12-column grid (details in columns 1-3, story
+ * in columns 7-12); below that they stack in reading order.
+ * Left: "Project details" heading, spec rows (muted label, left-aligned value, 1/3 : 2/3 on desktop,
+ * half and half on mobile), then "Services" over a rule with outlined chips. Right: body paragraphs,
+ * then the testimonial (quote with a 2px brand-red rule on its left: the one place red appears on
+ * the page, attribution below).
  *
- * Every part is optional: no specs = no spec list (and no eyebrow), no services = no Services block,
+ * Every part is optional: no specs = no spec list (and no heading), no services = no Services block,
  * no body = no paragraphs, no testimonial = no quote. A project with none of them renders nothing.
  *
  * Props
  *   project   Project (specs, services, body, testimonial)
  */
 import Section from '@/components/layout/Section.astro';
-import TwoColumn from '@/components/layout/TwoColumn.astro';
 import Chip from '@/components/ui/Chip.astro';
-import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
 import Text from '@/components/ui/Text.astro';
 import type { Project } from '@/lib/types';
 
@@ -30,20 +31,20 @@ const hasRight = body.length > 0 || testimonial !== null;
 
 {(hasLeft || hasRight) && (
   <Section top="md" bottom="md" label="Project details">
-    <TwoColumn ratio="4/8">
-      <div slot="start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-x-sm">
+      <div class="min-w-0 lg:col-span-3">
         {specs.length > 0 && (
           <>
-            <Eyebrow as="h2" class="mb-sm">
+            <Heading level={2} size="details-title" class="mb-[20px]">
               Project details
-            </Eyebrow>
+            </Heading>
             <dl class="m-0 border-t border-rule">
               {specs.map((spec) => (
-                <div class="flex justify-between gap-sm border-b border-rule py-xs">
-                  <Text as="dt" size="small" tone="muted">
+                <div class="grid grid-cols-2 gap-x-sm border-b border-rule py-(--size-spec-row-pad) lg:grid-cols-3">
+                  <Text as="dt" size="spec-row" tone="faint">
                     {spec.label}
                   </Text>
-                  <Text as="dd" size="small" class="text-right">
+                  <Text as="dd" size="spec-row" class="lg:col-span-2">
                     {spec.value}
                   </Text>
                 </div>
@@ -53,30 +54,36 @@ const hasRight = body.length > 0 || testimonial !== null;
         )}
         {services.length > 0 && (
           <>
-            <Eyebrow as="h3" class:list={['mb-xs', specs.length > 0 && 'mt-lg']}>
+            <Heading
+              level={3}
+              size="details-title"
+              class:list={['mb-[20px]', specs.length > 0 && 'mt-(--size-info-block-gap)']}
+            >
               Services
-            </Eyebrow>
-            <ul class="m-0 flex list-none flex-wrap gap-2xs p-0">
-              {services.map((service) => (
-                <Chip as="li" variant="service">
-                  {service}
-                </Chip>
-              ))}
-            </ul>
+            </Heading>
+            <div class="border-t border-rule pt-(--size-info-chips-pad)">
+              <ul class="m-0 flex list-none flex-wrap gap-2xs p-0">
+                {services.map((service) => (
+                  <Chip as="li" variant="service">
+                    {service}
+                  </Chip>
+                ))}
+              </ul>
+            </div>
           </>
         )}
       </div>
-      <div slot="end" class:list={[hasLeft && 'max-lg:mt-sm']}>
+      <div class:list={['min-w-0 lg:col-span-6 lg:col-start-7', hasLeft && 'max-lg:mt-[4.5rem]']}>
         {body.length > 0 && (
-          <div class="flex flex-col gap-sm">
+          <div class="flex flex-col gap-(--size-info-para-gap)">
             {body.map((paragraph) => (
-              <Text size="body-xl" set:html={paragraph} />
+              <Text size="project-body" set:html={paragraph} />
             ))}
           </div>
         )}
         {testimonial && (
           <figure class:list={['m-0 border-l-2 border-red py-3xs pl-sm', body.length > 0 && 'mt-md']}>
-            <Text as="blockquote" size="body-lg" weight="light">
+            <Text as="blockquote" size="body-lg" class="max-lg:font-light">
               {testimonial.quote}
             </Text>
             {testimonial.attribution && (
@@ -87,6 +94,6 @@ const hasRight = body.length > 0 || testimonial !== null;
           </figure>
         )}
       </div>
-    </TwoColumn>
+    </div>
   </Section>
 )}

@@ -70,7 +70,7 @@ const variants: Record<Variant, string> = {
   outline: [
     'items-center gap-[12px] border transition-colors duration-(--duration-fast)',
     size === 'sm'
-      ? 'text-micro h-[40px] px-[16px] font-semibold tracking-[1.5px] uppercase'
+      ? 'text-control h-(--size-button-height) px-[20px]'
       : 'text-label h-(--size-button-height) px-[20px]',
     dark
       ? 'border-white bg-transparent text-white hover:bg-white hover:text-ink'
@@ -83,7 +83,7 @@ const variants: Record<Variant, string> = {
       : 'border-ink bg-white text-ink hover:bg-ink hover:text-white',
   ].join(' '),
   underline: [
-    'text-eyebrow items-center justify-between gap-[12px] border-b bg-transparent pb-[10px] uppercase',
+    'text-control items-center justify-between gap-[12px] border-b bg-transparent pb-[10px] max-lg:h-(--size-button-height) max-lg:pb-0',
     dark ? 'border-white text-white' : 'border-ink text-ink',
     stretch ? 'w-full' : '',
   ].join(' '),

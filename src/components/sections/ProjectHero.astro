@@ -1,16 +1,19 @@
 ---
 /**
  * ProjectHero: full-bleed project hero. The gallery's images are stacked and crossfade (instantly
- * under reduced motion); the white H1 is the project title, the subtitle its full title (omitted when identical).
+ * under reduced motion); the white H1 is the project title, the subtitle its "Project Title" spec value
+ * (the full title when a project has none).
  *
  * Interaction (islands/project-hero.ts, sharing the index with the gallery modal):
  *   fine pointer  ring circle cursor, "Prev" over the left half and "Next" over the right; click steps
  *   touch         tap the left/right half, or swipe
- *   keyboard      focus the region, ArrowLeft / ArrowRight; the counter is a live region
+ *   keyboard      focus the region, ArrowLeft / ArrowRight
  * The info column ([data-cursor-ignore]) keeps the native cursor and is never a click-through.
  *
- * Images: 0 = dark placeholder, no counter, no gallery button; 1 = no click-through, no counter,
- * the button still opens the gallery; 2+ = full behaviour with the counter ("01 / 16").
+ * A bottom-up gradient over the photos keeps the white text legible.
+ *
+ * Images: 0 = dark placeholder, no gallery button; 1 = no click-through, the button still opens the
+ * gallery; 2+ = full behaviour.
  *
  * Props
  *   project   Project (title, fullTitle, gallery). The gallery id is the project slug; the button
@@ -19,7 +22,6 @@
 import Container from '@/components/layout/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import CircleCursor from '@/components/ui/CircleCursor.astro';
-import Counter from '@/components/ui/Counter.astro';
 import Heading from '@/components/ui/Heading.astro';
 import Image from '@/components/ui/Image.astro';
 import Text from '@/components/ui/Text.astro';
@@ -32,6 +34,7 @@ interface Props {
 const { project } = Astro.props;
 const { gallery } = project;
 const stepping = gallery.length > 1;
+const subtitle = project.specs.find((spec) => spec.label === 'Project Title')?.value ?? project.fullTitle;
 const Region = stepping ? CircleCursor : 'div';
 const regionProps = stepping ? { variant: 'ring' as const } : {};
 ---
@@ -66,27 +69,33 @@ const regionProps = stepping ? { variant: 'ring' as const } : {};
             fill
             priority={index === 0}
             sizes="100vw"
-            overlay
           />
         </div>
       ))
     )}
-    <Container class="pointer-events-none absolute inset-x-0 bottom-xl">
+    {gallery.length > 0 && (
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
+      ></span>
+    )}
+    <Container class="pointer-events-none absolute inset-x-0 bottom-(--size-margin-page)">
       <div class="flex flex-col gap-xs lg:flex-row lg:items-end lg:justify-between lg:gap-xl">
         <Heading level={1} size="display" tone="dark">
           {project.title}
         </Heading>
         <div data-cursor-ignore class="pointer-events-auto flex flex-col gap-xs lg:w-1/4">
           <Text size="label" weight="regular" tone="white-body">
-            {project.fullTitle}
+            {subtitle}
           </Text>
-          {stepping && (
-            <div data-gallery-counter={project.slug}>
-              <Counter total={gallery.length} tone="dark" />
-            </div>
-          )}
           {gallery.length > 0 && (
-            <Button variant="underline" tone="dark" stretch data-gallery-open={project.slug}>
+            <Button
+              variant="underline"
+              tone="dark"
+              stretch
+              class="max-lg:w-auto max-lg:self-start"
+              data-gallery-open={project.slug}
+            >
               View Gallery
             </Button>
           )}

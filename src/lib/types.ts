@@ -231,7 +231,7 @@ export interface TopicPage {
   gallery: (Media | null)[];
   features: FeatureBlock[];
   impact: { eyebrow: string | null; heading: string; rows: ImpactRow[] } | null;
-  related: { eyebrow: string | null; heading: string; projects: ProjectSummary[] } | null;
+  related: { heading: string; projects: ProjectSummary[] } | null;
 }
 
 export interface CapabilitiesPage {
@@ -245,7 +245,6 @@ export interface ServiceTemplateCopy {
   overviewEyebrow: string | null;
   methodologyEyebrow: string | null;
   methodologyHeading: string;
-  relatedEyebrow: string | null;
   relatedHeading: string;
 }
 
@@ -494,7 +493,7 @@ export interface WPTopicAcf {
   features: WPFeatureBlock[];
   impact: { eyebrow: string; heading: string; rows: { figure: string; text: string }[] } | null;
   /** `projects` holds slugs of related "project" posts. */
-  related: { eyebrow: string; heading: string; projects: string[] } | null;
+  related: { heading: string; projects: string[] } | null;
 }
 
 export interface WPCapabilitiesAcf {
@@ -511,7 +510,6 @@ export interface WPServiceTemplateAcf {
   overview_eyebrow: string;
   methodology_eyebrow: string;
   methodology_heading: string;
-  related_eyebrow: string;
   related_heading: string;
 }
 

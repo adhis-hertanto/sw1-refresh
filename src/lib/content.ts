@@ -10,7 +10,7 @@
  * Function                    Future WordPress source
  * --------------------------  ------------------------------------------------------
  * getProjects / getProject    /wp/v2/project (custom post type "projects", ACF)
- * getNextProject              derived from the ordered projects list
+ * getRelatedProjects          derived from the ordered projects list
  * getServices / getService    /wp/v2/service (custom post type "services", ACF)
  * getTeam                     /wp/v2/awsm_team_member (AWSM Team plugin, ACF)
  * getPosts / getPost          /wp/v2/posts?categories=<insights id>&_embed
@@ -159,13 +159,13 @@ export async function getProject(slug: string): Promise<Project | undefined> {
   return post ? toProject(post) : undefined;
 }
 
-/** The project after `slug` in list order, wrapping from the last to the first. */
-export async function getNextProject(slug: string): Promise<ProjectSummary> {
+/** The `count` projects that follow `slug` in list order, wrapping from the last to the first. */
+export async function getRelatedProjects(slug: string, count = 3): Promise<ProjectSummary[]> {
   const projects = await getProjects();
   const index = projects.findIndex((project) => project.slug === slug);
-  const next = projects[(index + 1) % projects.length];
-  if (index === -1 || !next) throw new Error(`Unknown project: ${slug}`);
-  return next;
+  if (index === -1) throw new Error(`Unknown project: ${slug}`);
+  const following = [...projects.slice(index + 1), ...projects.slice(0, index)];
+  return following.slice(0, count);
 }
 
 /** Resolves project slugs (ACF relationship values) to summaries, keeping order. */
@@ -293,7 +293,6 @@ async function toTopicPage(acf: WPTopicAcf): Promise<TopicPage> {
     impact: acf.impact,
     related: acf.related
       ? {
-          eyebrow: orNull(acf.related.eyebrow),
           heading: acf.related.heading,
           projects: await resolveProjects(acf.related.projects),
         }
@@ -412,7 +411,6 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
     overviewEyebrow: orNull(acf.overview_eyebrow),
     methodologyEyebrow: orNull(acf.methodology_eyebrow),
     methodologyHeading: acf.methodology_heading,
-    relatedEyebrow: orNull(acf.related_eyebrow),
     relatedHeading: acf.related_heading,
   }),
 };
