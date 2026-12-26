@@ -78,10 +78,16 @@ const Region = stepping ? CircleCursor : 'div';
           </div>
         )}
         {gallery.length > 0 && (
-          <span
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
-          ></span>
+          <>
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-0 top-0 h-(--size-hero-top-fade) bg-linear-to-b from-ink/42 to-ink/0"
+            ></span>
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
+            ></span>
+          </>
         )}
       </Fragment>
       <Container class="pointer-events-none absolute inset-x-0 bottom-(--size-margin-page)">

@@ -1,23 +1,34 @@
 ---
 /**
- * Header: text navigation laid over the top of the page (absolute, scrolls away with it).
- * From 1024px it is a four-column row: logo, "SW1 Solutions" (home), the "What we do" links and
- * the "Who we are" links with Contact us at the far right. Below 1024px it is the logo and a
- * "Menu" text button that opens the Menu.
+ * Header: one short bar held at the top of the screen. From 1024px: logo and "SW1 Solutions" (home) on
+ * the left, the links in one row in the middle, Contact us on the right. Below 1024px it is the logo and
+ * a "Menu" text button that opens the Menu.
  *
- * Hooks for other scripts: `data-header` on the bar, `data-header-logo` on the logo link
+ * Two looks (islands/site-header.ts):
+ *   at the top of the page  no background, in the page's tone
+ *   further down            on white with black text; it slides away when scrolling down and comes back
+ *                           when scrolling up
+ *
+ * Capabilities and Who we are open a mega menu, a white panel across the page, on hover or with their
+ * chevron button: the ten capabilities beside a photo that follows the pointed-at one, and a card with a
+ * photo for each Who we are page. The bar takes its white look while one is open.
+ * Without JavaScript the bar scrolls away with the page and the menus stay closed.
+ *
+ * Hooks for other scripts: `data-header` on the header, `data-header-logo` on the logo link
  * (the home splash hides the bar and measures the logo slot; while it plays, the
  * splash-load / splash-fly variants hide the bar and then the logo link).
  *
  * Props
  *   current  Path of the current page, used for the menu's current-page marker.
- *   tone     'light' (white text and logo, for photo heroes; default) or 'dark' (black text and
- *            the red/black logo, for pages that open on white).
+ *   tone     Look at the top of the page: 'light' (white text and logo, for photo heroes; default) or
+ *            'dark' (black text and the red/black logo, for pages that open on white).
  */
+import Icon from '@/components/ui/Icon.astro';
+import Image from '@/components/ui/Image.astro';
 import Link from '@/components/ui/Link.astro';
 import Logo from '@/components/ui/Logo.astro';
 import Menu from './Menu.astro';
-import { getSiteSettings } from '@/lib/content';
+import { getPage, getServices, getSiteSettings } from '@/lib/content';
 import { withBase } from '@/lib/paths';
 
 interface Props {
@@ -26,69 +37,296 @@ interface Props {
 }
 
 const { current, tone = 'light' } = Astro.props;
-const settings = await getSiteSettings();
+const [settings, services, home] = await Promise.all([getSiteSettings(), getServices(), getPage('home')]);
 
 const [whatWeDo, whoWeAre] = settings.navGroups;
 const contact = whoWeAre?.items.find((item) => item.href === '/contact');
-const whoLinks = whoWeAre?.items.filter((item) => item !== contact) ?? [];
-const link = 'block text-label font-regular';
+const whoCards = (whoWeAre?.items ?? [])
+  .filter((item) => item !== contact)
+  .map((item) => ({
+    ...item,
+    image: home.whoWeAre.cards.find((card) => card.href === item.href)?.image ?? null,
+  }));
+
+const link = 'flex h-full items-center text-label font-regular whitespace-nowrap';
+const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
+const panel = 'absolute inset-x-0 top-full max-h-[calc(100svh-100%)] overflow-y-auto bg-white text-ink';
+const panelGrid = 'px-(--size-margin-page) pt-sm pb-md';
 ---
 
 <header
   data-header
-  class:list={[
-    'pointer-events-none absolute top-0 right-0 left-0 z-(--z-header) flex items-center justify-between px-(--size-margin-page) pt-sm splash-load:opacity-0 lg:grid lg:grid-cols-4 lg:items-start lg:gap-sm',
-    tone === 'light' ? 'text-white' : 'text-ink',
-  ]}
+  data-tone={tone}
+  class="pointer-events-none absolute inset-x-0 top-0 z-(--z-header) splash-load:opacity-0"
 >
-  <a
-    href={withBase('/')}
-    aria-label="SW1 Solutions home"
-    data-header-logo
-    class="pointer-events-auto block splash-fly:opacity-0"
+  <div
+    data-header-scrim
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-lvh bg-ink/30 max-lg:hidden"
+  ></div>
+  <div
+    data-header-bar
+    class="relative flex items-center justify-between px-(--size-margin-page) py-(--size-header-inset) lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-sm"
   >
-    <Logo variant={tone === 'light' ? 'light' : 'primary'} size="var(--size-header-logo)" />
-  </a>
-
-  <button
-    type="button"
-    aria-expanded="false"
-    aria-controls="site-menu"
-    data-menu-toggle
-    class="pointer-events-auto cursor-pointer border-0 bg-transparent py-2xs text-label font-regular text-inherit lg:hidden"
-  >
-    Menu
-  </button>
-
-  <Link href="/" class="pointer-events-auto hidden self-start justify-self-start text-label font-regular lg:block">
-    {settings.name}
-  </Link>
-
-  {whatWeDo && (
-    <nav aria-label={whatWeDo.heading} class="pointer-events-auto hidden flex-col items-start lg:flex">
-      {whatWeDo.items.map((item) => (
-        <Link href={item.href ?? undefined} class={link}>
-          {item.label}
-        </Link>
-      ))}
-    </nav>
-  )}
-
-  {whoWeAre && (
-    <div class="pointer-events-auto hidden justify-between gap-sm lg:flex">
-      <nav aria-label={whoWeAre.heading} class="flex flex-col items-start">
-        {whoLinks.map((item) => (
-          <Link href={item.href ?? undefined} class={link}>
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-      {contact && (
-        <Link href={contact.href ?? undefined} class={link}>
-          {contact.label}
-        </Link>
-      )}
+    <div class="flex h-(--size-header-logo) items-center gap-sm">
+      <a
+        href={withBase('/')}
+        aria-label="SW1 Solutions home"
+        data-header-logo
+        class="pointer-events-auto block splash-fly:opacity-0"
+      >
+        <Logo variant="header" size="var(--size-header-logo)" />
+      </a>
+      <Link href="/" class="pointer-events-auto hidden text-label font-regular lg:block">
+        {settings.name}
+      </Link>
     </div>
-  )}
+
+    <button
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-toggle
+      class="pointer-events-auto cursor-pointer border-0 bg-transparent py-2xs text-label font-regular text-inherit lg:hidden"
+    >
+      Menu
+    </button>
+
+    <nav aria-label="Main" class="hidden h-full lg:block">
+      <ul class="m-0 flex h-full list-none items-center gap-md p-0">
+        {whatWeDo?.items.map((item) =>
+          item.href === '/capabilities' ? (
+            <li data-mega-item class="pointer-events-auto flex h-full items-center">
+              <Link href={item.href} class={link}>
+                {item.label}
+              </Link>
+              <button
+                type="button"
+                data-mega-toggle
+                aria-expanded="false"
+                aria-controls="mega-capabilities"
+                aria-label={`${item.label} menu`}
+                class:list={[button, 'flex h-full items-center pl-3xs']}
+              >
+                <Icon name="chevron-down" weight={400} class="size-[1.25rem]" />
+              </button>
+              <div id="mega-capabilities" data-mega-panel hidden class={panel}>
+                <div class:list={[panelGrid, 'grid grid-cols-12 gap-x-sm']}>
+                  <div class="col-span-2 flex flex-col items-start justify-between">
+                    <p class="m-0 text-body-xl">{item.label}</p>
+                    <Link href={item.href} class="flex items-center gap-2xs text-label font-regular">
+                      View all<span class="sr-only"> capabilities</span>
+                      <Icon name="arrow-right" size={20} />
+                    </Link>
+                  </div>
+                  <ul class="col-span-6 m-0 grid list-none grid-flow-col grid-cols-2 grid-rows-[repeat(5,auto)] gap-x-sm p-0">
+                    {services.map((service) => (
+                      <li class="border-b border-ink/12">
+                        <a
+                          href={withBase(`/capabilities/${service.slug}`)}
+                          data-mega-row
+                          class="flex h-full items-center py-2xs text-body-sm text-ink"
+                        >
+                          {service.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <div
+                    aria-hidden="true"
+                    class="relative isolate col-span-4 aspect-16/9 self-start overflow-hidden bg-placeholder-light"
+                  >
+                    {services.map((service, index) => (
+                      <span data-mega-photo class:list={['absolute inset-0', index === 0 && 'z-1']}>
+                        <Image
+                          src={service.hero?.src}
+                          width={service.hero?.width}
+                          height={service.hero?.height}
+                          alt=""
+                          fill
+                          placeholderLabel=""
+                          sizes="33vw"
+                        />
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </li>
+          ) : (
+            <li class="pointer-events-auto h-full">
+              <Link href={item.href ?? undefined} class={link}>
+                {item.label}
+              </Link>
+            </li>
+          ),
+        )}
+        {whoWeAre && (
+          <li data-mega-item class="pointer-events-auto h-full">
+            <button
+              type="button"
+              data-mega-toggle
+              aria-expanded="false"
+              aria-controls="mega-who"
+              class:list={[button, link, 'gap-3xs underline-offset-4 hover:underline']}
+            >
+              {whoWeAre.heading}
+              <Icon name="chevron-down" weight={400} class="size-[1.25rem]" />
+            </button>
+            <div id="mega-who" data-mega-panel hidden class={panel}>
+              <ul class:list={[panelGrid, 'm-0 grid list-none grid-cols-4 gap-x-sm']}>
+                {whoCards.map((card) => (
+                  <li>
+                    <a
+                      href={card.href ? withBase(card.href) : undefined}
+                      class="group block text-ink underline-offset-4"
+                    >
+                      <span class="relative block aspect-16/9 overflow-hidden bg-placeholder-light">
+                        <Image
+                          src={card.image?.src}
+                          width={card.image?.width}
+                          height={card.image?.height}
+                          alt=""
+                          fill
+                          placeholderLabel=""
+                          sizes="25vw"
+                          imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-104"
+                        />
+                      </span>
+                      <span class="mt-xs flex items-center justify-between text-body-sm">
+                        <span class="group-hover:underline">{card.label}</span>
+                        <Icon
+                          name="arrow-up-right"
+                          size={20}
+                          class="opacity-0 transition-opacity duration-(--duration-fast) group-hover:opacity-100 group-focus-visible:opacity-100"
+                        />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        )}
+      </ul>
+    </nav>
+
+    {contact && (
+      <Link
+        href={contact.href ?? undefined}
+        class="pointer-events-auto hidden justify-self-end text-label font-regular lg:block"
+      >
+        {contact.label}
+      </Link>
+    )}
+  </div>
 </header>
 <Menu current={current} />
+
+<style>
+  [data-header] {
+    --logo-frame: var(--color-white);
+    --logo-letters: var(--color-white);
+    color: var(--color-white);
+  }
+  [data-header]:is([data-tone='dark'], [data-solid], [data-open]) {
+    --logo-frame: var(--color-logo-red);
+    --logo-letters: var(--color-logo-ink);
+    color: var(--color-ink);
+  }
+  [data-header]:is([data-solid], [data-open]) [data-header-bar] {
+    background-color: var(--color-white);
+    pointer-events: auto;
+  }
+  [data-header][data-solid] [data-header-bar] {
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.1);
+  }
+  :global(html[data-js]) [data-header] {
+    position: fixed;
+  }
+  [data-header][data-away] {
+    translate: 0 -101%;
+  }
+
+  [data-header-bar] {
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-fast) var(--ease-standard);
+  }
+  [data-header-logo] :global(:is(path, g)) {
+    transition: fill var(--duration-fast) var(--ease-standard);
+  }
+  [data-header-scrim] {
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  [data-header][data-open] [data-header-scrim] {
+    opacity: 1;
+  }
+
+  [data-mega-toggle] :global(svg) {
+    transition: rotate var(--duration-base) var(--ease-out);
+  }
+  [data-mega-toggle][aria-expanded='true'] :global(svg) {
+    rotate: 180deg;
+  }
+  /* Hidden until the pointer or focus first reaches the header, so its photos do not load before. */
+  [data-mega-panel] {
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path var(--duration-base) var(--ease-out-expo),
+      visibility 0s var(--duration-base);
+  }
+  [data-mega-panel][data-open] {
+    z-index: 1;
+    visibility: visible;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+  [data-mega-panel] > * {
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+  [data-mega-panel][data-open] > * {
+    opacity: 1;
+    transition: opacity var(--duration-base) var(--ease-out) 0.1s;
+  }
+  /* Leaving the page: closed at once, so the page transition does not picture it. */
+  [data-header][data-instant] :is([data-mega-panel], [data-header-scrim], [data-header-bar]) {
+    transition: none;
+  }
+
+  [data-mega-row] {
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  @media (hover: hover) {
+    ul:has(> li > [data-mega-row]:hover) [data-mega-row]:not(:hover) {
+      color: var(--color-ink-faint);
+    }
+  }
+  [data-mega-reveal] {
+    animation: mega-reveal 0.7s var(--ease-open);
+  }
+  @keyframes mega-reveal {
+    from {
+      clip-path: inset(50%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-header] {
+      transition:
+        translate var(--duration-base) var(--ease-out),
+        color var(--duration-fast) var(--ease-standard);
+    }
+  }
+</style>
+
+<script>
+  import { initSiteHeader } from '@/islands/site-header';
+  initSiteHeader();
+</script>

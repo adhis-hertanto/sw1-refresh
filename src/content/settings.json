@@ -41,12 +41,12 @@
         "heading": "Who we are",
         "items": [
           {
-            "label": "Studio",
-            "url": "/studio"
-          },
-          {
             "label": "About",
             "url": "/about"
+          },
+          {
+            "label": "Studio",
+            "url": "/studio"
           },
           {
             "label": "Join us",

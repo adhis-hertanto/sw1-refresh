@@ -2,11 +2,11 @@
 /**
  * Logo: the SW1 mark, drawn from the master artwork paths.
  * primary = red frame, ink letters. dark = all ink. light = all white. current = takes the
- * text colour (for animated marks). `letters` draws only the S, W and 1 (the splash draws its
+ * text colour (for animated marks). header = takes --logo-frame and --logo-letters (the header's two looks). `letters` draws only the S, W and 1 (the splash draws its
  * own frame).
  */
 interface Props {
-  variant?: 'primary' | 'dark' | 'light' | 'current';
+  variant?: 'primary' | 'dark' | 'light' | 'current' | 'header';
   letters?: boolean;
   size?: string;
   label?: string;
@@ -26,6 +26,7 @@ const ink = {
   dark: { frame: 'var(--color-logo-ink)', letters: 'var(--color-logo-ink)' },
   light: { frame: 'var(--color-white)', letters: 'var(--color-white)' },
   current: { frame: 'currentColor', letters: 'currentColor' },
+  header: { frame: 'var(--logo-frame)', letters: 'var(--logo-letters)' },
 }[variant];
 ---
 

@@ -5,8 +5,8 @@
  * - pageswap (old page, as it is left): when the page is at its top, the transition gets the
  *   `header-stays` type (the new page adds it too, from a sessionStorage note, in BaseLayout's head
  *   script), and the CSS then gives the header its own view-transition-name so it holds still
- *   while the pages move. The header is absolute and scrolls away with the page, so from a
- *   scrolled page it would otherwise fly in from above; there it simply goes with the page.
+ *   while the pages move. On a scrolled page the header is hidden or on
+ *   white, so there it simply goes with the page.
  *   After islands/card-expand.ts it gets the `card-expand` type instead: the old page, covered by the
  *   next page's hero image, dissolves into the new one.
  * - pagereveal (new page): once the transition is over, a scroll event re-runs the scroll-driven
