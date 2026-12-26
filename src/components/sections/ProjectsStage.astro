@@ -1,12 +1,13 @@
 ---
 /**
- * ProjectsStage: the "All Projects (N)" scroll stage. A white screen-tall panel with the title
- * centred (white text, difference-blended so it reads black on white and inverts over photos)
- * and 16 project thumbnails (each project's own main image, 3:4) that rise from the bottom edge,
+ * ProjectsStage: the "All Projects (N)" scroll stage. A screen-tall panel with the title centred
+ * in white, over the light grey grid of the Projects Explore canvas. The grid scrolls with the page
+ * and melds into its neighbours: it fades from white at the top and, at the bottom, its lines fade
+ * into the plain light grey that Who we are opens on. Over it, 16 project thumbnails (each project's own main image, 3:4) that rise from the bottom edge,
  * scaling up from nothing, at two different speeds, so they drift past the title. The title links to the
- * projects page: it rests at grey and turns black with a line drawing out under it on hover or focus.
- * The cards drift slightly with the mouse. While one is hovered or focused the others fade back and
- * the title turns a lighter grey. On hover or focus a thumbnail shows the project name under it (from 1024px).
+ * projects page: on hover or focus it turns black, a line draws out under it and every card fades back.
+ * The cards drift slightly with the mouse. While one is hovered or focused the others fade back.
+ * On hover or focus a thumbnail shows the project name under it (from 1024px).
  *
  * Phones show the first 12 thumbnails at their own (smaller) sizes and positions; 1024px and up
  * show all 16. Both sets scale with the viewport: the board values are px at 390px wide (phones)
@@ -28,6 +29,7 @@
  *   title     Title text (the link label).
  *   href      Where the title links (null: plain text).
  */
+import GridGround from '@/components/ui/GridGround.astro';
 import Image from '@/components/ui/Image.astro';
 import Text from '@/components/ui/Text.astro';
 import { withBase } from '@/lib/paths';
@@ -152,16 +154,25 @@ const items = cards.flatMap((card) => {
 });
 ---
 
-<div data-projects-stage class="relative bg-white stage:h-[355svh] lg:stage:h-[400svh]">
+<div data-projects-stage class="relative isolate bg-grey-50 stage:h-[355svh] lg:stage:h-[400svh]">
+  <GridGround />
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-[40svh] bg-linear-to-b from-white to-white/0"
+  ></span>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-[40svh] bg-linear-to-t from-grey-50 to-grey-50/0"
+  ></span>
   <section
     data-projects-pin
     aria-labelledby="home-all-projects"
-    class="relative isolate h-svh overflow-hidden bg-white [--u:calc(min(100vw,40rem)/390)] lg:[--u:calc(min(100vw,120rem)/1440)] stage:sticky stage:top-0"
+    class="relative isolate h-svh overflow-hidden [--u:calc(min(100vw,40rem)/390)] lg:[--u:calc(min(100vw,120rem)/1440)] stage:sticky stage:top-0"
   >
     <h2
       data-stage-title
       id="home-all-projects"
-      class="absolute top-1/2 left-1/2 z-2 m-0 -translate-x-1/2 -translate-y-1/2 text-stage-title whitespace-nowrap text-white mix-blend-difference"
+      class="absolute top-1/2 left-1/2 z-2 m-0 -translate-x-1/2 -translate-y-1/2 text-stage-title whitespace-nowrap text-white"
     >
       {href ? (
         <a href={withBase(href)} class="relative block">
@@ -229,13 +240,8 @@ const items = cards.flatMap((card) => {
 </div>
 
 <style>
-  /* The title is white, difference-blended: at full opacity it reads black on white, below that grey. */
-  [data-stage-title] {
-    opacity: 0.45;
-    transition: opacity var(--duration-base) var(--ease-out);
-  }
-  [data-stage-title]:has(a:focus-visible) {
-    opacity: 1;
+  [data-stage-title] a {
+    transition: color var(--duration-base) var(--ease-out);
   }
   [data-stage-title] a::after {
     content: '';
@@ -247,6 +253,9 @@ const items = cards.flatMap((card) => {
     transform-origin: right;
     transition: transform var(--duration-slow) var(--ease-out-expo);
   }
+  [data-stage-title] a:focus-visible {
+    color: var(--color-ink);
+  }
   [data-stage-title] a:focus-visible::after {
     transform: none;
     transform-origin: left;
@@ -257,33 +266,24 @@ const items = cards.flatMap((card) => {
       scale 0.9s var(--ease-out-expo),
       opacity var(--duration-base) var(--ease-out);
   }
-  [data-projects-pin]:has([data-stage-card] > a:focus-visible) {
-    [data-stage-title] {
-      opacity: 0.15;
-    }
-    [data-stage-card] > a:not(:focus-visible) {
-      opacity: 0.45;
-    }
+  [data-projects-pin]:has([data-stage-title] a:focus-visible, [data-stage-card] > a:focus-visible)
+    [data-stage-card]
+    > a:not(:focus-visible) {
+    opacity: 0.45;
   }
 
   @media (hover: hover) {
-    [data-stage-title]:has(a:hover) {
-      opacity: 1;
+    [data-stage-title] a:hover {
+      color: var(--color-ink);
     }
     [data-stage-title] a:hover::after {
       transform: none;
       transform-origin: left;
     }
-    [data-projects-pin]:has([data-stage-card] > a:hover) {
-      [data-stage-title] {
-        opacity: 0.15;
-      }
-      [data-stage-card] > a:not(:hover) {
-        opacity: 0.45;
-      }
-      [data-stage-card] > a:hover {
-        opacity: 1;
-      }
+    [data-projects-pin]:has([data-stage-title] a:hover, [data-stage-card] > a:hover)
+      [data-stage-card]
+      > a:not(:hover) {
+      opacity: 0.45;
     }
   }
 
