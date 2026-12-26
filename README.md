@@ -2,7 +2,7 @@
 
 Static Astro site built from the design boards in `/design`. Every page is `noindex, nofollow`; there is no deployment yet.
 
-Stack: Astro 7, Tailwind CSS 4 (via `@tailwindcss/vite`), TypeScript (strict), vanilla TypeScript islands. No UI framework.
+Stack: Astro 7, Tailwind CSS 4 (via `@tailwindcss/vite`), TypeScript (strict), vanilla TypeScript islands, Lenis (slower wheel scrolling). No UI framework.
 
 ## Running it
 

@@ -3,7 +3,8 @@
  * BaseLayout: the HTML shell every page uses. Head tags, skip link, header + menu,
  * the main landmark and the footer. Also sets <html data-js> early, tracks when the page has been
  * revealed after a view transition (lib/page-ready.ts), and loads the appear-on-scroll island
- * (islands/appear.ts) and the page-transition island (islands/page-transition.ts).
+ * (islands/appear.ts), the page-transition island (islands/page-transition.ts) and the slower wheel
+ * scrolling (islands/slow-scroll.ts).
  *
  * Props
  *   title        Page title. Document title is "<title> | SW1 Solutions"; omit for Home ("SW1 Solutions").
@@ -104,8 +105,10 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
     <script>
       import { initAppear } from '@/islands/appear';
       import { initPageTransition } from '@/islands/page-transition';
+      import { initSlowScroll } from '@/islands/slow-scroll';
       initAppear();
       initPageTransition();
+      initSlowScroll();
     </script>
   </body>
 </html>
