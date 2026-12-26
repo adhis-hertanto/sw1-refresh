@@ -2,11 +2,11 @@
 /**
  * HeroParallax: the scroll behaviour of every full-bleed hero (Home, page and project heroes).
  * Fills its positioned parent. As the page scrolls:
- *   media  stays pinned to the viewport, so the next section slides up over it (position: sticky in a
+ *   media  stays pinned to the viewport, so the next section slides up over it, and zooms in to 115% (position: sticky in a
  *          layer twice the hero's height, clipped to the hero)
- *   scrim  a black overlay on the media, from clear to 60%
- *   text   moves up at 70% of the scroll speed
- * The scrim and text run on a CSS scroll-driven animation where supported, else on
+ *   scrim  a black overlay on the media, from clear to 75%
+ *   text   moves up at 40% of the scroll speed
+ * The zoom, scrim and text run on a CSS scroll-driven animation where supported, else on
  * islands/hero-parallax.ts. With reduced motion the hero is static and scrolls with the page.
  *
  * No ancestor may set overflow hidden/auto/scroll: the media would pin to that box instead of the
@@ -21,7 +21,9 @@
 <div data-hero-parallax class="absolute inset-0 overflow-hidden supports-[overflow:clip]:overflow-clip">
   <div class="absolute inset-x-0 top-0 h-[200%]">
     <div class="relative h-1/2 motion-safe:sticky motion-safe:top-0">
-      <slot name="media" />
+      <div data-hero-media class="absolute inset-0">
+        <slot name="media" />
+      </div>
       <span
         data-hero-scrim
         aria-hidden="true"
@@ -43,6 +45,7 @@
       [data-hero-parallax] {
         view-timeline: --hero block;
       }
+      [data-hero-media],
       [data-hero-scrim],
       [data-hero-text] {
         animation-name: hero-scrim;
@@ -51,19 +54,27 @@
         animation-timeline: --hero;
         animation-range: exit-crossing 0% exit-crossing 100%;
       }
+      [data-hero-media] {
+        animation-name: hero-media;
+      }
       [data-hero-text] {
         animation-name: hero-text;
       }
     }
   }
+  @keyframes hero-media {
+    to {
+      transform: scale(1.15);
+    }
+  }
   @keyframes hero-scrim {
     to {
-      opacity: 0.6;
+      opacity: 0.75;
     }
   }
   @keyframes hero-text {
     to {
-      transform: translate3d(0, 30%, 0);
+      transform: translate3d(0, 60%, 0);
     }
   }
 </style>
