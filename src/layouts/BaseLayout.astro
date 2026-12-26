@@ -43,6 +43,14 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    {/* Inline and first: the browser decides on a page transition before the stylesheet is sure to be in. */}
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#ffffff" />
@@ -65,13 +73,28 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
         window.__swPageReady = new Promise((resolve) => {
           settle = resolve;
         });
-        if (!('onpagereveal' in window)) settle();
+        // Arriving from an expanded card (islands/card-expand.ts): the hero image is already on screen.
+        try {
+          if (sessionStorage.getItem('sw1-card-expand')) root.setAttribute('data-card-arrival', '');
+          sessionStorage.removeItem('sw1-card-expand');
+        } catch {
+          // Storage blocked: the page arrives as any other.
+        }
+        // The arrival flag goes once the islands have read it, so it is not there on a later return.
+        const done = () => {
+          const clear = () => root.removeAttribute('data-card-arrival');
+          if (document.readyState === 'complete') clear();
+          else window.addEventListener('load', clear, { once: true });
+          settle();
+        };
+        if (!('onpagereveal' in window)) done();
         window.addEventListener('pagereveal', (event) => {
           const transition = event.viewTransition;
           if (!transition) {
-            settle();
+            done();
             return;
           }
+          if (root.hasAttribute('data-card-arrival')) transition.types.add('card-expand');
           // View transition types are not carried over from the old page: the old page leaves a note
           // (islands/page-transition.ts) when it was at its top, so the header holds still on both sides.
           try {
@@ -80,7 +103,7 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
           } catch {
             // Storage blocked: the header simply goes with the page.
           }
-          transition.finished.then(settle, settle);
+          transition.finished.then(done, done);
         });
         // Safety nets: never leave the page waiting or its title hidden if a script fails to load.
         window.setTimeout(settle, 3000);

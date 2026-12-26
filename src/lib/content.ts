@@ -137,6 +137,7 @@ function toProjectSummary(post: WPProject): ProjectSummary {
     thumbnail: toMedia(post.acf.thumbnail, post.acf.full_title || post.title.rendered),    photos: toMediaList(post.acf.gallery)
       .map((photo) => photo.src)
       .filter((src) => src !== toMedia(post.acf.thumbnail)?.src),
+    hero: toMediaList(post.acf.gallery)[0]?.src ?? null,
   };
 }
 
@@ -323,6 +324,16 @@ async function toTopicPage(acf: WPTopicAcf): Promise<TopicPage> {
   };
 }
 
+/** Pages that open on a full-bleed PageHero, among those Home's Who we are cards can link to. */
+const FULL_BLEED = ['about', 'studio', 'sustainability'];
+
+function heroImageOf(url: string | null): string | null {
+  const slug = url?.replace(/^\/|\/$/g, '') ?? '';
+  const page = (pagesJson as WPAnyPage[]).find((item) => item.slug === slug);
+  if (!page || !FULL_BLEED.includes(slug) || !('hero_image' in page.acf)) return null;
+  return toMedia(page.acf.hero_image)?.src ?? null;
+}
+
 type PageMapper<K extends PageSlug> = (acf: WPPageAcfMap[K]) => PageMap[K] | Promise<PageMap[K]>;
 
 const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
@@ -339,6 +350,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
         label: card.label,
         href: card.url,
         image: toMedia(card.image),
+        hero: heroImageOf(card.url),
       })),
     },
     capabilities: { heading: acf.capabilities_heading },

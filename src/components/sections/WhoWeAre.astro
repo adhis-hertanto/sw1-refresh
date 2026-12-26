@@ -1,7 +1,8 @@
 ---
 /**
  * WhoWeAre: a large heading, then a row of big image cards that slides sideways as the page scrolls:
- * the section is held in place, the cards come in from the right one after another, and once the last
+ * the section is held in place, the cards come in from the right one after another, tilted, and straighten as they lock into
+ * place, and once the last
  * one is in view the page moves on (islands/who-track.ts). The ground fades from the light grey of the
  * projects stage above to the white of Capabilities below.
  *
@@ -12,7 +13,8 @@
  *
  * Props
  *   heading  Section heading.
- *   cards    Name, destination (or null) and image for each card, in order.
+ *   cards    Name, destination (or null), image and the destination's full-bleed hero image (or null; with
+ *            one, a click expands the card into that page, islands/card-expand.ts) for each card, in order.
  */
 import Container from '@/components/layout/Container.astro';
 import Heading from '@/components/ui/Heading.astro';
@@ -22,7 +24,7 @@ import type { Media } from '@/lib/types';
 
 interface Props {
   heading: string;
-  cards: { label: string; href: string | null; image: Media | null }[];
+  cards: { label: string; href: string | null; image: Media | null; hero: string | null }[];
 }
 
 const { heading, cards } = Astro.props;
@@ -49,22 +51,27 @@ const { heading, cards } = Astro.props;
           {cards.map((card) => {
             const Tag = card.href ? 'a' : 'div';
             return (
-              <li class="w-(--card) flex-none">
+              <li class="w-(--card) flex-none origin-bottom-left">
                 <Tag
                   href={card.href ? withBase(card.href) : undefined}
                   class="group relative block aspect-1310/1107 overflow-hidden bg-placeholder-dark text-white -outline-offset-4"
                 >
-                  <Image
-                    src={card.image?.src}
-                    video={card.image?.video}
-                    alt=""
-                    width={card.image?.width}
-                    height={card.image?.height}
-                    fill
-                    tone="dark"
-                    sizes="(min-width: 1024px) 59vw, 100vw"
-                    imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-104"
-                  />
+                  <span
+                    data-expand-to={card.hero ? withBase(card.hero) : undefined}
+                    class="absolute inset-0 block"
+                  >
+                    <Image
+                      src={card.image?.src}
+                      video={card.image?.video}
+                      alt=""
+                      width={card.image?.width}
+                      height={card.image?.height}
+                      fill
+                      tone="dark"
+                      sizes="(min-width: 1024px) 59vw, 100vw"
+                      imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-104"
+                    />
+                  </span>
                   <span
                     data-who-name
                     data-appear-skip
@@ -111,6 +118,8 @@ const { heading, cards } = Astro.props;
 </style>
 
 <script>
+  import { initCardExpand } from '@/islands/card-expand';
   import { initWhoTrack } from '@/islands/who-track';
   initWhoTrack();
+  initCardExpand();
 </script>

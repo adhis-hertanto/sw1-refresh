@@ -32,6 +32,7 @@ const frames = {
 <a href={withBase(`/projects/${project.slug}`)} draggable="false" class="group block text-ink">
   <div
     data-project-photos={JSON.stringify(project.photos.map(withBase))}
+    data-expand-to={project.hero ? withBase(project.hero) : undefined}
     class:list={['relative overflow-hidden bg-placeholder-light', frames[variant]]}
   >
     <Image
@@ -53,6 +54,8 @@ const frames = {
 </a>
 
 <script>
+  import { initCardExpand } from '@/islands/card-expand';
   import { initProjectPhotos } from '@/islands/project-photos';
   initProjectPhotos();
+  initCardExpand();
 </script>

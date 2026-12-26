@@ -206,6 +206,7 @@ const items = cards.flatMap((card) => {
           >
             <span
               data-project-photos={JSON.stringify(project.photos.map(withBase))}
+              data-expand-to={project.hero ? withBase(project.hero) : undefined}
               class="relative block size-full overflow-hidden bg-placeholder-light"
             >
               <Image
@@ -291,7 +292,9 @@ const items = cards.flatMap((card) => {
 
 <script>
   import { initHomeStage } from '@/islands/home-stage';
+  import { initCardExpand } from '@/islands/card-expand';
   import { initProjectPhotos } from '@/islands/project-photos';
   initHomeStage();
   initProjectPhotos();
+  initCardExpand();
 </script>

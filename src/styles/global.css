@@ -58,15 +58,13 @@
 
 /*
  * Page transition: cross-document View Transitions. The old page drifts up and dims while the new
- * one wipes up from the bottom over a black ground. Browsers without support (and reduced motion)
+ * one wipes up from the bottom over a black ground (switched on inline in layouts/BaseLayout.astro). Browsers without support (and reduced motion)
  * just navigate. islands/page-transition.ts adds the `header-stays` type when the old page is at
  * its top, and the header then holds still (it is absolute and scrolls away, so a header taken
- * from a scrolled page would fly in from above).
+ * from a scrolled page would fly in from above). After a card has been expanded to fill the screen
+ * (islands/card-expand.ts) the pages dissolve instead (`card-expand` type).
  */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
   html:active-view-transition-type(header-stays) [data-header] {
     view-transition-name: site-header;
   }
@@ -78,6 +76,18 @@
   }
   ::view-transition-new(root) {
     animation: page-in 0.8s var(--ease-mask) both;
+  }
+  /* From an expanded card (islands/card-expand.ts): the new page dissolves in over the same picture. */
+  html:active-view-transition-type(card-expand)::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html:active-view-transition-type(card-expand)::view-transition-new(root) {
+    animation: appear-fade 0.45s linear both;
+    mix-blend-mode: normal;
+  }
+  html[data-card-expanding] [data-site-cursor] {
+    visibility: hidden;
   }
   ::view-transition-group(site-header) {
     animation-duration: 0.4s;

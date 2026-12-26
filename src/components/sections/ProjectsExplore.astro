@@ -77,6 +77,7 @@ const layout = exploreLayout('desktop', projects.length);
             <div
               data-explore-frame
               data-project-photos={JSON.stringify(project.photos.map(withBase))}
+              data-expand-to={project.hero ? withBase(project.hero) : undefined}
               class="absolute inset-0 overflow-hidden"
             >
               <div class="absolute inset-0 transition-transform duration-(--duration-base) ease-(--ease-out) group-data-active/card:scale-105">
@@ -122,7 +123,9 @@ const layout = exploreLayout('desktop', projects.length);
 
 <script>
   import { initExploreCanvas } from '@/islands/explore-canvas';
+  import { initCardExpand } from '@/islands/card-expand';
   import { initProjectPhotos } from '@/islands/project-photos';
   initExploreCanvas();
   initProjectPhotos();
+  initCardExpand();
 </script>

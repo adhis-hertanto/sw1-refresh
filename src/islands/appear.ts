@@ -58,6 +58,9 @@ const MAX_WAIT = 700;
 const CLEAN_UP_AFTER = 150;
 const ROOT_MARGIN = '0px 0px -8% 0px';
 
+/** Arriving from an expanded card, the hero image is already on screen (islands/card-expand.ts). */
+const ARRIVED = '[data-hero-media]';
+
 const SKIP =
   '[data-appear-skip], [hidden], dialog, [role="dialog"], [data-menu], script, style, template, noscript, input, select, textarea, option';
 const PIECE = '[data-appear-block]';
@@ -197,11 +200,13 @@ function setUp(): void {
     return;
   }
 
+  const arrived = root.hasAttribute('data-card-arrival');
   const items: Item[] = [];
   const byElement = new Map<Element, Item>();
   try {
     for (const area of document.querySelectorAll('main, body > footer')) collect(area, items);
     for (const item of items) {
+      if (arrived && item.el.closest(ARRIVED)) continue;
       if (item.mode === 'words') {
         if (split(item.el).length === 0) continue;
         item.el.setAttribute('data-appear', 'words');

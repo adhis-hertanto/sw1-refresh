@@ -51,6 +51,8 @@ export interface ProjectSummary {
   thumbnail: Media | null;
   /** The case study's other photos (URLs), shown one after another while a card is hovered. */
   photos: string[];
+  /** The image its page opens on (URL). */
+  hero: string | null;
 }
 
 export interface Project extends ProjectSummary {
@@ -160,7 +162,8 @@ export interface HomePage {
   projects: { heading: string; body: string; cta: NavLink };
   whoWeAre: {
     heading: string;
-    cards: { label: string; href: string | null; image: Media | null }[];
+    /** hero: the image the linked page opens on, for pages with a full-bleed hero (URL). */
+    cards: { label: string; href: string | null; image: Media | null; hero: string | null }[];
   };
   capabilities: { heading: string };
 }
