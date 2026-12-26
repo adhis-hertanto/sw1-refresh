@@ -2,13 +2,15 @@
 /**
  * StackPanel: one full-bleed capability panel of a sticky stack (Capabilities). A photo fills the
  * panel under a dark gradient; text sits on top in white. Every panel pins at the top of the
- * viewport and the next one slides up over it while its content holds still, so the new panel is
- * revealed from the bottom like a curtain. [data-stack-inner] is moved by a CSS scroll-driven
- * animation (compositor-only, no scroll handler) where supported, else by islands/sticky-stack.ts.
+ * viewport while the next one opens over it from the centre of the screen, in step with the scroll,
+ * like the project cards. [data-stack-inner] is held in place and unmasked by CSS scroll-driven
+ * animations (no scroll handler) where supported, else by islands/sticky-stack.ts.
  *
  * Wrap the panels in an element with `data-sticky-stack`. Panel height: `min(viewport, 760px)`
  * (at least 600px) below 1024px, `min(viewport, 900px)` (at least 640px) from 1024px up, as --stack-h
- * (small viewport height, so it does not jump when a phone's address bar shows or hides). When the
+ * (small viewport height, so it does not jump when a phone's address bar shows or hides); the full
+ * viewport height while the stack is live, with the photo running on to the large viewport height so
+ * nothing shows below it once a phone's address bar hides. When the
  * stack is not live (reduced motion, or a viewport under 640px tall) the panels are plain blocks
  * of that height in normal flow.
  *
@@ -48,9 +50,12 @@ const { order, labelledby, image, priority = false, fade = false } = Astro.props
   data-stack-panel
   aria-labelledby={labelledby}
   style={{ zIndex: order, '--stack-i': order - 1 }}
-  class="relative h-(--stack-h) overflow-hidden bg-placeholder-dark text-white [--stack-h:clamp(37.5rem,100svh,47.5rem)] lg:[--stack-h:clamp(40rem,100svh,56.25rem)] stack:sticky stack:top-0"
+  class="relative h-(--stack-h) text-white [--stack-h:clamp(37.5rem,100svh,47.5rem)] lg:[--stack-h:clamp(40rem,100svh,56.25rem)] stack:sticky stack:top-0 stack:pointer-events-none"
 >
-  <div data-stack-inner class="absolute inset-0">
+  <div
+    data-stack-inner
+    class="pointer-events-auto absolute inset-0 overflow-hidden bg-placeholder-dark stack:h-lvh"
+  >
     <div class="absolute inset-0">
       <Image
         src={image?.src}
@@ -74,7 +79,7 @@ const { order, labelledby, image, priority = false, fade = false } = Astro.props
         class="pointer-events-none absolute inset-x-0 top-0 h-(--size-hero-top-fade) bg-linear-to-b from-ink/42 to-ink/0"
       ></span>
     )}
-    <Container class="relative h-full">
+    <Container class="relative h-(--stack-h)">
       <div class="relative h-full">
         <div class="absolute top-[7rem] left-0 lg:top-1/2">
           <slot name="label" />
@@ -97,16 +102,20 @@ const { order, labelledby, image, priority = false, fade = false } = Astro.props
 
 <style>
   /*
-   * Curtain reveal on the scroll timeline of the page: panel n (0-based, panels stacked from the top
-   * of the page, each --stack-h tall) rises from the viewport bottom while the scroll offset goes
-   * from (n-1)*h to n*h; over that distance its content is held at the viewport top by moving up
-   * from -h to 0. Lengths only (no layout reads), so it runs on the compositor and tracks
-   * scrolling exactly, even for touch fling. Needs the stack to start at the top of the page.
+   * Opening on the scroll timeline of the page: panel n (0-based, panels stacked from the top of the
+   * page, each --stack-h tall) rises from the viewport bottom while the scroll offset goes from
+   * (n-1)*h to n*h. Over that distance its content is held at the viewport top by moving up from -h
+   * to 0, and its mask opens from the centre. The mask waits a little first, so every panel rests
+   * fully open for a moment. Lengths only (no layout reads). Needs the stack to start at the top of
+   * the page. Keep in step with islands/sticky-stack.ts.
    */
   @media (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+    [data-stack-panel] {
+      --stack-h: 100svh;
+    }
     @supports (animation-timeline: scroll()) {
       [data-stack-inner] {
-        animation-name: stack-reveal;
+        animation-name: stack-hold, stack-open;
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: scroll(root block);
@@ -117,12 +126,21 @@ const { order, labelledby, image, priority = false, fade = false } = Astro.props
       }
     }
   }
-  @keyframes stack-reveal {
+  @keyframes stack-hold {
     from {
       transform: translate3d(0, calc(var(--stack-h) * -1), 0);
     }
     to {
       transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes stack-open {
+    0%,
+    20% {
+      clip-path: inset(50%);
+    }
+    100% {
+      clip-path: inset(0%);
     }
   }
 </style>

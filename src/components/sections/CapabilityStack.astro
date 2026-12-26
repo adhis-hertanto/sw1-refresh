@@ -1,7 +1,7 @@
 ---
 /**
  * CapabilityStack: the ten full-bleed capability panels that make up the Capabilities page. Each
- * panel pins at the top as you scroll and the next slides up over it, revealed like a curtain
+ * panel pins at the top as you scroll and the next opens over it from the centre
  * (StackPanel and islands/sticky-stack.ts); with reduced motion it is a plain static stack.
  *
  * A panel holds the page label ("Our capabilities": the page's H1 on the first panel), the
@@ -60,7 +60,9 @@ const { label, services } = Astro.props;
           Learn more<span class="sr-only"> about {service.title}</span>
           <Icon name="arrow-right" size={20} />
         </Link>
-        <span slot="numeral" class="text-panel-title block">{String(index + 1).padStart(2, '0')}</span>
+        <span slot="numeral" class="text-panel-title block">
+          {String(index + 1).padStart(2, '0')}
+        </span>
         <Heading slot="title" level={2} size="panel-title" tone="dark" id={titleId}>
           <Link href={href}>{service.title}</Link>
         </Heading>

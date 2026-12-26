@@ -1,5 +1,6 @@
 /**
- * Carousel island: behaviour for [data-carousel] tracks (see components/ui/Carousel.astro).
+ * Carousel island: behaviour for [data-carousel] tracks (see components/ui/Carousel.astro),
+ * except endless ones ([data-loop], islands/loop-carousel.ts).
  *
  * - Mouse/pen: drag scrolls 1:1 after a 5px threshold; the click that ends a drag is swallowed,
  *   and that suppression is reset on every pointerdown. Touch uses native scrolling + scroll-snap.
@@ -202,7 +203,7 @@ function setUpTrack(track: HTMLElement): void {
 }
 
 export function initCarousels(): void {
-  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(setUpTrack);
+  document.querySelectorAll<HTMLElement>('[data-carousel]:not([data-loop])').forEach(setUpTrack);
   if (delegated) return;
   delegated = true;
 

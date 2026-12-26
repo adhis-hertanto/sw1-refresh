@@ -1,14 +1,14 @@
 /**
  * Sticky stack island: fallback behaviour for [data-sticky-stack] wrappers of StackPanel panels.
  *
- * While the next panel slides up over a pinned one, each panel's content ([data-stack-inner]) is
- * moved up by the panel's own distance from the top of the viewport (clamped to its height), so
- * the content holds still and the panel reveals it from the bottom like a curtain.
+ * While the next panel rises over a pinned one, each panel's content ([data-stack-inner]) is moved up
+ * by the panel's own distance from the top of the viewport (clamped to its height), so the content
+ * holds still, and a mask opens it from the centre (after the first WAIT share of the way).
  *
  * Where CSS scroll-driven animations are supported (StackPanel's stylesheet) this island does
  * nothing: the compositor drives the effect. Otherwise one requestAnimationFrame-coalesced scroll
  * handler runs on cached geometry (panel tops and heights, measured only on setup and resize, never
- * while scrolling), writes transforms only, skips unchanged values and promotes just the panels
+ * while scrolling), writes transforms and masks only, skips unchanged values and promotes just the panels
  * about to move.
  *
  * The effect is live only while the `stack` condition holds (viewport at least 640px tall and no
@@ -17,6 +17,7 @@
  */
 
 const LIVE = '(min-height: 40rem) and (prefers-reduced-motion: no-preference)';
+const WAIT = 0.2;
 const NATIVE = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()');
 
 function setUpStack(stack: HTMLElement): void {
@@ -51,6 +52,10 @@ function setUpStack(stack: HTMLElement): void {
       const value = live.matches ? Math.round(Math.min(height, Math.max(0, ahead)) * 10) / 10 : 0;
       const transform = value === 0 ? '' : `translate3d(0, ${-value}px, 0)`;
       if (inner.style.transform !== transform) inner.style.transform = transform;
+      const progress = height > 0 ? 1 - value / height : 1;
+      const inset = 50 * (1 - Math.max(0, (progress - WAIT) / (1 - WAIT)));
+      const clipPath = value === 0 ? '' : `inset(${inset.toFixed(2)}%)`;
+      if (inner.style.clipPath !== clipPath) inner.style.clipPath = clipPath;
       const willChange = live.matches && ahead > 0 && ahead < height * 2 ? 'transform' : '';
       if (inner.style.willChange !== willChange) inner.style.willChange = willChange;
     });
