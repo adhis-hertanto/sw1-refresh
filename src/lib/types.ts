@@ -49,6 +49,8 @@ export interface ProjectSummary {
   sector: string;
   year: number;
   thumbnail: Media | null;
+  /** The case study's other photos (URLs), shown one after another while a card is hovered. */
+  photos: string[];
 }
 
 export interface Project extends ProjectSummary {

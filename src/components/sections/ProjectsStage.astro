@@ -1,13 +1,14 @@
 ---
 /**
- * ProjectsStage: the "All Projects (N)" scroll stage. A screen-tall panel with the title centred
+ * ProjectsStage: the "Explore projects" scroll stage. A screen-tall panel with the title centred
  * in white, over the light grey grid of the Projects Explore canvas. The grid scrolls with the page
  * and melds into its neighbours: it fades from white at the top and, at the bottom, its lines fade
  * into the plain light grey that Who we are opens on. Over it, 15 project thumbnails (each project's own main image, 3:4) that rise from the bottom edge,
  * scaling up from nothing, at two different speeds, so they drift past the title. The title links to the
- * projects page: on hover or focus it turns black, a line draws out under it and every card fades back.
+ * projects page: on hover or focus it turns red, a line draws out under it and every card fades back.
  * The cards drift slightly with the mouse. While one is hovered or focused the others fade back.
- * On hover the site cursor becomes a chip with the project name.
+ * On hover the site cursor becomes a chip with the project name and the card steps through the case
+ * study's other photos (islands/project-photos.ts).
  *
  * Phones show the first 12 thumbnails at their own (smaller) sizes and positions; 1024px and up
  * show all 15. Both sets scale with the viewport: the board values are px at 390px wide (phones)
@@ -175,17 +176,9 @@ const items = cards.flatMap((card) => {
       {href ? (
         <a href={withBase(href)} class="relative block">
           {title}
-          <sup class="relative top-[0.25rem] ml-[0.375rem] align-top text-stage-count tracking-normal lg:top-[0.625rem]">
-            ({projects.length})
-          </sup>
         </a>
       ) : (
-        <>
-          {title}
-          <sup class="relative top-[0.25rem] ml-[0.375rem] align-top text-stage-count tracking-normal lg:top-[0.625rem]">
-            ({projects.length})
-          </sup>
-        </>
+        title
       )}
     </h2>
     <ul data-appear-skip class="m-0 list-none p-0 stage:invisible">
@@ -211,7 +204,10 @@ const items = cards.flatMap((card) => {
             data-cursor-chip={project.title}
             class="group block size-full"
           >
-            <span class="relative block size-full overflow-hidden bg-placeholder-light">
+            <span
+              data-project-photos={JSON.stringify(project.photos.map(withBase))}
+              class="relative block size-full overflow-hidden bg-placeholder-light"
+            >
               <Image
                 src={project.thumbnail?.src}
                 width={project.thumbnail?.width}
@@ -245,7 +241,7 @@ const items = cards.flatMap((card) => {
     transition: transform var(--duration-slow) var(--ease-out-expo);
   }
   [data-stage-title] a:focus-visible {
-    color: var(--color-ink);
+    color: var(--color-red);
   }
   [data-stage-title] a:focus-visible::after {
     transform: none;
@@ -265,7 +261,7 @@ const items = cards.flatMap((card) => {
 
   @media (hover: hover) {
     [data-stage-title] a:hover {
-      color: var(--color-ink);
+      color: var(--color-red);
     }
     [data-stage-title] a:hover::after {
       transform: none;
@@ -295,5 +291,7 @@ const items = cards.flatMap((card) => {
 
 <script>
   import { initHomeStage } from '@/islands/home-stage';
+  import { initProjectPhotos } from '@/islands/project-photos';
   initHomeStage();
+  initProjectPhotos();
 </script>

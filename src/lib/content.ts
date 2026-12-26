@@ -134,7 +134,9 @@ function toProjectSummary(post: WPProject): ProjectSummary {
     title: post.title.rendered,
     sector: post.acf.sector,
     year: post.acf.year,
-    thumbnail: toMedia(post.acf.thumbnail, post.acf.full_title || post.title.rendered),
+    thumbnail: toMedia(post.acf.thumbnail, post.acf.full_title || post.title.rendered),    photos: toMediaList(post.acf.gallery)
+      .map((photo) => photo.src)
+      .filter((src) => src !== toMedia(post.acf.thumbnail)?.src),
   };
 }
 

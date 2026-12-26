@@ -1,7 +1,8 @@
 ---
 /**
  * ProjectCard: a project as an image with its name underneath, linking to /projects/<slug>. The
- * image (light grey placeholder until supplied) zooms slowly on hover.
+ * image (light grey placeholder until supplied) zooms slowly on hover and steps through the case
+ * study's other photos (islands/project-photos.ts).
  *
  * Props
  *   project  ProjectSummary to link to
@@ -29,7 +30,10 @@ const frames = {
 ---
 
 <a href={withBase(`/projects/${project.slug}`)} draggable="false" class="group block text-ink">
-  <div class:list={['relative overflow-hidden bg-placeholder-light', frames[variant]]}>
+  <div
+    data-project-photos={JSON.stringify(project.photos.map(withBase))}
+    class:list={['relative overflow-hidden bg-placeholder-light', frames[variant]]}
+  >
     <Image
       src={thumbnail?.src}
       width={thumbnail?.width}
@@ -47,3 +51,8 @@ const frames = {
     {project.title}
   </span>
 </a>
+
+<script>
+  import { initProjectPhotos } from '@/islands/project-photos';
+  initProjectPhotos();
+</script>

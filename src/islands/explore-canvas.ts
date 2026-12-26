@@ -124,6 +124,7 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     copy.querySelectorAll('[data-active]').forEach((card) => card.removeAttribute('data-active'));
     // Copies made while the appear island is still fading the originals in must not inherit that state.
     copy.querySelectorAll('[data-appear]').forEach((part) => part.removeAttribute('data-appear'));
+    copy.querySelectorAll('[data-photo-layer]').forEach((layer) => layer.remove());
     copy.setAttribute('aria-hidden', 'true');
     copy.dataset.exploreCopy = '';
     copy

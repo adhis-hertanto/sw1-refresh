@@ -1,5 +1,5 @@
 /**
- * Cursor drift: the eased "cards move slightly with the mouse" motion shared by Home's All Projects
+ * Cursor drift: the eased "cards move slightly with the mouse" motion shared by Home's projects
  * stage and the Projects Explore canvas. Holds a position from -1 to 1 on each axis and calls `apply`
  * every frame while it eases towards its target.
  */
