@@ -3,14 +3,14 @@
  * ProjectsStage: the "All Projects (N)" scroll stage. A screen-tall panel with the title centred
  * in white, over the light grey grid of the Projects Explore canvas. The grid scrolls with the page
  * and melds into its neighbours: it fades from white at the top and, at the bottom, its lines fade
- * into the plain light grey that Who we are opens on. Over it, 16 project thumbnails (each project's own main image, 3:4) that rise from the bottom edge,
+ * into the plain light grey that Who we are opens on. Over it, 15 project thumbnails (each project's own main image, 3:4) that rise from the bottom edge,
  * scaling up from nothing, at two different speeds, so they drift past the title. The title links to the
  * projects page: on hover or focus it turns black, a line draws out under it and every card fades back.
  * The cards drift slightly with the mouse. While one is hovered or focused the others fade back.
- * On hover or focus a thumbnail shows the project name under it (from 1024px).
+ * On hover the site cursor becomes a chip with the project name.
  *
  * Phones show the first 12 thumbnails at their own (smaller) sizes and positions; 1024px and up
- * show all 16. Both sets scale with the viewport: the board values are px at 390px wide (phones)
+ * show all 15. Both sets scale with the viewport: the board values are px at 390px wide (phones)
  * or 1440px wide (desktop), turned into a unit --u below.
  *
  * Live (JavaScript on, motion allowed): the outer box is 4 viewport heights tall (3.55 on phones) and the panel
@@ -31,7 +31,6 @@
  */
 import GridGround from '@/components/ui/GridGround.astro';
 import Image from '@/components/ui/Image.astro';
-import Text from '@/components/ui/Text.astro';
 import { withBase } from '@/lib/paths';
 import type { ProjectSummary } from '@/lib/types';
 
@@ -110,7 +109,6 @@ const cards: { slug: string; desktop: Spot; phone?: Spot }[] = [
   { slug: 'foreign-embassy', desktop: { x: 74, w: 240, z: 1, s: 0.85, e: 2.44 } },
   { slug: 'kenvue', desktop: { x: 10, w: 220, z: 4, s: 1.15, e: 2.66 } },
   { slug: 'rapid-manufacturing', desktop: { x: 44, w: 180, z: 1, s: 0.85, e: 2.88 } },
-  { slug: 'wall-s-magnum', desktop: { x: 64, w: 280, z: 4, s: 1.15, e: 3.1 } },
 ];
 
 /** Static layout: where a card sits after 1.45 H of travel, as a share of the panel height (K) and an opacity. */
@@ -210,6 +208,7 @@ const items = cards.flatMap((card) => {
           <a
             href={withBase(`/projects/${project.slug}`)}
             aria-label={project.title}
+            data-cursor-chip={project.title}
             class="group block size-full"
           >
             <span class="relative block size-full overflow-hidden bg-placeholder-light">
@@ -223,14 +222,6 @@ const items = cards.flatMap((card) => {
                 placeholderLabel=""
                 imgClass="transition-transform duration-(--duration-base) ease-(--ease-out) group-hover:scale-105"
               />
-            </span>
-            <span
-              aria-hidden="true"
-              class="invisible absolute top-[calc(100%+0.5rem)] left-0 w-full translate-y-3xs opacity-0 transition-[opacity,translate] duration-(--duration-fast) group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 lg:visible"
-            >
-              <Text as="span" size="caption" class="block">
-                {project.title}
-              </Text>
             </span>
           </a>
         </li>

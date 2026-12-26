@@ -8,6 +8,8 @@
  *                                    for [data-cursor-drag]. Not while dragging, nor over links,
  *                                    buttons, fields and [data-cursor-ignore].
  *     setCursorLabel(text | null)    for islands that track their own hover (the Explore canvas).
+ * - Becomes a chip holding the text of the [data-cursor-chip="text"] element under the pointer, kept
+ *   inside the window's side edges.
  * - Scrolling re-checks what is under a still pointer.
  * - Dialogs open in the top layer, so the circle is moved back above each one as it opens.
  */
@@ -16,6 +18,8 @@
 const TRAIL_EASE = 0.2;
 const DRAG_THRESHOLD = 5;
 const LONG_LABEL = 6;
+/** Closest the chip gets to the sides of the window (px). */
+const CHIP_MARGIN = 8;
 const INTERACTIVE = 'a[href], button, input, textarea, select, label, [data-cursor-ignore]';
 
 export type CursorSide = 'prev' | 'next';
@@ -44,7 +48,9 @@ export function setCursorLabel(text: string | null): void {
 function setUp(root: HTMLElement): void {
   if (root.dataset.siteCursorReady) return;
   const label = root.querySelector<HTMLElement>('[data-site-cursor-label]');
-  if (!label) return;
+  const chip = root.querySelector<HTMLElement>('[data-site-cursor-chip]');
+  const chipText = chip?.querySelector<HTMLElement>('span');
+  if (!label || !chip || !chipText) return;
   root.dataset.siteCursorReady = 'true';
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -57,6 +63,7 @@ function setUp(root: HTMLElement): void {
   let frame = 0;
   let lastTime = 0;
   let scrollFrame = 0;
+  let chipReach = 0;
 
   const raise = (): void => {
     if (typeof root.showPopover !== 'function') return;
@@ -73,6 +80,8 @@ function setUp(root: HTMLElement): void {
     const settled = Math.hypot(pointer.x - at.x, pointer.y - at.y) < 0.1;
     if (settled) Object.assign(at, pointer);
     root.style.transform = `translate3d(${at.x.toFixed(2)}px, ${at.y.toFixed(2)}px, 0)`;
+    const max = document.documentElement.clientWidth - chipReach;
+    chip.style.translate = `${(Math.max(chipReach, Math.min(max, at.x)) - at.x).toFixed(2)}px`;
     frame = settled ? 0 : requestAnimationFrame(move);
   };
   const follow = (): void => {
@@ -90,6 +99,13 @@ function setUp(root: HTMLElement): void {
   };
 
   refresh = (): void => {
+    const name = target?.closest<HTMLElement>('[data-cursor-chip]')?.dataset.cursorChip;
+    root.toggleAttribute('data-chip', Boolean(name));
+    if (name && name !== chipText.textContent) {
+      chipText.textContent = name;
+      chipReach = chipText.offsetWidth / 2 + CHIP_MARGIN;
+      follow();
+    }
     const text = labelHere();
     root.toggleAttribute('data-visible', visible);
     root.toggleAttribute('data-expanded', text !== null);
