@@ -1,0 +1,51 @@
+---
+/**
+ * SiteCursor: the site-wide red circle that trails slightly behind the mouse (rendered once, by
+ * BaseLayout). At rest it is a small dot beside the native pointer; over a CircleCursor region or an
+ * Explore card, where the native pointer is hidden, it scales up and shows a white label ("Prev",
+ * "Next", "Drag" or the project title). Mouse devices only; behaviour in islands/site-cursor.ts.
+ *
+ * It is a manual popover so it can sit above open dialogs, which live in the browser's top layer.
+ */
+---
+
+<div
+  data-site-cursor
+  popover="manual"
+  aria-hidden="true"
+  class="pointer-events-none fixed top-0 right-auto bottom-auto left-0 z-(--z-cursor) m-0 size-0 overflow-visible border-0 bg-transparent p-0 will-change-transform"
+>
+  <div
+    data-site-cursor-circle
+    class="absolute top-[calc(var(--size-cursor-circle)/-2)] left-[calc(var(--size-cursor-circle)/-2)] flex size-(--size-cursor-circle) items-center justify-center rounded-full bg-red p-3xs text-center text-white"
+  >
+    <span data-site-cursor-label class="text-button font-regular text-balance data-long:text-micro data-long:leading-[1.1]"></span>
+  </div>
+</div>
+
+<style>
+  [data-site-cursor-circle] {
+    scale: 0;
+    transition: scale 0.5s var(--ease-out-expo);
+  }
+  [data-site-cursor-label] {
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+  [data-site-cursor][data-visible] [data-site-cursor-circle] {
+    scale: 0.14;
+  }
+  [data-site-cursor][data-visible][data-expanded] {
+    [data-site-cursor-circle] {
+      scale: 1;
+    }
+    [data-site-cursor-label] {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  import { initSiteCursor } from '@/islands/site-cursor';
+  initSiteCursor();
+</script>

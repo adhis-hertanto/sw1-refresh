@@ -4,7 +4,7 @@
  * canvas: light grey ground with a hairline grid, the large ghost "Projects" title and
  * every project card scattered over it. The explore-canvas island pans it (drag, wheel,
  * touch, arrow keys), repeats the tile so the canvas never ends, dims the other cards on
- * hover and shows a black title label at the pointer.
+ * hover and shows its title in the red site cursor.
  *
  * The markup holds ONE tile (the real, focusable cards, in list order). The island adds
  * aria-hidden copies of it to fill the viewport. The initial inline positions are the
@@ -12,7 +12,7 @@
  *
  * Props
  *   projects  All projects, in list order
- * Hooks: data-explore-canvas, data-explore-tile, data-explore-card (+ data-index), data-explore-label.
+ * Hooks: data-explore-canvas, data-explore-tile, data-explore-card (+ data-index).
  * Hidden (not removed) while the Grid view is showing.
  */
 import GridGround from '@/components/ui/GridGround.astro';
@@ -87,12 +87,6 @@ const layout = exploreLayout('desktop', projects.length);
       })}
     </div>
   </div>
-  <div
-    data-explore-label
-    data-appear-skip
-    aria-hidden="true"
-    class="text-label pointer-events-none invisible fixed top-0 left-0 z-(--z-cursor) bg-ink px-xs py-2xs whitespace-nowrap text-white data-show:visible"
-  ></div>
 </section>
 
 <script>

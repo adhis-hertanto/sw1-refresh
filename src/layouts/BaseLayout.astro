@@ -1,7 +1,7 @@
 ---
 /**
  * BaseLayout: the HTML shell every page uses. Head tags, skip link, header + menu,
- * the main landmark and the footer. Also sets <html data-js> early, tracks when the page has been
+ * the main landmark, the footer and the red site cursor. Also sets <html data-js> early, tracks when the page has been
  * revealed after a view transition (lib/page-ready.ts), and loads the appear-on-scroll island
  * (islands/appear.ts), the page-transition island (islands/page-transition.ts) and the slower wheel
  * scrolling (islands/slow-scroll.ts).
@@ -19,6 +19,7 @@
  */
 import '@/styles/global.css';
 import Footer from '@/components/layout/Footer.astro';
+import SiteCursor from '@/components/ui/SiteCursor.astro';
 import Header from '@/components/layout/Header.astro';
 import { withBase } from '@/lib/paths';
 
@@ -102,6 +103,7 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
       <slot />
     </main>
     {footer && <Footer />}
+    <SiteCursor />
     <script>
       import { initAppear } from '@/islands/appear';
       import { initPageTransition } from '@/islands/page-transition';

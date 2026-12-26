@@ -6,13 +6,14 @@
  * - Pan 1:1 by mouse/touch drag (6px threshold; the click that ends a drag is swallowed and the
  *   suppression is reset on every pointerdown), by wheel/trackpad, and by the arrow keys
  *   (Shift = bigger steps). No inertia or animated panning anywhere.
- * - Mouse hover: the other cards dim, the hovered card zooms and a black title label follows the
- *   pointer (state lives in data-dim on the canvas, data-active on cards, data-show on the label).
+ * - Mouse hover: the other cards dim, the hovered card zooms and the red site cursor shows its
+ *   title (state lives in data-dim on the canvas, data-active on cards).
  * - Accessibility: only the real tile is in the tab order and the accessibility tree; copies are
  *   aria-hidden with tabindex -1. The real tile is moved to the copy nearest the focused card so
  *   the focus ring is always on screen, and keyboard focus pans the card into view.
  * - The layout (seeded positions) comes from lib/explore-layout; sizes scale with the viewport.
  */
+import { setCursorLabel } from './site-cursor';
 import { exploreLayout, type ExploreItem, type ExploreLayoutName } from '@/lib/explore-layout';
 
 const DRAG_THRESHOLD = 6;
@@ -46,7 +47,7 @@ interface Geometry {
   items: ExploreItem[];
 }
 
-function build(root: HTMLElement, primary: HTMLElement, label: HTMLElement, ground: HTMLElement): void {
+function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): void {
   const cards = Array.from(primary.querySelectorAll<HTMLElement>('[data-explore-card]'));
   const tiles: HTMLElement[] = [primary];
   let geometry: Geometry | null = null;
@@ -195,14 +196,13 @@ function build(root: HTMLElement, primary: HTMLElement, label: HTMLElement, grou
     hovered = index;
     root.toggleAttribute('data-dim', index !== null);
     if (index === null) {
-      label.removeAttribute('data-show');
+      setCursorLabel(null);
       return;
     }
     root.querySelectorAll<HTMLElement>(`[data-explore-card][data-index="${index}"]`).forEach((card) => {
       card.setAttribute('data-active', '');
     });
-    label.textContent = cards[index]?.dataset.title ?? '';
-    label.setAttribute('data-show', '');
+    setCursorLabel(cards[index]?.dataset.title ?? '');
   }
 
   function syncHover(): void {
@@ -210,10 +210,6 @@ function build(root: HTMLElement, primary: HTMLElement, label: HTMLElement, grou
       .elementFromPoint(pointer.x, pointer.y)
       ?.closest<HTMLElement>('[data-explore-card]');
     setHover(under && root.contains(under) ? Number(under.dataset.index) : null);
-  }
-
-  function moveLabel(): void {
-    label.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0) translate(-50%, -50%)`;
   }
 
   /* ---- panning ---- */
@@ -275,7 +271,6 @@ function build(root: HTMLElement, primary: HTMLElement, label: HTMLElement, grou
       return;
     }
     if (!pointer.fine) return;
-    moveLabel();
     syncHover();
   });
 
@@ -288,10 +283,7 @@ function build(root: HTMLElement, primary: HTMLElement, label: HTMLElement, grou
     setTimeout(() => {
       suppressClick = false;
     }, 0);
-    if (pointer.fine) {
-      moveLabel();
-      syncHover();
-    }
+    if (pointer.fine) syncHover();
   };
   root.addEventListener('pointerup', endDrag);
   root.addEventListener('pointercancel', endDrag);
@@ -369,11 +361,10 @@ function build(root: HTMLElement, primary: HTMLElement, label: HTMLElement, grou
 function setUpCanvas(root: HTMLElement): void {
   if (root.dataset.exploreReady) return;
   const primary = root.querySelector<HTMLElement>('[data-explore-tile]');
-  const label = root.parentElement?.querySelector<HTMLElement>('[data-explore-label]');
   const ground = root.querySelector<HTMLElement>('[data-grid-ground]');
-  if (!primary || !label || !ground) return;
+  if (!primary || !ground) return;
   root.dataset.exploreReady = 'true';
-  build(root, primary, label, ground);
+  build(root, primary, ground);
 }
 
 /** Sets up every [data-explore-canvas] on the page. Safe to call more than once. */

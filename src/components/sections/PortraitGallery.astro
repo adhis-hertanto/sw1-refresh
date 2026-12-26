@@ -35,7 +35,7 @@ const stepping = variant === 'step';
 ---
 
 <Section top="none" bottom="grid" contained={false}>
-  <CircleCursor variant={stepping ? 'solid' : 'drag'} for={stepping ? id : undefined}>
+  <CircleCursor drag={!stepping} for={stepping ? id : undefined}>
     <Carousel
       id={id}
       label={label}
