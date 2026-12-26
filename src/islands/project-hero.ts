@@ -7,8 +7,8 @@
  * - Touch: a tap on the left / right half steps, and so does a horizontal swipe
  *   (swipe left = next). Links, buttons and [data-cursor-ignore] areas are never treated as taps.
  * - Keyboard: with the region focused, ArrowLeft / ArrowRight step.
- * - Slides crossfade through the `data-active` attribute (CSS decides how; instant under
- *   reduced motion). With fewer than two images nothing is wired up.
+ * - A new slide is stacked on top of the others and gets `data-hero-reveal`, which opens it from its
+ *   centre (CSS; instant under reduced motion). `data-active` marks the current one. With fewer than two images nothing is wired up.
  */
 import { getGalleryIndex, stepGallery, watchGallery } from './gallery-state';
 
@@ -25,6 +25,8 @@ function setUpHero(root: HTMLElement): void {
   const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-hero-slide]'));
   if (!id || slides.length < 2) return;
 
+  let shown = -1;
+  let top = 1;
   const render = (index: number): void => {
     const count = slides.length;
     const near = new Set([index, (index + 1) % count, (index - 1 + count) % count]);
@@ -34,6 +36,16 @@ function setUpHero(root: HTMLElement): void {
       slide.toggleAttribute('data-active', i === index);
       slide.setAttribute('aria-hidden', String(i !== index));
     });
+    const slide = slides[index];
+    if (slide && index !== shown) {
+      slide.style.zIndex = String(++top);
+      slide.removeAttribute('data-hero-reveal');
+      if (shown >= 0) {
+        void slide.offsetWidth; // restarts the animation if it was still running
+        slide.setAttribute('data-hero-reveal', '');
+      }
+    }
+    shown = index;
   };
   watchGallery(id, slides.length, render);
   render(getGalleryIndex(id));

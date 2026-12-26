@@ -1,7 +1,7 @@
 ---
 /**
- * ProjectHero: full-bleed project hero. The gallery's images are stacked and crossfade (instantly
- * under reduced motion); the white H1 is the project title, the subtitle its "Project Title" spec value
+ * ProjectHero: full-bleed project hero. The gallery's images are stacked; each new one opens over
+ * the last from its centre, like the project cards (instantly under reduced motion); the white H1 is the project title, the subtitle its "Project Title" spec value
  * (the full title when a project has none).
  *
  * Interaction (islands/project-hero.ts, sharing the index with the gallery modal):
@@ -55,25 +55,27 @@ const Region = stepping ? CircleCursor : 'div';
         {gallery.length === 0 ? (
           <Image src={null} alt="" fill tone="dark" />
         ) : (
-          gallery.map((image, index) => (
-            <div
-              data-hero-slide
-              data-active={index === 0 ? '' : undefined}
-              aria-hidden={index === 0 ? undefined : 'true'}
-              hidden={index > 1 && index < gallery.length - 1}
-              class="absolute inset-0 opacity-0 transition-opacity duration-(--duration-base) ease-(--ease-out) data-active:opacity-100"
-            >
-              <Image
-                src={image.src}
-                width={image.width}
-                height={image.height}
-                alt={image.alt}
-                fill
-                priority={index === 0}
-                sizes="100vw"
-              />
-            </div>
-          ))
+          <div class="absolute inset-0 isolate">
+            {gallery.map((image, index) => (
+              <div
+                data-hero-slide
+                data-active={index === 0 ? '' : undefined}
+                aria-hidden={index === 0 ? undefined : 'true'}
+                hidden={index > 1 && index < gallery.length - 1}
+                class="absolute inset-0 data-active:z-1"
+              >
+                <Image
+                  src={image.src}
+                  width={image.width}
+                  height={image.height}
+                  alt={image.alt}
+                  fill
+                  priority={index === 0}
+                  sizes="100vw"
+                />
+              </div>
+            ))}
+          </div>
         )}
         {gallery.length > 0 && (
           <span
@@ -108,6 +110,21 @@ const Region = stepping ? CircleCursor : 'div';
     </HeroParallax>
   </Region>
 </section>
+
+<style>
+  /* Set by the island on the photo that is opening; the one before it stays whole underneath. */
+  [data-hero-reveal] {
+    animation: hero-reveal 1s var(--ease-open);
+  }
+  @keyframes hero-reveal {
+    from {
+      clip-path: inset(50%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>
 
 <script>
   import { initProjectHeroes } from '@/islands/project-hero';
