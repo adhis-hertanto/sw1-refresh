@@ -3,7 +3,7 @@
  * CapabilityList: white section with a large heading, then the ten capabilities as a list
  * of big names (separated by hairlines) beside a sticky photo. The row that has scrolled to the
  * middle of the screen is the active one: its name turns black (the others stay pale grey), a round plus
- * button appears at its end and that capability's photo wipes in over the last one, bottom to top.
+ * button appears at its end and that capability's photo opens over the last one from its centre.
  * Hovering another name makes that one active until the pointer leaves the list or the page scrolls.
  * On desktop a row can be hovered and clicked across the full width, photo column included.
  * Every name links to its capability page.
@@ -73,7 +73,7 @@ const { heading, services } = Astro.props;
         <div
           data-cap-frame
           data-active
-          class="absolute right-0 bottom-0 aspect-9/10 w-(--size-cap-image) isolate overflow-hidden bg-placeholder-light [clip-path:inset(100%_0_0_0)] transition-[clip-path] duration-[0.7s] ease-(--ease-mask) data-active:[clip-path:inset(0)] lg:sticky lg:right-auto lg:bottom-(--size-cap-image-bottom)"
+          class="absolute right-0 bottom-0 aspect-9/10 w-(--size-cap-image) isolate overflow-hidden bg-placeholder-light [clip-path:inset(50%)] transition-[clip-path] duration-[0.9s] ease-(--ease-open) data-active:[clip-path:inset(0)] lg:sticky lg:right-auto lg:bottom-(--size-cap-image-bottom)"
         >
           {services.map((service, index) => (
             <span
@@ -99,13 +99,13 @@ const { heading, services } = Astro.props;
 </section>
 
 <style>
-  /* Set by the island on the photo that is wiping in; the one before it stays whole underneath. */
+  /* Set by the island on the photo that is opening from its centre, like the project cards; the one before it stays whole underneath. */
   [data-cap-reveal] {
-    animation: cap-reveal 0.7s var(--ease-mask);
+    animation: cap-reveal 0.9s var(--ease-open);
   }
   @keyframes cap-reveal {
     from {
-      clip-path: inset(100% 0 0 0);
+      clip-path: inset(50%);
     }
     to {
       clip-path: inset(0);

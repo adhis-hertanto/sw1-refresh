@@ -1,9 +1,9 @@
 ---
 /**
- * ProjectsStage: the "Explore projects" scroll stage. A screen-tall panel with the title centred
+ * ProjectsStage: the "All Projects" scroll stage. A screen-tall panel with the title centred
  * in white, over the light grey grid of the Projects Explore canvas. The grid scrolls with the page
  * and melds into its neighbours: it fades from white at the top and, at the bottom, its lines fade
- * into the plain light grey that Who we are opens on. Over it, 15 project thumbnails (each project's own main image, 3:4) that rise from the bottom edge,
+ * into the plain light grey that Who we are opens on. Over it, 15 project thumbnails (each project's own main image, in its own shape) that rise from the bottom edge,
  * scaling up from nothing, at two different speeds, so they drift past the title. The title links to the
  * projects page: on hover or focus it turns red, a line draws out under it and every card fades back.
  * The cards drift slightly with the mouse. While one is hovered or focused the others fade back.
@@ -112,6 +112,17 @@ const cards: { slug: string; desktop: Spot; phone?: Spot }[] = [
   { slug: 'rapid-manufacturing', desktop: { x: 44, w: 180, z: 1, s: 0.85, e: 2.88 } },
 ];
 
+/**
+ * Cards keep their photo's own proportions. The board widths were drawn for 3:4 cards, so a wider photo
+ * gets a wider card of about the same area, up to MAX_WIDEN times the board width.
+ */
+const BOARD_RATIO = 3 / 4;
+const MAX_WIDEN = 1.5;
+const shapeOf = (media: ProjectSummary['thumbnail']) => {
+  const ratio = media?.width && media.height ? media.width / media.height : BOARD_RATIO;
+  return { ratio, widen: Math.min(MAX_WIDEN, Math.sqrt(ratio / BOARD_RATIO)) };
+};
+
 /** Static layout: where a card sits after 1.45 H of travel, as a share of the panel height (K) and an opacity. */
 const STATIC_SCROLL = 1.45;
 const REFERENCE_HEIGHT = 800;
@@ -130,18 +141,20 @@ const items = cards.flatMap((card) => {
   if (!project) return [];
   const desktop = staticSpot(card.desktop);
   const phone = card.phone ? staticSpot(card.phone) : null;
+  const { ratio, widen } = shapeOf(project.thumbnail);
   return [
     {
       project,
       card,
       style: {
+        '--ratio': ratio.toFixed(4),
         '--x': `${card.phone?.x ?? 0}%`,
-        '--w': `${card.phone?.w ?? 0}`,
+        '--w': `${((card.phone?.w ?? 0) * widen).toFixed(1)}`,
         '--z': `${card.phone?.z ?? 1}`,
         '--st': phone?.top ?? '0px',
         '--so': phone?.opacity ?? '0',
         '--lx': `${card.desktop.x}%`,
-        '--lw': `${card.desktop.w}`,
+        '--lw': `${(card.desktop.w * widen).toFixed(1)}`,
         '--lz': `${card.desktop.z}`,
         '--lst': desktop.top,
         '--lso': desktop.opacity,
@@ -191,8 +204,8 @@ const items = cards.flatMap((card) => {
           data-me={card.phone?.e}
           style={style}
           class:list={[
-            'absolute left-(--x) z-(--z) w-[calc(var(--w)*var(--u))] aspect-3/4 top-(--st) opacity-(--so) will-change-transform stage:opacity-100',
-            'lg:left-(--lx) lg:z-(--lz) lg:w-[calc(var(--lw)*var(--u))] lg:top-(--lst) lg:opacity-(--lso) lg:stage:opacity-100',
+            'absolute left-[min(var(--x),calc(100%-var(--w)*var(--u)-1rem))] z-(--z) w-[calc(var(--w)*var(--u))] aspect-(--ratio) top-(--st) opacity-(--so) will-change-transform stage:opacity-100',
+            'lg:left-[min(var(--lx),calc(100%-var(--lw)*var(--u)-1.5rem))] lg:z-(--lz) lg:w-[calc(var(--lw)*var(--u))] lg:top-(--lst) lg:opacity-(--lso) lg:stage:opacity-100',
             !card.phone && 'max-lg:hidden',
             hideOnPhone && ['max-lg:hidden', card.phone && 'max-lg:stage:block'],
             hideOnDesktop && 'lg:hidden lg:stage:block',

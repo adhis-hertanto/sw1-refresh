@@ -1,5 +1,5 @@
 /**
- * Home stage island: the scroll-driven project cards of the "Explore projects" stage (see
+ * Home stage island: the scroll-driven project cards of the "All Projects" stage (see
  * components/sections/ProjectsStage.astro).
  *
  * Active in "stage mode" (JavaScript on, no reduced-motion preference), on phones and desktop alike;

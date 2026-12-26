@@ -7,7 +7,7 @@
  * appears once the list is in reading position. The row and the photo at the same index get a
  * `data-active` attribute, and the frame gets one while any row is active; the markup's classes do
  * the rest (black name, plus button). A new photo is stacked on top of the others and gets
- * `data-cap-reveal` while it wipes in from the bottom.
+ * `data-cap-reveal` while it opens from its centre.
  *
  * A mouse moving over a row makes that row active instead, until it leaves the list or the page
  * scrolls; a move made while the page is still easing counts once it stops (rows sliding under a still pointer do not count as hovering). Without JS the first row and its photo show. Reading and writing

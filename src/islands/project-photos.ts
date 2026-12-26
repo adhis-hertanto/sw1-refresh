@@ -17,7 +17,7 @@ const HOLD = 900;
 const OPEN = 1000;
 const CLOSE = 600;
 /** Gentle at both ends: a steeper curve covers most of the card in a few frames and looks like a jump. */
-const EASE = 'cubic-bezier(0.45, 0, 0.35, 1)';
+const EASE = 'cubic-bezier(0.45, 0, 0.35, 1)'; // --ease-open
 const CLOSED = 'inset(50%)';
 const OPENED = 'inset(0%)';
 
