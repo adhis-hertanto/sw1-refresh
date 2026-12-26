@@ -1,7 +1,8 @@
 /**
  * Project photos island: while the mouse is over a project card, its picture steps through the other
- * photos of that case study. Each one opens over the last through a square that grows from the centre;
- * when the pointer leaves, the square closes again and the card's own picture is back.
+ * photos of that case study. Each one opens over the last through a square-cornered mask that grows from the centre, in the
+ * card's own proportions so all four edges arrive together;
+ * when the pointer leaves, the mask closes again and the card's own picture is back.
  *
  * Markup: [data-project-photos] on the picture frame (positioned, overflow hidden) inside the card's
  * link, holding a JSON list of photo URLs. Listens on the document, so copies of a card made later (the
@@ -13,10 +14,12 @@
 const FIRST_DELAY = 150;
 /** How long each photo stays once it is fully open (ms). */
 const HOLD = 900;
-const OPEN = 800;
-const CLOSE = 500;
-const EASE = 'cubic-bezier(0.77, 0, 0.175, 1)'; // --ease-mask
+const OPEN = 1000;
+const CLOSE = 600;
+/** Gentle at both ends: a steeper curve covers most of the card in a few frames and looks like a jump. */
+const EASE = 'cubic-bezier(0.45, 0, 0.35, 1)';
 const CLOSED = 'inset(50%)';
+const OPENED = 'inset(0%)';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -46,10 +49,6 @@ function start(card: Element, frame: HTMLElement, photos: string[]): Run {
   let stopped = false;
   let timer = 0;
 
-  /** A square (whatever the frame's shape) just large enough to cover the frame. */
-  const opened = (): string =>
-    `inset(calc(50% - ${Math.ceil(Math.max(frame.offsetWidth, frame.offsetHeight) / 2)}px))`;
-
   const show = async (index: number, layer: HTMLImageElement): Promise<void> => {
     const nextIndex = (index + 1) % loop.length;
     try {
@@ -62,7 +61,7 @@ function start(card: Element, frame: HTMLElement, photos: string[]): Run {
     if (stopped) return;
     const under = Array.from(frame.querySelectorAll('[data-photo-layer]'));
     frame.append(layer);
-    const opening = layer.animate(reduced.matches ? { opacity: [0, 1] } : { clipPath: [CLOSED, opened()] }, {
+    const opening = layer.animate(reduced.matches ? { opacity: [0, 1] } : { clipPath: [CLOSED, OPENED] }, {
       duration: OPEN,
       easing: EASE,
     });
@@ -88,7 +87,7 @@ function start(card: Element, frame: HTMLElement, photos: string[]): Run {
         const closing = layer.animate(
           reduced.matches
             ? { opacity: [Number(opacity), 0] }
-            : { clipPath: [clipPath === 'none' ? opened() : clipPath, CLOSED] },
+            : { clipPath: [clipPath === 'none' ? OPENED : clipPath, CLOSED] },
           { duration: CLOSE, easing: EASE, fill: 'forwards' },
         );
         closing.onfinish = () => layer.remove();
