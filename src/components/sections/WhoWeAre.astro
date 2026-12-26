@@ -1,22 +1,22 @@
 ---
 /**
- * WhoWeAre: grey section with a large heading and four image cards, each with its label
- * underneath. The cards are placed by position: the first (Studio) is the big one, the second and
- * third (Join us, Insights) sit side by side, the fourth (About) is wide. On desktop the big card
- * fills the left column (as tall as the other three together) and the other three stack in the
- * right column; on phones Studio and About are full width and Join us and Insights sit side by
- * side, each image keeping its own aspect ratio.
- * A card with no destination (href null) renders as a plain, non-interactive tile. The image
- * zooms slightly and the label is underlined on hover (links only).
+ * WhoWeAre: a large heading, then a row of big image cards that slides sideways as the page scrolls:
+ * the section is held in place, the cards come in from the right one after another, and once the last
+ * one is in view the page moves on (islands/who-track.ts). The ground fades from the light grey of the
+ * projects stage above to the white of Capabilities below.
+ *
+ * All cards are the same size (1310:1107, never taller than the screen). On hover or keyboard focus
+ * a dark overlay fades in with the card's name in the centre; touch screens, which cannot hover,
+ * always show it. A card with no destination (href null) renders as a plain tile.
+ * Without JavaScript or with reduced motion the cards are a normal row that scrolls sideways.
  *
  * Props
  *   heading  Section heading.
- *   cards    Label, destination (or null) and image for each card, in the order above.
+ *   cards    Name, destination (or null) and image for each card, in order.
  */
 import Container from '@/components/layout/Container.astro';
 import Heading from '@/components/ui/Heading.astro';
 import Image from '@/components/ui/Image.astro';
-import Text from '@/components/ui/Text.astro';
 import { withBase } from '@/lib/paths';
 import type { Media } from '@/lib/types';
 
@@ -26,63 +26,91 @@ interface Props {
 }
 
 const { heading, cards } = Astro.props;
-
-/** Per card position: the list item's grid placement, its image frame, and the image `sizes`. */
-const layout = [
-  {
-    item: 'col-span-2 lg:col-span-1 lg:row-span-2',
-    frame: 'aspect-1310/1107 lg:aspect-auto lg:min-h-0 lg:flex-1',
-    sizes: '(min-width: 1024px) 59vw, 100vw',
-  },
-  { item: '', frame: 'aspect-448/380', sizes: '(min-width: 1024px) 20vw, 50vw' },
-  { item: '', frame: 'aspect-448/380', sizes: '(min-width: 1024px) 20vw, 50vw' },
-  { item: 'col-span-2 lg:col-start-2', frame: 'aspect-928/618', sizes: '(min-width: 1024px) 40vw, 100vw' },
-];
 ---
 
 <section
   aria-labelledby="home-who-title"
-  class="bg-grey-50 pt-(--size-home-section-top) pb-(--size-grid-bottom)"
+  class="overflow-x-clip bg-linear-to-b from-grey-50 to-white pt-(--size-home-section-top) pb-(--size-grid-bottom)"
 >
-  <Container bleed class="px-lg">
-    <Heading level={2} size="statement" id="home-who-title" class="lg:[text-wrap:pretty] lg:max-w-[73.75rem]">
-      {heading}
-    </Heading>
-    <div aria-hidden="true" class="h-(--size-who-gap)"></div>
-    <ul class="m-0 grid list-none grid-cols-2 gap-x-xs gap-y-[1.25rem] p-0 lg:grid-cols-[1310fr_448fr_448fr] lg:gap-y-xs">
-      {cards.map((card, index) => {
-        const place = layout[index];
-        const Tag = card.href ? 'a' : 'div';
-        return (
-          <li class:list={['flex', place?.item]}>
-            <Tag
-              href={card.href ? withBase(card.href) : undefined}
-              class="group flex w-full flex-col gap-(--size-card-label-gap) text-ink"
-            >
-              <span class:list={['relative block overflow-hidden bg-placeholder-dark', place?.frame]}>
-                <Image
-                  src={card.image?.src}
-                  video={card.image?.video}
-                  alt=""
-                  width={card.image?.width}
-                  height={card.image?.height}
-                  fill
-                  tone="dark"
-                  sizes={place?.sizes}
-                  imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-104"
-                />
-              </span>
-              <Text
-                as="span"
-                size="card-label"
-                class:list={['underline-offset-4', card.href && 'group-hover:underline']}
-              >
-                {card.label}
-              </Text>
-            </Tag>
-          </li>
-        );
-      })}
-    </ul>
-  </Container>
+  <div data-who-outer>
+    <div data-who-frame class="stage:sticky">
+      <Container bleed class="px-lg">
+        <Heading
+          level={2}
+          size="statement"
+          id="home-who-title"
+          class="lg:[text-wrap:pretty] lg:max-w-[73.75rem]"
+        >
+          {heading}
+        </Heading>
+      </Container>
+      <div class="mt-(--gap) overflow-x-auto stage:overflow-visible">
+        <ul data-who-track class="relative m-0 flex w-max list-none gap-xs px-(--edge) will-change-transform">
+          {cards.map((card) => {
+            const Tag = card.href ? 'a' : 'div';
+            return (
+              <li class="w-(--card) flex-none">
+                <Tag
+                  href={card.href ? withBase(card.href) : undefined}
+                  class="group relative block aspect-1310/1107 overflow-hidden bg-placeholder-dark text-white -outline-offset-4"
+                >
+                  <Image
+                    src={card.image?.src}
+                    video={card.image?.video}
+                    alt=""
+                    width={card.image?.width}
+                    height={card.image?.height}
+                    fill
+                    tone="dark"
+                    sizes="(min-width: 1024px) 59vw, 100vw"
+                    imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-104"
+                  />
+                  <span
+                    data-who-name
+                    data-appear-skip
+                    class="absolute inset-0 z-1 flex items-center justify-center bg-scrim p-sm text-center text-statement"
+                  >
+                    {card.label}
+                  </span>
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
+
+<style>
+  [data-who-frame] {
+    --gap: var(--size-who-gap);
+    /* Lines the first card up with the heading, also where the page is wider than its 120rem cap. */
+    --edge: calc(var(--spacing-lg) + max(0px, (100vw - 120rem) / 2));
+    --card: min(100vw - 2 * var(--spacing-lg), (100svh - 8rem) * 1310 / 1107);
+  }
+  @media (min-width: 64rem) {
+    [data-who-frame] {
+      --card: min(
+        (min(100vw, 120rem) - 2 * var(--spacing-lg) - 2 * var(--spacing-xs)) * 0.594,
+        (100svh - 8rem) * 1310 / 1107
+      );
+    }
+  }
+  @media (hover: hover) {
+    [data-who-name] {
+      opacity: 0;
+      transition: opacity var(--duration-base) var(--ease-out);
+    }
+    a:hover > [data-who-name],
+    div:hover > [data-who-name],
+    a:focus-visible > [data-who-name] {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  import { initWhoTrack } from '@/islands/who-track';
+  initWhoTrack();
+</script>
