@@ -1,9 +1,9 @@
 ---
 /**
  * MegaMenu: one of the header's drop-down panels, white and as wide as the page. On the header's twelve
- * columns: a red dot and the menu's name (3), a small line over the stacked links (6, lined up with the
- * nav), and a portrait photo (3) that follows the pointed-at or focused link, each opening over the last
- * from its centre. islands/site-header.ts opens it and moves the photos.
+ * columns: a red dot and the menu's name (3), a small line over the links (6, lined up with the nav),
+ * in columns of five, and a photo (3) as tall as them that follows the pointed-at or focused link, each
+ * opening over the last from its centre. Every menu keeps room for five rows, so all are equally tall. islands/site-header.ts opens it and moves the photos.
  *
  * Props
  *   id       Unique id (the toggle's aria-controls)
@@ -48,13 +48,13 @@ const { id, label, eyebrow, all, links } = Astro.props;
       ) : (
         <p class="m-0 text-label font-regular">{eyebrow}</p>
       )}
-      <ul class="m-0 mt-sm flex list-none flex-col items-start p-0">
+      <ul class="m-0 mt-xs grid list-none grid-flow-col grid-rows-[repeat(5,calc(var(--text-body-sm--line-height)+0.25rem))] justify-start gap-x-md p-0">
         {links.map((link) => (
           <li>
             <a
               href={link.href ? withBase(link.href) : undefined}
               data-mega-row
-              class="block py-[0.125rem] text-title text-ink"
+              class="block py-[0.125rem] text-body-sm whitespace-nowrap text-ink"
             >
               {link.label}
             </a>
@@ -64,7 +64,7 @@ const { id, label, eyebrow, all, links } = Astro.props;
     </div>
     <div
       aria-hidden="true"
-      class="relative isolate col-span-3 aspect-4/5 max-h-[46svh] w-full overflow-hidden bg-placeholder-light"
+      class="relative isolate col-span-3 self-stretch overflow-hidden bg-placeholder-light"
     >
       {links.map((link, index) => (
         <span data-mega-photo class:list={['absolute inset-0', index === 0 && 'z-1']}>
