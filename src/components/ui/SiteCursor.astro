@@ -1,15 +1,16 @@
 ---
 /**
  * SiteCursor: the site-wide red circle that trails slightly behind the mouse (rendered once, by
- * BaseLayout). At rest it is a small dot beside the native pointer; over a CircleCursor region or an
- * Explore card, where the native pointer is hidden, it scales up and shows a white label ("Prev",
- * "Next", "Drag" or the project title). Mouse devices only; behaviour in islands/site-cursor.ts.
+ * BaseLayout). At rest it is a small dot beside the native pointer; over a CircleCursor region,
+ * where the native pointer is hidden, it scales up and shows a white label ("Prev", "Next" or
+ * "Drag"). Mouse devices only; behaviour in islands/site-cursor.ts.
  *
- * Over any [data-cursor-chip="text"] element (Home's project cards) it becomes a rounded chip holding
- * that text instead.
+ * Over project cards (any [data-cursor-chip="text"] element on Home, and the Explore canvas) it
+ * becomes a rounded chip with the project name and an arrow pointing up and out.
  *
  * It is a manual popover so it can sit above open dialogs, which live in the browser's top layer.
  */
+import Icon from '@/components/ui/Icon.astro';
 ---
 
 <div
@@ -22,13 +23,13 @@
     data-site-cursor-circle
     class="absolute top-[calc(var(--size-cursor-circle)/-2)] left-[calc(var(--size-cursor-circle)/-2)] flex size-(--size-cursor-circle) items-center justify-center rounded-full bg-red p-3xs text-center text-white"
   >
-    <span
-      data-site-cursor-label
-      class="text-button font-regular text-balance data-long:text-micro data-long:leading-[1.1]"
-    ></span>
+    <span data-site-cursor-label class="text-button font-regular"></span>
   </div>
   <div data-site-cursor-chip class="absolute top-0 left-0">
-    <span class="block -translate-1/2 rounded-full bg-red px-2xs py-3xs text-label font-regular whitespace-nowrap text-white"></span>
+    <div class="flex -translate-1/2 items-center gap-3xs rounded-full bg-red py-3xs pr-3xs pl-2xs text-label font-regular whitespace-nowrap text-white">
+      <span></span>
+      <Icon name="arrow-up-right" weight={400} class="size-[1.25em]" />
+    </div>
   </div>
 </div>
 

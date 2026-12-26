@@ -4,7 +4,8 @@
  * canvas: light grey ground with a hairline grid, the large ghost "Projects" title and
  * every project card scattered over it. The explore-canvas island pans it (drag, wheel,
  * touch, arrow keys), repeats the tile so the canvas never ends, dims the other cards on
- * hover and shows its title in the red site cursor.
+ * hover and shows its title in the red site cursor. Cards scale up from nothing as they come into
+ * view and drift slightly with the mouse, like Home's All Projects stage.
  *
  * The markup holds ONE tile (the real, focusable cards, in list order). The island adds
  * aria-hidden copies of it to fill the viewport. The initial inline positions are the
@@ -49,6 +50,7 @@ const layout = exploreLayout('desktop', projects.length);
     </Heading>
     <div
       data-explore-tile
+      data-appear-skip
       class="absolute top-0 left-0 will-change-transform"
       style={{ width: `${layout.tileWidth}px`, height: `${layout.tileHeight}px` }}
     >
@@ -62,7 +64,7 @@ const layout = exploreLayout('desktop', projects.length);
             data-explore-card
             data-index={index}
             data-title={project.title}
-            class="group/card absolute top-0 left-0 block cursor-none overflow-hidden transition-opacity duration-(--duration-fast) group-data-dragging/canvas:cursor-grabbing group-data-dim/canvas:not-data-active:opacity-28"
+            class="group/card absolute top-0 left-0 block cursor-none transition-opacity duration-(--duration-base) ease-(--ease-out) group-data-dragging/canvas:cursor-grabbing group-data-dim/canvas:not-data-active:opacity-45"
             style={
               item && {
                 transform: `translate(${item.x}px, ${item.y}px)`,
@@ -71,16 +73,18 @@ const layout = exploreLayout('desktop', projects.length);
               }
             }
           >
-            <div class="absolute inset-0 transition-transform duration-(--duration-base) ease-(--ease-out) group-data-active/card:scale-103">
-              <Image
-                src={project.thumbnail?.src}
-                width={project.thumbnail?.width}
-                height={project.thumbnail?.height}
-                alt=""
-                placeholderLabel=""
-                fill
-                sizes="(min-width: 640px) 340px, 160px"
-              />
+            <div data-explore-frame class="absolute inset-0 overflow-hidden">
+              <div class="absolute inset-0 transition-transform duration-(--duration-base) ease-(--ease-out) group-data-active/card:scale-105">
+                <Image
+                  src={project.thumbnail?.src}
+                  width={project.thumbnail?.width}
+                  height={project.thumbnail?.height}
+                  alt=""
+                  placeholderLabel=""
+                  fill
+                  sizes="(min-width: 640px) 340px, 160px"
+                />
+              </div>
             </div>
           </a>
         );
@@ -88,6 +92,28 @@ const layout = exploreLayout('desktop', projects.length);
     </div>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-explore-card] {
+      translate: calc(var(--drift-x, 0px) * var(--drift-reach, 0))
+        calc(var(--drift-y, 0px) * var(--drift-reach, 0));
+    }
+    [data-explore-frame] {
+      transition: scale 0.9s var(--ease-out-expo);
+    }
+    :global(html[data-js]) [data-explore-card]:not([data-revealed]) {
+      pointer-events: none;
+    }
+    :global(html[data-js]) [data-explore-card]:not([data-revealed]) [data-explore-frame] {
+      scale: 0;
+    }
+    /* The tile was moved to another place on the canvas: take on the state there without animating. */
+    [data-explore-tile][data-snap] [data-explore-frame] {
+      transition: none;
+    }
+  }
+</style>
 
 <script>
   import { initExploreCanvas } from '@/islands/explore-canvas';

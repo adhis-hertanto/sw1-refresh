@@ -8,12 +8,18 @@
  *   (Shift = bigger steps). No inertia or animated panning anywhere.
  * - Mouse hover: the other cards dim, the hovered card zooms and the red site cursor shows its
  *   title (state lives in data-dim on the canvas, data-active on cards).
+ * - Reveal: a card gets data-revealed (CSS scales it up from nothing) once REVEAL_SHARE of it is on
+ *   screen both ways, and loses it when it is fully off screen. The state belongs to a place on the
+ *   canvas, not an element, because tiles are reused as the canvas wraps.
+ * - Mouse drift: the cards ease slightly with the pointer (islands/cursor-drift.ts), held during a drag.
  * - Accessibility: only the real tile is in the tab order and the accessibility tree; copies are
  *   aria-hidden with tabindex -1. The real tile is moved to the copy nearest the focused card so
  *   the focus ring is always on screen, and keyboard focus pans the card into view.
  * - The layout (seeded positions) comes from lib/explore-layout; sizes scale with the viewport.
  */
-import { setCursorLabel } from './site-cursor';
+import { createCursorDrift, DRIFT_BACK, DRIFT_FRONT } from './cursor-drift';
+import { setCursorChip } from './site-cursor';
+import { whenPageReady } from '@/lib/page-ready';
 import { exploreLayout, type ExploreItem, type ExploreLayoutName } from '@/lib/explore-layout';
 
 const DRAG_THRESHOLD = 6;
@@ -22,6 +28,10 @@ const DESKTOP_REFERENCE_WIDTH = 1440;
 const MIN_SCALE = 0.6;
 const MAX_SCALE = 4 / 3;
 const KEY_STEP = 120;
+const REVEAL_SHARE = 0.3;
+/** Cards revealed together start this far apart, up to a cap (ms). */
+const REVEAL_STAGGER = 45;
+const REVEAL_STAGGER_MAX = 450;
 const FOCUS_INSET = { x: 48, top: 96, bottom: 96 };
 
 const ARROWS: Record<string, readonly [number, number]> = {
@@ -67,6 +77,18 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
   };
   let hovered: number | null = null;
   let focused: number | null = null;
+
+  const revealed = new Set<string>();
+  const tileCells = new WeakMap<HTMLElement, string>();
+  let canReveal = false;
+
+  cards.forEach((card, index) =>
+    card.style.setProperty('--drift-reach', String(index % 2 ? DRIFT_BACK : DRIFT_FRONT)),
+  );
+  const drift = createCursorDrift((x, y) => {
+    root.style.setProperty('--drift-x', `${x.toFixed(4)}px`);
+    root.style.setProperty('--drift-y', `${y.toFixed(4)}px`);
+  });
 
   /* ---- geometry ---- */
 
@@ -156,6 +178,56 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     };
   }
 
+  /** Brings every card's data-revealed in line with where its tile now is. */
+  function syncReveal(g: Geometry, places: Array<{ tile: HTMLElement; x: number; y: number }>): void {
+    const entries = places.map(({ tile, x, y }) => ({
+      tile,
+      x,
+      y,
+      cell: `${Math.round((x - ox) / g.tileWidth)},${Math.round((y - oy) / g.tileHeight)}`,
+      cards: Array.from(tile.querySelectorAll<HTMLElement>('[data-explore-card]')),
+    }));
+
+    const moved = entries.filter(({ tile, cell }) => tileCells.get(tile) !== cell);
+    if (moved.length > 0) {
+      for (const { tile, cell, cards: tileCards } of moved) {
+        tileCells.set(tile, cell);
+        tile.setAttribute('data-snap', '');
+        tileCards.forEach((card, index) =>
+          card.toggleAttribute('data-revealed', revealed.has(`${cell},${index}`)),
+        );
+      }
+      void root.offsetWidth; // applies the snapped state before transitions come back
+      for (const { tile } of moved) tile.removeAttribute('data-snap');
+    }
+    if (!canReveal) return;
+
+    let batch = 0;
+    for (const { x, y, cell, cards: tileCards } of entries) {
+      tileCards.forEach((card, index) => {
+        const item = g.items[index];
+        if (!item) return;
+        const key = `${cell},${index}`;
+        const left = x + item.x;
+        const top = y + item.y;
+        const shownX = Math.min(left + item.width, width) - Math.max(left, 0);
+        const shownY = Math.min(top + item.height, height) - Math.max(top, 0);
+        if (revealed.has(key)) {
+          if (shownX > -DRIFT_FRONT && shownY > -DRIFT_FRONT) return;
+          revealed.delete(key);
+          card.removeAttribute('data-revealed');
+        } else if (shownX > item.width * REVEAL_SHARE && shownY > item.height * REVEAL_SHARE) {
+          revealed.add(key);
+          const frameEl = card.querySelector<HTMLElement>('[data-explore-frame]');
+          if (frameEl)
+            frameEl.style.transitionDelay = `${Math.min(batch * REVEAL_STAGGER, REVEAL_STAGGER_MAX)}ms`;
+          batch += 1;
+          card.setAttribute('data-revealed', '');
+        }
+      });
+    }
+  }
+
   function render(): void {
     frame = 0;
     const g = geometry;
@@ -172,11 +244,16 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
       0,
       slots.findIndex((slot) => slot.a === wanted.a && slot.b === wanted.b),
     );
+    const places: Array<{ tile: HTMLElement; x: number; y: number }> = [];
     tiles.forEach((tile, k) => {
       const slot = slots[k === 0 ? primarySlot : k - 1 < primarySlot ? k - 1 : k];
       if (!slot) return;
-      tile.style.transform = `translate3d(${tx + slot.a * g.tileWidth}px, ${ty + slot.b * g.tileHeight}px, 0)`;
+      const x = tx + slot.a * g.tileWidth;
+      const y = ty + slot.b * g.tileHeight;
+      tile.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      places.push({ tile, x, y });
     });
+    syncReveal(g, places);
     ground.style.backgroundPosition = `${ox}px ${oy}px`;
 
     if (pointer.inside && pointer.fine && !drag?.moved) syncHover();
@@ -196,13 +273,13 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     hovered = index;
     root.toggleAttribute('data-dim', index !== null);
     if (index === null) {
-      setCursorLabel(null);
+      setCursorChip(null);
       return;
     }
     root.querySelectorAll<HTMLElement>(`[data-explore-card][data-index="${index}"]`).forEach((card) => {
       card.setAttribute('data-active', '');
     });
-    setCursorLabel(cards[index]?.dataset.title ?? '');
+    setCursorChip(cards[index]?.dataset.title ?? '');
   }
 
   function syncHover(): void {
@@ -271,6 +348,7 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
       return;
     }
     if (!pointer.fine) return;
+    drift.follow(event.clientX, event.clientY, root.getBoundingClientRect());
     syncHover();
   });
 
@@ -291,6 +369,7 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
   root.addEventListener('pointerleave', () => {
     pointer.inside = false;
     if (!drag?.moved) setHover(null);
+    drift.rest();
   });
 
   root.addEventListener(
@@ -339,6 +418,11 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     if (focused === null || (event.relatedTarget instanceof Node && tiles[0]?.contains(event.relatedTarget)))
       return;
     focused = null;
+    schedule();
+  });
+
+  void whenPageReady().then(() => {
+    canReveal = true;
     schedule();
   });
 

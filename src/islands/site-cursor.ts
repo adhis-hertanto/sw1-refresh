@@ -7,9 +7,9 @@
  *     [data-circle-cursor] regions   "Prev" over the left half and "Next" over the right, or "Drag"
  *                                    for [data-cursor-drag]. Not while dragging, nor over links,
  *                                    buttons, fields and [data-cursor-ignore].
- *     setCursorLabel(text | null)    for islands that track their own hover (the Explore canvas).
  * - Becomes a chip holding the text of the [data-cursor-chip="text"] element under the pointer, kept
  *   inside the window's side edges.
+ *   setCursorChip(text | null) does the same for islands that track their own hover (Explore canvas).
  * - Scrolling re-checks what is under a still pointer.
  * - Dialogs open in the top layer, so the circle is moved back above each one as it opens.
  */
@@ -17,7 +17,6 @@
 /** Share of the remaining distance covered per 60Hz frame: lower trails further behind. */
 const TRAIL_EASE = 0.2;
 const DRAG_THRESHOLD = 5;
-const LONG_LABEL = 6;
 /** Closest the chip gets to the sides of the window (px). */
 const CHIP_MARGIN = 8;
 const INTERACTIVE = 'a[href], button, input, textarea, select, label, [data-cursor-ignore]';
@@ -36,12 +35,12 @@ export const isInteractive = (region: HTMLElement, target: EventTarget | null): 
   return hit !== null && region.contains(hit);
 };
 
-let ownLabel: string | null = null;
+let ownChip: string | null = null;
 let refresh: () => void = () => undefined;
 
-/** Shows the circle at full size with this text, or (null) returns it to normal. */
-export function setCursorLabel(text: string | null): void {
-  ownLabel = text;
+/** Turns the cursor into a chip holding this text, or (null) returns it to normal. */
+export function setCursorChip(text: string | null): void {
+  ownChip = text;
   refresh();
 }
 
@@ -50,7 +49,8 @@ function setUp(root: HTMLElement): void {
   const label = root.querySelector<HTMLElement>('[data-site-cursor-label]');
   const chip = root.querySelector<HTMLElement>('[data-site-cursor-chip]');
   const chipText = chip?.querySelector<HTMLElement>('span');
-  if (!label || !chip || !chipText) return;
+  const pill = chip?.firstElementChild;
+  if (!label || !chip || !chipText || !(pill instanceof HTMLElement)) return;
   root.dataset.siteCursorReady = 'true';
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -91,7 +91,6 @@ function setUp(root: HTMLElement): void {
   };
 
   const labelHere = (): string | null => {
-    if (ownLabel !== null) return ownLabel;
     const region = target?.closest<HTMLElement>('[data-circle-cursor]');
     if (!region || dragging || isInteractive(region, target)) return null;
     if (region.hasAttribute('data-cursor-drag')) return 'Drag';
@@ -99,11 +98,11 @@ function setUp(root: HTMLElement): void {
   };
 
   refresh = (): void => {
-    const name = target?.closest<HTMLElement>('[data-cursor-chip]')?.dataset.cursorChip;
+    const name = ownChip ?? target?.closest<HTMLElement>('[data-cursor-chip]')?.dataset.cursorChip;
     root.toggleAttribute('data-chip', Boolean(name));
     if (name && name !== chipText.textContent) {
       chipText.textContent = name;
-      chipReach = chipText.offsetWidth / 2 + CHIP_MARGIN;
+      chipReach = pill.offsetWidth / 2 + CHIP_MARGIN;
       follow();
     }
     const text = labelHere();
@@ -112,7 +111,6 @@ function setUp(root: HTMLElement): void {
     // The old text stays while the circle shrinks.
     if (text === null || text === label.textContent) return;
     label.textContent = text;
-    label.toggleAttribute('data-long', text.length > LONG_LABEL);
   };
 
   const hide = (): void => {

@@ -21,16 +21,13 @@
  * Idempotent; follows resizes and breakpoint changes in both directions.
  */
 
+import { createCursorDrift, DRIFT_BACK, DRIFT_FRONT } from './cursor-drift';
+
 const STAGE_QUERY = '(prefers-reduced-motion: no-preference)';
 const DESKTOP_QUERY = '(min-width: 64rem)';
 const ENTRY_GAP = 40;
 const HEAD_START = 0.45;
 const REVEAL_LINE = 0.95;
-/** Furthest a card drifts from its place (px), in front of and behind the title. */
-const DRIFT_FRONT = 36;
-const DRIFT_BACK = 16;
-/** Share of the remaining distance covered per 60Hz frame. */
-const DRIFT_EASE = 0.08;
 
 const clamp = (value: number, min = 0, max = 1): number => Math.min(max, Math.max(min, value));
 
@@ -91,51 +88,24 @@ function setUpStage(outer: HTMLElement): void {
     queue();
   };
 
-  // Mouse drift: position in the panel from -1 to 1 on each axis, eased towards the pointer.
-  const target = { x: 0, y: 0 };
-  const drift = { x: 0, y: 0 };
-  let driftFrame = 0;
-  let lastTime = 0;
-
-  const stepDrift = (time: number): void => {
-    const frames = lastTime ? Math.min(4, (time - lastTime) / (1000 / 60)) : 1;
-    lastTime = time;
-    const share = 1 - (1 - DRIFT_EASE) ** frames;
-    drift.x += (target.x - drift.x) * share;
-    drift.y += (target.y - drift.y) * share;
-    const settled = Math.hypot(target.x - drift.x, target.y - drift.y) < 0.002;
-    if (settled) Object.assign(drift, target);
+  const drift = createCursorDrift((x, y) => {
     for (const card of cards) {
       const motion = desktop.matches ? card.desktop : card.phone;
       const reach = motion && motion.s > 1 ? DRIFT_FRONT : DRIFT_BACK;
-      card.el.style.translate = `${(drift.x * reach).toFixed(2)}px ${(drift.y * reach).toFixed(2)}px`;
+      card.el.style.translate = `${(x * reach).toFixed(2)}px ${(y * reach).toFixed(2)}px`;
     }
-    driftFrame = settled ? 0 : requestAnimationFrame(stepDrift);
-  };
-  const driftTo = (x: number, y: number): void => {
-    target.x = x;
-    target.y = y;
-    if (driftFrame) return;
-    lastTime = 0;
-    driftFrame = requestAnimationFrame(stepDrift);
-  };
+  });
 
   pin.addEventListener('pointermove', (event) => {
     if (!live || event.pointerType === 'touch') return;
-    const box = pin.getBoundingClientRect();
-    driftTo(
-      clamp(((event.clientX - box.left) / box.width) * 2 - 1, -1, 1),
-      clamp(((event.clientY - box.top) / box.height) * 2 - 1, -1, 1),
-    );
+    drift.follow(event.clientX, event.clientY, pin.getBoundingClientRect());
   });
   pin.addEventListener('pointerleave', () => {
-    if (live) driftTo(0, 0);
+    if (live) drift.rest();
   });
 
   const reset = (): void => {
-    cancelAnimationFrame(driftFrame);
-    driftFrame = 0;
-    drift.x = drift.y = target.x = target.y = 0;
+    drift.stop();
     for (const { el } of cards) {
       el.style.top = el.style.transform = el.style.translate = '';
       el.removeAttribute('data-revealed');
