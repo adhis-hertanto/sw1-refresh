@@ -2,7 +2,8 @@
 /**
  * ViewToggle: fixed bottom-centre segmented control that switches between views of the
  * same content (Projects: Explore | Grid). Each option is a real link, so every view has
- * its own URL; the current one is marked with aria-current="page" and drawn black.
+ * its own URL. The current one is marked with aria-current="page": light grey fill, black text.
+ * The others have grey text and no fill; on hover they turn black with a paler grey fill.
  *
  * Props
  *   label    Accessible name of the <nav>.
@@ -40,7 +41,7 @@ const { label, items, current } = Astro.props;
       href={withBase(item.href)}
       data-view-option={item.key}
       aria-current={item.key === current ? 'page' : undefined}
-      class="text-label flex h-(--size-button-height) min-w-[8rem] items-center justify-center px-xs gap-2xs bg-white tracking-[1px] text-ink uppercase aria-[current=page]:bg-ink aria-[current=page]:text-white"
+      class="text-label flex h-(--size-button-height) min-w-[8rem] items-center justify-center px-xs gap-2xs tracking-[1px] text-ink-soft uppercase transition-colors duration-(--duration-fast) hover:bg-grey-50 hover:text-ink aria-[current=page]:bg-grey-100 aria-[current=page]:text-ink"
     >
       {item.icon && <Icon name={item.icon} size={16} weight={400} />}
       <span>{item.label}</span>
