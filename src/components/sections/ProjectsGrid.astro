@@ -1,20 +1,17 @@
 ---
 /**
  * ProjectsGrid: the Grid view of /projects. A large "Projects" title with the project count
- * as a superscript, then every project as a 4:3 photo with its name underneath, followed by
- * the footer. Two columns on mobile, four from lg. Some projects span two columns so the
+ * as a grey superscript, then every project as a 4:3 photo with its name underneath. Two columns on mobile, four from lg. Some projects span two columns so the
  * rows vary: on mobile every third card (a wide card, then a pair); on desktop a repeating
  * run of 14 cards with the 1st and 10th wide (rows of 2+1+1, 1+1+1+1, 1+1+2, 1+1+1+1).
  *
- * Every card is in the HTML, so the page needs no JavaScript. The strip under the footer
- * keeps the fixed view toggle on light grey.
+ * Every card is in the HTML, so the page needs no JavaScript.
  *
  * Props
  *   projects  All projects, in list order
  * Hidden (not removed) while the Explore view is showing.
  */
 import Container from '@/components/layout/Container.astro';
-import Footer from '@/components/layout/Footer.astro';
 import Heading from '@/components/ui/Heading.astro';
 import ProjectCard from '@/components/ui/ProjectCard.astro';
 import type { ProjectSummary } from '@/lib/types';
@@ -42,29 +39,23 @@ const items = projects.map((project, index) => {
 });
 ---
 
-<section class="isolate hidden in-data-view-grid:block" aria-label="Projects, grid view">
-  <div class="bg-white">
-    <Container class="pt-(--size-page-top) pb-(--size-grid-bottom)">
-      <Heading level={1} size="grid-title" class="mb-(--size-grid-row-gap)">
-        Projects
-        <sup class="relative top-[0.25rem] ml-[0.25rem] align-top text-stage-count tracking-normal lg:top-[0.875rem] lg:ml-[0.625rem]">
-          ({projects.length})
-        </sup>
-      </Heading>
-      <ul
-        role="list"
-        class="m-0 mb-(--size-grid-row-gap) grid list-none grid-cols-2 items-start gap-x-[0.625rem] gap-y-(--size-grid-row-gap) p-0 lg:grid-cols-4"
-      >
-        {items.map((item) => (
-          <li class={item.class}>
-            <ProjectCard project={item.project} variant="grid" sizes={item.sizes} />
-          </li>
-        ))}
-      </ul>
-    </Container>
-  </div>
-  <div data-curtain>
-    <Footer />
-    <div class="h-[6rem] bg-grey-50" aria-hidden="true"></div>
-  </div>
+<section data-view-panel class="hidden in-data-view-grid:block" aria-label="Projects, grid view">
+  <Container class="pt-(--size-page-top) pb-(--size-grid-bottom)">
+    <Heading level={1} size="grid-title" class="mb-(--size-grid-row-gap)">
+      Projects
+      <sup class="relative top-[0.25rem] ml-[0.25rem] align-top text-stage-count text-ink-soft tracking-normal lg:top-[0.875rem] lg:ml-[0.625rem]">
+        ({projects.length})
+      </sup>
+    </Heading>
+    <ul
+      role="list"
+      class="m-0 mb-(--size-grid-row-gap) grid list-none grid-cols-2 items-start gap-x-[0.625rem] gap-y-(--size-grid-row-gap) p-0 lg:grid-cols-4"
+    >
+      {items.map((item) => (
+        <li class={item.class}>
+          <ProjectCard project={item.project} variant="grid" sizes={item.sizes} />
+        </li>
+      ))}
+    </ul>
+  </Container>
 </section>

@@ -236,6 +236,13 @@ function unmask(el: Target): void {
   for (const property of MASK_PROPERTIES) el.style.removeProperty(property);
 }
 
+let replay: ((areas: Element[]) => void) | null = null;
+
+/** Hides everything in these areas again and reveals it as on arrival (Projects' view switch). */
+export function replayAppear(areas: Element[]): void {
+  replay?.(areas);
+}
+
 const before = (a: Element, b: Element): number =>
   a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 
@@ -279,6 +286,7 @@ function setUp(): void {
 
   let nextSlot = 0;
   const pending = new Set<Item>(byElement.values());
+  const timers = new Map<Item, number>();
 
   const play = (item: Item, now: number): void => {
     const { el, mode } = item;
@@ -296,13 +304,15 @@ function setUp(): void {
     }
     nextSlot = now + delay + gap;
     el.classList.add('is-appearing');
-    window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
+      timers.delete(item);
       if (mode === 'words') unmask(el);
       el.removeAttribute('data-appear');
       el.classList.remove('is-appearing');
       el.style.removeProperty('--appear-delay');
       if (el.getAttribute('style') === '') el.removeAttribute('style');
     }, end + CLEAN_UP_AFTER);
+    timers.set(item, timer);
   };
 
   const playAll = (batch: Item[]): void => {
@@ -379,6 +389,23 @@ function setUp(): void {
     window.addEventListener('scroll', queueFlush, { passive: true });
     window.addEventListener('resize', queueFlush);
     queueFlush();
+
+    replay = (areas) => {
+      nextSlot = 0;
+      for (const [el, item] of byElement) {
+        if (!areas.some((area) => area.contains(el))) continue;
+        window.clearTimeout(timers.get(item));
+        timers.delete(item);
+        if (item.mode === 'words') unmask(item.el);
+        item.el.classList.remove('is-appearing');
+        item.el.style.removeProperty('--appear-delay');
+        item.el.setAttribute('data-appear', item.mode);
+        pending.add(item);
+        observer.unobserve(el);
+        if (!el.closest('[data-curtain]')) observer.observe(el);
+      }
+      playFirstScreen();
+    };
   };
 
   // Wait for the view transition that revealed the page, and for the Home splash to be sliding away.

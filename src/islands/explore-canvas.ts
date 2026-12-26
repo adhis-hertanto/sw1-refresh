@@ -430,7 +430,15 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
   new ResizeObserver(() => {
     width = root.clientWidth;
     height = root.clientHeight;
-    if (!width || !height) return;
+    if (!width || !height) {
+      // Hidden (the Grid view is showing): the cards scale up again when the canvas comes back.
+      revealed.clear();
+      root
+        .querySelectorAll('[data-explore-card][data-revealed]')
+        .forEach((card) => card.removeAttribute('data-revealed'));
+      setHover(null);
+      return;
+    }
     const next = measure();
     const changed =
       !geometry ||

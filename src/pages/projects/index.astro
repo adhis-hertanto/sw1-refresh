@@ -2,8 +2,10 @@
 /**
  * Projects: one page, two views of the same projects. It opens on Explore (a pannable canvas);
  * the bottom toggle switches to Grid client-side and updates the URL to ?view=grid, so each
- * view can be linked. The footer belongs to the Grid view (BaseLayout skips it).
+ * view can be linked. The toggle floats at the bottom of the screen but belongs to the views, so it leaves
+ * with the end of the Grid instead of covering the footer, which only the Grid has (BaseLayout skips it).
  */
+import Footer from '@/components/layout/Footer.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProjectsExplore from '@/components/sections/ProjectsExplore.astro';
 import ProjectsGrid from '@/components/sections/ProjectsGrid.astro';
@@ -19,7 +21,14 @@ const [projects, home] = await Promise.all([getProjects(), getPage('home')]);
       document.documentElement.setAttribute('data-view-grid', '');
     }
   </script>
-  <ProjectsExplore projects={projects} />
-  <ProjectsGrid projects={projects} />
-  <ProjectsViewToggle />
+  <div class="isolate">
+    <div class="bg-white in-data-view-grid:pb-(--size-toggle-bottom)">
+      <ProjectsExplore projects={projects} />
+      <ProjectsGrid projects={projects} />
+      <ProjectsViewToggle />
+    </div>
+    <div data-curtain data-view-panel class="hidden in-data-view-grid:block">
+      <Footer />
+    </div>
+  </div>
 </BaseLayout>

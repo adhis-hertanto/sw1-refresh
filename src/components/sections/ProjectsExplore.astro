@@ -32,7 +32,7 @@ const { projects } = Astro.props;
 const layout = exploreLayout('desktop', projects.length);
 ---
 
-<section class="h-dvh in-data-view-grid:hidden" aria-label="Projects, explore view">
+<section data-view-panel class="h-dvh in-data-view-grid:hidden" aria-label="Projects, explore view">
   <div
     data-explore-canvas
     tabindex="0"

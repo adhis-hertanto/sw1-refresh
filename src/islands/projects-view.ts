@@ -10,7 +10,11 @@
  *   (new tab, etc.) keep their normal link behaviour.
  * - aria-current="page" follows the active option. The Grid's scroll position is remembered
  *   while the Explore view (which does not scroll) is showing.
+ * - Every switch reveals the view that opens as if it had just been loaded (islands/appear.ts; the Explore
+ *   canvas resets its own cards while it is hidden).
  */
+
+import { replayAppear } from './appear';
 
 type View = 'explore' | 'grid';
 
@@ -26,6 +30,7 @@ function setUpSwitcher(toggle: HTMLElement): void {
 
   function show(view: View): void {
     if (view === current) return;
+    const first = current === null;
     if (current === 'grid') gridScroll = window.scrollY;
     current = view;
     document.documentElement.toggleAttribute('data-view-grid', view === 'grid');
@@ -33,7 +38,8 @@ function setUpSwitcher(toggle: HTMLElement): void {
       if (option.dataset.viewOption === view) option.setAttribute('aria-current', 'page');
       else option.removeAttribute('aria-current');
     });
-    window.scrollTo(0, view === 'grid' ? gridScroll : 0);
+    window.scrollTo({ top: view === 'grid' ? gridScroll : 0, behavior: 'instant' });
+    if (!first) replayAppear(Array.from(document.querySelectorAll('[data-view-panel]')));
   }
 
   options.forEach((option) => {
