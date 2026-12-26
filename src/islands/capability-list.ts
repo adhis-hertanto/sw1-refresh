@@ -6,7 +6,7 @@
  * first row gets there, nothing is active and the photo frame stays hidden, so the photo only
  * appears once the list is in reading position. The row and the photo at the same index get a
  * `data-active` attribute, and the frame gets one while any row is active; the markup's classes do
- * the rest (white name, plus button). A new photo is stacked on top of the others and gets
+ * the rest (black name, plus button). A new photo is stacked on top of the others and gets
  * `data-cap-reveal` while it wipes in from the bottom.
  *
  * A mouse moving over a row makes that row active instead, until it leaves the list or the page
