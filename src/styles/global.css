@@ -112,14 +112,14 @@
  * Appear on scroll: islands/appear.ts finds the content blocks and tags them with data-appear,
  * so nothing is hidden without JavaScript or under reduced motion (the rules sit in the media
  * query and only match tagged elements).
- *   words  text: split into .appear-word > .appear-word-in; each word rises 0.45em and fades in
- *          on its own delay (--appear-delay). The element itself is never moved or faded, so a
- *          transform or opacity that a script or a scroll-driven animation gives it still works.
+ *   words  text: each line is wiped in from left to right, one line after another, with a CSS mask.
+ *          The element itself is never moved, faded or split, so a transform or opacity that a
+ *          script or a scroll-driven animation gives it still works.
  *   block  anything else (media frames, buttons, form fields, text holding an icon): rises one
  *          step and fades in.
  *   fade   full-bleed media: fades in only, so no gap opens at the edge of its frame.
  * `.is-appearing` swaps the hidden state for the animation (backwards fill holds the first frame
- * through the delay); when it ends the island removes the markers and the words are joined back.
+ * through the delay); when it ends the island removes the markers.
  */
 @media (prefers-reduced-motion: no-preference) {
   /* The page's h1 stays hidden until the island has split it (no flash of the full title first). */
@@ -141,30 +141,20 @@
   [data-appear='fade'].is-appearing {
     animation: appear-fade 850ms var(--ease-standard) var(--appear-delay, 0ms) backwards;
   }
-  /* text-decoration does not reach inline-block children, so words repeat their parent's. */
-  .appear-word,
-  .appear-word-in {
-    display: inline-block;
-    text-decoration: inherit;
+  /* Shown line by line with masks set by the island; until then an empty mask hides the text. */
+  [data-appear='words']:not(.is-appearing) {
+    mask-image: linear-gradient(transparent, transparent);
   }
-  [data-appear='words']:not(.is-appearing) .appear-word-in {
-    opacity: 0;
-    transform: translateY(0.45em);
-  }
-  [data-appear='words'].is-appearing .appear-word-in {
-    animation:
-      appear-word-rise 1000ms var(--ease-out-expo) var(--appear-delay, 0ms) backwards,
-      appear-fade 850ms var(--ease-standard) var(--appear-delay, 0ms) backwards;
+  /* The footer lies one layer below the page and is uncovered by it (islands/footer-curtain.ts). */
+  [data-curtain-live] {
+    position: sticky;
+    bottom: 0;
+    z-index: -1;
   }
 }
 @keyframes appear-rise {
   from {
     transform: translateY(var(--spacing-md));
-  }
-}
-@keyframes appear-word-rise {
-  from {
-    transform: translateY(0.45em);
   }
 }
 @keyframes appear-fade {

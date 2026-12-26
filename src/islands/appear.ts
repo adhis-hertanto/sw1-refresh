@@ -4,9 +4,9 @@
  * Nothing is marked up by hand. The island walks <main> and the footer, finds the content blocks
  * and tags each with `data-appear` (the CSS in styles/global.css hides tagged elements, but only
  * when motion is allowed, so without JavaScript or with reduced motion everything stays visible):
- *   words  A text block (heading, paragraph, list item, label, caption ...). Its words are wrapped
- *          in .appear-word > .appear-word-in and rise and fade in one after another. The element
- *          itself is never moved or faded, so scripted or scroll-driven motion on it keeps working.
+ *   words  A text block (heading, paragraph, list item, label, caption ...). Its lines are wiped in from
+ *          left to right, one after another, with a CSS mask. The element itself is never moved, faded
+ *          or split up, so scripted or scroll-driven motion on it keeps working.
  *   block  Media frames, buttons, form fields and text holding an icon: they rise one step and fade
  *          in as one piece.
  *   fade   Full-bleed media (the Image `fill` frames), rules and icons: they only fade, so no gap
@@ -17,11 +17,10 @@
  *
  * Blocks that enter together are ordered by section, then headings and eyebrows, then body text,
  * then everything else, and queued with a gap between them (start at least 150ms after entering,
- * wait capped at 900ms). When an entrance is over the markers are removed and the words are joined
- * back into plain text.
+ * wait capped at 900ms). When an entrance is over the markers and masks are removed.
  *
- * Text laid out by a flex or grid parent keeps its layout: each run of words is wrapped in an
- * `.appear-run` span (itself the flex item), which is removed again with the words.
+ * The footer is covered by the page until the curtain lifts (islands/footer-curtain.ts), so its blocks
+ * start when they are uncovered, not when they are inside the viewport.
  *
  * Hooks in the markup (all optional):
  *   data-appear-media="fill|flow"  The Image/Placeholder frame (fill: absolute cover frame, fades only).
@@ -50,8 +49,13 @@ interface Item {
 }
 
 const DURATION = 1000;
-const WORD_STEP = 35;
-const WORD_SPREAD = 500;
+/** One line's wipe, the start of the next one after it, and the most all starts may spread over (ms). */
+const LINE_DURATION = 900;
+const LINE_STEP = 130;
+const LINE_SPREAD = 700;
+/** Room around the text for letters that reach out of it, and the softness of the wipe's edge (em). */
+const LINE_BLEED = 0.2;
+const SOFT_EDGE = 0.6;
 const BLOCK_GAP = 90;
 const START_DELAY = 100;
 const MAX_WAIT = 700;
@@ -132,57 +136,100 @@ function collect(root: Element, items: Item[]): void {
   }
 }
 
-/** Wraps every word of the element's text (inline children kept) and returns the outer word spans. */
-function split(el: Target): HTMLElement[] {
-  const words: HTMLElement[] = [];
-  const texts: Text[] = [];
-  const walk = (node: Node): void => {
-    for (const child of Array.from(node.childNodes)) {
-      if (child.nodeType === Node.TEXT_NODE) {
-        if (/\S/.test(child.nodeValue ?? '')) texts.push(child as Text);
-      } else if (child.nodeType === Node.ELEMENT_NODE) {
-        walk(child);
-      }
-    }
-  };
-  walk(el);
-  for (const text of texts) {
-    const fragment = document.createDocumentFragment();
-    const parent = text.parentElement;
-    const inFlow = parent !== null && /flex|grid/.test(getComputedStyle(parent).display);
-    const target: DocumentFragment | HTMLElement = inFlow ? document.createElement('span') : fragment;
-    if (inFlow) {
-      (target as HTMLElement).className = 'appear-run';
-      fragment.append(target);
-    }
-    for (const part of (text.nodeValue ?? '').split(/(\s+)/)) {
-      if (!part) continue;
-      if (/^\s+$/.test(part)) {
-        target.append(document.createTextNode(part));
-        continue;
-      }
-      const outer = document.createElement('span');
-      const inner = document.createElement('span');
-      outer.className = 'appear-word';
-      inner.className = 'appear-word-in';
-      inner.textContent = part;
-      outer.append(inner);
-      target.append(outer);
-      words.push(outer);
-    }
-    text.replaceWith(fragment);
-  }
-  return words;
+interface Line {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 }
 
-/** Joins the words back into plain text nodes. */
-function unsplit(el: Target): void {
-  for (const word of Array.from(el.querySelectorAll('.appear-word'))) {
-    word.replaceWith(...Array.from(word.firstChild?.childNodes ?? []));
+/**
+ * The lines of text in an element, relative to its box. An inline element counts as one line: its mask
+ * already runs through its line fragments one after another.
+ */
+function readLines(el: Target, bleed: number): Line[] {
+  const box = el.getBoundingClientRect();
+  const whole = [{ x: 0, y: -bleed, width: box.width, height: box.height + bleed * 2 }];
+  if (!(el instanceof HTMLElement) || getComputedStyle(el).display === 'inline') return whole;
+  const rects: DOMRect[] = [];
+  const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  while (texts.nextNode()) {
+    range.selectNodeContents(texts.currentNode);
+    rects.push(...Array.from(range.getClientRects()).filter((rect) => rect.width > 0.5 && rect.height > 0.5));
   }
-  for (const run of Array.from(el.querySelectorAll('.appear-run')))
-    run.replaceWith(...Array.from(run.childNodes));
-  el.normalize();
+  if (rects.length === 0) return whole;
+
+  const rows: { left: number; right: number; top: number; bottom: number }[] = [];
+  for (const rect of rects.sort((a, b) => a.top - b.top)) {
+    const middle = (rect.top + rect.bottom) / 2;
+    const row = rows.find((item) => middle > item.top && middle < item.bottom);
+    if (row) {
+      row.left = Math.min(row.left, rect.left);
+      row.right = Math.max(row.right, rect.right);
+      row.bottom = Math.max(row.bottom, rect.bottom);
+    } else {
+      rows.push({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom });
+    }
+  }
+  // Lines meet halfway, so none shows a sliver of the next one early. Undo any scaling the element is under. The outer lines reach the edges of the box (underlines, borders).
+  const scale = el.offsetWidth > 0 ? box.width / el.offsetWidth || 1 : 1;
+  return rows.map((row, index) => {
+    const above = rows[index - 1];
+    const below = rows[index + 1];
+    const top = above ? (above.bottom + row.top) / 2 : Math.min(row.top, box.top) - bleed;
+    const bottom = below ? (row.bottom + below.top) / 2 : Math.max(row.bottom, box.bottom) + bleed;
+    return {
+      x: (row.left - box.left) / scale,
+      y: (top - box.top) / scale,
+      width: (row.right - row.left) / scale,
+      height: (bottom - top) / scale,
+    };
+  });
+}
+
+const MASK_PROPERTIES = ['mask-image', 'mask-position', 'mask-size', 'mask-repeat', 'mask-clip'];
+
+const easeInOut = (t: number): number => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+
+/** Wipes the lines in from left to right, one after another. Returns how long after `delay` the last starts. */
+function wipe(el: Target, delay: number): number {
+  const size = parseFloat(getComputedStyle(el).fontSize) || 16;
+  const bleed = size * LINE_BLEED;
+  const lines = readLines(el, bleed);
+  const soft = size * SOFT_EDGE;
+  const step = Math.min(LINE_STEP, LINE_SPREAD / Math.max(lines.length - 1, 1));
+  const spread = step * (lines.length - 1);
+  const total = LINE_DURATION + spread;
+
+  // One mask layer per line, each growing in width. All layers are one property, so the staggered
+  // easing is written out as evenly spaced keyframes.
+  el.style.setProperty('mask-repeat', 'no-repeat');
+  el.style.setProperty('mask-clip', 'no-clip');
+  el.style.setProperty(
+    'mask-image',
+    lines.map(() => `linear-gradient(90deg, #000 calc(100% - ${soft}px), transparent)`).join(', '),
+  );
+  el.style.setProperty('mask-position', lines.map((line) => `${line.x - bleed}px ${line.y}px`).join(', '));
+  const frames = Math.ceil(total / 40);
+  const keyframes = Array.from({ length: frames + 1 }, (_, frame) => ({
+    maskSize: lines
+      .map((line, index) => {
+        const progress = Math.min(1, Math.max(0, ((frame / frames) * total - index * step) / LINE_DURATION));
+        const width = easeInOut(progress) * (line.width + bleed * 2 + soft);
+        return `${width.toFixed(1)}px ${line.height.toFixed(1)}px`;
+      })
+      .join(', '),
+  }));
+  el.animate(keyframes, { duration: total, delay, fill: 'both' });
+  return Math.round(spread);
+}
+
+/** Ends the wipe: no animation, no mask. */
+function unmask(el: Target): void {
+  for (const animation of el.getAnimations())
+    if (!(animation instanceof CSSAnimation) && !(animation instanceof CSSTransition)) animation.cancel();
+  for (const property of MASK_PROPERTIES) el.style.removeProperty(property);
 }
 
 const before = (a: Element, b: Element): number =>
@@ -204,11 +251,11 @@ function setUp(): void {
   const items: Item[] = [];
   const byElement = new Map<Element, Item>();
   try {
-    for (const area of document.querySelectorAll('main, body > footer')) collect(area, items);
+    for (const area of document.querySelectorAll('main, body > [data-curtain]')) collect(area, items);
     for (const item of items) {
       if (arrived && item.el.closest(ARRIVED)) continue;
       if (item.mode === 'words') {
-        if (split(item.el).length === 0) continue;
+        if (!/\S/.test(item.el.textContent ?? '')) continue;
         item.el.setAttribute('data-appear', 'words');
       } else {
         item.el.setAttribute('data-appear', item.mode);
@@ -219,6 +266,12 @@ function setUp(): void {
     flagReady();
   }
   if (byElement.size === 0) return;
+
+  /** Still under the page above (footer curtain). */
+  const covered = ({ el }: Item): boolean => {
+    const cover = el.closest('[data-curtain]')?.previousElementSibling;
+    return cover ? cover.getBoundingClientRect().bottom > el.getBoundingClientRect().top + 1 : false;
+  };
 
   let nextSlot = 0;
   const pending = new Set<Item>(byElement.values());
@@ -231,12 +284,7 @@ function setUp(): void {
     let end = delay + DURATION;
     let gap = BLOCK_GAP;
     if (mode === 'words') {
-      const words = Array.from(el.querySelectorAll<HTMLElement>('.appear-word'));
-      const step = Math.min(WORD_STEP, WORD_SPREAD / Math.max(words.length - 1, 1));
-      const spread = Math.round(step * (words.length - 1));
-      words.forEach((word, index) =>
-        word.style.setProperty('--appear-delay', `${Math.round(delay + index * step)}ms`),
-      );
+      const spread = wipe(el, delay);
       end += spread;
       gap += Math.round(spread * (item.rank === 0 ? 0.5 : 0.25));
     } else {
@@ -245,7 +293,7 @@ function setUp(): void {
     nextSlot = now + delay + gap;
     el.classList.add('is-appearing');
     window.setTimeout(() => {
-      if (mode === 'words') unsplit(el);
+      if (mode === 'words') unmask(el);
       el.removeAttribute('data-appear');
       el.classList.remove('is-appearing');
       el.style.removeProperty('--appear-delay');
@@ -282,10 +330,16 @@ function setUp(): void {
   const flushAtEnd = (): void => {
     frame = 0;
     if (pending.size === 0) return;
+    const uncovered = Array.from(pending).filter((item) => {
+      if (!item.el.closest('[data-curtain]') || covered(item)) return false;
+      const rect = item.el.getBoundingClientRect();
+      return rect.height > 0 && rect.top < window.innerHeight;
+    });
+    if (uncovered.length) playAll(uncovered);
     if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 4) return;
     const batch = Array.from(pending).filter((item) => {
       const rect = item.el.getBoundingClientRect();
-      return rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+      return rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight && !covered(item);
     });
     if (batch.length) playAll(batch);
   };
@@ -306,7 +360,8 @@ function setUp(): void {
         rect.bottom > 0 &&
         rect.top < window.innerHeight &&
         rect.right > 0 &&
-        rect.left < window.innerWidth
+        rect.left < window.innerWidth &&
+        !covered(item)
       );
     });
     if (batch.length) playAll(batch);
@@ -315,7 +370,7 @@ function setUp(): void {
   const start = (): void => {
     playFirstScreen();
     byElement.forEach((item, el) => {
-      if (pending.has(item)) observer.observe(el);
+      if (pending.has(item) && !el.closest('[data-curtain]')) observer.observe(el);
     });
     window.addEventListener('scroll', queueFlush, { passive: true });
     window.addEventListener('resize', queueFlush);

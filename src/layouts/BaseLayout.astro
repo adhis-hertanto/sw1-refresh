@@ -3,7 +3,7 @@
  * BaseLayout: the HTML shell every page uses. Head tags, skip link, header + menu,
  * the main landmark, the footer and the red site cursor. Also sets <html data-js> early, tracks when the page has been
  * revealed after a view transition (lib/page-ready.ts), and loads the appear-on-scroll island
- * (islands/appear.ts), the page-transition island (islands/page-transition.ts) and the slower wheel
+ * (islands/appear.ts), the page-transition island (islands/page-transition.ts), the footer curtain (islands/footer-curtain.ts) and the slower wheel
  * scrolling (islands/slow-scroll.ts).
  *
  * Props
@@ -114,7 +114,7 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
     </script>
     <slot name="head" />
   </head>
-  <body class:list={['flex min-h-dvh flex-col', bodyClass]}>
+  <body class:list={['isolate flex min-h-dvh flex-col', bodyClass]}>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-(--z-modal) focus:bg-ink focus:px-sm focus:py-2xs focus:text-white"
@@ -122,15 +122,21 @@ const fonts = ['HKGrotesk-Regular', 'HKGrotesk-Medium'];
       Skip to content
     </a>
     <Header current={current} tone={headerTone} />
-    <main id="main" class="flex-1">
+    <main id="main" class="flex-1 bg-white">
       <slot />
     </main>
-    {footer && <Footer />}
+    {footer && (
+      <div data-curtain>
+        <Footer />
+      </div>
+    )}
     <SiteCursor />
     <script>
       import { initAppear } from '@/islands/appear';
+      import { initFooterCurtain } from '@/islands/footer-curtain';
       import { initPageTransition } from '@/islands/page-transition';
       import { initSlowScroll } from '@/islands/slow-scroll';
+      initFooterCurtain();
       initAppear();
       initPageTransition();
       initSlowScroll();

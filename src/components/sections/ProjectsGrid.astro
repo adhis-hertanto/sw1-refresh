@@ -30,30 +30,41 @@ const items = projects.map((project, index) => {
   const wideOnDesktop = index % 14 === 0 || index % 14 === 9;
   return {
     project,
-    class: wideOnMobile ? (wideOnDesktop ? 'col-span-2' : 'col-span-2 lg:col-span-1') : wideOnDesktop ? 'lg:col-span-2' : '',
+    class: wideOnMobile
+      ? wideOnDesktop
+        ? 'col-span-2'
+        : 'col-span-2 lg:col-span-1'
+      : wideOnDesktop
+        ? 'lg:col-span-2'
+        : '',
     sizes: `(min-width: 1024px) ${wideOnDesktop ? '50vw' : '25vw'}, ${wideOnMobile ? '100vw' : '50vw'}`,
   };
 });
 ---
 
-<section class="hidden bg-white in-data-view-grid:block" aria-label="Projects, grid view">
-  <Container class="pt-(--size-page-top) pb-(--size-grid-bottom)">
-    <Heading level={1} size="grid-title" class="mb-(--size-grid-row-gap)">
-      Projects<sup class="relative top-[0.25rem] ml-[0.25rem] align-top text-stage-count tracking-normal lg:top-[0.875rem] lg:ml-[0.625rem]">
-        ({projects.length})
-      </sup>
-    </Heading>
-    <ul
-      role="list"
-      class="m-0 mb-(--size-grid-row-gap) grid list-none grid-cols-2 items-start gap-x-[0.625rem] gap-y-(--size-grid-row-gap) p-0 lg:grid-cols-4"
-    >
-      {items.map((item) => (
-        <li class={item.class}>
-          <ProjectCard project={item.project} variant="grid" sizes={item.sizes} />
-        </li>
-      ))}
-    </ul>
-  </Container>
-  <Footer />
-  <div class="h-[6rem] bg-grey-50" aria-hidden="true"></div>
+<section class="isolate hidden in-data-view-grid:block" aria-label="Projects, grid view">
+  <div class="bg-white">
+    <Container class="pt-(--size-page-top) pb-(--size-grid-bottom)">
+      <Heading level={1} size="grid-title" class="mb-(--size-grid-row-gap)">
+        Projects
+        <sup class="relative top-[0.25rem] ml-[0.25rem] align-top text-stage-count tracking-normal lg:top-[0.875rem] lg:ml-[0.625rem]">
+          ({projects.length})
+        </sup>
+      </Heading>
+      <ul
+        role="list"
+        class="m-0 mb-(--size-grid-row-gap) grid list-none grid-cols-2 items-start gap-x-[0.625rem] gap-y-(--size-grid-row-gap) p-0 lg:grid-cols-4"
+      >
+        {items.map((item) => (
+          <li class={item.class}>
+            <ProjectCard project={item.project} variant="grid" sizes={item.sizes} />
+          </li>
+        ))}
+      </ul>
+    </Container>
+  </div>
+  <div data-curtain>
+    <Footer />
+    <div class="h-[6rem] bg-grey-50" aria-hidden="true"></div>
+  </div>
 </section>
