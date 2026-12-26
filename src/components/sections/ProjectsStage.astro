@@ -3,8 +3,10 @@
  * ProjectsStage: the "All Projects (N)" scroll stage. A white screen-tall panel with the title
  * centred (white text, difference-blended so it reads black on white and inverts over photos)
  * and 16 project thumbnails (each project's own main image, 3:4) that rise from the bottom edge,
- * fading in, at two different speeds, so they drift past the title. The title links to the
- * projects page. On hover or focus a thumbnail shows the project name under it (from 1024px).
+ * scaling up from nothing, at two different speeds, so they drift past the title. The title links to the
+ * projects page: it rests at grey and turns black with a line drawing out under it on hover or focus.
+ * The cards drift slightly with the mouse. While one is hovered or focused the others fade back and
+ * the title turns a lighter grey. On hover or focus a thumbnail shows the project name under it (from 1024px).
  *
  * Phones show the first 12 thumbnails at their own (smaller) sizes and positions; 1024px and up
  * show all 16. Both sets scale with the viewport: the board values are px at 390px wide (phones)
@@ -12,7 +14,8 @@
  *
  * Live (JavaScript on, motion allowed): the outer box is 4 viewport heights tall (3.55 on phones) and the panel
  * sticks to the top while src/islands/home-stage.ts moves each card from the scroll position
- *   y = H + 40 + (e x H - scrolled - 0.45 H) x s      opacity = (H - y) / (0.45 H), clamped 0 to 1
+ *   y = H + 40 + (e x H - scrolled - 0.45 H) x s
+ * and marks it data-revealed (the scale-up) once its centre is on screen, 5% above the bottom edge.
  * (the 0.45 H head start means the first cards are already up when the panel arrives), where H is the panel height and e (entry), s (speed) are per card, per breakpoint.
  * Static (phones with reduced motion, no JS): one screen tall; every card sits where that formula
  * puts it at 1.45 H of travel, and cards that would be off screen are left out (static layout only).
@@ -156,14 +159,12 @@ const items = cards.flatMap((card) => {
     class="relative isolate h-svh overflow-hidden bg-white [--u:calc(min(100vw,40rem)/390)] lg:[--u:calc(min(100vw,120rem)/1440)] stage:sticky stage:top-0"
   >
     <h2
+      data-stage-title
       id="home-all-projects"
       class="absolute top-1/2 left-1/2 z-2 m-0 -translate-x-1/2 -translate-y-1/2 text-stage-title whitespace-nowrap text-white mix-blend-difference"
     >
       {href ? (
-        <a
-          href={withBase(href)}
-          class="hover:underline hover:decoration-[3px] hover:underline-offset-[0.75rem] focus-visible:underline focus-visible:decoration-[3px] focus-visible:underline-offset-[0.75rem]"
-        >
+        <a href={withBase(href)} class="relative block">
           {title}
           <sup class="relative top-[0.25rem] ml-[0.375rem] align-top text-stage-count tracking-normal lg:top-[0.625rem]">
             ({projects.length})
@@ -178,7 +179,7 @@ const items = cards.flatMap((card) => {
         </>
       )}
     </h2>
-    <ul class="m-0 list-none p-0 stage:invisible">
+    <ul data-appear-skip class="m-0 list-none p-0 stage:invisible">
       {items.map(({ project, card, style, hideOnPhone, hideOnDesktop }) => (
         <li
           data-stage-card
@@ -188,8 +189,8 @@ const items = cards.flatMap((card) => {
           data-me={card.phone?.e}
           style={style}
           class:list={[
-            'absolute left-(--x) z-(--z) w-[calc(var(--w)*var(--u))] aspect-3/4 top-(--st) opacity-(--so) will-change-[transform,opacity]',
-            'lg:left-(--lx) lg:z-(--lz) lg:w-[calc(var(--lw)*var(--u))] lg:top-(--lst) lg:opacity-(--lso)',
+            'absolute left-(--x) z-(--z) w-[calc(var(--w)*var(--u))] aspect-3/4 top-(--st) opacity-(--so) will-change-transform stage:opacity-100',
+            'lg:left-(--lx) lg:z-(--lz) lg:w-[calc(var(--lw)*var(--u))] lg:top-(--lst) lg:opacity-(--lso) lg:stage:opacity-100',
             !card.phone && 'max-lg:hidden',
             hideOnPhone && ['max-lg:hidden', card.phone && 'max-lg:stage:block'],
             hideOnDesktop && 'lg:hidden lg:stage:block',
@@ -226,6 +227,80 @@ const items = cards.flatMap((card) => {
     </ul>
   </section>
 </div>
+
+<style>
+  /* The title is white, difference-blended: at full opacity it reads black on white, below that grey. */
+  [data-stage-title] {
+    opacity: 0.45;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  [data-stage-title]:has(a:focus-visible) {
+    opacity: 1;
+  }
+  [data-stage-title] a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -0.12em;
+    height: max(2px, 0.03em);
+    background: currentcolor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--duration-slow) var(--ease-out-expo);
+  }
+  [data-stage-title] a:focus-visible::after {
+    transform: none;
+    transform-origin: left;
+  }
+
+  [data-stage-card] > a {
+    transition:
+      scale 0.9s var(--ease-out-expo),
+      opacity var(--duration-base) var(--ease-out);
+  }
+  [data-projects-pin]:has([data-stage-card] > a:focus-visible) {
+    [data-stage-title] {
+      opacity: 0.15;
+    }
+    [data-stage-card] > a:not(:focus-visible) {
+      opacity: 0.45;
+    }
+  }
+
+  @media (hover: hover) {
+    [data-stage-title]:has(a:hover) {
+      opacity: 1;
+    }
+    [data-stage-title] a:hover::after {
+      transform: none;
+      transform-origin: left;
+    }
+    [data-projects-pin]:has([data-stage-card] > a:hover) {
+      [data-stage-title] {
+        opacity: 0.15;
+      }
+      [data-stage-card] > a:not(:hover) {
+        opacity: 0.45;
+      }
+      [data-stage-card] > a:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* Live stage: cards grow from nothing when islands/home-stage.ts reveals them, and shrink back. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-js]) [data-stage-card]:not([data-revealed]) {
+      pointer-events: none;
+      transition: visibility 0s 0.9s;
+    }
+    :global(html[data-js]) [data-stage-card]:not([data-revealed]) > a {
+      scale: 0;
+    }
+    :global(html[data-js]) [data-stage-card][data-revealed] {
+      visibility: visible;
+    }
+  }
+</style>
 
 <script>
   import { initHomeStage } from '@/islands/home-stage';
