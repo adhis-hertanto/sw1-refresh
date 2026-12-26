@@ -5,6 +5,7 @@
  * bottom edge, in the fourth of four columns on wide screens (full width on phones). Legibility
  * layers match the Home hero: a bottom gradient, a top fade behind the header and a light veil.
  * Falls back to a dark placeholder when the image isn't supplied yet.
+ * Scroll parallax: HeroParallax.
  *
  * Props
  *   title     H1 text
@@ -12,6 +13,7 @@
  *   subtitle  optional one-liner
  */
 import Heading from '@/components/ui/Heading.astro';
+import HeroParallax from '@/components/ui/HeroParallax.astro';
 import Image from '@/components/ui/Image.astro';
 import Text from '@/components/ui/Text.astro';
 import type { Media } from '@/lib/types';
@@ -25,41 +27,42 @@ interface Props {
 const { title, image, subtitle } = Astro.props;
 ---
 
-<section
-  data-tone="dark"
-  class="relative h-(--size-hero-height) overflow-hidden bg-placeholder-dark text-white"
->
-  <Image
-    src={image?.src}
-    video={image?.video}
-    width={image?.width}
-    height={image?.height}
-    alt={image?.alt ?? ''}
-    fill
-    priority
-    tone="dark"
-    placeholderLabel=""
-  />
-  <span
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
-  ></span>
-  <span
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 top-0 h-(--size-hero-top-fade) bg-linear-to-b from-ink/42 to-ink/0"
-  ></span>
-  <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
-  <div class="absolute inset-x-(--size-margin-page) bottom-1/2 pb-[1rem] lg:pb-[1.25rem]">
-    <Heading level={1} size="display" tone="dark">
-      {title}
-    </Heading>
-  </div>
-  <span aria-hidden="true" class="absolute inset-x-(--size-margin-page) top-1/2 h-px bg-white/28"></span>
-  {subtitle && (
-    <div class="absolute inset-x-(--size-margin-page) bottom-(--size-margin-page) lg:grid lg:grid-cols-4 lg:gap-x-[1.5rem]">
-      <Text size="hero-tagline" tone="white-body" class="lg:col-start-4 lg:max-w-[16.25rem]">
-        {subtitle}
-      </Text>
+<section data-tone="dark" class="relative h-(--size-hero-height) bg-placeholder-dark text-white">
+  <HeroParallax>
+    <Fragment slot="media">
+      <Image
+        src={image?.src}
+        video={image?.video}
+        width={image?.width}
+        height={image?.height}
+        alt={image?.alt ?? ''}
+        fill
+        priority
+        tone="dark"
+        placeholderLabel=""
+      />
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
+      ></span>
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-0 h-(--size-hero-top-fade) bg-linear-to-b from-ink/42 to-ink/0"
+      ></span>
+      <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
+    </Fragment>
+    <div class="absolute inset-x-(--size-margin-page) bottom-1/2 pb-[1rem] lg:pb-[1.25rem]">
+      <Heading level={1} size="display" tone="dark">
+        {title}
+      </Heading>
     </div>
-  )}
+    <span aria-hidden="true" class="absolute inset-x-(--size-margin-page) top-1/2 h-px bg-white/28"></span>
+    {subtitle && (
+      <div class="absolute inset-x-(--size-margin-page) bottom-(--size-margin-page) lg:grid lg:grid-cols-4 lg:gap-x-[1.5rem]">
+        <Text size="hero-tagline" tone="white-body" class="lg:col-start-4 lg:max-w-[16.25rem]">
+          {subtitle}
+        </Text>
+      </div>
+    )}
+  </HeroParallax>
 </section>

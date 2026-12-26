@@ -4,12 +4,14 @@
  * layer, a gradient rising from the bottom edge and a gradient falling from the top edge (under
  * the header text) keep the white text legible on any photo. The H1 sits at the vertical centre
  * on desktop and just above it on phones. The hero is one viewport tall, 640px to 900px.
+ * Scroll parallax: HeroParallax.
  *
  * Props
  *   title  The H1 copy.
  *   image  Hero image (null falls back to the dark placeholder).
  */
 import Heading from '@/components/ui/Heading.astro';
+import HeroParallax from '@/components/ui/HeroParallax.astro';
 import Image from '@/components/ui/Image.astro';
 import type { Media } from '@/lib/types';
 
@@ -21,33 +23,34 @@ interface Props {
 const { title, image } = Astro.props;
 ---
 
-<section
-  aria-label="Hero"
-  class="relative h-[clamp(40rem,100svh,56.25rem)] overflow-hidden bg-placeholder-dark"
->
-  <Image
-    src={image?.src}
-    video={image?.video}
-    alt={image?.alt ?? ''}
-    width={image?.width}
-    height={image?.height}
-    fill
-    priority
-    tone="dark"
-    sizes="100vw"
-  />
-  <span
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
-  ></span>
-  <span
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 top-0 h-(--size-hero-top-fade) bg-linear-to-b from-ink/42 to-ink/0"
-  ></span>
-  <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
-  <div class="absolute right-(--size-margin-page) bottom-1/2 left-(--size-margin-page) pb-sm lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 lg:pb-0">
-    <Heading level={1} size="display" tone="dark" class="lg:max-w-[51.25rem]">
-      {title}
-    </Heading>
-  </div>
+<section aria-label="Hero" class="relative h-[clamp(40rem,100svh,56.25rem)] bg-placeholder-dark">
+  <HeroParallax>
+    <Fragment slot="media">
+      <Image
+        src={image?.src}
+        video={image?.video}
+        alt={image?.alt ?? ''}
+        width={image?.width}
+        height={image?.height}
+        fill
+        priority
+        tone="dark"
+        sizes="100vw"
+      />
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
+      ></span>
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-0 h-(--size-hero-top-fade) bg-linear-to-b from-ink/42 to-ink/0"
+      ></span>
+      <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
+    </Fragment>
+    <div class="absolute right-(--size-margin-page) bottom-1/2 left-(--size-margin-page) pb-sm lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 lg:pb-0">
+      <Heading level={1} size="display" tone="dark" class="lg:max-w-[51.25rem]">
+        {title}
+      </Heading>
+    </div>
+  </HeroParallax>
 </section>

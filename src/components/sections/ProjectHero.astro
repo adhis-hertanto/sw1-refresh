@@ -10,7 +10,7 @@
  *   keyboard      focus the region, ArrowLeft / ArrowRight
  * The info column ([data-cursor-ignore]) keeps the native cursor and is never a click-through.
  *
- * A bottom-up gradient over the photos keeps the white text legible.
+ * A bottom-up gradient over the photos keeps the white text legible. Scroll parallax: HeroParallax.
  *
  * Images: 0 = dark placeholder, no gallery button; 1 = no click-through, the button still opens the
  * gallery; 2+ = full behaviour.
@@ -23,6 +23,7 @@ import Container from '@/components/layout/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import CircleCursor from '@/components/ui/CircleCursor.astro';
 import Heading from '@/components/ui/Heading.astro';
+import HeroParallax from '@/components/ui/HeroParallax.astro';
 import Image from '@/components/ui/Image.astro';
 import Text from '@/components/ui/Text.astro';
 import type { Project } from '@/lib/types';
@@ -45,63 +46,67 @@ const regionProps = stepping ? { variant: 'ring' as const } : {};
   aria-label="Project images"
   tabindex={stepping ? 0 : undefined}
   class:list={[
-    'relative h-(--size-hero-height) overflow-hidden bg-placeholder-dark text-white',
+    'relative h-(--size-hero-height) bg-placeholder-dark text-white',
     stepping && 'touch-pan-y -outline-offset-8',
   ]}
 >
   <Region class="h-full" {...regionProps}>
-    {gallery.length === 0 ? (
-      <Image src={null} alt="" fill tone="dark" />
-    ) : (
-      gallery.map((image, index) => (
-        <div
-          data-hero-slide
-          data-active={index === 0 ? '' : undefined}
-          aria-hidden={index === 0 ? undefined : 'true'}
-          hidden={index > 1 && index < gallery.length - 1}
-          class="absolute inset-0 opacity-0 transition-opacity duration-(--duration-base) ease-(--ease-out) data-active:opacity-100"
-        >
-          <Image
-            src={image.src}
-            width={image.width}
-            height={image.height}
-            alt={image.alt}
-            fill
-            priority={index === 0}
-            sizes="100vw"
-          />
-        </div>
-      ))
-    )}
-    {gallery.length > 0 && (
-      <span
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
-      ></span>
-    )}
-    <Container class="pointer-events-none absolute inset-x-0 bottom-(--size-margin-page)">
-      <div class="flex flex-col gap-xs lg:flex-row lg:items-end lg:justify-between lg:gap-xl">
-        <Heading level={1} size="display" tone="dark">
-          {project.title}
-        </Heading>
-        <div data-cursor-ignore class="pointer-events-auto flex flex-col gap-xs lg:w-1/4">
-          <Text size="label" weight="regular" tone="white-body">
-            {subtitle}
-          </Text>
-          {gallery.length > 0 && (
-            <Button
-              variant="underline"
-              tone="dark"
-              stretch
-              class="max-lg:w-auto max-lg:self-start"
-              data-gallery-open={project.slug}
+    <HeroParallax>
+      <Fragment slot="media">
+        {gallery.length === 0 ? (
+          <Image src={null} alt="" fill tone="dark" />
+        ) : (
+          gallery.map((image, index) => (
+            <div
+              data-hero-slide
+              data-active={index === 0 ? '' : undefined}
+              aria-hidden={index === 0 ? undefined : 'true'}
+              hidden={index > 1 && index < gallery.length - 1}
+              class="absolute inset-0 opacity-0 transition-opacity duration-(--duration-base) ease-(--ease-out) data-active:opacity-100"
             >
-              View Gallery
-            </Button>
-          )}
+              <Image
+                src={image.src}
+                width={image.width}
+                height={image.height}
+                alt={image.alt}
+                fill
+                priority={index === 0}
+                sizes="100vw"
+              />
+            </div>
+          ))
+        )}
+        {gallery.length > 0 && (
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
+          ></span>
+        )}
+      </Fragment>
+      <Container class="pointer-events-none absolute inset-x-0 bottom-(--size-margin-page)">
+        <div class="flex flex-col gap-xs lg:flex-row lg:items-end lg:justify-between lg:gap-xl">
+          <Heading level={1} size="display" tone="dark">
+            {project.title}
+          </Heading>
+          <div data-cursor-ignore class="pointer-events-auto flex flex-col gap-xs lg:w-1/4">
+            <Text size="label" weight="regular" tone="white-body">
+              {subtitle}
+            </Text>
+            {gallery.length > 0 && (
+              <Button
+                variant="underline"
+                tone="dark"
+                stretch
+                class="max-lg:w-auto max-lg:self-start"
+                data-gallery-open={project.slug}
+              >
+                View Gallery
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
-    </Container>
+      </Container>
+    </HeroParallax>
   </Region>
 </section>
 

@@ -1,0 +1,74 @@
+---
+/**
+ * HeroParallax: the scroll behaviour of every full-bleed hero (Home, page and project heroes).
+ * Fills its positioned parent. As the page scrolls:
+ *   media  stays pinned to the viewport, so the next section slides up over it (position: sticky in a
+ *          layer twice the hero's height, clipped to the hero)
+ *   scrim  a black overlay on the media, from clear to 60%
+ *   text   moves up at 70% of the scroll speed
+ * The scrim and text run on a CSS scroll-driven animation where supported, else on
+ * islands/hero-parallax.ts. With reduced motion the hero is static and scrolls with the page.
+ *
+ * No ancestor may set overflow hidden/auto/scroll: the media would pin to that box instead of the
+ * viewport. This component does the clipping.
+ *
+ * Slots
+ *   media    the image(s) and their legibility gradients (absolutely positioned)
+ *   default  the text, positioned against the whole hero
+ */
+---
+
+<div data-hero-parallax class="absolute inset-0 overflow-hidden supports-[overflow:clip]:overflow-clip">
+  <div class="absolute inset-x-0 top-0 h-[200%]">
+    <div class="relative h-1/2 motion-safe:sticky motion-safe:top-0">
+      <slot name="media" />
+      <span
+        data-hero-scrim
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-ink opacity-0"
+      ></span>
+    </div>
+  </div>
+  <div data-hero-text class="absolute inset-0">
+    <slot />
+  </div>
+</div>
+
+<style>
+  /* Progress runs from the hero's top edge to its bottom edge crossing the top of the viewport.
+     Keep the end values in step with islands/hero-parallax.ts. Longhands only: the CSS minifier folds
+     the timeline into the `animation` shorthand, which browsers reject. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      [data-hero-parallax] {
+        view-timeline: --hero block;
+      }
+      [data-hero-scrim],
+      [data-hero-text] {
+        animation-name: hero-scrim;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --hero;
+        animation-range: exit-crossing 0% exit-crossing 100%;
+      }
+      [data-hero-text] {
+        animation-name: hero-text;
+      }
+    }
+  }
+  @keyframes hero-scrim {
+    to {
+      opacity: 0.6;
+    }
+  }
+  @keyframes hero-text {
+    to {
+      transform: translate3d(0, 30%, 0);
+    }
+  }
+</style>
+
+<script>
+  import { initHeroParallax } from '@/islands/hero-parallax';
+  initHeroParallax();
+</script>
