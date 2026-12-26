@@ -1,0 +1,129 @@
+---
+/**
+ * MegaMenu: one of the header's drop-down panels, white and as wide as the page. On the header's twelve
+ * columns: a red dot and the menu's name (3), a small line over the stacked links (6, lined up with the
+ * nav), and a portrait photo (3) that follows the pointed-at or focused link, each opening over the last
+ * from its centre. islands/site-header.ts opens it and moves the photos.
+ *
+ * Props
+ *   id       Unique id (the toggle's aria-controls)
+ *   label    The menu's name
+ *   eyebrow  The small line above the links
+ *   all      Where the eyebrow links (an underlined link to the full list), or null for plain text
+ *   links    Label, destination and photo of each link, in order
+ */
+import Image from '@/components/ui/Image.astro';
+import Link from '@/components/ui/Link.astro';
+import { withBase } from '@/lib/paths';
+import type { Media } from '@/lib/types';
+
+interface Props {
+  id: string;
+  label: string;
+  eyebrow: string;
+  all: string | null;
+  links: { label: string; href: string | null; image: Media | null }[];
+}
+
+const { id, label, eyebrow, all, links } = Astro.props;
+---
+
+<div
+  id={id}
+  data-mega-panel
+  hidden
+  class="absolute inset-x-0 top-full max-h-[calc(100svh-100%)] overflow-y-auto border-t border-ink/10 bg-white text-ink"
+>
+  <div class="grid grid-cols-12 items-start gap-x-sm px-(--size-margin-page) pt-sm pb-md">
+    <p class="col-span-3 m-0 flex items-center gap-2xs text-label font-regular">
+      <span aria-hidden="true" class="size-[0.5rem] rounded-full bg-red"></span>
+      {label}
+    </p>
+    <div class="col-span-6">
+      {all ? (
+        <Link href={all} variant="underlined" class="block w-fit text-label font-regular">
+          {eyebrow}
+          <span class="sr-only">{label}</span>
+        </Link>
+      ) : (
+        <p class="m-0 text-label font-regular">{eyebrow}</p>
+      )}
+      <ul class="m-0 mt-sm flex list-none flex-col items-start p-0">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href ? withBase(link.href) : undefined}
+              data-mega-row
+              class="block py-[0.125rem] text-title text-ink"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div
+      aria-hidden="true"
+      class="relative isolate col-span-3 aspect-4/5 max-h-[46svh] w-full overflow-hidden bg-placeholder-light"
+    >
+      {links.map((link, index) => (
+        <span data-mega-photo class:list={['absolute inset-0', index === 0 && 'z-1']}>
+          <Image
+            src={link.image?.src}
+            width={link.image?.width}
+            height={link.image?.height}
+            alt=""
+            fill
+            placeholderLabel=""
+            sizes="25vw"
+          />
+        </span>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Hidden until the pointer or focus first reaches the header, so its photos do not load before. */
+  [data-mega-panel] {
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path var(--duration-base) var(--ease-out-expo),
+      visibility 0s var(--duration-base);
+  }
+  [data-mega-panel][data-open] {
+    z-index: 1;
+    visibility: visible;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+  [data-mega-panel] > * {
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+  [data-mega-panel][data-open] > * {
+    opacity: 1;
+    transition: opacity var(--duration-base) var(--ease-out) 0.1s;
+  }
+
+  [data-mega-row] {
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  @media (hover: hover) {
+    ul:has(> li > [data-mega-row]:hover) [data-mega-row]:not(:hover) {
+      color: var(--color-ink-faint);
+    }
+  }
+  [data-mega-reveal] {
+    animation: mega-reveal 0.7s var(--ease-open);
+  }
+  @keyframes mega-reveal {
+    from {
+      clip-path: inset(50%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>
