@@ -5,6 +5,7 @@
  * middle of the screen is the active one: its name turns white (the others stay dim), a round plus
  * button appears at its end and that capability's photo wipes in over the last one, bottom to top.
  * Hovering another name makes that one active until the pointer leaves the list or the page scrolls.
+ * On desktop a row can be hovered and clicked across the full width, photo column included.
  * Every name links to its capability page.
  *
  * Desktop: the photo sits in a narrow left column, pinned near the bottom of the screen while the
@@ -56,11 +57,11 @@ const { heading, services } = Astro.props;
           <li
             data-cap-row
             data-active={index === 0 ? '' : undefined}
-            class="group border-b border-rule-dark-soft"
+            class="group relative border-b border-rule-dark-soft"
           >
             <a
               href={withBase(`/capabilities/${service.slug}`)}
-              class="flex items-center justify-between gap-sm py-(--size-cap-row-pad) text-white-dim transition-colors duration-[0.35s] ease-out group-data-active:text-white"
+              class="flex items-center justify-between gap-sm before:absolute before:inset-y-0 before:right-0 before:left-0 lg:before:left-[calc(-50%-4rem)] py-(--size-cap-row-pad) text-white-dim transition-colors duration-[0.35s] ease-out group-data-active:text-white"
             >
               <span class="text-capability-name">{service.title}</span>
               <span
@@ -75,7 +76,7 @@ const { heading, services } = Astro.props;
       </ul>
       <div
         aria-hidden="true"
-        class="sticky bottom-(--size-cap-image-bottom) z-2 h-0 lg:static lg:order-1 lg:flex lg:h-auto lg:flex-col lg:justify-end"
+        class="pointer-events-none sticky bottom-(--size-cap-image-bottom) z-2 h-0 lg:static lg:order-1 lg:flex lg:h-auto lg:flex-col lg:justify-end"
       >
         <div
           data-cap-frame

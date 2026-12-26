@@ -10,7 +10,7 @@
  * `data-cap-reveal` while it wipes in from the bottom.
  *
  * A mouse moving over a row makes that row active instead, until it leaves the list or the page
- * scrolls (rows sliding under a still pointer do not count as hovering). Without JS the first row and its photo show. Reading and writing
+ * scrolls; a move made while the page is still easing counts once it stops (rows sliding under a still pointer do not count as hovering). Without JS the first row and its photo show. Reading and writing
  * attributes only, so it runs under reduced motion too (the wipe is switched off by global.css).
  *
  * Markup contract: [data-capability-list] holding [data-cap-row] and [data-cap-image], in the same
@@ -20,6 +20,8 @@
 const ACTIVE_LINE = 0.5;
 /** Pointer moves this soon after a scroll event are ignored, so hover and scroll never fight. */
 const SCROLL_SETTLE_MS = 120;
+/** Scrolling less than this (px) keeps the hovered row: the last trickle of an eased scroll. */
+const HOVER_SLACK = 6;
 
 function setUpList(root: HTMLElement): void {
   if (root.dataset.listReady) return;
@@ -31,8 +33,11 @@ function setUpList(root: HTMLElement): void {
 
   let active = 0;
   let hovered = -1;
+  let hoveredAtY = 0;
   let top = 1;
   let lastScroll = -Infinity;
+  let settleTimer = 0;
+  let movedAt: { x: number; y: number } | null = null;
   let frame = 0;
 
   const show = (index: number): void => {
@@ -77,22 +82,38 @@ function setUpList(root: HTMLElement): void {
   const hover = (index: number): void => {
     if (index === hovered) return;
     hovered = index;
+    hoveredAtY = window.scrollY;
     queue();
   };
   rows.forEach((row, index) => {
     row.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch' || performance.now() - lastScroll < SCROLL_SETTLE_MS) return;
-      if (event.movementX === 0 && event.movementY === 0) return;
+      if (event.pointerType === 'touch' || (event.movementX === 0 && event.movementY === 0)) return;
+      if (performance.now() - lastScroll < SCROLL_SETTLE_MS) {
+        movedAt = { x: event.clientX, y: event.clientY };
+        return;
+      }
       hover(index);
     });
   });
-  rows[0]?.parentElement?.addEventListener('pointerleave', () => hover(-1));
+  rows[0]?.parentElement?.addEventListener('pointerleave', () => {
+    movedAt = null;
+    hover(-1);
+  });
+
+  const settle = (): void => {
+    if (!movedAt) return;
+    const under = document.elementFromPoint(movedAt.x, movedAt.y)?.closest('[data-cap-row]');
+    movedAt = null;
+    hover(rows.findIndex((row) => row === under));
+  };
 
   window.addEventListener(
     'scroll',
     () => {
       lastScroll = performance.now();
-      hovered = -1;
+      if (Math.abs(window.scrollY - hoveredAtY) > HOVER_SLACK) hovered = -1;
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(settle, SCROLL_SETTLE_MS);
       queue();
     },
     { passive: true },
