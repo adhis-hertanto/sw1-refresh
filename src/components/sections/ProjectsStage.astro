@@ -10,12 +10,12 @@
  * show all 16. Both sets scale with the viewport: the board values are px at 390px wide (phones)
  * or 1440px wide (desktop), turned into a unit --u below.
  *
- * Live (JavaScript on, motion allowed): the outer box is 4.2 viewport heights tall and the panel
+ * Live (JavaScript on, motion allowed): the outer box is 4 viewport heights tall (3.55 on phones) and the panel
  * sticks to the top while src/islands/home-stage.ts moves each card from the scroll position
- *   y = H + 40 + (e x H - scrolled) x s      opacity = (H - y) / (0.45 H), clamped 0 to 1
- * where H is the panel height and e (entry), s (speed) are per card, per breakpoint.
+ *   y = H + 40 + (e x H - scrolled - 0.45 H) x s      opacity = (H - y) / (0.45 H), clamped 0 to 1
+ * (the 0.45 H head start means the first cards are already up when the panel arrives), where H is the panel height and e (entry), s (speed) are per card, per breakpoint.
  * Static (phones with reduced motion, no JS): one screen tall; every card sits where that formula
- * puts it at scrolled = 1.45 H, and cards that would be off screen are left out.
+ * puts it at 1.45 H of travel, and cards that would be off screen are left out (static layout only).
  *
  * Hooks for the island: data-projects-stage (outer), data-projects-pin (panel), data-stage-card
  * with data-s / data-e (desktop) and data-ms / data-me (phones; absent = not shown on phones).
@@ -108,7 +108,7 @@ const cards: { slug: string; desktop: Spot; phone?: Spot }[] = [
   { slug: 'wall-s-magnum', desktop: { x: 64, w: 280, z: 4, s: 1.15, e: 3.1 } },
 ];
 
-/** Static layout: where a card sits at scrolled = 1.45 H, as a share of the panel height (K) and an opacity. */
+/** Static layout: where a card sits after 1.45 H of travel, as a share of the panel height (K) and an opacity. */
 const STATIC_SCROLL = 1.45;
 const REFERENCE_HEIGHT = 800;
 const staticSpot = ({ s, e }: Spot) => {
@@ -149,7 +149,7 @@ const items = cards.flatMap((card) => {
 });
 ---
 
-<div data-projects-stage class="relative bg-white stage:h-[420svh]">
+<div data-projects-stage class="relative bg-white stage:h-[355svh] lg:stage:h-[400svh]">
   <section
     data-projects-pin
     aria-labelledby="home-all-projects"
@@ -191,8 +191,8 @@ const items = cards.flatMap((card) => {
             'absolute left-(--x) z-(--z) w-[calc(var(--w)*var(--u))] aspect-3/4 top-(--st) opacity-(--so) will-change-[transform,opacity]',
             'lg:left-(--lx) lg:z-(--lz) lg:w-[calc(var(--lw)*var(--u))] lg:top-(--lst) lg:opacity-(--lso)',
             !card.phone && 'max-lg:hidden',
-            hideOnPhone && 'max-lg:hidden',
-            hideOnDesktop && 'lg:hidden',
+            hideOnPhone && ['max-lg:hidden', card.phone && 'max-lg:stage:block'],
+            hideOnDesktop && 'lg:hidden lg:stage:block',
           ]}
         >
           <a

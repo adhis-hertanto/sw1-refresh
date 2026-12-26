@@ -182,6 +182,7 @@ export const sizeScale = {
   'toggle-bottom': [24, 32],
   'hero-top-fade': [140, 260],
   'section-top': [72, 120],
+  'home-section-top': [36, 60],
   'who-gap': [40, 72],
   'card-label-gap': [8, 12],
   'caps-gap': [48, 140],
