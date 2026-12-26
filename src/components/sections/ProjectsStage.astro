@@ -5,7 +5,7 @@
  * and melds into its neighbours: it fades from white at the top and, at the bottom, its lines fade
  * into the plain light grey that Who we are opens on. Over it, 15 project thumbnails (each project's own main image, in its own shape) that rise from the bottom edge,
  * scaling up from nothing, at two different speeds, so they drift past the title. The title links to the
- * projects page: on hover or focus it turns red, a line draws out under it and every card fades back.
+ * projects page: on hover or focus it turns red, a line draws out under it, an arrow slides in beside it and every card fades back.
  * The cards drift slightly with the mouse. While one is hovered or focused the others fade back.
  * On hover the site cursor becomes a chip with the project name and the card steps through the case
  * study's other photos (islands/project-photos.ts).
@@ -31,6 +31,7 @@
  *   href      Where the title links (null: plain text).
  */
 import GridGround from '@/components/ui/GridGround.astro';
+import Icon from '@/components/ui/Icon.astro';
 import Image from '@/components/ui/Image.astro';
 import { withBase } from '@/lib/paths';
 import type { ProjectSummary } from '@/lib/types';
@@ -187,8 +188,11 @@ const items = cards.flatMap((card) => {
       class="absolute top-1/2 left-1/2 z-2 m-0 -translate-x-1/2 -translate-y-1/2 text-stage-title whitespace-nowrap text-white"
     >
       {href ? (
-        <a href={withBase(href)} class="relative block">
+        <a href={withBase(href)} data-appear-words class="relative block">
           {title}
+          <span data-stage-arrow aria-hidden="true" class="absolute top-1/2 left-full">
+            <Icon name="arrow-up-right" class="block size-[0.8em]" />
+          </span>
         </a>
       ) : (
         title
@@ -254,8 +258,21 @@ const items = cards.flatMap((card) => {
     transform-origin: right;
     transition: transform var(--duration-slow) var(--ease-out-expo);
   }
+  /* Outside the title's own width, so the title stays centred. */
+  [data-stage-arrow] {
+    margin-left: 0.15em;
+    translate: -0.35em calc(-50% + 0.35em);
+    opacity: 0;
+    transition:
+      translate var(--duration-slow) var(--ease-out-expo),
+      opacity var(--duration-base) var(--ease-out);
+  }
   [data-stage-title] a:focus-visible {
     color: var(--color-red);
+  }
+  [data-stage-title] a:focus-visible [data-stage-arrow] {
+    translate: 0 -50%;
+    opacity: 1;
   }
   [data-stage-title] a:focus-visible::after {
     transform: none;
@@ -276,6 +293,10 @@ const items = cards.flatMap((card) => {
   @media (hover: hover) {
     [data-stage-title] a:hover {
       color: var(--color-red);
+    }
+    [data-stage-title] a:hover [data-stage-arrow] {
+      translate: 0 -50%;
+      opacity: 1;
     }
     [data-stage-title] a:hover::after {
       transform: none;

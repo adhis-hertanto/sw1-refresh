@@ -68,6 +68,8 @@ const ARRIVED = '[data-hero-media]';
 const SKIP =
   '[data-appear-skip], [hidden], dialog, [role="dialog"], [data-menu], script, style, template, noscript, input, select, textarea, option';
 const PIECE = '[data-appear-block]';
+/** Text whose inline icon is wiped in with its line. */
+const WORDS = '[data-appear-words]';
 const MEDIA = '[data-appear-media]';
 const RAW_MEDIA = 'img, picture, video, canvas, iframe';
 /** Descendants that make an element a container rather than a run of text. */
@@ -107,10 +109,11 @@ const isIconHolder = (el: Element): boolean =>
 function classify(el: Target): Mode | null {
   if (el.matches(MEDIA)) return (el as HTMLElement).dataset.appearMedia === 'fill' ? 'fade' : 'block';
   if (el.matches(PIECE)) return 'block';
+  if (el.matches(WORDS)) return 'words';
   // Media, rules and icons (alone, or the shape around them) only fade, so nothing travels over its neighbours.
   if (el.matches(`${RAW_MEDIA}, hr, svg`) || isIconHolder(el)) return 'fade';
   const text = hasOwnText(el) || (TEXT_TAGS.has(el.tagName) && /\S/.test(el.textContent ?? ''));
-  if (!text || el.querySelector(BLOCKISH)) return null;
+  if (!text || el.querySelector(`${BLOCKISH}, ${WORDS}`)) return null;
   // An icon sitting loose in the text (Learn more, arrow) goes with it as one piece. Icons inside their
   // own holder (a circle with a plus) are blocks of their own: look inside instead.
   const icons = Array.from(el.querySelectorAll('svg'));
@@ -159,6 +162,7 @@ function readLines(el: Target, bleed: number): Line[] {
     rects.push(...Array.from(range.getClientRects()).filter((rect) => rect.width > 0.5 && rect.height > 0.5));
   }
   if (rects.length === 0) return whole;
+  rects.push(...Array.from(el.querySelectorAll('svg'), (icon) => icon.getBoundingClientRect()));
 
   const rows: { left: number; right: number; top: number; bottom: number }[] = [];
   for (const rect of rects.sort((a, b) => a.top - b.top)) {
