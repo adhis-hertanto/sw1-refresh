@@ -6,14 +6,20 @@
  * first row gets there, nothing is active and the photo frame stays hidden, so the photo only
  * appears once the list is in reading position. The row and the photo at the same index get a
  * `data-active` attribute, and the frame gets one while any row is active; the markup's classes do
- * the rest (white name, plus button, photo fade). Without JS the first row and its photo show. Reading and writing
- * attributes only, so it runs under reduced motion too (the fade is switched off by global.css).
+ * the rest (white name, plus button). A new photo is stacked on top of the others and gets
+ * `data-cap-reveal` while it wipes in from the bottom.
+ *
+ * A mouse moving over a row makes that row active instead, until it leaves the list or the page
+ * scrolls (rows sliding under a still pointer do not count as hovering). Without JS the first row and its photo show. Reading and writing
+ * attributes only, so it runs under reduced motion too (the wipe is switched off by global.css).
  *
  * Markup contract: [data-capability-list] holding [data-cap-row] and [data-cap-image], in the same
  * order, and one [data-cap-frame] around the photos. Idempotent.
  */
 
 const ACTIVE_LINE = 0.5;
+/** Pointer moves this soon after a scroll event are ignored, so hover and scroll never fight. */
+const SCROLL_SETTLE_MS = 120;
 
 function setUpList(root: HTMLElement): void {
   if (root.dataset.listReady) return;
@@ -24,9 +30,22 @@ function setUpList(root: HTMLElement): void {
   root.dataset.listReady = 'true';
 
   let active = 0;
+  let hovered = -1;
+  let top = 1;
+  let lastScroll = -Infinity;
   let frame = 0;
 
   const show = (index: number): void => {
+    const image = images[index];
+    if (image) {
+      image.style.zIndex = String(++top);
+      // Coming from nothing, the frame itself wipes in, so the photo inside it just switches.
+      image.removeAttribute('data-cap-reveal');
+      if (active >= 0) {
+        void image.offsetWidth; // restarts the animation if it was still running
+        image.setAttribute('data-cap-reveal', '');
+      }
+    }
     active = index;
     rows.forEach((row, i) => row.toggleAttribute('data-active', i === index));
     images.forEach((image, i) => image.toggleAttribute('data-active', i === index));
@@ -36,10 +55,12 @@ function setUpList(root: HTMLElement): void {
   const update = (): void => {
     frame = 0;
     const line = window.innerHeight * ACTIVE_LINE;
-    let next = -1;
-    rows.forEach((row, i) => {
-      if (row.getBoundingClientRect().top <= line) next = i;
-    });
+    let next = hovered;
+    if (next < 0) {
+      rows.forEach((row, i) => {
+        if (row.getBoundingClientRect().top <= line) next = i;
+      });
+    }
     if (next !== active) show(next);
   };
 
@@ -47,7 +68,35 @@ function setUpList(root: HTMLElement): void {
     if (!frame) frame = requestAnimationFrame(update);
   };
 
-  window.addEventListener('scroll', queue, { passive: true });
+  images.forEach((image) =>
+    image.addEventListener('animationend', (event) => {
+      if (event.target === image) image.removeAttribute('data-cap-reveal');
+    }),
+  );
+
+  const hover = (index: number): void => {
+    if (index === hovered) return;
+    hovered = index;
+    queue();
+  };
+  rows.forEach((row, index) => {
+    row.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch' || performance.now() - lastScroll < SCROLL_SETTLE_MS) return;
+      if (event.movementX === 0 && event.movementY === 0) return;
+      hover(index);
+    });
+  });
+  rows[0]?.parentElement?.addEventListener('pointerleave', () => hover(-1));
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      lastScroll = performance.now();
+      hovered = -1;
+      queue();
+    },
+    { passive: true },
+  );
   window.addEventListener('resize', queue);
   update();
 }

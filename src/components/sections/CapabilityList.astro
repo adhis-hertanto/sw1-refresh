@@ -3,7 +3,8 @@
  * CapabilityList: dark section with a large heading, then the ten capabilities as a list
  * of big names (separated by hairlines) beside a sticky photo. The row that has scrolled to the
  * middle of the screen is the active one: its name turns white (the others stay dim), a round plus
- * button appears at its end and the photo changes to that capability's image (a cross-fade).
+ * button appears at its end and that capability's photo wipes in over the last one, bottom to top.
+ * Hovering another name makes that one active until the pointer leaves the list or the page scrolls.
  * Every name links to its capability page.
  *
  * Desktop: the photo sits in a narrow left column, pinned near the bottom of the screen while the
@@ -79,13 +80,13 @@ const { heading, services } = Astro.props;
         <div
           data-cap-frame
           data-active
-          class="absolute right-0 bottom-0 aspect-9/10 w-(--size-cap-image) overflow-hidden bg-grey-800 opacity-0 transition-opacity duration-(--duration-base) ease-out data-active:opacity-100 lg:sticky lg:right-auto lg:bottom-(--size-cap-image-bottom)"
+          class="absolute right-0 bottom-0 aspect-9/10 w-(--size-cap-image) isolate overflow-hidden bg-grey-800 [clip-path:inset(100%_0_0_0)] transition-[clip-path] duration-[0.7s] ease-(--ease-mask) data-active:[clip-path:inset(0)] lg:sticky lg:right-auto lg:bottom-(--size-cap-image-bottom)"
         >
           {services.map((service, index) => (
             <span
               data-cap-image
               data-active={index === 0 ? '' : undefined}
-              class="absolute inset-0 opacity-0 transition-opacity duration-(--duration-base) ease-out data-active:opacity-100"
+              class="absolute inset-0 data-active:z-1"
             >
               <Image
                 src={service.hero?.src}
@@ -104,6 +105,21 @@ const { heading, services } = Astro.props;
     </div>
   </Container>
 </section>
+
+<style>
+  /* Set by the island on the photo that is wiping in; the one before it stays whole underneath. */
+  [data-cap-reveal] {
+    animation: cap-reveal 0.7s var(--ease-mask);
+  }
+  @keyframes cap-reveal {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>
 
 <script>
   import { initCapabilityList } from '@/islands/capability-list';
