@@ -55,7 +55,9 @@ const image = post.featuredImage;
       {post.dateLabel}
     </Text>
     <Heading level={2} size="title-sm" class:list={['max-lg:mt-3xs', !large && 'mt-3xs']}>
-      <CardName name={post.title} />
+      <span data-appear-words class="block">
+        <CardName name={post.title} />
+      </span>
     </Heading>
   </span>
 </Tag>

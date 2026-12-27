@@ -8,11 +8,10 @@
  *          left to right, one after another, with a CSS mask. The element itself is never moved, faded
  *          or split up, so scripted or scroll-driven motion on it keeps working.
  *          Text set in columns is one block, wiped in column by column: browsers do not mask a paragraph
- *          that runs on in the next column.
+ *          that runs on in the next column. An icon in the text (Back to top, arrow) is wiped in with its line.
  *   reveal Image cards and photos: uncovered by a mask that slides from the bottom edge to the top
  *          while the picture inside settles from slightly larger. Those side by side open together.
- *   block  Logos, buttons, form fields and text holding an icon: they rise one step and fade
- *          in as one piece.
+ *   block  Logos, buttons, chips and form fields: they rise one step and fade in as one piece.
  *   line   Dividers (hr): drawn from left to right right after the heading they belong to.
  *   fade   Full-bleed media (the Image `fill` frames) and icons: they only fade, so no gap
  *          opens at an edge and nothing travels over its neighbours.
@@ -82,7 +81,7 @@ const SKIP =
   '[data-appear-skip], [hidden], dialog, [role="dialog"], [data-menu], script, style, template, noscript, input, select, textarea, option';
 const PIECE = '[data-appear-block]';
 const REVEAL = '[data-appear-reveal]';
-/** Text whose inline icon is wiped in with its line. */
+/** Text that is wiped in as one, whatever it holds or stands in. */
 const WORDS = '[data-appear-words]';
 const MEDIA = '[data-appear-media]';
 const RAW_MEDIA = 'img, picture, video, canvas, iframe';
@@ -141,10 +140,10 @@ function classify(el: Target): Mode | null {
   if (el.matches(`${RAW_MEDIA}, svg`) || isIconHolder(el)) return 'fade';
   const text = hasOwnText(el) || (TEXT_TAGS.has(el.tagName) && /\S/.test(el.textContent ?? ''));
   if (!text || el.querySelector(`${BLOCKISH}, ${WORDS}`)) return null;
-  // An icon sitting loose in the text (Learn more, arrow) goes with it as one piece. Icons inside their
-  // own holder (a circle with a plus) are blocks of their own: look inside instead.
+  // An icon sitting loose in the text (Back to top, arrow) is wiped in with it. Icons inside their own holder
+  // (a circle with a plus) appear by themselves: look inside instead.
   const icons = Array.from(el.querySelectorAll('svg'));
-  if (icons.some((icon) => !isIconHolder(icon.parentElement as Element))) return 'block';
+  if (icons.some((icon) => !isIconHolder(icon.parentElement as Element))) return 'words';
   return icons.length > 0 ? null : 'words';
 }
 
