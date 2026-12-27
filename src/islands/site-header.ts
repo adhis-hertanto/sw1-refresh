@@ -3,7 +3,7 @@
  *
  * Scrolling
  * - At the top of the page the header has no flags and shows in the page's own tone.
- * - Scrolling down sets `data-away` (it slides up out of view); scrolling up sets `data-solid` (white
+ * - Scrolling down sets `data-away` (it slides up out of view); scrolling up sets `data-solid` (white glass
  *   ground, black text) and brings it back. Focus landing in a hidden header brings it back too.
  *
  * Mega menus: [data-mega-item] holding a [data-mega-toggle] button and its [data-mega-panel]
