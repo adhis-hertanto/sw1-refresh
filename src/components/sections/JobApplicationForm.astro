@@ -1,7 +1,7 @@
 ---
 /**
  * JobApplicationForm: the application for a role: a heading, the groups of fields one below the other, then
- * consent and the submit button. The fields have the familiar look (`look="standard"`) in body text size.
+ * consent and the submit button. The fields have the familiar look in body text size.
  *
  * Props
  *   job   The role applied for (sent along as `position`)
@@ -55,7 +55,6 @@ const controls: Record<string, { type: FieldType; autocomplete?: string; accept?
           const { half, type = 'text', ...control } = controls[field.name] ?? {};
           return (
             <FormField
-              look="standard"
               name={field.name}
               label={field.label}
               placeholder={field.placeholder}

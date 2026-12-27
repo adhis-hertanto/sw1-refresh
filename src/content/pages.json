@@ -228,7 +228,8 @@
         {
           "name": "email",
           "label": "Email",
-          "optional": false
+          "optional": false,
+          "placeholder": "name@example.com"
         },
         {
           "name": "company",

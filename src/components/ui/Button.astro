@@ -10,6 +10,8 @@
  *   primary    On dark grounds. No fill, white outline and label; white fill, black label on hover.
  *   secondary  Very light grey fill, black label; red fill, white label on hover.
  *   tertiary   On light grounds. No fill, grey outline, black label; red fill, white label on hover.
+ *   line       The exception, for View Gallery in a project's hero (dark ground): a label and a plus on a
+ *              white line as wide as its container. No fill on hover.
  *
  * Renders <a> when `href` is set, otherwise <button>. With `inert`, renders a
  * non-interactive <span> that looks identical (for links not wired up yet).
@@ -19,7 +21,7 @@ import type { HTMLAttributes } from 'astro/types';
 import Icon from './Icon.astro';
 import { withBase } from '@/lib/paths';
 
-type Level = 'solid' | 'primary' | 'secondary' | 'tertiary';
+type Level = 'solid' | 'primary' | 'secondary' | 'tertiary' | 'line';
 
 interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
   level?: Level;
@@ -32,13 +34,15 @@ interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
 const { level = 'solid', href, inert = false, type = 'button', class: className, ...rest } = Astro.props;
 const data = Object.fromEntries(Object.entries(rest).filter(([name]) => name.startsWith('data-')));
 
+const line = level === 'line';
 const looks: Record<Level, string> = {
   solid: 'border-ink bg-ink text-white',
   primary: 'border-white bg-transparent text-white',
   secondary: 'border-grey-100 bg-grey-100 text-ink',
   tertiary: 'border-ink/30 bg-transparent text-ink',
+  line: 'w-full justify-between gap-[0.75rem] border-b border-white pb-[0.625rem] text-control text-white max-lg:h-(--size-button-height) max-lg:w-auto max-lg:self-start max-lg:pb-0',
 };
-const hoverLooks: Record<Level, string> = {
+const hoverLooks: Record<Exclude<Level, 'line'>, string> = {
   solid: 'bg-red text-white',
   primary: 'bg-white text-ink',
   secondary: 'bg-red text-white',
@@ -48,7 +52,8 @@ const arrow =
   'flex w-0 shrink-0 justify-end overflow-hidden transition-[width] duration-[0.45s] ease-(--ease-open) group-hover/button:w-[1.625rem] group-focus-visible/button:w-[1.625rem] motion-reduce:transition-none';
 
 const classes = [
-  'group/button relative inline-flex shrink-0 cursor-pointer items-center rounded-full border p-[1rem] text-label whitespace-nowrap no-underline select-none disabled:pointer-events-none disabled:opacity-30',
+  'group/button relative inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap no-underline select-none disabled:pointer-events-none disabled:opacity-30',
+  !line && 'rounded-full border p-[1rem] text-label',
   looks[level],
   inert && 'pointer-events-none cursor-default',
   className,
@@ -57,29 +62,35 @@ const Tag = inert ? 'span' : href ? 'a' : 'button';
 const attributes = inert
   ? {}
   : {
-      'data-cursor-hide': '',
+      ...(!line && { 'data-cursor-hide': '' }),
       ...(href ? { href: href.startsWith('#') ? href : withBase(href), ...data } : { type, ...rest }),
     };
 ---
 
 <Tag data-appear-block {...attributes} class:list={classes}>
   <slot />
-  <span class={arrow} aria-hidden="true">
-    <Icon name="arrow-up-right" size={20} class="shrink-0" />
-  </span>
-  <span
-    aria-hidden="true"
-    data-hover-fill
-    class:list={[
-      'pointer-events-none absolute -inset-px flex items-center rounded-full p-[calc(1rem+1px)] [--fill-r:0%] group-hover/button:[--fill-r:142%] group-focus-visible/button:[--fill-r:142%]',
-      hoverLooks[level],
-    ]}
-  >
-    <slot />
-    <span class={arrow}>
-      <Icon name="arrow-up-right" size={20} class="shrink-0" />
-    </span>
-  </span>
+  {level === 'line' ? (
+    <Icon name="plus" size={16} />
+  ) : (
+    <>
+      <span class={arrow} aria-hidden="true">
+        <Icon name="arrow-up-right" size={20} class="shrink-0" />
+      </span>
+      <span
+        aria-hidden="true"
+        data-hover-fill
+        class:list={[
+          'pointer-events-none absolute -inset-px flex items-center rounded-full p-[calc(1rem+1px)] [--fill-r:0%] group-hover/button:[--fill-r:142%] group-focus-visible/button:[--fill-r:142%]',
+          hoverLooks[level],
+        ]}
+      >
+        <slot />
+        <span class={arrow}>
+          <Icon name="arrow-up-right" size={20} class="shrink-0" />
+        </span>
+      </span>
+    </>
+  )}
 </Tag>
 
 <script>

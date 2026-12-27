@@ -43,6 +43,7 @@ const controls: Record<string, { type: 'text' | 'email' | 'textarea'; autocomple
       autocomplete={controls[field.name]?.autocomplete}
       required={!field.optional}
       optional={field.optional}
+      placeholder={field.placeholder}
     />
   ))}
 </FormShell>
