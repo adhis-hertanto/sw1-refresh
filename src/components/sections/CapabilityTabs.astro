@@ -5,7 +5,8 @@
  * "Learn more" button, then all capabilities as ruled tabs. A red line runs along the top of the active tab
  * while it is up; when it is full the next one comes (islands/capability-tabs.ts).
  *
- * From 1024px it fills the first screen: the photo runs from the left edge of the page to the middle, and a
+ * From 640px it is exactly one screen tall: on tablets the photo takes the height that is left, from 1024px the
+ * tabs move closer together on a low screen (with a floor under which it may be taller). From 1024px the photo runs from the left edge of the page to the middle, and a
  * small photo at the top right shows what comes next. Below that everything stacks, photo first.
  *
  * All texts share one grid cell, so nothing jumps between short and long ones. Without JavaScript the first
@@ -34,16 +35,14 @@ const total = pad(services.length);
 <section
   data-capability-tabs
   aria-labelledby="capabilities-title"
-  class="bg-white px-(--size-margin-page) [--bar:calc(var(--size-header-logo)+var(--size-header-inset)*2)] pt-[calc(var(--bar)+var(--spacing-xs))] pb-xl text-ink lg:pt-(--bar) lg:pb-0"
+  class="bg-white px-(--size-margin-page) [--bar:calc(var(--size-header-logo)+var(--size-header-inset)*2)] pt-[calc(var(--bar)+var(--spacing-xs))] pb-xl text-ink sm:flex sm:min-h-svh sm:flex-col sm:pb-md lg:h-svh lg:min-h-[max(40rem,40vw)] lg:pt-(--bar) lg:pb-0"
 >
-  <div class="page-grid lg:min-h-[calc(100svh-var(--bar))] lg:grid-rows-[auto_1fr]">
+  <div class="page-grid sm:min-h-0 sm:flex-1 sm:grid-rows-[auto_minmax(14rem,1fr)_auto] lg:grid-rows-[auto_minmax(0,1fr)]">
     <div class="col-span-full relative lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:pt-sm">
       <h1 id="capabilities-title" data-appear-lead class="m-0 text-eyebrow-label text-ink-muted">
         {label}
         <span aria-hidden="true" data-appear-skip class="ml-3xs tabular-nums">
-          <span data-counter-current class="text-ink">
-            {pad(1)}
-          </span>
+          <span data-counter-current>{pad(1)}</span>
           {`/${total}`}
         </span>
       </h1>
@@ -77,7 +76,7 @@ const total = pad(services.length);
       data-cap-frame
       data-appear-reveal
       aria-hidden="true"
-      class="relative isolate col-span-full mt-sm aspect-4/3 touch-pan-y overflow-hidden bg-placeholder-light sm:aspect-16/9 lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:-ml-(--size-margin-page) lg:aspect-auto"
+      class="relative isolate col-span-full mt-sm aspect-4/3 touch-pan-y overflow-hidden bg-placeholder-light sm:aspect-auto lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:-ml-(--size-margin-page)"
     >
       {services.map((service, index) => (
         <span
@@ -99,7 +98,7 @@ const total = pad(services.length);
         </span>
       ))}
     </div>
-    <div class="col-span-full flex min-w-0 flex-col justify-end gap-xl pt-lg lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:gap-md lg:pb-sm">
+    <div class="col-span-full flex min-h-0 min-w-0 flex-col justify-end gap-xl pt-lg sm:gap-lg lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:gap-md lg:pb-sm">
       <div class="grid">
         {services.map((service, index) => (
           <div
@@ -111,7 +110,7 @@ const total = pad(services.length);
             aria-labelledby={`tab-${service.slug}`}
             class="invisible relative col-start-1 row-start-1 flex flex-col items-start opacity-0 data-active:visible data-active:opacity-100"
           >
-            <h2 data-appear-lead class="m-0 text-eyebrow-label text-ink">
+            <h2 data-appear-lead class="m-0 text-eyebrow-label text-ink-muted">
               {service.title}
             </h2>
             <Heading level={3} size="heading-md" pretty class="mt-xs mb-sm lg:max-w-[30rem]">
@@ -123,7 +122,12 @@ const total = pad(services.length);
           </div>
         ))}
       </div>
-      <div role="tablist" aria-label="Capabilities" aria-orientation="vertical" class="border-b border-rule">
+      <div
+        role="tablist"
+        aria-label="Capabilities"
+        aria-orientation="vertical"
+        class="flex min-h-0 flex-col border-b border-rule"
+      >
         {services.map((service, index) => (
           <a
             href={withBase(`/capabilities/${service.slug}`)}
@@ -133,7 +137,7 @@ const total = pad(services.length);
             aria-selected={index === 0 ? 'true' : 'false'}
             data-cap-tab={service.title}
             data-active={index === 0 ? '' : undefined}
-            class="relative flex gap-sm border-t border-rule py-[0.6875rem] text-label text-ink-faint no-underline transition-colors duration-(--duration-fast) hover:text-ink data-active:text-ink lg:py-[0.4375rem]"
+            class="relative flex items-center gap-sm border-t border-rule py-[0.6875rem] text-label text-ink-faint no-underline transition-colors duration-(--duration-fast) hover:text-ink data-active:text-ink lg:h-[2.1875rem] lg:min-h-[1.5rem] lg:shrink lg:py-0"
           >
             <span class="w-[1.5rem] shrink-0 tabular-nums">{pad(index + 1)}</span>
             <span>{service.title}</span>
