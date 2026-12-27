@@ -1,12 +1,13 @@
 /**
- * Menu island: opens and closes the full-page panel the header's Menu button (below 1024px) opens.
+ * Menu island: opens and closes the panel the header's Menu button (below 1024px) opens.
  *
- * - The Menu button (`[data-menu-toggle]`) opens; the close button, Esc or a click on a link closes.
+ * - The Menu button (`[data-menu-toggle]`) opens; the close button, Esc or a click on a link or on the overlay closes.
  *   Resizing to desktop width closes it at once.
  * - Focus moves to the first link on open and returns to the Menu button on close; Tab is
  *   trapped inside the panel and the rest of the page is made inert while open.
  * - Page scroll is locked while open (the panel scrolls inside itself).
- * - The panel is uncovered from the top down while its rows rise in one after the other, and the two lines
+ * - The panel is uncovered from the top down while its rows rise in one after the other and the overlay
+ *   (`[data-menu-scrim]`) fades in, and the two lines
  *   of the button's icon cross (`data-open` on the root); closing runs back up. Reduced motion skips it. Leaving the page (a link in the panel, or
  *   restoring the page from the back/forward cache) always leaves it closed.
  *
@@ -33,6 +34,7 @@ function setupMenu(root: HTMLElement): void {
 
   const panel = root.querySelector<HTMLElement>('[data-menu-panel]');
   const closeButton = root.querySelector<HTMLElement>('[data-menu-close]');
+  const scrim = root.querySelector<HTMLElement>('[data-menu-scrim]');
   const toggles = document.querySelectorAll<HTMLElement>(`[data-menu-toggle][aria-controls="${root.id}"]`);
   if (!panel || !closeButton || !toggles.length) return;
 
@@ -76,25 +78,27 @@ function setupMenu(root: HTMLElement): void {
     animations = [];
   };
 
-  /** Uncovers the root from the top down, or covers it again from where it is; at once under reduced motion. */
+  /** Uncovers the panel from the top down, or covers it again from where it is; at once under reduced motion. */
   const slide = (show: boolean): Promise<void> => {
     const style = getComputedStyle(root);
-    const from = animations.length > 0 ? style.clipPath : show ? 'inset(0 0 100% 0)' : 'inset(0)';
+    const moving = animations.length > 0;
+    const clip = moving ? getComputedStyle(panel).clipPath : 'none';
+    const from = clip !== 'none' ? clip : show ? 'inset(0 0 100% 0)' : 'inset(0)';
+    const dim = moving && scrim ? getComputedStyle(scrim).opacity : show ? '0' : '1';
     stop();
     // The browser has to see the icon's first state before it changes, or nothing crosses.
     if (show) void root.offsetWidth;
     root.toggleAttribute('data-open', show);
     if (reducedMotion.matches) return Promise.resolve();
 
-    const run = root.animate(
-      { clipPath: [from, show ? 'inset(0)' : 'inset(0 0 100% 0)'] },
-      {
-        duration: readDuration(root, show ? '--duration-slow' : '--duration-base'),
-        easing: style.getPropertyValue('--ease-mask').trim() || 'ease-in-out',
-        fill: 'forwards',
-      },
-    );
+    const timing: KeyframeAnimationOptions = {
+      duration: readDuration(root, show ? '--duration-slow' : '--duration-base'),
+      easing: style.getPropertyValue('--ease-mask').trim() || 'ease-in-out',
+      fill: 'forwards',
+    };
+    const run = panel.animate({ clipPath: [from, show ? 'inset(0)' : 'inset(0 0 100% 0)'] }, timing);
     animations = [run];
+    if (scrim) animations.push(scrim.animate({ opacity: [dim, show ? '1' : '0'] }, timing));
     if (show) {
       rows.forEach((row, index) => {
         animations.push(
@@ -172,7 +176,9 @@ function setupMenu(root: HTMLElement): void {
   toggles.forEach((toggle) => toggle.addEventListener('click', open));
   closeButton.addEventListener('click', () => close());
   root.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('a[href]')) close(false);
+    const target = event.target as Element;
+    if (target.closest('a[href]')) close(false);
+    else if (!panel.contains(target)) close();
   });
   desktop.addEventListener('change', () => {
     if (desktop.matches) close(false, true);

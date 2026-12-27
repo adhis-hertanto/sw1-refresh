@@ -1,17 +1,19 @@
 ---
 /**
- * Menu: the full-page panel the header's Menu button (below 1024px) opens. It covers the whole
- * viewport (black, white text, independent of the header's tone) and scrolls inside itself when
- * taller than the screen. Contents: a top bar that matches the header (logo left, "Close" and an
- * X right), the header's own links as large ruled rows, in the same order, and the social links as
- * underlined text at the bottom. Capabilities and Who we are unfold to their pages, one at a time
- * (native <details>; islands/accordion animates them). Hidden from 1024px up, where the header shows the links.
+ * Menu: the white panel the header's Menu button (below 1024px) opens over the page. It is as tall as its
+ * content, up to the whole screen, where it scrolls inside itself; the page below it goes under the same dark,
+ * blurred overlay as with the header's mega menus. Contents: a top bar that matches the header (logo left,
+ * "Close" and an X right), the main links in large type, a hairline, the "start a conversation" line with
+ * the email address, then the remaining links in small type with the social icons beside them.
+ * Capabilities and Who we are unfold to their pages, one at a time (native <details>; islands/accordion
+ * animates them). Hidden from 1024px up, where the header shows the links.
  *
  * Behaviour lives in src/islands/menu.ts (open/close, focus, scroll lock, motion).
  *
  * Props
  *   current  Path of the current page; its link gets aria-current and an underline.
- *   entries  The rows: label and destination (null: plain text), or label and `links` for one that unfolds.
+ *   main     The large rows: label and destination, or label and `links` for one that unfolds.
+ *   more     The small links.
  */
 import MenuIcon from './MenuIcon.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -23,10 +25,11 @@ import type { NavLink } from '@/lib/types';
 
 interface Props {
   current: string;
-  entries: (NavLink & { links?: NavLink[] })[];
+  main: (NavLink & { links?: NavLink[] })[];
+  more: NavLink[];
 }
 
-const { current, entries } = Astro.props;
+const { current, main, more } = Astro.props;
 const settings = await getSiteSettings();
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -34,47 +37,42 @@ const path = current.startsWith(base) ? current.slice(base.length) : current;
 const currentPath = path.replace(/\/$/, '') || '/';
 
 /** The deepest link containing the current path (a project page marks Projects). */
-const currentLink = entries
+const currentLink = [...main, ...more.map((link) => ({ ...link, links: [link] }))]
   .flatMap((entry) => entry.links ?? [entry])
   .filter((link) => link.href && `${currentPath}/`.startsWith(`${link.href}/`))
   .sort((a, b) => (b.href ?? '').length - (a.href ?? '').length)[0];
 
-const row = 'block py-xs text-heading-lg text-white';
+const row = 'block py-3xs text-heading-lg';
 const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
 ---
 
-<div
-  id="site-menu"
-  data-menu
-  hidden
-  inert
-  class="fixed inset-0 z-(--z-menu) h-dvh w-full bg-ink text-white lg:hidden"
->
+<div id="site-menu" data-menu hidden inert class="fixed inset-0 z-(--z-menu) h-dvh w-full lg:hidden">
+  <div data-menu-scrim aria-hidden="true" class="absolute inset-x-0 top-0 h-lvh bg-overlay backdrop-blur-overlay"></div>
   <div
     data-menu-panel
     role="dialog"
     aria-modal="true"
     aria-label="Menu"
-    class="flex h-full w-full flex-col overflow-x-hidden overflow-y-auto overscroll-contain px-(--size-margin-page) pt-(--size-header-inset) pb-[max(var(--spacing-md),env(safe-area-inset-bottom))]"
+    class="relative flex max-h-full w-full flex-col overflow-x-hidden overflow-y-auto overscroll-contain bg-white px-(--size-margin-page) pt-(--size-header-inset) pb-[max(var(--spacing-md),env(safe-area-inset-bottom))] text-ink"
   >
     <div class="flex shrink-0 items-center justify-between">
       <a href={withBase('/')} aria-label="SW1 Solutions home" class="block">
-        <Logo variant="light" size="var(--size-header-logo)" />
+        <Logo variant="primary" size="var(--size-header-logo)" />
       </a>
       <button
         type="button"
         data-menu-close
-        class="flex cursor-pointer items-center gap-2xs border-0 bg-transparent py-2xs text-label font-regular text-white"
+        class="flex cursor-pointer items-center gap-2xs border-0 bg-transparent py-2xs text-label font-regular text-ink"
       >
         Close
         <MenuIcon />
       </button>
     </div>
 
-    <nav aria-label="Site" class="mt-lg shrink-0">
-      <ul data-accordion class="m-0 list-none p-0">
-        {entries.map((entry) => (
-          <li data-menu-row class="border-t border-rule-dark-soft">
+    <nav aria-label="Site" class="contents">
+      <ul data-accordion class="m-0 mt-xl shrink-0 list-none p-0">
+        {main.map((entry) => (
+          <li data-menu-row>
             {entry.links ? (
               <details class="group/row">
                 <summary
@@ -95,13 +93,13 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
                   />
                 </summary>
                 <div data-accordion-panel>
-                  <ul class="m-0 list-none p-0 pb-sm">
+                  <ul class="m-0 list-none p-0 pt-3xs pb-sm">
                     {entry.links.map((link) => (
                       <li>
                         <Link
                           href={link.href ?? undefined}
                           current={link === currentLink}
-                          class:list={['block py-2xs text-title text-white-quiet', link === currentLink && 'text-white! underline']}
+                          class:list={['block py-2xs text-title', link === currentLink ? 'underline' : 'text-ink-soft']}
                         >
                           {link.label}
                         </Link>
@@ -122,20 +120,37 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
           </li>
         ))}
       </ul>
-    </nav>
 
-    <ul
-      data-menu-row
-      class="m-0 mt-auto flex shrink-0 list-none flex-wrap gap-x-md gap-y-xs border-t border-rule-dark-soft p-0 pt-sm"
-    >
-      {settings.socials.map((social) => (
-        <li>
-          <Link href={social.href ?? undefined} variant="underlined" external class="text-body text-white">
-            {networkNames[social.network]}
-          </Link>
-        </li>
-      ))}
-    </ul>
+      <div data-menu-row class="mt-xl shrink-0 border-t border-rule pt-md text-title">
+        <p class="m-0 text-ink-faint">{settings.footerHeading}</p>
+        <Link href={`mailto:${settings.email}`} variant="underlined">{settings.email}</Link>
+      </div>
+
+      <div data-menu-row class="mt-3xl flex shrink-0 items-end justify-between gap-sm">
+        <ul class="m-0 list-none p-0">
+          {more.map((link) => (
+            <li>
+              <Link
+                href={link.href ?? undefined}
+                current={link === currentLink}
+                class:list={['block py-3xs text-title', link === currentLink && 'underline']}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul class="m-0 -mr-2xs flex list-none gap-2xs p-0">
+          {settings.socials.map((social) => (
+            <li>
+              <Link href={social.href ?? undefined} external class="block p-2xs">
+                <Icon name={social.network} size={24} label={networkNames[social.network]} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
   </div>
 </div>
 
