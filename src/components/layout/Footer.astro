@@ -11,6 +11,7 @@
  */
 import Container from './Container.astro';
 import Heading from '@/components/ui/Heading.astro';
+import Icon from '@/components/ui/Icon.astro';
 import Link from '@/components/ui/Link.astro';
 import Text from '@/components/ui/Text.astro';
 import { getSiteSettings } from '@/lib/content';
@@ -79,8 +80,9 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
       <p class="order-3 col-span-4 m-0 sm:order-1 lg:col-span-5">
         {settings.copyright}
       </p>
-      <a href="#" data-scroll-next class="order-2 col-span-2 text-ink/30 no-underline underline-offset-4 hover:underline max-sm:justify-self-end sm:justify-self-start lg:col-span-4">
+      <a href="#" data-scroll-next class="order-2 col-span-2 inline-flex items-center gap-3xs text-ink/30 no-underline underline-offset-4 hover:underline max-sm:justify-self-end sm:justify-self-start lg:col-span-4">
         Back to top
+        <Icon name="arrow-up" size={16} />
       </a>
       <ul class="order-1 col-span-2 m-0 flex list-none flex-wrap gap-x-2xs p-0 sm:order-3 lg:col-span-3">
         {settings.socials.map((social, index) => (
