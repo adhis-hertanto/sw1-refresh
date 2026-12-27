@@ -13,7 +13,28 @@ const EASE = 0.1;
 const isLocked = (): boolean =>
   [document.documentElement, document.body].some((el) => getComputedStyle(el).overflowY === 'hidden');
 
+/** A glide's time grows with its distance (px a second), within these limits (s). */
+const GLIDE_SPEED = 2600;
+const GLIDE_MIN = 0.9;
+const GLIDE_MAX = 2.2;
+
 let lenis: Lenis | null = null;
+
+/**
+ * Glides the page to an element (its scroll margin counts) or a position; wheel or touch takes over at any time.
+ * Returns false, having done nothing, under reduced motion.
+ */
+export function glideTo(target: HTMLElement | number): boolean {
+  if (!lenis) return false;
+  const distance = Math.abs(
+    typeof target === 'number' ? target - window.scrollY : target.getBoundingClientRect().top,
+  );
+  lenis.scrollTo(target, {
+    duration: Math.min(GLIDE_MAX, Math.max(GLIDE_MIN, distance / GLIDE_SPEED)),
+    easing: (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2),
+  });
+  return true;
+}
 
 export function initSlowScroll(): void {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -35,7 +56,7 @@ export function initSlowScroll(): void {
   reduced.addEventListener('change', sync);
   sync();
 
-  // End any easing still running, so it cannot override a jump (Back to top, view toggle, Page Down).
+  // End any easing still running, so it cannot override a jump (view toggle, Page Down).
   const settle = (): void => {
     if (lenis?.isScrolling === 'smooth') lenis.scrollTo(window.scrollY, { immediate: true, force: true });
   };

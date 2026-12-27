@@ -1,21 +1,28 @@
 /**
- * Scroll next island: [data-scroll-next] links glide to the section they point at instead of jumping.
- * With reduced motion the browser jumps as usual. Focus moves along, as it does with a plain anchor.
- * Idempotent.
+ * Scroll next island: [data-scroll-next] links glide to the section they point at instead of jumping (the
+ * heroes' down arrow, Apply Now on a job page), and "#" glides to the top (Back to top). The glide is
+ * islands/slow-scroll's; under reduced motion the browser jumps as usual. Focus moves along, as it does
+ * with a plain anchor. One listener on the document, started by the BaseLayout. Idempotent.
  */
+import { glideTo } from './slow-scroll';
+
+let started = false;
+
 export function initScrollNext(): void {
-  document.querySelectorAll<HTMLAnchorElement>('a[data-scroll-next]').forEach((link) => {
-    if (link.dataset.scrollNextReady) return;
-    link.dataset.scrollNextReady = 'true';
-    link.addEventListener('click', (event) => {
-      const target = document.getElementById(link.hash.slice(1));
-      if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      event.preventDefault();
-      target.tabIndex = -1;
-      target.style.outline = 'none';
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: 'smooth' });
-    });
+  if (started) return;
+  started = true;
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link =
+      event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-scroll-next]') : null;
+    if (!link) return;
+    const toTop = link.getAttribute('href') === '#';
+    const target = toTop ? document.body : document.getElementById(link.hash.slice(1));
+    if (!target || !glideTo(toTop ? 0 : target)) return;
+    event.preventDefault();
+    target.tabIndex = -1;
+    target.style.outline = 'none';
+    target.focus({ preventScroll: true });
+    if (toTop) target.removeAttribute('tabindex');
   });
 }
