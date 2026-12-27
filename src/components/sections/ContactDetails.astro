@@ -1,16 +1,16 @@
 ---
 /**
- * ContactDetails: General Enquiries (email, phone) and Office Address as eyebrow-headed lists of
- * ruled rows. Email and phone link out (mailto:, tel:); the address is plain text.
+ * ContactDetails: General Enquiries (email, phone) and Office Address in the same style as a
+ * project's details, without labels. Email and phone link out (mailto:, tel:); the address is plain text.
  *
  * Props
- *   enquiriesHeading  Eyebrow above the email and phone rows
- *   addressHeading    Eyebrow above the address
+ *   enquiriesHeading  Subheading above the email and phone rows
+ *   addressHeading    Subheading above the address
  *   email             Email address
  *   phone             Display text and tel: href
  *   address           Address lines
  */
-import Eyebrow from '@/components/ui/Eyebrow.astro';
+import InfoBlock from '@/components/ui/InfoBlock.astro';
 import Link from '@/components/ui/Link.astro';
 import Text from '@/components/ui/Text.astro';
 
@@ -26,31 +26,22 @@ const { enquiriesHeading, addressHeading, email, phone, address } = Astro.props;
 ---
 
 <div>
-  <Eyebrow as="h2" class="mb-xs">
-    {enquiriesHeading}
-  </Eyebrow>
-  <ul class="m-0 list-none border-t border-rule p-0">
-    <li class="border-b border-rule py-sm">
-      <Text as="span">
+  <InfoBlock heading={enquiriesHeading}>
+    <ul class="m-0 flex list-none flex-col gap-(--size-spec-row-pad) p-0">
+      <Text as="li" size="spec-row">
         <Link href={`mailto:${email}`} class="text-ink">
           {email}
         </Link>
       </Text>
-    </li>
-    <li class="border-b border-rule py-sm">
-      <Text as="span">
+      <Text as="li" size="spec-row">
         <Link href={phone.href} class="text-ink">
           {phone.display}
         </Link>
       </Text>
-    </li>
-  </ul>
-
-  <Eyebrow as="h2" class="mt-lg mb-xs">
-    {addressHeading}
-  </Eyebrow>
-  <div class="border-t border-b border-rule py-sm">
-    <Text as="address">
+    </ul>
+  </InfoBlock>
+  <InfoBlock heading={addressHeading}>
+    <Text as="address" size="spec-row">
       {address.map((line, index) => (
         <>
           {index > 0 && <br />}
@@ -58,5 +49,5 @@ const { enquiriesHeading, addressHeading, email, phone, address } = Astro.props;
         </>
       ))}
     </Text>
-  </div>
+  </InfoBlock>
 </div>

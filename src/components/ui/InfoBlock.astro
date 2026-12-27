@@ -1,0 +1,26 @@
+---
+/**
+ * InfoBlock: a small block of facts: a grey subheading on a hairline, with what the slot holds below it.
+ * Project details, Services and the Contact page's details share it, so they look alike. Blocks that
+ * follow each other keep the same distance.
+ *
+ * Props
+ *   heading  The subheading
+ *   as       Heading level (default h2)
+ */
+import Eyebrow from './Eyebrow.astro';
+import Rule from './Rule.astro';
+
+interface Props {
+  heading: string;
+  as?: 'h2' | 'h3';
+}
+
+const { heading, as = 'h2' } = Astro.props;
+---
+
+<div class="not-first:mt-(--size-info-block-gap)">
+  <Eyebrow as={as}>{heading}</Eyebrow>
+  <Rule class="my-[0.875rem]" />
+  <slot />
+</div>

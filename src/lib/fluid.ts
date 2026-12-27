@@ -78,7 +78,6 @@ export const typeScale = {
   'heading-sm': { size: [24, 32], lineHeight: [30, 38], tracking: [0, -0.5], weight: 400 },
   'heading-xs': { size: [22, 28], lineHeight: [28, 34], weight: 400 },
   'body-xl': { size: [18, 24], lineHeight: [27, 34], weight: 300 },
-  'details-title': { size: [32, 24], lineHeight: [36, 30], tracking: [-0.5, -0.25], weight: 400 },
   'project-body': { size: [18, 17], lineHeight: [27, 26], weight: 300 },
   'spec-row': { size: [16, 14], lineHeight: [22, 20], weight: 300 },
   'related-link': { size: [18, 24], lineHeight: [24, 30], weight: 600 },
