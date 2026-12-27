@@ -1035,35 +1035,34 @@
       "testimonial": null,
       "gallery": [
         {
-          "url": "/images/projects/etiqa-twins/01.webp",
-          "alt": "Etiqa Twins Lobby & Common Areas, image 1"
-        },
-        {
-          "url": "/images/projects/etiqa-twins/02.webp",
-          "alt": "Etiqa Twins Lobby & Common Areas, image 2"
-        },
-        {
-          "url": "/images/projects/etiqa-twins/03.webp",
-          "alt": "Etiqa Twins Lobby & Common Areas, image 3"
+          "url": "/images/projects/etiqa-twins/06.webp",
+          "alt": "Etiqa Twins Lobby & Common Areas, lobby"
         },
         {
           "url": "/images/projects/etiqa-twins/04.webp",
-          "alt": "Etiqa Twins Lobby & Common Areas, image 4"
+          "alt": "Etiqa Twins Lobby & Common Areas, image 2"
         },
         {
           "url": "/images/projects/etiqa-twins/05.webp",
+          "alt": "Etiqa Twins Lobby & Common Areas, image 3"
+        },
+        {
+          "url": "/images/projects/etiqa-twins/03.webp",
+          "alt": "Etiqa Twins Lobby & Common Areas, image 4"
+        },
+        {
+          "url": "/images/projects/etiqa-twins/02.webp",
           "alt": "Etiqa Twins Lobby & Common Areas, image 5"
         },
         {
-          "url": "/images/projects/etiqa-twins/06.webp",
+          "url": "/images/projects/etiqa-twins/01.webp",
           "alt": "Etiqa Twins Lobby & Common Areas, image 6"
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/etiqa-twins/main.webp",
+        "url": "/images/projects/etiqa-twins/06.webp",
         "alt": "Etiqa Twins Lobby & Common Areas"
-      },
-      "thumbnail_of": "/images/projects/etiqa-twins/01.webp"
+      }
     }
   },
   {
