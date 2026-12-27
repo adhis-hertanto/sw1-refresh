@@ -1,0 +1,108 @@
+---
+/**
+ * ValuesTrack: the company values, opened like Overview: eyebrow, a hairline, the large heading. Below them a
+ * row of white cards, each with a large pale-grey number, the value's name and its text, that slides sideways
+ * and swings up around a corner as the page scrolls, like Who we are on Home (islands/who-track.ts). Here the
+ * eyebrow, hairline and heading stay on screen with the cards, so the cards take the height that is left.
+ * The ground fades from the white of the section above to light grey, which it has reached behind the cards.
+ * Without JavaScript or with reduced motion the cards are a normal row that scrolls sideways.
+ * The numbers are decorative (hidden from assistive tech, which reads an ordered list).
+ *
+ * Props
+ *   eyebrow  string
+ *   heading  Section heading. A "\n" is a line break from 1024px up (a space on phones).
+ *   values   Title and body of each value, in order.
+ */
+import Container from '@/components/layout/Container.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Rule from '@/components/ui/Rule.astro';
+import Text from '@/components/ui/Text.astro';
+import type { AboutPage } from '@/lib/types';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  values: AboutPage['values'];
+}
+
+const { eyebrow, heading, values } = Astro.props;
+const lines = heading.split('\n');
+---
+
+<section
+  aria-labelledby="about-values-title"
+  class="overflow-x-clip bg-[linear-gradient(to_bottom,var(--color-white),var(--color-grey-100)_26rem)] pt-4xl pb-4xl text-ink"
+>
+  <div data-who-outer>
+    <div data-who-frame data-who-whole class="stage:sticky">
+      <Container>
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <Rule class="mt-sm mb-(--size-block-gap)" />
+        <Heading id="about-values-title" level={2} size="story-lead">
+          {lines.map((line, index) => (
+            <Fragment>
+              {index > 0 && (
+                <>
+                  <br class="max-lg:hidden" />{' '}
+                </>
+              )}
+              {line}
+            </Fragment>
+          ))}
+        </Heading>
+      </Container>
+      <div class="mt-(--gap) overflow-x-auto stage:overflow-visible">
+        <ol
+          role="list"
+          data-who-track
+          class="relative m-0 flex w-max list-none gap-sm px-(--edge) will-change-transform"
+        >
+          {values.map((value, index) => (
+            <li class="w-(--card) flex-none origin-bottom">
+              <div
+                data-appear-reveal
+                class="flex h-full min-h-(--card-height) flex-col justify-between gap-md rounded-[0.625rem] bg-white p-md"
+              >
+                <p aria-hidden="true" class="m-0 text-numeral-lg text-grey-100">
+                  {String(index + 1).padStart(2, '0')}
+                </p>
+                <div>
+                  <Heading level={3} size="heading-xs">
+                    {value.title}
+                  </Heading>
+                  <Text class="mt-2xs lg:max-w-[24rem]">{value.body}</Text>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-who-frame] {
+    --gap: clamp(1.5rem, 6svh, var(--size-block-gap));
+    --edge: var(--size-margin-page);
+    --card: calc(100vw - 2 * var(--size-margin-page));
+    /* What the eyebrow, heading and site header leave of the screen. */
+    --card-height: clamp(18rem, 100svh - 27rem, 30rem);
+  }
+  @media (min-width: 40rem) {
+    [data-who-frame] {
+      --card: calc((100vw - 2 * var(--size-margin-page) + var(--spacing-sm)) * 5 / 8 - var(--spacing-sm));
+    }
+  }
+  @media (min-width: 64rem) {
+    [data-who-frame] {
+      --card: calc((100vw - 2 * var(--size-margin-page) + var(--spacing-sm)) * 5 / 12 - var(--spacing-sm));
+    }
+  }
+</style>
+
+<script>
+  import { initWhoTrack } from '@/islands/who-track';
+  initWhoTrack();
+</script>

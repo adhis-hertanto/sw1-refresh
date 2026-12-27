@@ -1,6 +1,6 @@
 /**
  * Who we are track island: turns page scrolling into sideways movement of the cards (see
- * components/sections/WhoWeAre.astro).
+ * components/sections/WhoWeAre.astro and ValuesTrack.astro).
  *
  * Active when motion is allowed; otherwise the track stays a normal sideways-scrolling row. The frame
  * is held in place with CSS `position: sticky`; this script gives the outer box the height that takes
@@ -14,6 +14,9 @@
  *
  * Where it is held: heading and cards centred together if both fit on screen (phones, tall windows);
  * otherwise the cards alone are centred, and the gap (--gap) grows so the heading has just left.
+
+ * With [data-who-whole] on the frame the heading always stays: on a screen too short for the clear space the
+ * frame is centred all the same, and one taller than the screen shows its lower end, the cards.
  *
  * Markup: [data-who-outer] > [data-who-frame] > [data-who-track] > cards. Keyboard focus on a card
  * scrolls the page to where that card is in view.
@@ -91,6 +94,9 @@ function setUp(outer: HTMLElement): void {
     const centred = Math.max(0, (screen - row) / 2);
     if (frame.offsetHeight + designPx(CLEAR) * 2 <= screen) {
       pinTop = (screen - frame.offsetHeight) / 2;
+    } else if (frame.hasAttribute('data-who-whole')) {
+      const spare = screen - frame.offsetHeight;
+      pinTop = spare > 0 ? spare / 2 : spare;
     } else {
       frame.style.setProperty('--gap', `max(var(--size-who-gap), ${centred + designPx(DESCENDERS)}px)`);
       pinTop = centred - (frame.offsetHeight - row);

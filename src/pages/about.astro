@@ -7,7 +7,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import AboutStory from '@/components/sections/AboutStory.astro';
 import CertificationAccordion from '@/components/sections/CertificationAccordion.astro';
 import PageHero from '@/components/sections/PageHero.astro';
-import ValuesGrid from '@/components/sections/ValuesGrid.astro';
+import ValuesTrack from '@/components/sections/ValuesTrack.astro';
 import { getPage } from '@/lib/content';
 
 const about = await getPage('about');
@@ -27,7 +27,7 @@ const about = await getPage('about');
     founder={about.founder}
     sectionId="our-story"
   />
-  <ValuesGrid eyebrow={about.valuesEyebrow} heading={about.valuesHeading} values={about.values} />
+  <ValuesTrack eyebrow={about.valuesEyebrow} heading={about.valuesHeading} values={about.values} />
   <CertificationAccordion
     eyebrow={about.certificationsEyebrow}
     heading={about.certificationsHeading}
