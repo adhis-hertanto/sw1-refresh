@@ -1,7 +1,8 @@
 ---
 /**
  * ValuesTrack: the company values, opened like Overview: eyebrow, a hairline, the large heading. Below them a
- * row of white cards, each with a large pale-grey number, the value's name and its text, that slides sideways
+ * row of white cards, each with a small number left of the value's name (like the points of Culture on Join Us)
+ * and its text at the bottom, lined up under the name. The row slides sideways
  * and swings up around a corner as the page scrolls, like Who we are on Home (islands/who-track.ts). Here the
  * eyebrow, hairline and heading stay on screen with the cards, so the cards take the height that is left.
  * The ground fades from the white of the section above to light grey, which it has reached behind the cards.
@@ -65,30 +66,26 @@ const lines = heading.split('\n');
               <div
                 data-appear-reveal
                 data-cursor-hide
-                class="group relative flex h-full min-h-(--card-height) flex-col justify-between gap-md bg-white p-md"
+                class="group relative grid h-full min-h-(--card-height) grid-cols-5 grid-rows-[auto_1fr] items-baseline gap-x-sm gap-y-md bg-white p-md"
               >
-                <p aria-hidden="true" class="m-0 text-numeral-lg text-grey-100">
+                <p aria-hidden="true" class="m-0 text-project-body">
                   {String(index + 1).padStart(2, '0')}
                 </p>
-                <div>
-                  <Heading level={3} size="heading-xs">
-                    {value.title}
-                  </Heading>
-                  <Text class="mt-2xs lg:max-w-[24rem]">{value.body}</Text>
-                </div>
+                <Heading level={3} size="heading-xs" pretty class="col-span-4">
+                  {value.title}
+                </Heading>
+                <Text class="col-span-4 col-start-2 self-end">{value.body}</Text>
                 <div
                   aria-hidden="true"
                   data-appear-skip
                   data-hover-fill="group"
-                  class="pointer-events-none absolute inset-0 flex flex-col justify-between gap-md bg-red p-md text-white [--fill-r:0%] group-hover:[--fill-r:142%]"
+                  class="pointer-events-none absolute inset-0 grid grid-cols-5 grid-rows-[auto_1fr] items-baseline gap-x-sm gap-y-md bg-red p-md text-white [--fill-r:0%] group-hover:[--fill-r:142%]"
                 >
-                  <p class="m-0 text-numeral-lg">{String(index + 1).padStart(2, '0')}</p>
-                  <div>
-                    <p class="m-0 text-heading-xs">{value.title}</p>
-                    <Text tone="white" class="mt-2xs lg:max-w-[24rem]">
-                      {value.body}
-                    </Text>
-                  </div>
+                  <p class="m-0 text-project-body">{String(index + 1).padStart(2, '0')}</p>
+                  <p class="col-span-4 m-0 text-heading-xs [text-wrap:pretty]">{value.title}</p>
+                  <Text tone="white" class="col-span-4 col-start-2 self-end">
+                    {value.body}
+                  </Text>
                 </div>
               </div>
             </li>
