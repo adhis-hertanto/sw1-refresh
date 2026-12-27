@@ -36,7 +36,7 @@ const { title, description, current = Astro.url.pathname, headerTone, footer = t
 
 const documentTitle = title ? `${title} | SW1 Solutions` : 'SW1 Solutions';
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const fonts = ['HKGrotesk-Light', 'HKGrotesk-Regular', 'HKGrotesk-Bold'];
+const fonts = ['HKGrotesk-Light', 'HKGrotesk-Regular'];
 ---
 
 <!doctype html>
