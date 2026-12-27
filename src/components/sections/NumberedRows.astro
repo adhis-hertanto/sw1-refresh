@@ -2,7 +2,8 @@
 /**
  * NumberedRows: a heading, then rows separated by hairlines, each with a large pale-grey figure on
  * the left (a step number) and a sentence on the right (stacked on narrow
- * screens): three columns wide from 1024px, its lines of even length so no word is left alone. Used for the Service methodology.
+ * screens). The sentence is three of the four columns wide on phones and four columns wide from
+ * there up, with lines of even length so no word is left alone. Used for the Service methodology.
  *
  * The figure is decorative (aria-hidden); a visually hidden copy precedes the sentence so
  * assistive tech reads "1. Early collaboration ...".
@@ -43,7 +44,7 @@ const { eyebrow, heading, rows, id } = Astro.props;
         >
           {row.figure}
         </p>
-        <Text size="body-xl" class="col-span-4 [text-wrap:balance] lg:col-span-3">
+        <Text size="body-xl" class="col-span-3 [text-wrap:balance] sm:col-span-4">
           <span class="sr-only">{row.figure} </span>
           {row.text}
         </Text>
