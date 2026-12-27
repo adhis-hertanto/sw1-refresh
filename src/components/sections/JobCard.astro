@@ -1,0 +1,56 @@
+---
+/**
+ * JobCard: the summary beside a vacancy: a light grey card with the role, the location and "Apply now",
+ * which glides to the application form. Beside the text it stays on screen while the page scrolls; on
+ * phones it comes first and scrolls away. A link back to the open roles follows it.
+ *
+ * Props
+ *   job    The role
+ *   copy   Labels from the "job-application" page
+ *   apply  Id of the application section
+ */
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Link from '@/components/ui/Link.astro';
+import Text from '@/components/ui/Text.astro';
+import type { Job, JobApplicationPage } from '@/lib/types';
+
+interface Props {
+  job: Job;
+  copy: JobApplicationPage;
+  apply: string;
+}
+
+const { job, copy, apply } = Astro.props;
+const facts = [
+  { label: copy.roleLabel, value: job.title },
+  { label: copy.locationLabel, value: job.location },
+];
+---
+
+<aside
+  aria-label={copy.eyebrow}
+  class="col-span-full sm:sticky sm:top-[calc(var(--size-header-height)+var(--spacing-sm))] sm:col-span-3 sm:self-start lg:col-span-4"
+>
+  <div data-appear-block class="bg-grey-50 p-sm lg:p-md">
+    <dl class="m-0 flex flex-col gap-sm">
+      {facts.map((fact) => (
+        <div>
+          <Text as="dt" size="spec-row" tone="faint">
+            {fact.label}
+          </Text>
+          <Text as="dd" size="title" class="mt-3xs">
+            {fact.value}
+          </Text>
+        </div>
+      ))}
+    </dl>
+    <Button href={`#${apply}`} icon="arrow-down" stretch class="mt-md" data-scroll-next>
+      {copy.applyLabel}
+    </Button>
+  </div>
+  <Link href="/join-us" class="mt-sm inline-flex items-center gap-2xs text-article-card-text max-sm:hidden">
+    <Icon name="arrow-left" size={20} />
+    {copy.backLabel}
+  </Link>
+</aside>

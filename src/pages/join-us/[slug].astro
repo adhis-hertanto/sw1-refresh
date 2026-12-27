@@ -1,13 +1,16 @@
 ---
 /**
- * Job: one page per open role, no photos. Two views of it, switched at the top: what the role is about,
- * and the application form at ?view=application (island view-switch). Without JavaScript both show, one
- * below the other.
+ * Job: one page per open role, no photos. The title, then a card with the role, location and "Apply now" that
+ * stays beside the job description and, below a divider, the application form.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/layout/Section.astro';
 import JobApplicationForm from '@/components/sections/JobApplicationForm.astro';
-import JobHeader from '@/components/sections/JobHeader.astro';
+import JobCard from '@/components/sections/JobCard.astro';
 import JobOverview from '@/components/sections/JobOverview.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Rule from '@/components/ui/Rule.astro';
 import { getJobs, getPage } from '@/lib/content';
 
 export async function getStaticPaths() {
@@ -20,25 +23,26 @@ const job = jobs.find((item) => item.slug === slug);
 if (!job) throw new Error(`Unknown job: ${slug}`);
 ---
 
-<BaseLayout
-  headerTone="dark"
-  title={`${job.title}, ${copy.title}`}
-  description={job.sections[0]?.text ?? undefined}
->
-  <script is:inline slot="head">
-    if (new URLSearchParams(location.search).get('view') === 'application') {
-      document.documentElement.setAttribute('data-view-application', '');
-    }
-  </script>
-  <JobHeader job={job} copy={copy} />
-  <div data-view-panel="overview" tabindex="-1" class="outline-none in-data-view-application:hidden">
-    <JobOverview job={job} copy={copy} />
-  </div>
-  <div
-    data-view-panel="application"
-    tabindex="-1"
-    class="outline-none in-[[data-js]:not([data-view-application])]:hidden"
-  >
-    <JobApplicationForm job={job} copy={copy} />
-  </div>
+<BaseLayout headerTone="dark" title={job.title} description={job.sections[0]?.text ?? undefined}>
+  <Section top="page" bottom="lg" labelledby="job-title">
+    <Eyebrow class="mb-xs">{copy.eyebrow}</Eyebrow>
+    <Heading level={1} size="display" id="job-title">
+      {job.title}
+    </Heading>
+    <Rule class="my-lg" />
+    <div class="page-grid gap-y-lg">
+      <JobCard job={job} copy={copy} apply="apply" />
+      <div class="col-span-full min-w-0 sm:col-span-5 lg:col-span-7 lg:col-start-6">
+        <JobOverview job={job} />
+        <Rule class="mt-xl" />
+        <section
+          id="apply"
+          aria-labelledby="job-form-title"
+          class="scroll-mt-(--size-header-height) pt-xl outline-none"
+        >
+          <JobApplicationForm job={job} copy={copy} />
+        </section>
+      </div>
+    </div>
+  </Section>
 </BaseLayout>

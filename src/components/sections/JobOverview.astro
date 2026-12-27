@@ -1,58 +1,38 @@
 ---
 /**
- * JobOverview: what a role is about, as ruled rows: the heading of each part at the left, its text or
- * bullet list at the right. The last row leads back to the open roles and on to the application.
+ * JobOverview: what a role is about: each part of the job description as a heading with its text or
+ * bullet list below it.
  *
  * Props
  *   job   The role (sections)
- *   copy  Labels from the "job-application" page
  */
-import Section from '@/components/layout/Section.astro';
-import TwoColumn from '@/components/layout/TwoColumn.astro';
-import Button from '@/components/ui/Button.astro';
 import Heading from '@/components/ui/Heading.astro';
-import Icon from '@/components/ui/Icon.astro';
-import Link from '@/components/ui/Link.astro';
 import Text from '@/components/ui/Text.astro';
-import type { Job, JobApplicationPage } from '@/lib/types';
+import type { Job } from '@/lib/types';
 
 interface Props {
   job: Job;
-  copy: JobApplicationPage;
 }
 
-const { job, copy } = Astro.props;
+const { job } = Astro.props;
 ---
 
-<Section top="none" bottom="lg" label={copy.overviewLabel}>
+<div class="flex flex-col gap-xl">
   {job.sections.map((section) => (
-    <TwoColumn ratio="5/6" class="border-b border-rule py-lg">
-      <Heading slot="start" level={2} size="heading-xs">
+    <section>
+      <Heading level={2} size="heading-xs" class="mb-sm">
         {section.heading}
       </Heading>
-      <Fragment slot="end">
-        {section.text && <Text size="project-body">{section.text}</Text>}
-        {section.list.length > 0 && (
-          <ul role="list" class="bullet-list m-0 flex flex-col gap-xs">
-            {section.list.map((item) => (
-              <Text as="li" size="project-body">
-                {item}
-              </Text>
-            ))}
-          </ul>
-        )}
-      </Fragment>
-    </TwoColumn>
+      {section.text && <Text size="project-body">{section.text}</Text>}
+      {section.list.length > 0 && (
+        <ul role="list" class="bullet-list m-0 flex flex-col gap-xs">
+          {section.list.map((item) => (
+            <Text as="li" size="project-body">
+              {item}
+            </Text>
+          ))}
+        </ul>
+      )}
+    </section>
   ))}
-  <TwoColumn ratio="5/6" class="pt-lg">
-    <Link slot="start" href="/join-us" class="inline-flex items-center gap-2xs text-article-card-text">
-      <Icon name="arrow-left" size={20} />
-      {copy.backLabel}
-    </Link>
-    <div slot="end" data-view-link="application">
-      <Button href={`${job.href}?view=application`} stretch>
-        {copy.applyLabel}
-      </Button>
-    </div>
-  </TwoColumn>
-</Section>
+</div>

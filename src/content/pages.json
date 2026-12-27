@@ -566,9 +566,10 @@
     },
     "acf": {
       "heading": "Job Application",
-      "overview_label": "Overview",
-      "application_label": "Application",
-      "apply_label": "Apply for this role",
+      "eyebrow": "Job Vacancies",
+      "role_label": "Job Role",
+      "location_label": "Location",
+      "apply_label": "Apply Now",
       "back_label": "Back to Join us",
       "form_groups": [
         {
@@ -576,8 +577,9 @@
           "fields": [
             {
               "name": "resume",
-              "label": "PDF or Word document",
-              "optional": true
+              "label": "Your file",
+              "optional": true,
+              "placeholder": "PDF or Word document"
             }
           ]
         },
@@ -597,7 +599,8 @@
             {
               "name": "email",
               "label": "Email",
-              "optional": false
+              "optional": false,
+              "placeholder": "name@example.com"
             },
             {
               "name": "phone",
@@ -612,12 +615,14 @@
             {
               "name": "portfolio_url",
               "label": "Portfolio URL",
-              "optional": true
+              "optional": true,
+              "placeholder": "https://"
             },
             {
               "name": "linkedin_url",
               "label": "LinkedIn profile URL",
-              "optional": true
+              "optional": true,
+              "placeholder": "linkedin.com/in/"
             },
             {
               "name": "notice_period",

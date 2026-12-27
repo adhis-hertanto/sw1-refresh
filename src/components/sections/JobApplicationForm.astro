@@ -1,14 +1,12 @@
 ---
 /**
- * JobApplicationForm: the application for a role, in the same ruled rows as its overview: the name of
- * each group of fields at the left, the fields at the right, then consent and the submit button.
+ * JobApplicationForm: the application for a role: a heading, the groups of fields one below the other, then
+ * consent and the submit button. The fields have the familiar look (`look="standard"`) in body text size.
  *
  * Props
  *   job   The role applied for (sent along as `position`)
  *   copy  Field groups, labels and messages from the "job-application" page
  */
-import Section from '@/components/layout/Section.astro';
-import TwoColumn from '@/components/layout/TwoColumn.astro';
 import FormChoice from '@/components/ui/FormChoice.astro';
 import FormField, { type FieldType } from '@/components/ui/FormField.astro';
 import FormShell from '@/components/ui/FormShell.astro';
@@ -35,57 +33,56 @@ const controls: Record<string, { type: FieldType; autocomplete?: string; accept?
   };
 ---
 
-<Section top="none" bottom="lg" labelledby="job-form-title">
-  <h2 id="job-form-title" class="sr-only">
-    {copy.title}: {job.title}
-  </h2>
-  <FormShell
-    kind="application"
-    labelledby="job-form-title"
-    submitLabel={form.submitLabel}
-    messages={form.messages}
-    upload
-    aligned
-  >
-    <input type="hidden" name="position" value={job.title} />
-    {form.groups.map((group) => (
-      <TwoColumn ratio="5/6" class="border-b border-rule py-lg">
-        <Heading slot="start" level={3} size="heading-xs">
-          {group.heading}
-        </Heading>
-        <div slot="end" class="grid gap-sm sm:grid-cols-2">
-          {group.fields.map((field) => {
-            const { half, type = 'text', ...control } = controls[field.name] ?? {};
-            return (
-              <FormField
-                name={field.name}
-                label={field.label}
-                type={type}
-                {...control}
-                required={!field.optional}
-                optional={field.optional}
-                class={half ? undefined : 'sm:col-span-2'}
-              />
-            );
-          })}
-        </div>
-      </TwoColumn>
-    ))}
-    <TwoColumn ratio="5/6" class="pt-lg">
-      <Heading slot="start" level={3} size="heading-xs">
-        {form.consent.heading}
+<Heading level={2} size="heading-lg" id="job-form-title" class="mb-lg">
+  {copy.title}
+</Heading>
+<FormShell
+  kind="application"
+  labelledby="job-form-title"
+  submitLabel={form.submitLabel}
+  messages={form.messages}
+  upload
+  spacing="groups"
+>
+  <input type="hidden" name="position" value={job.title} />
+  {form.groups.map((group) => (
+    <div>
+      <Heading level={3} size="heading-xs" class="mb-sm">
+        {group.heading}
       </Heading>
-      <FormChoice
-        slot="end"
-        name="consent"
-        legend={form.consent.text}
-        options={[
-          { value: 'yes', label: form.consent.yes },
-          { value: 'no', label: form.consent.no },
-        ]}
-        required
-        acceptValue="yes"
-      />
-    </TwoColumn>
-  </FormShell>
-</Section>
+      <div class="grid gap-sm sm:grid-cols-2">
+        {group.fields.map((field) => {
+          const { half, type = 'text', ...control } = controls[field.name] ?? {};
+          return (
+            <FormField
+              look="standard"
+              name={field.name}
+              label={field.label}
+              placeholder={field.placeholder}
+              type={type}
+              {...control}
+              required={!field.optional}
+              optional={field.optional}
+              class={half ? undefined : 'sm:col-span-2'}
+            />
+          );
+        })}
+      </div>
+    </div>
+  ))}
+  <div>
+    <Heading level={3} size="heading-xs" class="mb-sm">
+      {form.consent.heading}
+    </Heading>
+    <FormChoice
+      name="consent"
+      legend={form.consent.text}
+      options={[
+        { value: 'yes', label: form.consent.yes },
+        { value: 'no', label: form.consent.no },
+      ]}
+      required
+      acceptValue="yes"
+    />
+  </div>
+</FormShell>

@@ -291,6 +291,7 @@ export async function getJobs(): Promise<Job[]> {
     slug: post.slug,
     title: post.title.rendered,
     href: `/join-us/${post.slug}`,
+    location: post.acf.location,
     sections: post.acf.sections,
   }));
 }
@@ -452,8 +453,9 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
 
   'job-application': (acf) => ({
     title: acf.heading,
-    overviewLabel: acf.overview_label,
-    applicationLabel: acf.application_label,
+    eyebrow: acf.eyebrow,
+    roleLabel: acf.role_label,
+    locationLabel: acf.location_label,
     applyLabel: acf.apply_label,
     backLabel: acf.back_label,
     form: {

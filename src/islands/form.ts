@@ -92,6 +92,20 @@ function setUpForm(root: HTMLElement): void {
     if (submitted && field?.hasAttribute('data-invalid')) validate(field);
   });
 
+  // A drop box shows the name of the chosen file in place of its prompt.
+  fields.forEach((field) => {
+    const output = field.querySelector<HTMLElement>('[data-file-name]');
+    const input = field.querySelector<HTMLInputElement>('input[type="file"]');
+    if (!output || !input) return;
+    const prompt = Array.from(output.childNodes);
+    const update = (): void => {
+      const file = input.files?.[0];
+      output.replaceChildren(...(file ? [file.name] : prompt));
+    };
+    input.addEventListener('change', update);
+    update();
+  });
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     submitted = true;

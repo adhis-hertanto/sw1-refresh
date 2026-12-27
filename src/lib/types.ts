@@ -116,6 +116,7 @@ export interface Job {
   title: string;
   /** The role's own page. */
   href: string;
+  location: string;
   /** The parts of the job description, in order: a text, a bullet list or both. */
   sections: JobSection[];
 }
@@ -205,6 +206,7 @@ export interface FormFieldCopy {
   name: string;
   label: string;
   optional: boolean;
+  placeholder?: string;
 }
 
 export interface FormMessages {
@@ -231,11 +233,12 @@ export interface ContactPage {
   };
 }
 
-/** Copy the job pages share: the switch, the application form and its messages. */
+/** Copy the job pages share: the summary card, the application form and its messages. */
 export interface JobApplicationPage {
   title: string;
-  overviewLabel: string;
-  applicationLabel: string;
+  eyebrow: string;
+  roleLabel: string;
+  locationLabel: string;
   applyLabel: string;
   backLabel: string;
   form: {
@@ -417,6 +420,7 @@ export interface WPTeamMemberAcf {
 export type WPTeamMember = WPDatedEntity<WPTeamMemberAcf>;
 
 export interface WPJobAcf {
+  location: string;
   sections: JobSection[];
 }
 /** Custom post type "job". */
@@ -535,8 +539,9 @@ export interface WPContactAcf {
 
 export interface WPJobApplicationAcf {
   heading: string;
-  overview_label: string;
-  application_label: string;
+  eyebrow: string;
+  role_label: string;
+  location_label: string;
   apply_label: string;
   back_label: string;
   form_groups: { heading: string; fields: FormFieldCopy[] }[];

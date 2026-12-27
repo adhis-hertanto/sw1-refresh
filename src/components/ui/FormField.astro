@@ -4,7 +4,11 @@
  *
  * type       'text' | 'email' | 'tel' | 'url' | 'file' | 'textarea' (default 'text'). 'url' only brings up the
  *            right keyboard: addresses typed without https:// are fine.
+ * look       'square' (Contact): square, 56px tall, small label.
+ *            'standard' (job application): the familiar web form field: rounded, light border, focus ring, label
+ *            and text in the site's body size. A file field becomes a box to click or drop a file on.
  * accept     File extensions a file field takes, comma separated.
+ * placeholder  Example shown while the field is empty; on a standard file field, the hint under its link.
  * required   Native `required`.
  * optional   Appends "(optional)" in ink-soft to the label (the Contact board's "Company (optional)").
  * rows       Textarea rows (default 6; min-height 180px, vertical resize).
@@ -12,6 +16,7 @@
  * Hooks for the form controller (see islands/form):
  *   [data-field="<name>"]   the wrapper; set/remove `data-invalid` on it to toggle the error state.
  *   [data-field-error]      empty live region; write the message text into it (hidden while empty).
+ *   [data-file-name]        the chosen file's name goes here (standard file field).
  * The control carries aria-describedby pointing at the error element; the controller toggles
  * `aria-invalid` on the control together with `data-invalid` on the wrapper.
  */
@@ -21,7 +26,9 @@ interface Props {
   name: string;
   label: string;
   type?: FieldType;
+  look?: 'square' | 'standard';
   accept?: string;
+  placeholder?: string | undefined;
   required?: boolean;
   optional?: boolean;
   autocomplete?: string;
@@ -35,7 +42,9 @@ const {
   name,
   label,
   type = 'text',
+  look = 'square',
   accept,
+  placeholder,
   required = false,
   optional = false,
   autocomplete,
@@ -45,45 +54,64 @@ const {
 } = Astro.props;
 
 const errorId = `${id}-error`;
-const control = [
-  'block w-full rounded-none border border-field bg-white text-ink',
-  'px-[1rem] py-[0.875rem] text-[1rem] leading-[1.5rem]',
-  'focus:border-ink focus:outline-2 focus:-outline-offset-2 focus:outline-ink',
-  'group-data-invalid:[&:not(:focus)]:border-red',
-].join(' ');
+const standard = look === 'standard';
+const control = standard
+  ? [
+      'block w-full rounded-[0.5rem] border border-ink/25 bg-white text-project-body text-ink shadow-field',
+      'px-[0.875rem] py-[0.5625rem] placeholder:text-ink-soft',
+      'focus:border-ink focus:outline-1 focus:-outline-offset-1 focus:outline-ink',
+      'group-data-invalid:[&:not(:focus)]:border-red',
+    ].join(' ')
+  : [
+      'block w-full rounded-none border border-field bg-white text-ink',
+      'px-[1rem] py-[0.875rem] text-[1rem] leading-[1.5rem]',
+      'focus:border-ink focus:outline-2 focus:-outline-offset-2 focus:outline-ink',
+      'group-data-invalid:[&:not(:focus)]:border-red',
+    ].join(' ');
+const shared = { id, name, required, 'aria-describedby': errorId };
 ---
 
-<div data-field={name} data-appear-block class:list={['group flex flex-col gap-[0.625rem]', className]}>
-  <label for={id} class="text-label text-ink">
+<div
+  data-field={name}
+  data-appear-block
+  class:list={['group flex flex-col', standard ? 'gap-[0.375rem]' : 'gap-[0.625rem]', className]}
+>
+  <label for={id} class:list={[standard ? 'text-project-body font-regular' : 'text-label', 'text-ink']}>
     {label}
-    {optional && <span class="font-normal text-ink-soft"> (optional)</span>}
+    {optional && (
+      <span class:list={[standard ? 'font-light' : 'font-normal', 'text-ink-soft']}> (optional)</span>
+    )}
   </label>
   {type === 'textarea' ? (
     <textarea
-      id={id}
-      name={name}
+      {...shared}
       rows={rows}
-      required={required}
       autocomplete={autocomplete}
-      aria-describedby={errorId}
+      placeholder={placeholder}
       class:list={[control, 'min-h-[11.25rem] resize-y']}
     />
+  ) : standard && type === 'file' ? (
+    <div class="relative flex flex-col items-center rounded-[0.5rem] border border-dashed border-field bg-white px-sm py-md text-center text-project-body text-ink transition-colors duration-(--duration-fast) hover:bg-grey-50 has-focus-visible:outline-2 has-focus-visible:outline-ink group-data-invalid:border-red">
+      <span class="max-w-full [overflow-wrap:anywhere]" data-file-name aria-hidden="true">
+        <span class="font-regular underline underline-offset-4">Upload a file</span> or drag and drop
+      </span>
+      {placeholder && <span class="text-ink-soft">{placeholder}</span>}
+      <input
+        {...shared}
+        type="file"
+        accept={accept}
+        class="max-w-full cursor-pointer in-data-js:absolute in-data-js:inset-0 in-data-js:size-full in-data-js:opacity-0"
+      />
+    </div>
   ) : (
     <input
-      id={id}
-      name={name}
+      {...shared}
       type={type === 'url' ? 'text' : type}
       inputmode={type === 'url' ? 'url' : undefined}
       accept={accept}
-      required={required}
       autocomplete={autocomplete}
-      aria-describedby={errorId}
-      class:list={[
-        control,
-        'h-[3.5rem]',
-        type === 'file' &&
-          'cursor-pointer pl-[0.4375rem] py-[0.4375rem] leading-[2.5rem] text-ink-soft file:mr-[1rem] file:h-[2.5rem] file:cursor-pointer file:border-0 file:bg-grey-100 file:px-[1rem] file:text-ink hover:file:bg-grey-150',
-      ]}
+      placeholder={placeholder}
+      class:list={[control, !standard && 'h-[3.5rem]']}
     />
   )}
   <p id={errorId} data-field-error aria-live="polite" class="text-small m-0 text-red empty:hidden"></p>

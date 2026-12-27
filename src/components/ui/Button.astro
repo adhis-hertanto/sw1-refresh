@@ -27,6 +27,7 @@ interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
   stretch?: boolean;
   inert?: boolean;
   class?: string;
+  [data: `data-${string}`]: unknown;
 }
 
 const {
@@ -41,6 +42,7 @@ const {
   class: className,
   ...rest
 } = Astro.props;
+const data = Object.fromEntries(Object.entries(rest).filter(([name]) => name.startsWith('data-')));
 
 const dark = tone === 'dark';
 const defaultIcon: Record<Variant, IconName | false> = {
@@ -90,7 +92,7 @@ const iconSize = variant === 'block' ? 24 : 16;
     {iconName && <Icon name={iconName} size={iconSize} />}
   </span>
 ) : href ? (
-  <a href={withBase(href)} data-appear-block class:list={classes}>
+  <a href={href.startsWith('#') ? href : withBase(href)} data-appear-block class:list={classes} {...data}>
     <span>
       <slot />
     </span>
