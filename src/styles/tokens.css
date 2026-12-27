@@ -403,7 +403,6 @@
   --size-icon-button: max(clamp(2.75rem, calc(2.6571rem + 0.381vw), 3rem), min(3.3333vw, 4rem));
   --size-social-tile: max(clamp(2.75rem, calc(2.6107rem + 0.5714vw), 3.125rem), min(3.4722vw, 4.1667rem));
   --size-cursor-circle: max(6.5rem, min(7.2222vw, 8.6667rem));
-  --size-eyebrow-square: max(0.4375rem, min(0.4861vw, 0.5833rem));
   --size-gallery-thumb: max(clamp(3.5rem, calc(3.1286rem + 1.5238vw), 4.5rem), min(5vw, 6rem));
   --size-card-related-width: max(clamp(21.25rem, calc(13.7286rem + 30.8571vw), 41.5rem), min(46.1111vw, 55.3333rem));
   --size-card-related-height: max(clamp(18.75rem, calc(12.7143rem + 24.7619vw), 35rem), min(38.8889vw, 46.6667rem));
