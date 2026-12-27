@@ -3,7 +3,8 @@
  * GalleryModal: the full-screen project gallery (ui/Modal size="full"). Top bar: project name,
  * counter ("01 / 16") and Close; below it the current image (contained, never cropped) between
  * previous/next buttons, then a thumbnail strip that scrolls horizontally when it does not fit.
- * The active thumbnail has a 2px white border.
+ * The active thumbnail has a 2px white border, and a see-through white layer fills it from left to right;
+ * once it is full the next image follows. A new image opens from its centre, like the project hero's.
  *
  * The current image is shared with the ProjectHero and opened by any [data-gallery-open] element
  * (hero button, photo grid). Behaviour: islands/gallery-modal.ts. On narrow screens the arrow
@@ -37,7 +38,7 @@ const arrow = 'max-sm:hidden';
         {project.title}
       </Text>
       {several && (
-        <div data-gallery-counter={project.slug}>
+        <div data-gallery-counter={project.slug} class="shrink-0 whitespace-nowrap">
           <Counter total={gallery.length} tone="dark" />
         </div>
       )}
@@ -59,7 +60,7 @@ const arrow = 'max-sm:hidden';
               data-gallery-slide
               data-active={index === 0 ? '' : undefined}
               aria-hidden={index === 0 ? undefined : 'true'}
-              class="invisible absolute inset-0 data-active:visible"
+              class="invisible absolute inset-0 bg-ink data-active:visible data-leaving:visible"
             >
               <Image
                 src={image.src}
@@ -100,6 +101,11 @@ const arrow = 'max-sm:hidden';
                     tone="dark"
                     sizes="144px"
                   />
+                  <span
+                    data-gallery-progress
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-white/55"
+                  />
                 </button>
               </li>
             ))}
@@ -109,6 +115,26 @@ const arrow = 'max-sm:hidden';
     </div>
   </Modal>
 )}
+
+<style>
+  /* Set by the island on the image that is opening; the one before it stays whole underneath. */
+  [data-gallery-reveal] {
+    animation: gallery-reveal 1s var(--ease-open);
+  }
+  @keyframes gallery-reveal {
+    from {
+      clip-path: inset(50%);
+    }
+    to {
+      clip-path: inset(0%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-gallery-reveal] {
+      animation: none;
+    }
+  }
+</style>
 
 <script>
   import { initGalleryModals } from '@/islands/gallery-modal';

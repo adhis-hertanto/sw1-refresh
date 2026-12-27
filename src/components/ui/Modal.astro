@@ -1,6 +1,6 @@
 ---
 /**
- * Modal: a native <dialog> with an overlay, Close button and scrollable body.
+ * Modal: a native <dialog> with an overlay, round Close button (X) and scrollable body.
  *
  * size   'md'   Centred panel (max 980px) on lg and up, bottom sheet below 1024px (full width,
  *                max 90dvh, slides up). The About certification modal.
@@ -18,7 +18,7 @@
  *   openModal(id) / closeModal(id) exported functions; or dispatch `modal:request-open` /
  *                                  `modal:request-close` ({ detail: { id } }) on document
  */
-import Button from './Button.astro';
+import IconButton from './IconButton.astro';
 
 interface Props {
   id: string;
@@ -68,14 +68,12 @@ const hasHeader = Astro.slots.has('header');
   >
     <div class:list={[full && 'flex shrink-0 items-center justify-between gap-sm px-lg py-sm']}>
       {hasHeader && (
-        <div class:list={['min-w-0', full ? 'flex-1' : 'mb-md pr-[7rem]']}>
+        <div class:list={['min-w-0', full ? 'flex-1' : 'mb-md pr-[5rem]']}>
           <slot name="header" />
         </div>
       )}
-      <div class:list={[!full && 'absolute top-xs right-xs']}>
-        <Button level={dark ? 'primary' : 'tertiary'} data-modal-close>
-          Close
-        </Button>
+      <div class={full ? 'ml-auto' : 'absolute top-xs right-xs'}>
+        <IconButton level={dark ? 'primary' : 'tertiary'} icon="close" label="Close" data-modal-close />
       </div>
     </div>
     <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
