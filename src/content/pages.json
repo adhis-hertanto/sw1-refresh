@@ -606,8 +606,6 @@
       ],
       "consent_heading": "Consent",
       "consent_text": "I hereby agree and consent to the collection, processing, and use of my personal data in accordance with the Personal Data Protection Act 2010 and SW1 Solutions’s data protection policy.",
-      "consent_yes": "Yes",
-      "consent_no": "No",
       "submit_label": "Submit application",
       "message_required": "Please fill in this field.",
       "message_email": "Please enter a valid email address.",

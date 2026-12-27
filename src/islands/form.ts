@@ -2,7 +2,7 @@
  * Form island: behaviour for every [data-form] (see components/ui/FormShell.astro).
  *
  * - Takes over validation from the browser (novalidate): required fields, email format, file type and a
- *   choice that has to be the right one (`data-accept-value`), with the messages from the form's data
+ *   checkbox that has to be ticked (consent), with the messages from the form's data
  *   attributes shown in each field's [data-field-error] and flagged with aria-invalid + data-invalid.
  * - Validates every field on submit and focuses the first invalid one. After the first submit a
  *   field is validated again when it loses focus, and an invalid field is re-checked as you type.
@@ -54,14 +54,10 @@ function setUpForm(root: HTMLElement): void {
 
   /** Returns the error message for one field ('' when valid). */
   const check = (field: HTMLElement): string => {
-    const controls = controlsOf(field);
-    const [control] = controls;
+    const [control] = controlsOf(field);
     if (!control) return '';
-    if (control.type === 'radio') {
-      const chosen = controls.find((item) => item instanceof HTMLInputElement && item.checked)?.value;
-      if (!chosen) return control.required ? messages.required : '';
-      const accepted = field.dataset.acceptValue;
-      return accepted && chosen !== accepted ? messages.consent : '';
+    if (control instanceof HTMLInputElement && control.type === 'checkbox') {
+      return control.required && !control.checked ? messages.consent || messages.required : '';
     }
     const value = control.value.trim();
     if (value === '') return control.required ? messages.required : '';
@@ -83,8 +79,7 @@ function setUpForm(root: HTMLElement): void {
 
   form.addEventListener('focusout', (event) => {
     const field = fieldOf(event.target);
-    // Moving between the options of one choice is not leaving it.
-    if (submitted && field && fieldOf(event.relatedTarget) !== field) validate(field);
+    if (submitted && field) validate(field);
   });
 
   form.addEventListener('input', (event) => {

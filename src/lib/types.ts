@@ -217,7 +217,7 @@ export interface FormMessages {
   email: string;
   /** Wrong type of file. */
   file?: string;
-  /** Consent was refused. */
+  /** Consent was not given. */
   consent?: string;
   success: { heading: string; body: string };
   error: string;
@@ -244,7 +244,7 @@ export interface JobApplicationPage {
   backLabel: string;
   form: {
     groups: { heading: string; fields: FormFieldCopy[] }[];
-    consent: { heading: string; text: string; yes: string; no: string };
+    consent: { heading: string; text: string };
     submitLabel: string;
     messages: FormMessages;
   };
@@ -544,8 +544,6 @@ export interface WPJobApplicationAcf {
   form_groups: { heading: string; fields: FormFieldCopy[] }[];
   consent_heading: string;
   consent_text: string;
-  consent_yes: string;
-  consent_no: string;
   submit_label: string;
   message_required: string;
   message_email: string;

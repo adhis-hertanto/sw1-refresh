@@ -1,13 +1,13 @@
 ---
 /**
  * JobApplicationForm: the application for a role: a heading, the groups of fields one below the other, then
- * consent and the submit button. The fields have the familiar look in body text size.
+ * the consent checkbox and the submit button. The fields have the familiar look in body text size.
  *
  * Props
  *   job   The role applied for (sent along as `position`)
  *   copy  Field groups, labels and messages from the "job-application" page
  */
-import FormChoice from '@/components/ui/FormChoice.astro';
+import FormCheckbox from '@/components/ui/FormCheckbox.astro';
 import FormField, { type FieldType } from '@/components/ui/FormField.astro';
 import FormShell from '@/components/ui/FormShell.astro';
 import Heading from '@/components/ui/Heading.astro';
@@ -73,15 +73,6 @@ const controls: Record<string, { type: FieldType; autocomplete?: string; accept?
     <Heading level={3} size="heading-xs" class="mb-sm">
       {form.consent.heading}
     </Heading>
-    <FormChoice
-      name="consent"
-      legend={form.consent.text}
-      options={[
-        { value: 'yes', label: form.consent.yes },
-        { value: 'no', label: form.consent.no },
-      ]}
-      required
-      acceptValue="yes"
-    />
+    <FormCheckbox name="consent" label={form.consent.text} required />
   </div>
 </FormShell>

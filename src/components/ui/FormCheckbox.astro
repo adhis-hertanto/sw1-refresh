@@ -1,0 +1,36 @@
+---
+/**
+ * FormCheckbox: the browser's own checkbox with its statement beside it, in body text size, and an error slot
+ * below. The whole statement ticks the box. Same hooks for the form island as FormField.
+ *
+ * Props
+ *   name      Field name; sends "yes" when ticked.
+ *   label     The statement.
+ *   required  It has to be ticked.
+ */
+interface Props {
+  name: string;
+  label: string;
+  required?: boolean;
+}
+
+const { name, label, required = false } = Astro.props;
+const errorId = `field-${name}-error`;
+---
+
+<div data-field={name} data-appear-block>
+  <label class="flex cursor-pointer items-start gap-[0.75rem] text-project-body text-ink">
+    <span class="flex h-[1lh] shrink-0 items-center">
+      <input
+        type="checkbox"
+        name={name}
+        value="yes"
+        required={required}
+        aria-describedby={errorId}
+        class="m-0 size-[1.125rem] cursor-pointer accent-ink"
+      />
+    </span>
+    {label}
+  </label>
+  <p id={errorId} data-field-error aria-live="polite" class="text-small m-0 mt-xs text-red empty:hidden"></p>
+</div>

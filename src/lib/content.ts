@@ -471,8 +471,6 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
       consent: {
         heading: acf.consent_heading,
         text: acf.consent_text,
-        yes: acf.consent_yes,
-        no: acf.consent_no,
       },
       submitLabel: acf.submit_label,
       messages: {
