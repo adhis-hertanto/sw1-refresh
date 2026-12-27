@@ -21,12 +21,7 @@ const { impact, related } = page;
     detail={{ label: 'Info', next: 'sustainability-intro' }}
   />
   <Overview eyebrow={page.introEyebrow} lead={page.intro} sectionId="sustainability-intro" />
-  <PortraitGallery
-    id="sustainability-gallery"
-    label="Sustainability images"
-    images={page.gallery}
-    variant="step"
-  />
+  <PortraitGallery id="sustainability-gallery" label="Sustainability images" images={page.gallery} />
   {page.features.map((feature, index) => (
     <SplitFeature feature={feature} reverse={index % 2 === 1} />
   ))}

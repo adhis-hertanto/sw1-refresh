@@ -199,7 +199,7 @@ export const sizeScale = {
   'info-para-gap': [20, 22],
   'related-top': [40, 72],
   'related-top-tight': [8, 24],
-  'feature-head-gap': [16, 48],
+  'feature-head-gap': [16, 160],
   'feature-para-gap': [16, 18],
   'feature-list-gap': [8, 10],
   'feature-closing-top': [20, 24],

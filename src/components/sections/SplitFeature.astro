@@ -1,7 +1,8 @@
 ---
 /**
- * SplitFeature: a 4:5 image beside a heading and body copy, stacked on narrow screens with the
- * text first and the image below. The body is any mix of paragraphs, a bullet list and a closing
+ * SplitFeature: an image with parallax beside a heading and body copy, stacked on phones with the text
+ * first and a 4:5 image below. Side by side the text sets the height, with a fixed gap between heading and
+ * body, and the image fills it (never flatter than 5:4 on wide screens, 4:5 on tablets). The body is any mix of paragraphs, a bullet list and a closing
  * line (all optional) and is pinned to the bottom of the column beside the image.
  *
  * Props
@@ -13,6 +14,7 @@ import Section from '@/components/layout/Section.astro';
 import TwoColumn from '@/components/layout/TwoColumn.astro';
 import Heading from '@/components/ui/Heading.astro';
 import Image from '@/components/ui/Image.astro';
+import ParallaxFrame from '@/components/ui/ParallaxFrame.astro';
 import Text from '@/components/ui/Text.astro';
 import type { FeatureBlock } from '@/lib/types';
 
@@ -61,16 +63,22 @@ const { heading, paragraphs, list, closing, image } = feature;
         )}
       </div>
     </div>
-    <div slot="end" class="max-sm:mt-2xs">
-      <Image
-        src={image?.src}
-        width={image?.width}
-        height={image?.height}
-        alt={image?.alt ?? ''}
-        ratio="4 / 5"
-        placeholderLabel=""
-        sizes="(min-width: 640px) 50vw, 100vw"
-      />
+    <div slot="end" class="grid h-full grid-cols-1 max-sm:mt-2xs">
+      <div
+        aria-hidden="true"
+        class="col-start-1 row-start-1 w-full self-start aspect-4/5 lg:aspect-5/4"
+      ></div>
+      <ParallaxFrame class="col-start-1 row-start-1 h-full">
+        <Image
+          src={image?.src}
+          width={image?.width}
+          height={image?.height}
+          alt={image?.alt ?? ''}
+          fill
+          placeholderLabel=""
+          sizes="(min-width: 640px) 50vw, 100vw"
+        />
+      </ParallaxFrame>
     </div>
   </TwoColumn>
 </Section>

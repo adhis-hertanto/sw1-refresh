@@ -19,6 +19,6 @@ const [studio, team] = await Promise.all([getPage('studio'), getTeam()]);
     image={studio.hero}
     detail={{ label: 'Who we are', next: 'studio-overview' }}
   />
-  <Overview eyebrow={studio.introEyebrow} lead={studio.intro} sectionId="studio-overview" />
+  <Overview eyebrow={studio.introEyebrow} lead={studio.intro} narrow sectionId="studio-overview" />
   <TeamGrid members={team} />
 </BaseLayout>

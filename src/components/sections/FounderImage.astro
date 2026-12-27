@@ -2,6 +2,7 @@
 /**
  * FounderImage: the founder's portrait with name and role beneath. 3:2 on narrow screens; from
  * 1024px a 4:5 portrait at 60% of its column, bottom-aligned with the story text beside it.
+ * The portrait moves slower than the page inside its frame (ParallaxFrame).
  *
  * Props
  *   image  Media | null
@@ -9,6 +10,7 @@
  *   role   Founder's role
  */
 import Image from '@/components/ui/Image.astro';
+import ParallaxFrame from '@/components/ui/ParallaxFrame.astro';
 import Text from '@/components/ui/Text.astro';
 import type { Media } from '@/lib/types';
 
@@ -22,7 +24,7 @@ const { image, name, role } = Astro.props;
 ---
 
 <figure class="col-span-4 m-0 sm:col-span-3">
-  <div data-appear-reveal class="relative aspect-3/2 overflow-hidden bg-placeholder-dark sm:aspect-4/5">
+  <ParallaxFrame reach={0.07} class="aspect-3/2 sm:aspect-4/5">
     <Image
       src={image?.src}
       width={image?.width}
@@ -33,7 +35,7 @@ const { image, name, role } = Astro.props;
       placeholderLabel=""
       sizes="(min-width: 640px) 36vw, 100vw"
     />
-  </div>
+  </ParallaxFrame>
   <Text as="figcaption" size="founder-caption" class="mt-[0.75rem] lg:mt-[1rem]">
     {name}
     <br />

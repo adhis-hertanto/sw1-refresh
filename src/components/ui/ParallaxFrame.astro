@@ -1,0 +1,64 @@
+---
+/**
+ * ParallaxFrame: a picture frame that works as a mask: the picture in it is taller than the frame and
+ * moves slower than the page while it scrolls past. For the image beside the text in two-column layouts.
+ *
+ * Runs on a CSS scroll-driven animation where supported, else on islands/parallax.ts. With reduced motion
+ * the picture stands still, centred. The frame is revealed as one piece (islands/appear.ts).
+ *
+ * Size the frame with `class` (an aspect ratio, or a positioned box). The slot takes an <Image fill>.
+ *
+ * reach  How far the picture goes past the frame at the top and at the bottom, as a share of the frame's height
+ *        (default 0.18). More reach is more movement and a tighter crop.
+ */
+interface Props {
+  reach?: number;
+  class?: string;
+}
+
+const { reach = 0.18, class: className } = Astro.props;
+---
+
+<div
+  data-parallax
+  data-appear-reveal
+  style={{ '--reach': reach }}
+  class:list={['relative overflow-hidden bg-placeholder-light', className]}
+>
+  <div data-parallax-layer class="absolute inset-x-0 inset-y-[calc(var(--reach)*-100%)]">
+    <slot />
+  </div>
+</div>
+
+<style>
+  /* From the frame's top edge entering the screen to its bottom edge leaving it. The shift is
+     the reach as a share of the layer's own height, which is all it may move. Longhands only: the CSS minifier folds the
+     timeline into the `animation` shorthand, which browsers reject. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      [data-parallax] {
+        view-timeline: --parallax block;
+      }
+      [data-parallax-layer] {
+        animation-name: parallax-shift;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --parallax;
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @keyframes parallax-shift {
+    from {
+      transform: translate3d(0, calc(var(--reach) / (1 + 2 * var(--reach)) * -100%), 0);
+    }
+    to {
+      transform: translate3d(0, calc(var(--reach) / (1 + 2 * var(--reach)) * 100%), 0);
+    }
+  }
+</style>
+
+<script>
+  import { initParallax } from '@/islands/parallax';
+  initParallax();
+</script>

@@ -8,6 +8,7 @@
  *   lead        the large statement
  *   eyebrow     string | null
  *   paragraphs  HTML strings (inline markup only); rendered in body size
+ *   narrow      the lead takes 8 of the 12 columns instead of the full width (Studio)
  *   sectionId   id of the section, for links that scroll to it
  */
 import Section from '@/components/layout/Section.astro';
@@ -18,10 +19,11 @@ interface Props {
   lead: string;
   eyebrow?: string | null;
   paragraphs?: string[];
+  narrow?: boolean;
   sectionId?: string;
 }
 
-const { lead, eyebrow = null, paragraphs = [], sectionId } = Astro.props;
+const { lead, eyebrow = null, paragraphs = [], narrow = false, sectionId } = Astro.props;
 ---
 
 <Section
@@ -37,9 +39,11 @@ const { lead, eyebrow = null, paragraphs = [], sectionId } = Astro.props;
     </Eyebrow>
   )}
   <div class="mt-sm mb-(--size-block-gap) h-px bg-rule"></div>
-  <Text size="story-lead" pretty>
-    {lead}
-  </Text>
+  <div class="page-grid">
+    <Text size="story-lead" pretty class={narrow ? 'col-span-full lg:col-span-8' : 'col-span-full'}>
+      {lead}
+    </Text>
+  </div>
   {paragraphs.length > 0 && (
     <div class="mt-(--size-story-row-top) page-grid">
       <div class="col-span-4 sm:col-span-8 sm:columns-2 sm:gap-x-sm lg:col-start-5">
