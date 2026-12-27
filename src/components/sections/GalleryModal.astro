@@ -13,8 +13,8 @@
  * Props
  *   project   Project (slug is the gallery id and the dialog id prefix, gallery, title, fullTitle)
  */
-import Button from '@/components/ui/Button.astro';
 import Counter from '@/components/ui/Counter.astro';
+import IconButton from '@/components/ui/IconButton.astro';
 import Image from '@/components/ui/Image.astro';
 import Modal from '@/components/ui/Modal.astro';
 import Text from '@/components/ui/Text.astro';
@@ -45,9 +45,8 @@ const arrow = 'max-sm:hidden';
     <div data-gallery-modal={project.slug} class="flex h-full flex-col">
       <div class="flex min-h-0 flex-1 items-center gap-sm px-sm sm:px-lg">
         {several && (
-          <Button
-            variant="square"
-            tone="dark"
+          <IconButton
+            level="primary"
             icon="arrow-left"
             label="Previous image"
             class={arrow}
@@ -76,14 +75,7 @@ const arrow = 'max-sm:hidden';
           ))}
         </div>
         {several && (
-          <Button
-            variant="square"
-            tone="dark"
-            icon="arrow-right"
-            label="Next image"
-            class={arrow}
-            data-gallery-next
-          />
+          <IconButton level="primary" icon="arrow-right" label="Next image" class={arrow} data-gallery-next />
         )}
       </div>
       {several && (

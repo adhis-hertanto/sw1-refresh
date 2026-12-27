@@ -2,8 +2,8 @@
 /**
  * JobList: "Join us." heading with the intro beside it (stacked on phones), then the open roles as
  * ruled rows in the style of Home's capabilities (CapabilityList): title and a round grey northeast arrow. Each row links to the
- * role's page (on hover or focus a black line draws along the divider from left to right and leaves at the right end,
- * and the arrow inverts).
+ * role's page (on hover or focus a red line draws along the divider from left to right and leaves at the right end,
+ * and the arrow button turns red).
  *
  * Props
  *   jobs  Job[] (title, href)
@@ -11,8 +11,9 @@
  */
 import Section from '@/components/layout/Section.astro';
 import Heading from '@/components/ui/Heading.astro';
-import Icon from '@/components/ui/Icon.astro';
+import IconButton from '@/components/ui/IconButton.astro';
 import Text from '@/components/ui/Text.astro';
+import TrimLine from '@/components/ui/TrimLine.astro';
 import { withBase } from '@/lib/paths';
 import type { Job, JoinUsPage } from '@/lib/types';
 
@@ -41,20 +42,8 @@ const { jobs, copy } = Astro.props;
           <Heading level={3} size="capability-name">
             {job.title}
           </Heading>
-          <span
-            aria-hidden="true"
-            class:list={[
-              'flex size-(--size-cap-button) flex-none items-center justify-center rounded-[50%] bg-grey-100 text-ink transition-colors duration-(--duration-fast)',
-              'group-hover:bg-ink group-hover:text-white',
-            ]}
-          >
-            <Icon name="arrow-up-right" class="size-(--size-cap-icon)" />
-          </span>
-          <span
-            aria-hidden="true"
-            data-appear-skip
-            class="pointer-events-none absolute inset-x-0 -bottom-px h-px origin-right scale-x-0 bg-ink transition-transform duration-[0.7s] ease-(--ease-open) group-hover:origin-left group-hover:scale-x-100 group-focus-visible:origin-left group-focus-visible:scale-x-100 motion-reduce:transition-none"
-          ></span>
+          <IconButton level="secondary" icon="arrow-up-right" decorative />
+          <TrimLine />
         </a>
       </li>
     ))}

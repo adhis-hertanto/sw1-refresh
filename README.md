@@ -69,7 +69,7 @@ All type, spacing and component sizes are fluid. Each token is a `[mobile, deskt
 - 390px wide → the mobile value, 1440px → the desktop value, linear in between (`clamp()`).
 - Above 1440 the whole design scales up with the window, with no upper limit: the root font size becomes 1/90 of the window's width (`styles/global.css`), so every rem grows and the page looks as it does at 1440. Write sizes as tokens, rem or vw, never fixed px (hairlines excepted); scripts use `designPx()` from `src/lib/design-px.ts`.
 
-To change a size, edit its pair in `fluid.ts` and run `npm run tokens`; this rewrites the block between `GENERATED:START` and `GENERATED:END` in `tokens.css`. Use them as ordinary Tailwind utilities (`text-heading-lg`, `gap-md`, `w-(--size-icon-button)`).
+To change a size, edit its pair in `fluid.ts` and run `npm run tokens`; this rewrites the block between `GENERATED:START` and `GENERATED:END` in `tokens.css`. Use them as ordinary Tailwind utilities (`text-heading-lg`, `gap-md`, `w-(--size-cap-button)`).
 
 Tailwind's default theme is reset, so only these tokens exist (no `p-4`, no `text-xl`). Breakpoints are `sm` (640px) and `lg` (1024px) and are used only for structural changes (stacking, column counts), never for sizes.
 

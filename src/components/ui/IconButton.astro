@@ -1,0 +1,75 @@
+---
+/**
+ * IconButton: every round button that holds only an icon. Three levels:
+ *   primary    On dark grounds. No fill, white outline and icon; white fill, black icon on hover.
+ *   secondary  At the end of a row or link. Very light grey fill, black icon; red fill, white icon on hover.
+ *   tertiary   On light grounds, on its own. No fill, grey outline, black icon; red fill, white icon on hover.
+ *
+ * Renders <a> with `href`, else <button>. With `decorative` it is a <span> inside a larger link: it then
+ * changes with the hover or keyboard focus of the closest `group` around it and is hidden from assistive tech.
+ * The red cursor dot steps aside over a real one, so it never covers the icon.
+ *
+ * Props
+ *   level       'primary' | 'secondary' | 'tertiary'
+ *   icon        Icon name. The default slot replaces it (an icon with its own motion).
+ *   label       Accessible name; required unless decorative.
+ *   Other attributes (data-*, disabled) go on the element.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
+  level: 'primary' | 'secondary' | 'tertiary';
+  icon: IconName;
+  label?: string;
+  href?: string;
+  decorative?: boolean;
+  class?: string;
+  [data: `data-${string}`]: unknown;
+}
+
+const { level, icon, label, href, decorative = false, class: className, ...rest } = Astro.props;
+
+const looks = {
+  primary: 'size-(--size-hero-next) border border-white bg-transparent text-white',
+  secondary: 'size-(--size-cap-button) border-0 bg-grey-100 text-ink',
+  tertiary: 'size-(--size-hero-next) border border-ink/30 bg-transparent text-ink',
+};
+const hovers = {
+  primary: 'hover:bg-white hover:text-ink',
+  secondary: 'hover:bg-red hover:text-white',
+  tertiary: 'hover:border-red hover:bg-red hover:text-white',
+};
+const groupHovers = {
+  primary:
+    'group-hover:bg-white group-hover:text-ink group-focus-visible:bg-white group-focus-visible:text-ink',
+  secondary:
+    'group-hover:bg-red group-hover:text-white group-focus-visible:bg-red group-focus-visible:text-white',
+  tertiary:
+    'group-hover:border-red group-hover:bg-red group-hover:text-white group-focus-visible:border-red group-focus-visible:bg-red group-focus-visible:text-white',
+};
+const iconClass = level === 'secondary' ? 'size-(--size-cap-icon)' : 'size-[45%]';
+const classes = [
+  'flex shrink-0 items-center justify-center rounded-full transition-[background-color,border-color,color,opacity] duration-(--duration-fast)',
+  looks[level],
+  decorative
+    ? groupHovers[level]
+    : [hovers[level], 'cursor-pointer p-0 disabled:pointer-events-none disabled:opacity-30'],
+  className,
+];
+const Tag = decorative ? 'span' : href ? 'a' : 'button';
+const attributes = decorative
+  ? { 'aria-hidden': 'true' as const }
+  : {
+      'aria-label': label,
+      'data-appear-block': '',
+      'data-cursor-hide': '',
+      ...(href ? { href } : { type: 'button' as const }),
+    };
+---
+
+<Tag {...attributes} class:list={classes} {...rest}>
+  <slot>
+    <Icon name={icon} class={iconClass} />
+  </slot>
+</Tag>

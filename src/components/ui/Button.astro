@@ -1,14 +1,11 @@
 ---
 /**
- * Button: every button and button-styled link on the site.
+ * Button: every button and button-styled link with a text label. Icon-only ones are IconButton.
  *
  * variant
  *   block      Solid black block, label bottom-left, arrow bottom-right. Hover #333.
  *   soft       Light grey block (#F1F1F1, darker on hover), label + icon (document downloads).
  *   outline    Bordered, label + optional icon. Hover inverts. size="sm" for compact controls (Close).
- *   square     Square icon-only control (carousel prev/next). Hover inverts. Needs `label`.
- *   circle     Round outlined icon-only control, like the heroes' scroll button. On light grounds a grey
- *              outline that fills red on hover. Needs `label`.
  *   underline  Text button with a bottom rule and trailing icon (e.g. View Gallery +).
  *
  * Renders <a> when `href` is set, otherwise <button>. With `inert`, renders a
@@ -18,7 +15,7 @@ import type { HTMLAttributes } from 'astro/types';
 import Icon, { type IconName } from './Icon.astro';
 import { withBase } from '@/lib/paths';
 
-type Variant = 'block' | 'soft' | 'outline' | 'square' | 'circle' | 'underline';
+type Variant = 'block' | 'soft' | 'outline' | 'underline';
 
 interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
   variant?: Variant;
@@ -26,8 +23,6 @@ interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
   tone?: 'light' | 'dark';
   href?: string | undefined;
   icon?: IconName | false;
-  /** Accessible label; required for square and circle buttons. */
-  label?: string;
   /** Stretch to the container width (block and underline). */
   stretch?: boolean;
   inert?: boolean;
@@ -40,7 +35,6 @@ const {
   tone = 'light',
   href,
   icon,
-  label,
   stretch = false,
   inert = false,
   type = 'button',
@@ -53,8 +47,6 @@ const defaultIcon: Record<Variant, IconName | false> = {
   block: 'arrow-right',
   soft: false,
   outline: false,
-  square: 'arrow-right',
-  circle: 'arrow-right',
   underline: 'plus',
 };
 const iconName = icon === undefined ? defaultIcon[variant] : icon;
@@ -79,18 +71,6 @@ const variants: Record<Variant, string> = {
       ? 'border-white bg-transparent text-white hover:bg-white hover:text-ink'
       : 'border-ink bg-white text-ink hover:bg-ink hover:text-white',
   ].join(' '),
-  square: [
-    'size-(--size-icon-button) items-center justify-center transition-colors duration-(--duration-fast)',
-    dark
-      ? 'border border-white bg-transparent text-white hover:bg-white hover:text-ink'
-      : 'border border-ink bg-white text-ink hover:bg-ink hover:text-white',
-  ].join(' '),
-  circle: [
-    'size-(--size-hero-next) items-center justify-center rounded-full border bg-transparent transition-colors duration-(--duration-fast)',
-    dark
-      ? 'border-white text-white hover:bg-white hover:text-ink'
-      : 'border-ink/30 text-ink hover:border-red hover:bg-red hover:text-white',
-  ].join(' '),
   underline: [
     'text-control items-center justify-between gap-[0.75rem] border-b bg-transparent pb-[0.625rem] max-lg:h-(--size-button-height) max-lg:pb-0',
     dark ? 'border-white text-white' : 'border-ink text-ink',
@@ -99,42 +79,28 @@ const variants: Record<Variant, string> = {
 };
 
 const classes = [base, variants[variant], inert && 'pointer-events-none cursor-default', className];
-const iconSize =
-  variant === 'square'
-    ? 18
-    : variant === 'underline' || variant === 'outline' || variant === 'soft'
-      ? 16
-      : 24;
-const iconClass = variant === 'circle' ? 'size-[45%]' : undefined;
-const iconOnly = variant === 'square' || variant === 'circle';
-const ariaLabel = iconOnly ? label : undefined;
+const iconSize = variant === 'block' ? 24 : 16;
 ---
 
 {inert ? (
-  <span data-appear-block class:list={classes} aria-label={ariaLabel}>
-    {!iconOnly && (
-      <span>
-        <slot />
-      </span>
-    )}
-    {iconName && <Icon name={iconName} size={iconSize} class={iconClass} />}
+  <span data-appear-block class:list={classes}>
+    <span>
+      <slot />
+    </span>
+    {iconName && <Icon name={iconName} size={iconSize} />}
   </span>
 ) : href ? (
-  <a href={withBase(href)} data-appear-block class:list={classes} aria-label={ariaLabel}>
-    {!iconOnly && (
-      <span>
-        <slot />
-      </span>
-    )}
-    {iconName && <Icon name={iconName} size={iconSize} class={iconClass} />}
+  <a href={withBase(href)} data-appear-block class:list={classes}>
+    <span>
+      <slot />
+    </span>
+    {iconName && <Icon name={iconName} size={iconSize} />}
   </a>
 ) : (
-  <button type={type} data-appear-block class:list={classes} aria-label={ariaLabel} {...rest}>
-    {!iconOnly && (
-      <span>
-        <slot />
-      </span>
-    )}
-    {iconName && <Icon name={iconName} size={iconSize} class={iconClass} />}
+  <button type={type} data-appear-block class:list={classes} {...rest}>
+    <span>
+      <slot />
+    </span>
+    {iconName && <Icon name={iconName} size={iconSize} />}
   </button>
 )}

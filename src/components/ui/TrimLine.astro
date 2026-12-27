@@ -1,0 +1,24 @@
+---
+/**
+ * TrimLine: a red line that draws along the divider under a row, from left to right, while the row (the
+ * closest `group`) is hovered or focused, and leaves at the right end. Place it last in the positioned
+ * element whose bottom border, or whose parent's, is the divider.
+ */
+interface Props {
+  /** Only draw on hover while the row is also the active one ([data-active] on the group). */
+  whenActive?: boolean;
+}
+
+const { whenActive = false } = Astro.props;
+---
+
+<span
+  aria-hidden="true"
+  data-appear-skip
+  class:list={[
+    'pointer-events-none absolute inset-x-0 -bottom-px h-px origin-right scale-x-0 bg-red transition-transform duration-[0.7s] ease-(--ease-open) motion-reduce:transition-none',
+    whenActive
+      ? 'group-data-active:group-hover:origin-left group-data-active:group-hover:scale-x-100 group-has-focus-visible:origin-left group-has-focus-visible:scale-x-100'
+      : 'group-hover:origin-left group-hover:scale-x-100 group-focus-visible:origin-left group-focus-visible:scale-x-100',
+  ]}
+></span>

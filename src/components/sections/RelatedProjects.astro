@@ -15,7 +15,7 @@
  */
 import Container from '@/components/layout/Container.astro';
 import Heading from '@/components/ui/Heading.astro';
-import Icon from '@/components/ui/Icon.astro';
+import IconButton from '@/components/ui/IconButton.astro';
 import ProjectCard from '@/components/ui/ProjectCard.astro';
 import { withBase } from '@/lib/paths';
 import type { ProjectSummary } from '@/lib/types';
@@ -44,15 +44,10 @@ const shown = projects.slice(0, 3);
         </Heading>
         <a
           href={withBase('/projects')}
-          class="flex items-center gap-(--size-related-link-gap) text-related-link text-ink max-sm:order-last max-sm:mt-2xl max-sm:justify-self-start sm:col-start-2 sm:row-start-1"
+          class="group flex items-center gap-(--size-related-link-gap) text-related-link text-ink max-sm:order-last max-sm:mt-2xl max-sm:justify-self-start sm:col-start-2 sm:row-start-1"
         >
           View all projects
-          <span
-            aria-hidden="true"
-            class="flex size-(--size-related-link-icon) items-center justify-center rounded-full bg-grey-125"
-          >
-            <Icon name="arrow-right" size={20} />
-          </span>
+          <IconButton level="secondary" icon="arrow-right" decorative />
         </a>
         <hr class="m-0 mt-(--size-related-rule-top) mb-lg h-px border-0 bg-rule sm:col-span-2" />
         <div class="page-grid items-start gap-y-[1.75rem] sm:col-span-2">

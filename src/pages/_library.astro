@@ -16,6 +16,7 @@ import Counter from '@/components/ui/Counter.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
 import FormField from '@/components/ui/FormField.astro';
 import Heading, { type HeadingSize } from '@/components/ui/Heading.astro';
+import IconButton from '@/components/ui/IconButton.astro';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import Image from '@/components/ui/Image.astro';
 import InsightRow from '@/components/ui/InsightRow.astro';
@@ -295,15 +296,16 @@ const pair = ([m, d]: readonly [number, number]) => `${m} → ${d}px`;
     <Rule class="my-lg" />
 
     <TwoColumn>
-      <Eyebrow slot="start">Button · square and underline</Eyebrow>
+      <Eyebrow slot="start">IconButton levels, Button · underline</Eyebrow>
       <div slot="end" class="flex flex-col gap-sm">
         <div class="flex flex-wrap gap-2xs">
-          <Button variant="square" icon="arrow-left" label="Previous" />
-          <Button variant="square" icon="arrow-right" label="Next" />
-          <Button variant="square" icon="arrow-right" label="Next (disabled)" disabled />
+          <IconButton level="secondary" icon="arrow-up-right" label="Open" />
+          <IconButton level="tertiary" icon="arrow-left" label="Previous" />
+          <IconButton level="tertiary" icon="arrow-right" label="Next" />
+          <IconButton level="tertiary" icon="arrow-right" label="Next (disabled)" disabled />
         </div>
         <div class="flex flex-wrap items-end gap-lg bg-ink p-sm" data-tone="dark">
-          <Button variant="square" icon="arrow-left" label="Previous" tone="dark" />
+          <IconButton level="primary" icon="arrow-left" label="Previous" />
           <Button variant="underline" tone="dark">
             View Gallery
           </Button>
@@ -444,8 +446,8 @@ const pair = ([m, d]: readonly [number, number]) => `${m} → ${d}px`;
         <div data-carousel-counter="lib-gallery">
           <Counter total={photos.length} />
         </div>
-        <Button variant="square" icon="arrow-left" label="Previous" data-carousel-prev="lib-gallery" />
-        <Button variant="square" icon="arrow-right" label="Next" data-carousel-next="lib-gallery" />
+        <IconButton level="tertiary" icon="arrow-left" label="Previous" data-carousel-prev="lib-gallery" />
+        <IconButton level="tertiary" icon="arrow-right" label="Next" data-carousel-next="lib-gallery" />
       </div>
     </div>
     <CircleCursor for="lib-gallery" class="mt-sm">

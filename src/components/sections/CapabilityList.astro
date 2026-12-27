@@ -5,6 +5,7 @@
  * middle of the screen is the active one: its name turns black (the others stay pale grey), a round northeast
  * arrow button appears at its end and that capability's photo opens over the last one from its centre.
  * Hovering another name makes that one active until the pointer leaves the list or the page scrolls.
+ * Under the mouse its arrow button turns red and a red line draws along its divider.
  * On desktop a row can be hovered and clicked across the full width, photo column included.
  * Every name links to its capability page.
  *
@@ -21,8 +22,9 @@
  */
 import Container from '@/components/layout/Container.astro';
 import Heading from '@/components/ui/Heading.astro';
-import Icon from '@/components/ui/Icon.astro';
+import IconButton from '@/components/ui/IconButton.astro';
 import Image from '@/components/ui/Image.astro';
+import TrimLine from '@/components/ui/TrimLine.astro';
 import { withBase } from '@/lib/paths';
 import type { Service } from '@/lib/types';
 
@@ -56,12 +58,13 @@ const { heading, services } = Astro.props;
               class="flex items-center justify-between gap-sm before:absolute before:inset-y-0 before:right-0 before:left-0 lg:before:left-[calc(-50%-var(--spacing-sm)/2)] py-(--size-cap-row-pad) text-ink/30 transition-colors duration-[0.35s] ease-out group-data-active:text-ink"
             >
               <span class="text-capability-name">{service.title}</span>
-              <span
-                aria-hidden="true"
-                class="flex size-(--size-cap-button) flex-none items-center justify-center rounded-[50%] bg-grey-100 text-ink opacity-0 transition-opacity duration-[0.35s] ease-out group-data-active:opacity-100"
-              >
-                <Icon name="arrow-up-right" class="size-(--size-cap-icon)" />
-              </span>
+              <IconButton
+                level="secondary"
+                icon="arrow-up-right"
+                decorative
+                class="opacity-0 group-has-focus-visible:bg-red group-has-focus-visible:text-white group-has-focus-visible:opacity-100 group-data-active:opacity-100"
+              />
+              <TrimLine whenActive />
             </a>
           </li>
         ))}
