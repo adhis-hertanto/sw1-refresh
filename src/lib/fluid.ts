@@ -56,7 +56,7 @@ export interface TypeStep {
 }
 
 /**
- * Weights: running text is Light, subheadings and names SemiBold, headings Regular. Small interface text
+ * Weights: running text is Light, headings of every size and names Regular. Small interface text
  * (nav, labels, buttons) and copy set over photos (panel-lead) stay Regular or Medium.
  */
 export const typeScale = {
@@ -72,9 +72,9 @@ export const typeScale = {
   'stage-title': { size: [52, 120], lineHeight: [52, 120], tracking: [-1.5, -4], weight: 400 },
   'stage-count': { size: [18, 40], lineHeight: [18, 40], weight: 400 },
   'grid-title': { size: [80, 200], lineHeight: [72, 180], tracking: [-3, -8], weight: 400 },
-  'grid-caption': { size: [15, 17], lineHeight: [20, 22], weight: 600 },
+  'grid-caption': { size: [15, 17], lineHeight: [20, 22], weight: 400 },
   'panel-lead': { size: [20, 26], lineHeight: [27, 32], weight: 400 },
-  'capability-name': { size: [26, 36], lineHeight: [32, 42], tracking: [-0.25, -0.5], weight: 600 },
+  'capability-name': { size: [26, 36], lineHeight: [32, 42], tracking: [-0.25, -0.5], weight: 400 },
   'heading-lg': { size: [32, 56], lineHeight: [36, 60], tracking: [-0.5, -1], weight: 400 },
   lead: { size: [26, 42], lineHeight: [34, 52], tracking: [-0.25, -0.75], weight: 300 },
   intro: { size: [26, 40], lineHeight: [32, 48], tracking: [-0.25, -0.5], weight: 400 },
@@ -83,8 +83,8 @@ export const typeScale = {
   'stage-heading': { size: [44, 64], lineHeight: [46, 68], tracking: [-1, -1.25], weight: 400 },
   'values-title': { size: [30, 44], lineHeight: [36, 48], tracking: [-0.5, -1], weight: 400 },
   'certs-title': { size: [30, 56], lineHeight: [34, 60], tracking: [-0.5, -1], weight: 400 },
-  'value-name': { size: [22, 32], lineHeight: [28, 38], tracking: [-0.3, -0.5], weight: 600 },
-  'cert-title': { size: [20, 28], lineHeight: [26, 34], tracking: [0, -0.25], weight: 600 },
+  'value-name': { size: [22, 32], lineHeight: [28, 38], tracking: [-0.3, -0.5], weight: 400 },
+  'cert-title': { size: [20, 28], lineHeight: [26, 34], tracking: [0, -0.25], weight: 400 },
   quote: { size: [24, 40], lineHeight: [32, 50], tracking: [-0.25, -0.75], weight: 300 },
   'heading-md': { size: [28, 36], lineHeight: [34, 42], tracking: [-0.25, -0.5], weight: 400 },
   'heading-sm': { size: [24, 32], lineHeight: [30, 38], tracking: [0, -0.5], weight: 400 },
@@ -94,13 +94,13 @@ export const typeScale = {
   'project-body': { size: [18, 17], lineHeight: [27, 26], weight: 300 },
   'spec-row': { size: [16, 14], lineHeight: [22, 20], weight: 300 },
   'related-link': { size: [18, 24], lineHeight: [24, 30], weight: 600 },
-  title: { size: [18, 22], lineHeight: [24, 28], weight: 600 },
+  title: { size: [18, 22], lineHeight: [24, 28], weight: 400 },
   'body-lg': { size: [16, 20], lineHeight: [25, 30], weight: 300 },
-  'title-sm': { size: [16, 20], lineHeight: [22, 26], weight: 600 },
+  'title-sm': { size: [16, 20], lineHeight: [22, 26], weight: 400 },
   'team-title': { size: [24, 30], lineHeight: [30, 36], tracking: [-0.5, -0.5], weight: 400 },
-  'team-name': { size: [15, 17], lineHeight: [20, 22], weight: 600 },
+  'team-name': { size: [15, 17], lineHeight: [20, 22], weight: 400 },
   'team-role': { size: [12, 14], lineHeight: [17, 20], weight: 300 },
-  'job-title': { size: [16, 18], lineHeight: [22, 24], weight: 600 },
+  'job-title': { size: [16, 18], lineHeight: [22, 24], weight: 400 },
   'hero-copy': { size: [16, 20], lineHeight: [24, 28], weight: 300 },
   'culture-item': { size: [17, 18], lineHeight: [23, 26], weight: 300 },
   'value-body': { size: [17, 19], lineHeight: [27, 28], weight: 300 },
@@ -126,7 +126,7 @@ export const typeScale = {
   'insight-date': { size: [13, 15], lineHeight: [18, 22], weight: 300 },
   'article-title': { size: [40, 72], lineHeight: [44, 76], tracking: [-1, -1.5], weight: 400 },
   'article-related': { size: [24, 24], lineHeight: [30, 30], weight: 400 },
-  'article-card-title': { size: [20, 24], lineHeight: [26, 30], weight: 600 },
+  'article-card-title': { size: [20, 24], lineHeight: [26, 30], weight: 400 },
   'article-card-text': { size: [15, 16], lineHeight: [22, 24], weight: 300 },
 } as const satisfies Record<string, TypeStep>;
 
