@@ -141,13 +141,24 @@ function toProjectSummary(post: WPProject): ProjectSummary {
   };
 }
 
+/** Names a project gives a capability that differ from the capability's own title. */
+const capabilityAliases: Record<string, string> = { 'digital solutions': 'digital' };
+
+/** The page of the capability with this name (case and hyphens aside), or null. */
+function capabilityHref(label: string): string | null {
+  const plain = (name: string) => name.toLowerCase().replace(/-/g, ' ').trim();
+  const name = capabilityAliases[plain(label)] ?? plain(label);
+  const service = (servicesJson as WPService[]).find((item) => plain(item.title.rendered) === name);
+  return service ? `/capabilities/${service.slug}` : null;
+}
+
 function toProject(post: WPProject): Project {
   const { acf } = post;
   return {
     ...toProjectSummary(post),
     fullTitle: acf.full_title || post.title.rendered,
     specs: acf.specs,
-    services: acf.services,
+    services: acf.services.map((label) => ({ label, href: capabilityHref(label) })),
     body: paragraphsFromHtml(post.content.rendered),
     testimonial: acf.testimonial,
     gallery: toMediaList(acf.gallery),

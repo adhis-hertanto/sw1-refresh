@@ -59,7 +59,8 @@ export interface Project extends ProjectSummary {
   /** Long name, e.g. "Arup Kuala Lumpur Office" (hero subtitle, gallery title). */
   fullTitle: string;
   specs: SpecRow[];
-  services: string[];
+  /** `href` is the page of the capability; null when there is none by that name. */
+  services: { label: string; href: string | null }[];
   /** Body paragraphs as HTML strings. */
   body: string[];
   testimonial: { quote: string; attribution: string } | null;
