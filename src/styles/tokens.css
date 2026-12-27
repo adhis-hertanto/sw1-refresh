@@ -132,10 +132,6 @@
   --text-heading-xl--line-height: clamp(2.25rem, calc(1.5071rem + 3.0476vw), 4.25rem);
   --text-heading-xl--letter-spacing: clamp(-0.0781rem, calc(-0.0138rem + -0.0714vw), -0.0313rem);
   --text-heading-xl--font-weight: 400;
-  --text-panel-title: clamp(2rem, calc(1.2571rem + 3.0476vw), 4rem);
-  --text-panel-title--line-height: clamp(2.25rem, calc(1.5071rem + 3.0476vw), 4.25rem);
-  --text-panel-title--letter-spacing: clamp(-0.0938rem, calc(-0.008rem + -0.0952vw), -0.0313rem);
-  --text-panel-title--font-weight: 400;
   --text-statement: clamp(1.875rem, calc(1.2714rem + 2.4762vw), 3.5rem);
   --text-statement--line-height: clamp(2.25rem, calc(1.6929rem + 2.2857vw), 3.75rem);
   --text-statement--letter-spacing: clamp(-0.0625rem, calc(-0.0196rem + -0.0476vw), -0.0313rem);
@@ -160,10 +156,6 @@
   --text-grid-caption--line-height: clamp(1.25rem, calc(1.2036rem + 0.1905vw), 1.375rem);
   --text-grid-caption--letter-spacing: 0px;
   --text-grid-caption--font-weight: 400;
-  --text-panel-lead: clamp(1.25rem, calc(1.1107rem + 0.5714vw), 1.625rem);
-  --text-panel-lead--line-height: clamp(1.6875rem, calc(1.5714rem + 0.4762vw), 2rem);
-  --text-panel-lead--letter-spacing: 0px;
-  --text-panel-lead--font-weight: 400;
   --text-capability-name: clamp(1.625rem, calc(1.3929rem + 0.9524vw), 2.25rem);
   --text-capability-name--line-height: clamp(2rem, calc(1.7679rem + 0.9524vw), 2.625rem);
   --text-capability-name--letter-spacing: clamp(-0.0313rem, calc(-0.0098rem + -0.0238vw), -0.0156rem);
@@ -396,7 +388,6 @@
   --size-play-icon: clamp(0.6875rem, calc(0.6179rem + 0.2857vw), 0.875rem);
   --size-play-gap: clamp(0.5rem, calc(0.4536rem + 0.1905vw), 0.625rem);
   --size-splash-bottom: clamp(1.25rem, calc(0.9714rem + 1.1429vw), 2rem);
-  --size-stack-bottom: clamp(1.75rem, calc(1.5643rem + 0.7619vw), 2.25rem);
   --size-block-gap: clamp(2rem, calc(1.4429rem + 2.2857vw), 3.5rem);
   --size-row-top: clamp(1.25rem, calc(1.0643rem + 0.7619vw), 1.75rem);
   --size-row-head-gap: clamp(1.25rem, calc(0.9714rem + 1.1429vw), 2rem);

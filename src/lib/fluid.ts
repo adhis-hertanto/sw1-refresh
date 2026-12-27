@@ -46,7 +46,7 @@ export interface TypeStep {
 
 /**
  * Weights: running text is Light, headings of every size and names Regular. Small interface text
- * (nav, labels, buttons) and copy set over photos (panel-lead) stay Regular or Medium.
+ * (nav, labels, buttons) stays Regular or Medium.
  */
 export const typeScale = {
   ghost: { size: [120, 260], lineHeight: [120, 260], tracking: [-3, -8], weight: 400 },
@@ -56,14 +56,12 @@ export const typeScale = {
   'hero-title': { size: [42, 112], lineHeight: [46, 112], tracking: [-1.25, -3.5], weight: 400 },
   'heading-panel': { size: [36, 72], lineHeight: [40, 76], tracking: [-0.75, -1.5], weight: 400 },
   'heading-xl': { size: [32, 64], lineHeight: [36, 68], tracking: [-0.5, -1.25], weight: 400 },
-  'panel-title': { size: [32, 64], lineHeight: [36, 68], tracking: [-0.5, -1.5], weight: 400 },
   statement: { size: [30, 56], lineHeight: [36, 60], tracking: [-0.5, -1], weight: 400 },
   'splash-counter': { size: [110, 200], lineHeight: [110, 200], tracking: [-4.4, -8], weight: 400 },
   'stage-title': { size: [52, 120], lineHeight: [52, 120], tracking: [-1.5, -4], weight: 400 },
   'stage-count': { size: [18, 40], lineHeight: [18, 40], weight: 400 },
   'grid-title': { size: [80, 200], lineHeight: [72, 180], tracking: [-3, -8], weight: 400 },
   'grid-caption': { size: [15, 17], lineHeight: [20, 22], weight: 400 },
-  'panel-lead': { size: [20, 26], lineHeight: [27, 32], weight: 400 },
   'capability-name': { size: [26, 36], lineHeight: [32, 42], tracking: [-0.25, -0.5], weight: 400 },
   'heading-lg': { size: [32, 56], lineHeight: [36, 60], tracking: [-0.5, -1], weight: 400 },
   lead: { size: [26, 42], lineHeight: [34, 52], tracking: [-0.25, -0.75], weight: 300 },
@@ -171,7 +169,6 @@ export const sizeScale = {
   'play-icon': [11, 14],
   'play-gap': [8, 10],
   'splash-bottom': [20, 32],
-  'stack-bottom': [28, 36],
   'block-gap': [32, 56],
   'row-top': [20, 28],
   'row-head-gap': [20, 32],

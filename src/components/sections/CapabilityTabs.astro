@@ -1,0 +1,171 @@
+---
+/**
+ * CapabilityTabs: the opening of the Capabilities page: one capability at a time, changing by itself. A photo
+ * with, beside it, the page's name and a "01/10" counter, the capability's name over its one-liner and a
+ * "Learn more" button, then all capabilities as ruled tabs. A red line runs along the top of the active tab
+ * while it is up; when it is full the next one comes (islands/capability-tabs.ts).
+ *
+ * From 1024px it fills the first screen: the photo runs from the left edge of the page to the middle, and a
+ * small photo at the top right shows what comes next. Below that everything stacks, photo first.
+ *
+ * All texts share one grid cell, so nothing jumps between short and long ones. Without JavaScript the first
+ * capability shows and the tabs are links to the capability pages.
+ *
+ * Props
+ *   label     The page's name (its H1)
+ *   services  Capabilities in display order (title, slug, one-liner, hero)
+ */
+import Button from '@/components/ui/Button.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import { withBase } from '@/lib/paths';
+import type { Service } from '@/lib/types';
+
+interface Props {
+  label: string;
+  services: Service[];
+}
+
+const { label, services } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+const total = pad(services.length);
+---
+
+<section
+  data-capability-tabs
+  aria-labelledby="capabilities-title"
+  class="bg-white px-(--size-margin-page) [--bar:calc(var(--size-header-logo)+var(--size-header-inset)*2)] pt-[calc(var(--bar)+var(--spacing-xs))] pb-xl text-ink lg:pt-(--bar) lg:pb-0"
+>
+  <div class="page-grid lg:min-h-[calc(100svh-var(--bar))] lg:grid-rows-[auto_1fr]">
+    <div class="col-span-full relative lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:pt-sm">
+      <h1 id="capabilities-title" data-appear-lead class="m-0 text-eyebrow-label text-ink-muted">
+        {label}
+        <span aria-hidden="true" data-appear-skip class="ml-3xs tabular-nums">
+          <span data-counter-current class="text-ink">
+            {pad(1)}
+          </span>
+          {`/${total}`}
+        </span>
+      </h1>
+      <button
+        type="button"
+        data-cap-next
+        aria-label={`Next: ${services[1]?.title ?? ''}`}
+        class="absolute top-(--spacing-sm) right-0 isolate z-1 hidden aspect-5/6 w-[calc((100%-var(--spacing-sm)*5)/6)] cursor-pointer overflow-hidden border-0 bg-placeholder-light p-0 lg:block"
+      >
+        {services.map((service, index) => (
+          <span
+            data-cap-preview
+            data-active={index === 1 ? '' : undefined}
+            hidden={index !== 1}
+            class="absolute inset-0 data-active:z-2 data-last:z-1"
+          >
+            <Image
+              src={service.hero?.src}
+              width={service.hero?.width}
+              height={service.hero?.height}
+              alt=""
+              fill
+              placeholderLabel=""
+              sizes="8vw"
+            />
+          </span>
+        ))}
+      </button>
+    </div>
+    <div
+      data-cap-frame
+      data-appear-reveal
+      aria-hidden="true"
+      class="relative isolate col-span-full mt-sm aspect-4/3 touch-pan-y overflow-hidden bg-placeholder-light sm:aspect-16/9 lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:-ml-(--size-margin-page) lg:aspect-auto"
+    >
+      {services.map((service, index) => (
+        <span
+          data-cap-photo
+          data-active={index === 0 ? '' : undefined}
+          hidden={index !== 0}
+          class="absolute inset-0 data-active:z-2 data-last:z-1"
+        >
+          <Image
+            src={service.hero?.src}
+            width={service.hero?.width}
+            height={service.hero?.height}
+            alt=""
+            fill
+            priority={index === 0}
+            placeholderLabel=""
+            sizes="(min-width: 1024px) 50vw, 100vw"
+          />
+        </span>
+      ))}
+    </div>
+    <div class="col-span-full flex min-w-0 flex-col justify-end gap-xl pt-lg lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:gap-md lg:pb-sm">
+      <div class="grid">
+        {services.map((service, index) => (
+          <div
+            data-slide
+            data-active={index === 0 ? '' : undefined}
+            aria-hidden={index === 0 ? undefined : 'true'}
+            id={`capability-${service.slug}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${service.slug}`}
+            class="invisible relative col-start-1 row-start-1 flex flex-col items-start opacity-0 data-active:visible data-active:opacity-100"
+          >
+            <h2 data-appear-lead class="m-0 text-eyebrow-label text-ink">
+              {service.title}
+            </h2>
+            <Heading level={3} size="heading-md" pretty class="mt-xs mb-sm lg:max-w-[30rem]">
+              {service.oneLiner}
+            </Heading>
+            <Button href={`/capabilities/${service.slug}`} class="mt-auto">
+              Learn more<span class="sr-only"> about {service.title}</span>
+            </Button>
+          </div>
+        ))}
+      </div>
+      <div role="tablist" aria-label="Capabilities" aria-orientation="vertical" class="border-b border-rule">
+        {services.map((service, index) => (
+          <a
+            href={withBase(`/capabilities/${service.slug}`)}
+            id={`tab-${service.slug}`}
+            role="tab"
+            aria-controls={`capability-${service.slug}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            data-cap-tab={service.title}
+            data-active={index === 0 ? '' : undefined}
+            class="relative flex gap-sm border-t border-rule py-[0.6875rem] text-label text-ink-faint no-underline transition-colors duration-(--duration-fast) hover:text-ink data-active:text-ink lg:py-[0.4375rem]"
+          >
+            <span class="w-[1.5rem] shrink-0 tabular-nums">{pad(index + 1)}</span>
+            <span>{service.title}</span>
+            <span
+              data-cap-progress
+              data-appear-skip
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-red"
+            />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Set by the island on the photo that is opening from its centre, like the project cards; the one before it stays whole underneath. */
+  [data-cap-opening] {
+    animation: cap-opening 1s var(--ease-open);
+  }
+  @keyframes cap-opening {
+    from {
+      clip-path: inset(50%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>
+
+<script>
+  import { initCapabilityTabs } from '@/islands/capability-tabs';
+  initCapabilityTabs();
+</script>
