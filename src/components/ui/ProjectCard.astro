@@ -2,8 +2,8 @@
 /**
  * ProjectCard: a project as an image with its name underneath, linking to /projects/<slug>. The
  * image (light grey placeholder until supplied) zooms slowly on hover and steps through the case
- * study's other photos (islands/project-photos.ts), while a line draws out under the name and a
- * northeast arrow slides in after it.
+ * study's other photos (islands/project-photos.ts), while a line draws out under the name and the
+ * northeast arrow after it moves (CardName).
  *
  * Props
  *   project  ProjectSummary to link to
@@ -51,10 +51,7 @@ const frames = {
   </div>
   <span
     data-appear-words
-    class:list={[
-      'block pr-[1.4em] text-grid-caption',
-      variant === 'grid' ? 'mt-(--size-grid-caption-gap)' : 'mt-xs',
-    ]}
+    class:list={['block text-grid-caption', variant === 'grid' ? 'mt-(--size-grid-caption-gap)' : 'mt-xs']}
   >
     <CardName name={project.title} />
   </span>

@@ -1,7 +1,8 @@
 ---
 /**
- * CardName: the name under a card's picture (ProjectCard, the capability cards). While the link around it is
- * hovered or focused a line draws out under it and a northeast arrow slides in after it.
+ * CardName: the name under a card's picture (ProjectCard, InsightCard, the capability cards), with a northeast
+ * arrow after its last word when the card is a link. While the link is hovered or focused a line draws out under
+ * the name and the arrow flies out as a second one follows it in.
  */
 import Icon from '@/components/ui/Icon.astro';
 
@@ -10,18 +11,14 @@ interface Props {
 }
 
 const { name } = Astro.props;
-const lastWord = name.lastIndexOf(' ') + 1;
 ---
 
-<span data-card-name>
-  {name.slice(0, lastWord)}
-  {/* The arrow hangs off the last word and takes no room, so nothing moves when it appears. */}
-  <span class="whitespace-nowrap">
-    {name.slice(lastWord)}
-    <span data-card-arrow aria-hidden="true" class="relative inline-block w-0">
-      &#8203;
-      <Icon name="arrow-up-right" class="absolute bottom-[0.18em] left-[0.25em] size-[0.95em]" />
-    </span>
+{/* The arrow's place is text (a no-break space with padding), so it never wraps away from the last word. */}
+{/* prettier-ignore */}
+<span data-card-name>{name}</span><span data-card-arrow aria-hidden="true">
+  &nbsp;<span>
+    <Icon name="arrow-up-right" class="size-full" />
+    <Icon name="arrow-up-right" class="absolute top-full right-full size-full" />
   </span>
 </span>
 
@@ -33,21 +30,31 @@ const lastWord = name.lastIndexOf(' ') + 1;
     transition: background-size var(--duration-slow) var(--ease-out-expo);
   }
   [data-card-arrow] {
-    opacity: 0;
-    translate: -0.35em 0.35em;
-    transition:
-      translate var(--duration-slow) var(--ease-out-expo),
-      opacity var(--duration-base) var(--ease-out);
+    display: none;
+    position: relative;
+    padding-left: 0.95em;
+  }
+  :global(a) [data-card-arrow] {
+    display: inline;
+  }
+  [data-card-arrow] > span {
+    position: absolute;
+    right: 0;
+    bottom: 0.18em;
+    width: 0.95em;
+    height: 0.95em;
+    overflow: hidden;
+  }
+  [data-card-arrow] :global(svg) {
+    transition: translate var(--duration-slow) var(--ease-out-expo);
   }
   :global(a:focus-visible) {
     [data-card-name] {
       background-position: 0 100%;
       background-size: 100% 1px;
     }
-    [data-card-arrow] {
-      opacity: 1;
-      translate: none;
-      transition-delay: 0.15s;
+    [data-card-arrow] :global(svg) {
+      translate: 100% -100%;
     }
   }
   @media (hover: hover) {
@@ -56,10 +63,8 @@ const lastWord = name.lastIndexOf(' ') + 1;
         background-position: 0 100%;
         background-size: 100% 1px;
       }
-      [data-card-arrow] {
-        opacity: 1;
-        translate: none;
-        transition-delay: 0.15s;
+      [data-card-arrow] :global(svg) {
+        translate: 100% -100%;
       }
     }
   }

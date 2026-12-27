@@ -3,8 +3,8 @@
  * InsightCard: an article in the Insights grid: a 4:3 picture with the date (grey) and the title under it.
  * In a small card the title stands below the date; in a large one the date is at the left edge and the title
  * starts at the middle (from 1024px).
- * With an article (`href`) the card is a link: on hover or focus the picture zooms slowly, and a line and a
- * north-east arrow join the title like on the project cards. Without one it is a plain card.
+ * With an article (`href`) the card is a link: on hover or focus the picture zooms slowly, a line
+ * draws out under the title and its north-east arrow moves like on the project cards. Without one it is a plain card.
  *
  * Props
  *   post   Post to show (title, dateLabel, featured image)
@@ -54,7 +54,7 @@ const image = post.featuredImage;
     <Text as="span" size="insight-date" tone="faint" class="block">
       {post.dateLabel}
     </Text>
-    <Heading level={2} size="title-sm" class:list={['pr-[1.4em] max-lg:mt-3xs', !large && 'mt-3xs']}>
+    <Heading level={2} size="title-sm" class:list={['max-lg:mt-3xs', !large && 'mt-3xs']}>
       <CardName name={post.title} />
     </Heading>
   </span>
