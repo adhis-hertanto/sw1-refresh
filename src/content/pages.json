@@ -250,11 +250,7 @@
         "At SW1, we don’t just design better workplaces — we build one from within. We’re creating a space where people feel trusted, supported, and proud of the work they do.",
         "A place where clarity, care, and creativity come together — and where good people do great work."
       ],
-      "intro_image": {
-        "url": "/images/join/intro.webp",
-        "alt": ""
-      },
-      "culture_heading": "Our Culture, Values & Benefits",
+      "culture_eyebrow": "Our Culture",
       "culture_paragraphs": [
         "We’re a cross-disciplinary team united by a shared approach: clear thinking, care in execution, and pride in the details. We work hard, take ownership, and keep it collaborative — no egos, no micromanaging, no fluff.",
         "We believe the best outcomes come from trust, respect, and shared ambition. We celebrate wins, learn from challenges, and make space for ideas — with open communication, mutual support, and a genuine commitment to each other’s success."
@@ -275,7 +271,7 @@
         { "url": "/images/join/people/team-presentation-wide.webp", "alt": "" },
         { "url": "/images/join/culture-6.webp", "alt": "" }
       ],
-      "find_heading": "What you’ll find here:",
+      "find_heading": "What you’ll find here",
       "find": [
         "A supportive, curious, and ambitious culture",
         "Leadership that values autonomy and trust",

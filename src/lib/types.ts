@@ -259,10 +259,8 @@ export interface JoinUsPage {
   intro: string[];
   /** Photos of life at the company that float past the intro. */
   photos: Media[];
-  /** The photo behind the culture card. */
-  image: Media | null;
   culture: {
-    heading: string;
+    eyebrow: string;
     paragraphs: string[];
     findHeading: string;
     find: string[];
@@ -566,8 +564,7 @@ export interface WPJoinUsAcf {
   stage_image: WPMediaRef | null;
   intro: string[];
   intro_gallery: WPMediaRef[];
-  intro_image: WPMediaRef | null;
-  culture_heading: string;
+  culture_eyebrow: string;
   culture_paragraphs: string[];
   find_heading: string;
   find: string[];

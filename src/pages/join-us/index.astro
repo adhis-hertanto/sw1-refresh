@@ -1,10 +1,10 @@
 ---
 /**
- * Join Us: hero, the intro held on screen while photos of people at work float past, the culture card, team testimonials, Instagram grid and open roles.
+ * Join Us: hero, the intro held on screen while photos of people at work float past, the culture section, team testimonials, Instagram grid and open roles.
  * Content from the "join-us" page and the jobs; the footer comes from BaseLayout.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import CultureCard from '@/components/sections/CultureCard.astro';
+import Culture from '@/components/sections/Culture.astro';
 import JobList from '@/components/sections/JobList.astro';
 import JoinIntro from '@/components/sections/JoinIntro.astro';
 import PageHero from '@/components/sections/PageHero.astro';
@@ -18,7 +18,7 @@ const [page, jobs] = await Promise.all([getPage('join-us'), getJobs()]);
 <BaseLayout title={page.title} description={page.intro.join(' ')}>
   <PageHero title={page.title} image={page.hero} detail={{ label: 'Who we are', next: 'join-intro' }} />
   <JoinIntro id="join-intro" paragraphs={page.intro} photo={page.photo} photos={page.photos} />
-  <CultureCard image={page.image} culture={page.culture} />
+  <Culture culture={page.culture} />
   <TestimonialSlider eyebrow={page.testimonials.eyebrow} items={page.testimonials.items} />
   <SocialGrid social={page.social} />
   <JobList jobs={jobs} copy={page.jobs} />

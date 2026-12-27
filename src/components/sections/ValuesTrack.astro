@@ -6,6 +6,8 @@
  * eyebrow, hairline and heading stay on screen with the cards, so the cards take the height that is left.
  * The ground fades from the white of the section above to light grey, which it has reached behind the cards.
  * Without JavaScript or with reduced motion the cards are a normal row that scrolls sideways.
+ * On hover the card turns red with white text through a round mask that follows the mouse, like the buttons
+ * (islands/hover-fill); the red cursor dot steps aside.
  * The numbers are decorative (hidden from assistive tech, which reads an ordered list).
  *
  * Props
@@ -62,7 +64,8 @@ const lines = heading.split('\n');
             <li class="w-(--card) flex-none origin-bottom">
               <div
                 data-appear-reveal
-                class="flex h-full min-h-(--card-height) flex-col justify-between gap-md rounded-[0.625rem] bg-white p-md"
+                data-cursor-hide
+                class="group relative flex h-full min-h-(--card-height) flex-col justify-between gap-md rounded-[0.625rem] bg-white p-md"
               >
                 <p aria-hidden="true" class="m-0 text-numeral-lg text-grey-100">
                   {String(index + 1).padStart(2, '0')}
@@ -72,6 +75,20 @@ const lines = heading.split('\n');
                     {value.title}
                   </Heading>
                   <Text class="mt-2xs lg:max-w-[24rem]">{value.body}</Text>
+                </div>
+                <div
+                  aria-hidden="true"
+                  data-appear-skip
+                  data-hover-fill="group"
+                  class="pointer-events-none absolute inset-0 flex flex-col justify-between gap-md rounded-[inherit] bg-red p-md text-white [--fill-r:0%] group-hover:[--fill-r:142%]"
+                >
+                  <p class="m-0 text-numeral-lg">{String(index + 1).padStart(2, '0')}</p>
+                  <div>
+                    <p class="m-0 text-heading-xs">{value.title}</p>
+                    <Text tone="white" class="mt-2xs lg:max-w-[24rem]">
+                      {value.body}
+                    </Text>
+                  </div>
                 </div>
               </div>
             </li>
@@ -103,6 +120,8 @@ const lines = heading.split('\n');
 </style>
 
 <script>
+  import { initHoverFills } from '@/islands/hover-fill';
   import { initWhoTrack } from '@/islands/who-track';
+  initHoverFills();
   initWhoTrack();
 </script>
