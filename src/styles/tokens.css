@@ -15,12 +15,12 @@
   --spacing-*: initial;
   --radius-*: initial;
   --shadow-*: initial;
-  /* Mega menu links: only shown from 1024px, and scale with the page so two columns always fit. */
-  --text-mega-link: min(calc(0.15rem + 1.6vw), 2.1rem);
+  /* Mega menus follow the nav's own text size: links a third larger, the photo sixteen times as wide.
+     The vw limits only bite on the narrowest laptops, so two columns and the photo always fit. */
+  --text-mega-link: min(calc(var(--text-label) * 4 / 3), calc(0.15rem + 1.6vw));
   --text-mega-link--line-height: 1.45;
   --text-mega-link--font-weight: 400;
-  /* Mega menu photo: what two columns of links leave free, the same in every menu. */
-  --size-mega-photo: min(calc(23.5vw - 6.15rem), 21.375rem);
+  --size-mega-photo: min(calc(var(--text-label) * 16), calc(23.5vw - 6.15rem));
   --shadow-glass:
     0 0.75rem 2.5rem rgb(0 0 0 / 0.16), 0 0.125rem 0.5rem rgb(0 0 0 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.7);
   --blur-glass: 1.25rem;
