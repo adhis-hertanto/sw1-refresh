@@ -42,10 +42,13 @@ const items = projects.map((project, index) => {
 <section data-view-panel class="hidden in-data-view-grid:block" aria-label="Projects, grid view">
   <Container class="pt-(--size-page-top) pb-(--size-grid-bottom)">
     <Heading level={1} size="grid-title" class="mb-(--size-grid-row-gap)">
-      Projects
-      <sup class="relative top-[0.25rem] ml-[0.25rem] align-top text-stage-count text-ink-soft tracking-normal lg:top-[0.875rem] lg:ml-[0.625rem]">
-        ({projects.length})
-      </sup>
+      {/* The span keeps the build from leaving a space before the count, as wide as a letter at this size. */}
+      <span>
+        Projects
+        <sup class="relative top-[0.25rem] ml-[0.375rem] align-top text-stage-count text-ink-soft tracking-normal lg:top-[0.875rem] lg:ml-[1.125rem]">
+          ({projects.length})
+        </sup>
+      </span>
     </Heading>
     <ul
       role="list"

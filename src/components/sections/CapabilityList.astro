@@ -41,7 +41,7 @@ const { heading, services } = Astro.props;
   class="bg-white pt-(--size-home-section-top) pb-(--size-grid-bottom) text-ink"
 >
   <Container>
-    <Statement id="home-capabilities-title" text={heading} />
+    <Statement id="home-capabilities-title" text={heading} narrow />
     <div class="max-lg:contents lg:mt-(--size-caps-gap) lg:page-grid">
       <ul class="m-0 mt-(--size-caps-gap) list-none p-0 lg:order-2 lg:col-span-8 lg:col-start-5 lg:mt-0">
         {services.map((service, index) => (
