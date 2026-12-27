@@ -7,7 +7,7 @@
 
 /*
  * State variants driven by flags on <html> (set by tiny inline scripts before first paint).
- *   stage         Home's scroll-driven projects stage is live: JS ran, motion allowed (any viewport width).
+ *   stage         a scroll-driven stage (Home, Join Us) is live: JS ran, motion allowed (any viewport width).
  *   stack         Capabilities' sticky stacking panels are live: viewport at least 640px tall, motion allowed.
  *   splash        The intro splash is playing (any phase); splash-load / splash-fly are its phases (the header reads them).
  */

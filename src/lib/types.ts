@@ -212,14 +212,17 @@ export interface ContactPage {
 export interface JoinUsPage {
   title: string;
   hero: Media | null;
-  /** The photo under the intro, where the scroll story starts. */
+  /** The photo under the intro when nothing moves (reduced motion). */
   photo: Media | null;
-  intro: string;
+  /** The intro, one string per paragraph. */
+  intro: string[];
+  /** Photos of life at the company that float past the intro. */
+  photos: Media[];
+  /** The photo behind the culture card. */
   image: Media | null;
   culture: {
     heading: string;
     paragraphs: string[];
-    gallery: Media[];
     findHeading: string;
     find: string[];
   };
@@ -494,11 +497,11 @@ export interface WPJoinUsAcf {
   hero_title: string;
   hero_image: WPMediaRef | null;
   stage_image: WPMediaRef | null;
-  intro: string;
+  intro: string[];
+  intro_gallery: WPMediaRef[];
   intro_image: WPMediaRef | null;
   culture_heading: string;
   culture_paragraphs: string[];
-  culture_gallery: WPMediaRef[];
   find_heading: string;
   find: string[];
   testimonials_eyebrow: string;

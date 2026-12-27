@@ -1,6 +1,6 @@
 /**
- * Home stage island: the scroll-driven project cards of the "All Projects" stage (see
- * components/sections/ProjectsStage.astro).
+ * Float stage island: the scroll-driven photo cards of Home's "All Projects" stage and Join Us' intro
+ * (components/sections/ProjectsStage.astro and JoinIntro.astro, cards in components/ui/StageCard.astro).
  *
  * Active in "stage mode" (JavaScript on, no reduced-motion preference), on phones and desktop alike;
  * otherwise the page keeps its static layout and this script touches nothing. The panel is held in
@@ -17,7 +17,10 @@
  * A mouse over the panel also makes the cards drift with it (eased, CSS `translate`): cards in front
  * of the title further than those behind. They settle back when it leaves.
  *
- * Markup contract: [data-projects-stage] (outer) > [data-projects-pin] (panel) > [data-stage-card].
+ * [data-stage-leave] (Join Us' text, optional) shrinks and fades over the last panel height of the stage,
+ * where the next section slides up over it.
+ *
+ * Markup contract: [data-stage] (outer) > [data-stage-pin] (panel) > [data-stage-card].
  * Idempotent; follows resizes and breakpoint changes in both directions.
  */
 
@@ -28,6 +31,8 @@ const DESKTOP_QUERY = '(min-width: 64rem)';
 const ENTRY_GAP = 40;
 const HEAD_START = 0.45;
 const REVEAL_LINE = 0.95;
+const LEAVE_SHRINK = 0.08;
+const LEAVE_FADE = 0.7;
 
 const clamp = (value: number, min = 0, max = 1): number => Math.min(max, Math.max(min, value));
 
@@ -48,11 +53,12 @@ function readCard(el: HTMLElement): Card {
 
 function setUpStage(outer: HTMLElement): void {
   if (outer.dataset.stageReady) return;
-  const pin = outer.querySelector<HTMLElement>('[data-projects-pin]');
+  const pin = outer.querySelector<HTMLElement>('[data-stage-pin]');
   if (!pin) return;
   outer.dataset.stageReady = 'true';
 
   const cards = Array.from(outer.querySelectorAll<HTMLElement>('[data-stage-card]')).map(readCard);
+  const leaving = pin.querySelector<HTMLElement>('[data-stage-leave]');
   const stage = window.matchMedia(STAGE_QUERY);
   const desktop = window.matchMedia(DESKTOP_QUERY);
   let live = false;
@@ -63,6 +69,11 @@ function setUpStage(outer: HTMLElement): void {
     const height = pin.clientHeight;
     const box = outer.getBoundingClientRect();
     const scrolled = clamp(-box.top, 0, box.height - height);
+    if (leaving) {
+      const gone = clamp((scrolled - (box.height - 2 * height)) / height);
+      leaving.style.scale = (1 - gone * LEAVE_SHRINK).toFixed(4);
+      leaving.style.opacity = (1 - gone * LEAVE_FADE).toFixed(3);
+    }
     const travel = scrolled + HEAD_START * height;
     for (const card of cards) {
       const motion = desktop.matches ? card.desktop : card.phone;
@@ -106,6 +117,7 @@ function setUpStage(outer: HTMLElement): void {
 
   const reset = (): void => {
     drift.stop();
+    if (leaving) leaving.style.scale = leaving.style.opacity = '';
     for (const { el } of cards) {
       el.style.top = el.style.transform = el.style.translate = '';
       el.removeAttribute('data-revealed');
@@ -137,6 +149,6 @@ function setUpStage(outer: HTMLElement): void {
   update();
 }
 
-export function initHomeStage(): void {
-  for (const outer of document.querySelectorAll<HTMLElement>('[data-projects-stage]')) setUpStage(outer);
+export function initFloatStage(): void {
+  for (const outer of document.querySelectorAll<HTMLElement>('[data-stage]')) setUpStage(outer);
 }

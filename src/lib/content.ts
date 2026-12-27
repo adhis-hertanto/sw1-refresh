@@ -408,11 +408,11 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
     hero: toMedia(acf.hero_image),
     photo: toMedia(acf.stage_image),
     intro: acf.intro,
+    photos: toMediaList(acf.intro_gallery),
     image: toMedia(acf.intro_image),
     culture: {
       heading: acf.culture_heading,
       paragraphs: acf.culture_paragraphs,
-      gallery: toMediaList(acf.culture_gallery),
       findHeading: acf.find_heading,
       find: acf.find,
     },

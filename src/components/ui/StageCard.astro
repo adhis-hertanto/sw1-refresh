@@ -1,0 +1,76 @@
+---
+/**
+ * StageCard: one floating photo of a scroll stage (Home's All Projects, Join Us' intro), as a list item.
+ * It holds a single element, the card itself, which fills it. Live, islands/float-stage.ts moves it up
+ * the panel and marks it data-revealed, which scales it up from nothing. While one card (or the stage's
+ * [data-stage-title] link) is hovered or focused, the other cards fade back.
+ *
+ * It must sit inside [data-stage] > [data-stage-pin], which sets the unit --u its size is drawn in.
+ *
+ * Props
+ *   spots  Board values for desktop and phones (lib/stage-cards.ts).
+ *   photo  The photo it shows, for its proportions.
+ */
+import { layOutCard, type CardSpots } from '@/lib/stage-cards';
+import type { Media } from '@/lib/types';
+
+interface Props {
+  spots: CardSpots;
+  photo: Media | null;
+}
+
+const { spots, photo } = Astro.props;
+const { style, hideOnPhone, hideOnDesktop } = layOutCard(spots, photo);
+---
+
+<li
+  data-stage-card
+  data-s={spots.desktop.s}
+  data-e={spots.desktop.e}
+  data-ms={spots.phone?.s}
+  data-me={spots.phone?.e}
+  style={style}
+  class:list={[
+    'absolute left-[min(var(--x),calc(100%-var(--w)*var(--u)-1rem))] z-(--z) w-[calc(var(--w)*var(--u))] aspect-(--ratio) top-(--st) opacity-(--so) will-change-transform stage:opacity-100',
+    'lg:left-[min(var(--lx),calc(100%-var(--lw)*var(--u)-1.5rem))] lg:z-(--lz) lg:w-[calc(var(--lw)*var(--u))] lg:top-(--lst) lg:opacity-(--lso) lg:stage:opacity-100',
+    !spots.phone && 'max-lg:hidden',
+    hideOnPhone && ['max-lg:hidden', spots.phone && 'max-lg:stage:block'],
+    hideOnDesktop && 'lg:hidden lg:stage:block',
+  ]}
+>
+  <slot />
+</li>
+
+<style>
+  [data-stage-card] > :global(*) {
+    transition:
+      scale 0.9s var(--ease-out-expo),
+      opacity var(--duration-base) var(--ease-out);
+  }
+  :global([data-stage-pin]:has([data-stage-title] a:focus-visible, [data-stage-card] > a:focus-visible))
+    [data-stage-card]
+    > :global(:not(:focus-visible)) {
+    opacity: 0.45;
+  }
+  @media (hover: hover) {
+    :global([data-stage-pin]:has([data-stage-title] a:hover, [data-stage-card] > :hover))
+      [data-stage-card]
+      > :global(:not(:hover)) {
+      opacity: 0.45;
+    }
+  }
+
+  /* Live stage: cards grow from nothing when islands/float-stage.ts reveals them, and shrink back. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-js]) [data-stage-card]:not([data-revealed]) {
+      pointer-events: none;
+      transition: visibility 0s 0.9s;
+    }
+    :global(html[data-js]) [data-stage-card]:not([data-revealed]) > :global(*) {
+      scale: 0;
+    }
+    :global(html[data-js]) [data-stage-card][data-revealed] {
+      visibility: visible;
+    }
+  }
+</style>

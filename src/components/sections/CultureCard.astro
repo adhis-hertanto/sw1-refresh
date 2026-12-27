@@ -1,0 +1,70 @@
+---
+/**
+ * CultureCard: the "Our Culture, Values & Benefits" card of Join Us, white copy over a dimmed, blurred
+ * photo. It slides up over the held intro (JoinIntro.astro), so it is positioned and has its own ground.
+ *
+ * Props
+ *   image    The photo behind the copy.
+ *   culture  { heading, paragraphs, findHeading, find }
+ */
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import type { JoinUsPage, Media } from '@/lib/types';
+
+interface Props {
+  image: Media | null;
+  culture: JoinUsPage['culture'];
+}
+
+const { image, culture } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section aria-labelledby="join-culture" class="relative bg-white">
+  <div class="px-(--size-margin-page) pt-(--size-margin-page) pb-(--size-culture-bottom) lg:h-[clamp(40rem,100svh,56.25rem)] lg:py-(--size-margin-page)">
+    <div data-tone="dark" class="relative h-full overflow-hidden bg-grey-900 text-white">
+      <span aria-hidden="true" class="absolute inset-0 block scale-105 blur-[4px] lg:blur-[5px]">
+        <Image
+          src={image?.src}
+          width={image?.width}
+          height={image?.height}
+          alt=""
+          fill
+          tone="dark"
+          placeholderLabel=""
+          sizes="100vw"
+        />
+      </span>
+      <span aria-hidden="true" class="absolute inset-0 bg-ink/60 lg:bg-ink/58"></span>
+      <div class="relative flex h-full flex-col justify-between px-(--size-card-pad-x) pt-(--size-stage-pad-top) pb-(--size-card-pad-bottom)">
+        <div class="lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-[1.5rem]">
+          <Heading id="join-culture" level={2} size="culture-title" tone="dark" class="lg:col-span-6">
+            {culture.heading}
+          </Heading>
+          <div class="mt-md flex flex-col gap-[0.875rem] lg:col-span-5 lg:col-start-8 lg:mt-0 lg:gap-[1rem]">
+            {culture.paragraphs.map((paragraph) => (
+              <Text size="body-sm" tone="white-body">
+                {paragraph}
+              </Text>
+            ))}
+          </div>
+        </div>
+        <div class="mt-[3rem] lg:mt-0">
+          <Eyebrow as="h3" tone="dark" class="mb-[0.75rem] lg:mb-[0.875rem]">
+            {culture.findHeading}
+          </Eyebrow>
+          <ul class="m-0 list-none border-b border-rule-dark p-0">
+            {culture.find.map((item, index) => (
+              <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] border-t border-rule-dark py-[0.75rem] text-culture-item lg:grid-cols-12 lg:gap-x-[1.5rem] lg:py-[0.875rem]">
+                <span class="lg:col-span-7">{pad(index + 1)}.</span>
+                <span class="lg:col-span-5">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

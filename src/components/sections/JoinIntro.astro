@@ -1,0 +1,179 @@
+---
+/**
+ * JoinIntro: the intro of Join Us, told like Home's All Projects stage but about the people. The text
+ * scrolls up to the middle of the screen and holds there while photos of the team rise past in front of
+ * it; then the section after it slides up over the held screen while
+ * the text sinks back a little and fades.
+ * Hovering a photo fades the other photos and the text; a portrait also names the person on the cursor.
+ *
+ * Live (JavaScript on, motion allowed): the panel sticks, islands/float-stage.ts moves the photos
+ * (components/ui/StageCard.astro). The last 100svh of the outer box lie under the next section, which
+ * must be positioned and have its own ground.
+ * Static (reduced motion, no JS): the text with one photo below it.
+ * The floating photos are decoration, so they are hidden from assistive technology.
+ * The stage CSS needs <html data-js>, set by the inline script.
+ *
+ * Props
+ *   id          Id of the section, for the hero's arrow.
+ *   paragraphs  The intro.
+ *   photo       The photo of the static layout.
+ *   photos      Photos of life at the company, floated in this order.
+ *   team        The whole team; the portraits shown are picked by slug below.
+ */
+import Image from '@/components/ui/Image.astro';
+import StageCard from '@/components/ui/StageCard.astro';
+import type { CardSpots } from '@/lib/stage-cards';
+import type { Media, TeamMember } from '@/lib/types';
+
+interface Props {
+  id: string;
+  paragraphs: string[];
+  photo: Media | null;
+  photos: Media[];
+  team: TeamMember[];
+}
+
+const { id, paragraphs, photo, photos, team } = Astro.props;
+
+/** Each card holds a portrait (the slug of a team member) or, without one, the next photo. */
+const board: (CardSpots & { member?: string })[] = [
+  {
+    desktop: { x: 4, w: 230, z: 4, s: 1.15, e: -0.2 },
+    phone: { x: 4, w: 130, z: 4, s: 1.15, e: -0.2 },
+  },
+  {
+    member: 'christine',
+    desktop: { x: 78, w: 200, z: 4, s: 0.85, e: -0.02 },
+    phone: { x: 62, w: 110, z: 4, s: 0.85, e: 0.06 },
+  },
+  {
+    desktop: { x: 10, w: 220, z: 4, s: 0.85, e: 0.24 },
+    phone: { x: 26, w: 140, z: 4, s: 1.15, e: 0.34 },
+  },
+  {
+    desktop: { x: 71, w: 240, z: 4, s: 1.15, e: 0.46 },
+    phone: { x: 52, w: 125, z: 4, s: 0.85, e: 0.6 },
+  },
+  {
+    member: 'hans',
+    desktop: { x: 6, w: 200, z: 4, s: 1.15, e: 0.7 },
+    phone: { x: 6, w: 110, z: 4, s: 1.15, e: 0.88 },
+  },
+  {
+    desktop: { x: 66, w: 230, z: 4, s: 0.85, e: 0.9 },
+    phone: { x: 48, w: 130, z: 4, s: 1.15, e: 1.14 },
+  },
+  {
+    member: 'isabelle',
+    desktop: { x: 17, w: 190, z: 4, s: 1.15, e: 1.14 },
+    phone: { x: 10, w: 105, z: 4, s: 0.85, e: 1.38 },
+  },
+  {
+    desktop: { x: 1, w: 230, z: 4, s: 0.85, e: 1.32 },
+    phone: { x: 40, w: 135, z: 4, s: 0.85, e: 1.66 },
+  },
+  {
+    member: 'david',
+    desktop: { x: 82, w: 200, z: 4, s: 1.15, e: 1.56 },
+    phone: { x: 64, w: 110, z: 4, s: 1.15, e: 1.92 },
+  },
+  {
+    desktop: { x: 62, w: 220, z: 4, s: 1.15, e: 1.8 },
+    phone: { x: 4, w: 130, z: 4, s: 1.15, e: 2.18 },
+  },
+  { member: 'emily', desktop: { x: 16, w: 200, z: 4, s: 0.85, e: 1.96 } },
+  {
+    desktop: { x: 74, w: 220, z: 4, s: 0.85, e: 2.22 },
+    phone: { x: 46, w: 130, z: 4, s: 0.85, e: 2.42 },
+  },
+  {
+    member: 'nazneen',
+    desktop: { x: 5, w: 200, z: 4, s: 1.15, e: 2.44 },
+    phone: { x: 14, w: 110, z: 4, s: 1.15, e: 2.68 },
+  },
+  { member: 'peter', desktop: { x: 62, w: 190, z: 4, s: 1.15, e: 2.68 } },
+];
+
+const queue = [...photos];
+const cards = board.flatMap(({ member, ...spots }) => {
+  const person = member ? team.find(({ slug }) => slug === member) : undefined;
+  const media = member ? person?.photo : queue.shift();
+  return media ? [{ spots, photo: media, chip: person && `${person.name}, ${person.role}` }] : [];
+});
+---
+
+<script is:inline>
+  document.documentElement.setAttribute('data-js', '');
+</script>
+
+<div
+  id={id}
+  data-stage
+  class="relative isolate bg-white stage:-mb-[100svh] stage:h-[455svh] lg:stage:h-[480svh]"
+>
+  <section
+    data-stage-pin
+    aria-label="Life at SW1"
+    class="relative isolate overflow-hidden [--u:calc(min(100vw,40rem)/390)] lg:[--u:calc(min(100vw,120rem)/1440)] stage:sticky stage:top-0 stage:h-svh"
+  >
+    <div class="relative z-2 flex h-full flex-col justify-center px-(--size-margin-page) py-(--size-section-top) stage:py-0">
+      <div
+        data-stage-leave
+        data-join-text
+        class="mx-auto flex max-w-[max(58rem,64vw)] flex-col gap-xl text-center text-statement text-ink will-change-[transform,opacity] max-[22rem]:text-heading-xs"
+      >
+        {paragraphs.map((paragraph) => (
+          <p class="m-0 [text-wrap:balance]">{paragraph}</p>
+        ))}
+      </div>
+      <div class="relative mx-auto mt-2xl aspect-4/3 w-full overflow-hidden bg-placeholder-light lg:w-[42vw] stage:hidden">
+        <Image
+          src={photo?.src}
+          width={photo?.width}
+          height={photo?.height}
+          alt={photo?.alt ?? ''}
+          fill
+          placeholderLabel=""
+          sizes="(min-width: 1024px) 42vw, 100vw"
+        />
+      </div>
+    </div>
+    <ul data-appear-skip aria-hidden="true" class="m-0 hidden list-none p-0 stage:invisible stage:block">
+      {cards.map((card) => (
+        <StageCard spots={card.spots} photo={card.photo}>
+          <div
+            data-cursor-chip={card.chip}
+            class="group relative size-full overflow-hidden bg-placeholder-light"
+          >
+            <Image
+              src={card.photo.src}
+              width={card.photo.width}
+              height={card.photo.height}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 340px, 190px"
+              placeholderLabel=""
+              imgClass="transition-transform duration-(--duration-base) ease-(--ease-out) group-hover:scale-105"
+            />
+          </div>
+        </StageCard>
+      ))}
+    </ul>
+  </section>
+</div>
+
+<style>
+  [data-join-text] {
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  @media (hover: hover) {
+    :global([data-stage-pin]:has([data-stage-card] > :hover)) [data-join-text] {
+      color: var(--color-grey-125);
+    }
+  }
+</style>
+
+<script>
+  import { initFloatStage } from '@/islands/float-stage';
+  initFloatStage();
+</script>

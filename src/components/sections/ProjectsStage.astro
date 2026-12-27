@@ -15,14 +15,14 @@
  * or 1440px wide (desktop), turned into a unit --u below.
  *
  * Live (JavaScript on, motion allowed): the outer box is 4 viewport heights tall (3.55 on phones) and the panel
- * sticks to the top while src/islands/home-stage.ts moves each card from the scroll position
+ * sticks to the top while src/islands/float-stage.ts moves each card from the scroll position
  *   y = H + 40 + (e x H - scrolled - 0.45 H) x s
  * and marks it data-revealed (the scale-up) once its centre is on screen, 5% above the bottom edge.
  * (the 0.45 H head start means the first cards are already up when the panel arrives), where H is the panel height and e (entry), s (speed) are per card, per breakpoint.
  * Static (phones with reduced motion, no JS): one screen tall; every card sits where that formula
  * puts it at 1.45 H of travel, and cards that would be off screen are left out (static layout only).
  *
- * Hooks for the island: data-projects-stage (outer), data-projects-pin (panel), data-stage-card
+ * Hooks for the island: data-stage (outer), data-stage-pin (panel), data-stage-card
  * with data-s / data-e (desktop) and data-ms / data-me (phones; absent = not shown on phones).
  *
  * Props
@@ -33,7 +33,9 @@
 import GridGround from '@/components/ui/GridGround.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Image from '@/components/ui/Image.astro';
+import StageCard from '@/components/ui/StageCard.astro';
 import { withBase } from '@/lib/paths';
+import type { CardSpots } from '@/lib/stage-cards';
 import type { ProjectSummary } from '@/lib/types';
 
 interface Props {
@@ -44,10 +46,7 @@ interface Props {
 
 const { projects, title, href } = Astro.props;
 
-/** One set of board values: left (% of width), width (px), z layer (1 behind the title, 4 over it), speed, entry. */
-type Spot = { x: number; w: number; z: 1 | 4; s: number; e: number };
-
-const cards: { slug: string; desktop: Spot; phone?: Spot }[] = [
+const cards: (CardSpots & { slug: string })[] = [
   {
     slug: 'celcom',
     desktop: { x: 6, w: 240, z: 4, s: 1.15, e: -0.2 },
@@ -113,61 +112,13 @@ const cards: { slug: string; desktop: Spot; phone?: Spot }[] = [
   { slug: 'rapid-manufacturing', desktop: { x: 44, w: 180, z: 1, s: 0.85, e: 2.88 } },
 ];
 
-/**
- * Cards keep their photo's own proportions. The board widths were drawn for 3:4 cards, so a wider photo
- * gets a wider card of about the same area, up to MAX_WIDEN times the board width.
- */
-const BOARD_RATIO = 3 / 4;
-const MAX_WIDEN = 1.5;
-const shapeOf = (media: ProjectSummary['thumbnail']) => {
-  const ratio = media?.width && media.height ? media.width / media.height : BOARD_RATIO;
-  return { ratio, widen: Math.min(MAX_WIDEN, Math.sqrt(ratio / BOARD_RATIO)) };
-};
-
-/** Static layout: where a card sits after 1.45 H of travel, as a share of the panel height (K) and an opacity. */
-const STATIC_SCROLL = 1.45;
-const REFERENCE_HEIGHT = 800;
-const staticSpot = ({ s, e }: Spot) => {
-  const k = 1 + (e - STATIC_SCROLL) * s;
-  const opacity = Math.min(1, Math.max(0, ((1 - k) * REFERENCE_HEIGHT - 40) / (REFERENCE_HEIGHT * 0.45)));
-  return {
-    top: `calc(${k.toFixed(4)} * 100svh + 2.5rem)`,
-    opacity: opacity.toFixed(3),
-    shown: k > -0.7 && opacity > 0,
-  };
-};
-
 const items = cards.flatMap((card) => {
   const project = projects.find((p) => p.slug === card.slug);
-  if (!project) return [];
-  const desktop = staticSpot(card.desktop);
-  const phone = card.phone ? staticSpot(card.phone) : null;
-  const { ratio, widen } = shapeOf(project.thumbnail);
-  return [
-    {
-      project,
-      card,
-      style: {
-        '--ratio': ratio.toFixed(4),
-        '--x': `${card.phone?.x ?? 0}%`,
-        '--w': `${((card.phone?.w ?? 0) * widen).toFixed(1)}`,
-        '--z': `${card.phone?.z ?? 1}`,
-        '--st': phone?.top ?? '0px',
-        '--so': phone?.opacity ?? '0',
-        '--lx': `${card.desktop.x}%`,
-        '--lw': `${(card.desktop.w * widen).toFixed(1)}`,
-        '--lz': `${card.desktop.z}`,
-        '--lst': desktop.top,
-        '--lso': desktop.opacity,
-      },
-      hideOnPhone: !phone?.shown,
-      hideOnDesktop: !desktop.shown,
-    },
-  ];
+  return project ? [{ project, card }] : [];
 });
 ---
 
-<div data-projects-stage class="relative isolate bg-grey-50 stage:h-[355svh] lg:stage:h-[400svh]">
+<div data-stage class="relative isolate bg-grey-50 stage:h-[355svh] lg:stage:h-[400svh]">
   <GridGround />
   <span
     aria-hidden="true"
@@ -178,7 +129,7 @@ const items = cards.flatMap((card) => {
     class="pointer-events-none absolute inset-x-0 bottom-0 h-[40svh] bg-linear-to-t from-grey-50 to-grey-50/0"
   ></span>
   <section
-    data-projects-pin
+    data-stage-pin
     aria-labelledby="home-all-projects"
     class="relative isolate h-svh overflow-hidden [--u:calc(min(100vw,40rem)/390)] lg:[--u:calc(min(100vw,120rem)/1440)] stage:sticky stage:top-0"
   >
@@ -199,22 +150,8 @@ const items = cards.flatMap((card) => {
       )}
     </h2>
     <ul data-appear-skip class="m-0 list-none p-0 stage:invisible">
-      {items.map(({ project, card, style, hideOnPhone, hideOnDesktop }) => (
-        <li
-          data-stage-card
-          data-s={card.desktop.s}
-          data-e={card.desktop.e}
-          data-ms={card.phone?.s}
-          data-me={card.phone?.e}
-          style={style}
-          class:list={[
-            'absolute left-[min(var(--x),calc(100%-var(--w)*var(--u)-1rem))] z-(--z) w-[calc(var(--w)*var(--u))] aspect-(--ratio) top-(--st) opacity-(--so) will-change-transform stage:opacity-100',
-            'lg:left-[min(var(--lx),calc(100%-var(--lw)*var(--u)-1.5rem))] lg:z-(--lz) lg:w-[calc(var(--lw)*var(--u))] lg:top-(--lst) lg:opacity-(--lso) lg:stage:opacity-100',
-            !card.phone && 'max-lg:hidden',
-            hideOnPhone && ['max-lg:hidden', card.phone && 'max-lg:stage:block'],
-            hideOnDesktop && 'lg:hidden lg:stage:block',
-          ]}
-        >
+      {items.map(({ project, card }) => (
+        <StageCard spots={card} photo={project.thumbnail}>
           <a
             href={withBase(`/projects/${project.slug}`)}
             aria-label={project.title}
@@ -238,7 +175,7 @@ const items = cards.flatMap((card) => {
               />
             </span>
           </a>
-        </li>
+        </StageCard>
       ))}
     </ul>
   </section>
@@ -279,17 +216,6 @@ const items = cards.flatMap((card) => {
     transform-origin: left;
   }
 
-  [data-stage-card] > a {
-    transition:
-      scale 0.9s var(--ease-out-expo),
-      opacity var(--duration-base) var(--ease-out);
-  }
-  [data-projects-pin]:has([data-stage-title] a:focus-visible, [data-stage-card] > a:focus-visible)
-    [data-stage-card]
-    > a:not(:focus-visible) {
-    opacity: 0.45;
-  }
-
   @media (hover: hover) {
     [data-stage-title] a:hover {
       color: var(--color-red);
@@ -302,33 +228,14 @@ const items = cards.flatMap((card) => {
       transform: none;
       transform-origin: left;
     }
-    [data-projects-pin]:has([data-stage-title] a:hover, [data-stage-card] > a:hover)
-      [data-stage-card]
-      > a:not(:hover) {
-      opacity: 0.45;
-    }
-  }
-
-  /* Live stage: cards grow from nothing when islands/home-stage.ts reveals them, and shrink back. */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html[data-js]) [data-stage-card]:not([data-revealed]) {
-      pointer-events: none;
-      transition: visibility 0s 0.9s;
-    }
-    :global(html[data-js]) [data-stage-card]:not([data-revealed]) > a {
-      scale: 0;
-    }
-    :global(html[data-js]) [data-stage-card][data-revealed] {
-      visibility: visible;
-    }
   }
 </style>
 
 <script>
-  import { initHomeStage } from '@/islands/home-stage';
+  import { initFloatStage } from '@/islands/float-stage';
   import { initCardExpand } from '@/islands/card-expand';
   import { initProjectPhotos } from '@/islands/project-photos';
-  initHomeStage();
+  initFloatStage();
   initProjectPhotos();
   initCardExpand();
 </script>
