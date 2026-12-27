@@ -1,8 +1,8 @@
 ---
 /**
  * Footer: light grey (#F7F7F7) block shown on every page (except where a page opts out
- * in BaseLayout). Top: greyed "start a conversation" heading over a large underlined Contact
- * link, a two-column list of page links, then address, email and phone. Bottom: copyright,
+ * in BaseLayout). Top: greyed "start a conversation" heading over the large underlined email
+ * address, a two-column list of page links, then address and phone. Bottom: copyright,
  * Back to top and the social links. All copy comes from the site settings.
  *
  * Layout: below 1024px everything stacks and the bottom row reads socials + Back to top, then
@@ -23,11 +23,10 @@ const items = [
   ...settings.navGroups.flatMap((group) => group.items),
 ];
 /** Page links in the order the design lists them: first column, then second. */
-const order = ['Home', 'Projects', 'Capabilities', 'Studio', 'About', 'Join us', 'Sustainability', 'Futurescape', 'Insights'];
+const order = ['Home', 'Projects', 'Capabilities', 'Studio', 'About', 'Join us', 'Sustainability', 'Futurescape', 'Insights', 'Contact us'];
 const links = order.flatMap((label) => items.filter((item) => item.label === label));
 const columns = [links.slice(0, 5), links.slice(5)];
 
-const contact = items.find((item) => item.href === '/contact');
 const address = settings.address.slice(1).join(', ');
 const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
 ---
@@ -42,14 +41,12 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
         <Heading level={2} size="intro" class="text-ink/30!">
           {settings.footerHeading}
         </Heading>
-        {contact && (
-          <Link
-            href={contact.href ?? undefined}
-            class="mt-2xs inline-block border-b-[1.5px] border-ink pb-3xs text-intro"
-          >
-            {contact.label}
-          </Link>
-        )}
+        <Link
+          href={`mailto:${settings.email}`}
+          class="mt-2xs inline-block border-b-[1.5px] border-ink pb-3xs text-intro"
+        >
+          {settings.email}
+        </Link>
       </div>
 
       <nav aria-label="Footer" class="col-span-4 grid grid-cols-subgrid">
@@ -69,8 +66,6 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
       <div class="col-span-4 lg:col-span-3">
         <Text size="body-sm">{address}</Text>
         <Text size="body-sm" class="mt-sm">
-          <Link href={`mailto:${settings.email}`}>{settings.email}</Link>
-          <br />
           <Link href={settings.phone.href}>{settings.phone.display}</Link>
         </Text>
       </div>
