@@ -257,10 +257,6 @@
   --text-team-role--line-height: clamp(1.0625rem, calc(0.9929rem + 0.2857vw), 1.25rem);
   --text-team-role--letter-spacing: 0px;
   --text-team-role--font-weight: 300;
-  --text-job-title: clamp(1rem, calc(0.9536rem + 0.1905vw), 1.125rem);
-  --text-job-title--line-height: clamp(1.375rem, calc(1.3286rem + 0.1905vw), 1.5rem);
-  --text-job-title--letter-spacing: 0px;
-  --text-job-title--font-weight: 400;
   --text-hero-copy: clamp(1rem, calc(0.9071rem + 0.381vw), 1.25rem);
   --text-hero-copy--line-height: clamp(1.5rem, calc(1.4071rem + 0.381vw), 1.75rem);
   --text-hero-copy--letter-spacing: 0px;
@@ -443,8 +439,6 @@
   --size-cert-list-top: clamp(2rem, calc(1.0714rem + 3.8095vw), 4.5rem);
   --size-cert-row-pad: clamp(1.375rem, calc(1.05rem + 1.3333vw), 2.25rem);
   --size-cert-panel-bottom: clamp(2rem, calc(1.4429rem + 2.2857vw), 3.5rem);
-  --size-job-arrow: clamp(2.5rem, calc(2.4071rem + 0.381vw), 2.75rem);
-  --size-job-row-pad: clamp(0.875rem, calc(0.7821rem + 0.381vw), 1.125rem);
   --size-hero-next: clamp(2.75rem, calc(2.5643rem + 0.7619vw), 3.25rem);
   --size-spec-row-pad: clamp(0.875rem, calc(1.0464rem + -0.1905vw), 1rem);
   --size-info-block-gap: clamp(3.5rem, calc(3.3143rem + 0.7619vw), 4rem);
