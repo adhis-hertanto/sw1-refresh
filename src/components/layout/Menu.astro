@@ -3,8 +3,8 @@
  * Menu: the white panel the header's Menu button (below 1024px) opens over the page. It is as tall as its
  * content, up to the whole screen, where it scrolls inside itself; the page below it goes under the same dark,
  * blurred overlay as with the header's mega menus. Contents: a top bar that matches the header (logo left,
- * "Close" and an X right), the main links in large type, a hairline, the "start a conversation" line with
- * the email address, then the remaining links in small type with the social icons beside them.
+ * "Close" and an X right), the header's own links in large type and in the same order, a hairline, then the
+ * "start a conversation" line with the email address and the social icons beside it.
  * Capabilities and Who we are unfold to their pages, one at a time (native <details>; islands/accordion
  * animates them). Hidden from 1024px up, where the header shows the links.
  *
@@ -12,8 +12,7 @@
  *
  * Props
  *   current  Path of the current page; its link gets aria-current and an underline.
- *   main     The large rows: label and destination, or label and `links` for one that unfolds.
- *   more     The small links.
+ *   entries  The rows: label and destination, or label and `links` for one that unfolds.
  */
 import MenuIcon from './MenuIcon.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -25,11 +24,10 @@ import type { NavLink } from '@/lib/types';
 
 interface Props {
   current: string;
-  main: (NavLink & { links?: NavLink[] })[];
-  more: NavLink[];
+  entries: (NavLink & { links?: NavLink[] })[];
 }
 
-const { current, main, more } = Astro.props;
+const { current, entries } = Astro.props;
 const settings = await getSiteSettings();
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -37,7 +35,7 @@ const path = current.startsWith(base) ? current.slice(base.length) : current;
 const currentPath = path.replace(/\/$/, '') || '/';
 
 /** The deepest link containing the current path (a project page marks Projects). */
-const currentLink = [...main, ...more.map((link) => ({ ...link, links: [link] }))]
+const currentLink = entries
   .flatMap((entry) => entry.links ?? [entry])
   .filter((link) => link.href && `${currentPath}/`.startsWith(`${link.href}/`))
   .sort((a, b) => (b.href ?? '').length - (a.href ?? '').length)[0];
@@ -71,7 +69,7 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
 
     <nav aria-label="Site" class="contents">
       <ul data-accordion class="m-0 mt-xl shrink-0 list-none p-0">
-        {main.map((entry) => (
+        {entries.map((entry) => (
           <li data-menu-row>
             {entry.links ? (
               <details class="group/row">
@@ -121,26 +119,15 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
         ))}
       </ul>
 
-      <div data-menu-row class="mt-xl shrink-0 border-t border-rule pt-md text-title">
-        <p class="m-0 text-ink-faint">{settings.footerHeading}</p>
-        <Link href={`mailto:${settings.email}`} variant="underlined">{settings.email}</Link>
-      </div>
-
-      <div data-menu-row class="mt-3xl flex shrink-0 items-end justify-between gap-sm">
-        <ul class="m-0 list-none p-0">
-          {more.map((link) => (
-            <li>
-              <Link
-                href={link.href ?? undefined}
-                current={link === currentLink}
-                class:list={['block py-3xs text-title', link === currentLink && 'underline']}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <ul class="m-0 -mr-2xs flex list-none gap-2xs p-0">
+      <div
+        data-menu-row
+        class="mt-xl flex shrink-0 items-end justify-between gap-sm border-t border-rule pt-md text-title"
+      >
+        <div class="min-w-0">
+          <p class="m-0 whitespace-nowrap text-ink-faint">{settings.footerHeading}</p>
+          <Link href={`mailto:${settings.email}`} variant="underlined">{settings.email}</Link>
+        </div>
+        <ul class="m-0 -mr-2xs -mb-2xs flex shrink-0 list-none gap-2xs p-0">
           {settings.socials.map((social) => (
             <li>
               <Link href={social.href ?? undefined} external class="block p-2xs">

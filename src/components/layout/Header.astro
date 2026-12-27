@@ -72,17 +72,16 @@ const menus = {
   },
 };
 
-/** The same links for the menu below 1024px: large down to Who we are, the rest small under them. */
-const menuMain = (whatWeDo?.items ?? []).flatMap((item) => {
-  if (item.href === '/projects') return [item];
-  if (item.href !== '/capabilities') return [];
-  return [
-    { ...item, links: [{ label: 'View all', href: item.href }, ...menus.capabilities.links] },
-    ...(whoWeAre ? [{ label: menus.who.label, href: null, links: menus.who.links }] : []),
-  ];
-});
-const menuMore = [
-  ...(whatWeDo?.items ?? []).filter((item) => !menuMain.some((entry) => entry.href === item.href)),
+/** The same links for the menu below 1024px, in the bar's order. */
+const menuEntries = [
+  ...(whatWeDo?.items ?? []).flatMap((item) =>
+    item.href === '/capabilities'
+      ? [
+          { ...item, links: [{ label: 'View all', href: item.href }, ...menus.capabilities.links] },
+          ...(whoWeAre ? [{ label: menus.who.label, href: null, links: menus.who.links }] : []),
+        ]
+      : [item],
+  ),
   ...(contact ? [contact] : []),
 ];
 
@@ -187,7 +186,7 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
     )}
   </div>
 </header>
-<Menu current={current} main={menuMain} more={menuMore} />
+<Menu current={current} entries={menuEntries} />
 
 <style>
   [data-header] {
