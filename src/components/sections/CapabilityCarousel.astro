@@ -4,6 +4,7 @@
  * with the number of capabilities beside it (like Projects), then a progress rail with "< 01 / 10 >"
  * beside it (before the rail on phones), then all capabilities as an endless row of photos with their names, each a link to its page.
  * The row drifts slowly by itself and can be dragged (the cursor says so), swiped or stepped (islands/loop-carousel.ts).
+ * A click grows the photo into the full-bleed hero of its page (islands/card-expand.ts).
  *
  * The photos take the height that is left, up to a set shape; on taller screens the room goes above the rail.
  * Very low screens have a floor, so the section may then be taller. Without JavaScript the row scrolls sideways.
@@ -120,3 +121,8 @@ const step =
     </Carousel>
   </div>
 </section>
+
+<script>
+  import { initCardExpand } from '@/islands/card-expand';
+  initCardExpand();
+</script>
