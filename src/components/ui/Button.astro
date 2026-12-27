@@ -7,9 +7,8 @@
  * container instead, the label on the left and the arrow always there on the right.
  *
  * Levels
- *   solid      The main action on a page. Black fill, white label; red fill on hover.
  *   primary    On dark grounds. No fill, white outline and label; white fill, black label on hover.
- *   secondary  Very light grey fill, black label; red fill, white label on hover.
+ *   secondary  The default. Very light grey fill, black label; red fill, white label on hover.
  *   tertiary   On light grounds. No fill, grey outline, black label; red fill, white label on hover.
  *   line       The exception, for View Gallery in a project's hero (dark ground): a label and a plus on a
  *              line like the hero's divider, as wide as its container. On hover a white line draws over it.
@@ -23,7 +22,7 @@ import Icon from './Icon.astro';
 import TrimLine from './TrimLine.astro';
 import { withBase } from '@/lib/paths';
 
-type Level = 'solid' | 'primary' | 'secondary' | 'tertiary' | 'line';
+type Level = 'primary' | 'secondary' | 'tertiary' | 'line';
 
 interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
   level?: Level;
@@ -35,7 +34,7 @@ interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
 }
 
 const {
-  level = 'solid',
+  level = 'secondary',
   href,
   inert = false,
   stretch = false,
@@ -47,14 +46,12 @@ const data = Object.fromEntries(Object.entries(rest).filter(([name]) => name.sta
 
 const line = level === 'line';
 const looks: Record<Level, string> = {
-  solid: 'border-ink bg-ink text-white',
   primary: 'border-white bg-transparent text-white',
   secondary: 'border-grey-100 bg-grey-100 text-ink',
   tertiary: 'border-ink/30 bg-transparent text-ink',
   line: 'group w-full justify-between gap-[0.75rem] border-b border-white/28 pb-[0.625rem] text-control text-white max-lg:h-(--size-button-height) max-lg:w-auto max-lg:self-start max-lg:pb-0',
 };
 const hoverLooks: Record<Exclude<Level, 'line'>, string> = {
-  solid: 'bg-red text-white',
   primary: 'bg-white text-ink',
   secondary: 'bg-red text-white',
   tertiary: 'bg-red text-white',
