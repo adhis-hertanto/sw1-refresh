@@ -3,7 +3,7 @@
  * CertificationAccordion: white section opened like Overview (eyebrow, a hairline, the large heading, the
  * paragraph beside it from 1024px), then the four accreditations as a ruled list. Each row is a native <details>
  * (one open at a time, all collapsed to start; islands/accordion animates it): number, title and a round button
- * whose plus turns to a cross. On hover or focus a red line draws along the row's divider and the button turns
+ * whose plus turns to a cross (on phones the number stands close by the title's first line). On hover or focus a red line draws along the row's divider and the button turns
  * red, like Home's capabilities and the job vacancies. Open, it shows (the logo uncovered from bottom to top) the logo, the bullet points and the
  * document buttons; the logo sits first on phones and in the right-hand four columns from 1024px.
  * A document with no link yet renders as an inert button.
@@ -58,14 +58,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div data-accordion class="mt-(--size-cert-list-top)">
     {certifications.map((cert, index) => (
       <details name="certifications" class="group/cert relative border-b border-rule">
-        <summary class="group page-grid cursor-pointer list-none items-center py-(--size-cert-row-pad) [&::-webkit-details-marker]:hidden">
-          <Text as="span" size="project-body" tone="faint">
+        <summary class="group page-grid cursor-pointer list-none items-center max-sm:grid-cols-[auto_minmax(0,1fr)_auto] max-sm:items-baseline max-sm:gap-x-xs py-(--size-cert-row-pad) [&::-webkit-details-marker]:hidden">
+          <Text as="span" size="project-body" tone="faint" class="max-sm:min-w-[1.25em]">
             {pad(index + 1)}
           </Text>
           <Heading
             level={3}
             size="cert-title"
-            class="col-span-3 col-start-2 row-start-1 min-w-0 max-sm:pr-[calc(var(--size-cap-button)+var(--spacing-xs))] sm:col-span-6 sm:col-start-2 lg:col-span-9 lg:col-start-2"
+            class="col-start-2 row-start-1 min-w-0 sm:col-span-6 sm:col-start-2 lg:col-span-9 lg:col-start-2"
           >
             {cert.title}
           </Heading>
@@ -73,7 +73,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             level="secondary"
             icon="plus"
             decorative
-            class="col-start-4 row-start-1 justify-self-end sm:col-start-8 lg:col-start-12 [&_svg]:transition-[rotate] [&_svg]:duration-(--duration-base) [&_svg]:ease-(--ease-out) group-[[open]:not([data-closing])]/cert:[&_svg]:rotate-45"
+            class="col-start-3 row-start-1 justify-self-end max-sm:self-center sm:col-start-8 lg:col-start-12 [&_svg]:transition-[rotate] [&_svg]:duration-(--duration-base) [&_svg]:ease-(--ease-out) group-[[open]:not([data-closing])]/cert:[&_svg]:rotate-45"
           />
           <TrimLine />
         </summary>
