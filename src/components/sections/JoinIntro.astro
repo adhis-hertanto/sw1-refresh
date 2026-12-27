@@ -4,7 +4,7 @@
  * scrolls up to the middle of the screen and holds there while photos of the team rise past in front of
  * it; then the section after it slides up over the held screen while
  * the text sinks back a little and fades.
- * Hovering a photo fades the other photos and the text; a portrait also names the person on the cursor.
+ * Hovering a photo fades the other photos and the text.
  *
  * Live (JavaScript on, motion allowed): the panel sticks, islands/float-stage.ts moves the photos
  * (components/ui/StageCard.astro). The last 100svh of the outer box lie under the next section, which
@@ -98,7 +98,7 @@ const queue = [...photos];
 const cards = board.flatMap(({ member, ...spots }) => {
   const person = member ? team.find(({ slug }) => slug === member) : undefined;
   const media = member ? person?.photo : queue.shift();
-  return media ? [{ spots, photo: media, chip: person && `${person.name}, ${person.role}` }] : [];
+  return media ? [{ spots, photo: media }] : [];
 });
 ---
 
@@ -141,10 +141,7 @@ const cards = board.flatMap(({ member, ...spots }) => {
     <ul data-appear-skip aria-hidden="true" class="m-0 hidden list-none p-0 stage:invisible stage:block">
       {cards.map((card) => (
         <StageCard spots={card.spots} photo={card.photo}>
-          <div
-            data-cursor-chip={card.chip}
-            class="group relative size-full overflow-hidden bg-placeholder-light"
-          >
+          <div class="group relative size-full overflow-hidden bg-placeholder-light">
             <Image
               src={card.photo.src}
               width={card.photo.width}

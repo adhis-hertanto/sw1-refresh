@@ -8,7 +8,7 @@
  *                                    while dragging, nor over links, buttons, fields and
  *                                    [data-cursor-ignore].
  * - Becomes a chip holding the text of the [data-cursor-chip="text"] element under the pointer, kept
- *   inside the window's side edges; with an arrow when that element is or sits in a link.
+ *   inside the window's side edges.
  *   setCursorChip(text | null) does the same for islands that track their own hover (Explore canvas).
  * - Shrinks away over [data-cursor-hide] elements (small icon buttons it would cover).
  * - Scrolling re-checks what is under a still pointer.
@@ -97,10 +97,7 @@ function setUp(root: HTMLElement): void {
   };
 
   refresh = (): void => {
-    const named = target?.closest<HTMLElement>('[data-cursor-chip]');
-    const name = ownChip ?? named?.dataset.cursorChip;
-    // The arrow stands for a link. Set only with a name, so it does not pop in while the chip shrinks.
-    if (name) root.toggleAttribute('data-chip-plain', !ownChip && !named?.closest('a[href]'));
+    const name = ownChip ?? target?.closest<HTMLElement>('[data-cursor-chip]')?.dataset.cursorChip;
     root.toggleAttribute('data-chip', Boolean(name));
     if (name && name !== chipText.textContent) {
       chipText.textContent = name;
