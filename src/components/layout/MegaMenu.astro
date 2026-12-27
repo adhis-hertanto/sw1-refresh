@@ -1,9 +1,10 @@
 ---
 /**
  * MegaMenu: one of the header's drop-down panels, white and as wide as the page. On the header's twelve
- * columns: a red dot and the menu's name (3), then (9) a small line over the links, lined up with the
- * nav and in columns of five, and a photo as tall as them, the same size in every menu. It follows the pointed-at or focused link, each photo opening over the
- * last from its centre. Every menu keeps room for five rows, so all are equally tall.
+ * columns: a light grey square and the menu's name (3), then (9) a small line over the links, lined up
+ * with the nav and in columns of five, and a photo as tall as them, the same size in every menu. It
+ * follows the pointed-at or focused link, each photo opening over the last from its centre. Every menu
+ * keeps room for five rows, so all are equally tall.
  * islands/site-header.ts opens it and moves the photos.
  *
  * Props
@@ -37,7 +38,7 @@ const { id, label, eyebrow, all, links } = Astro.props;
 >
   <div class="grid grid-cols-12 items-start gap-x-sm px-(--size-margin-page) pt-sm pb-md">
     <p class="col-span-3 m-0 flex items-center gap-2xs text-label font-regular">
-      <span aria-hidden="true" class="size-[0.5rem] rounded-full bg-red"></span>
+      <span aria-hidden="true" class="size-[0.5rem] bg-rule"></span>
       {label}
     </p>
     <div class="col-span-9 flex justify-between gap-x-lg">
