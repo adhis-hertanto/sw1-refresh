@@ -1,0 +1,36 @@
+---
+/**
+ * MenuIcon: the two lines beside "Menu" and "Close". In the open menu (`data-open`, set by islands/menu.ts)
+ * they cross into an X.
+ */
+---
+
+<span data-menu-icon aria-hidden="true" class="relative block size-[1.25rem]">
+  <span class="absolute inset-x-0 top-[calc(50%-0.05rem)] h-[0.1rem] bg-current"></span>
+  <span class="absolute inset-x-0 top-[calc(50%-0.05rem)] h-[0.1rem] bg-current"></span>
+</span>
+
+<style>
+  span > span {
+    translate: 0 -0.2rem;
+    transition:
+      translate var(--duration-base) var(--ease-out),
+      rotate var(--duration-base) var(--ease-out);
+  }
+  span > span + span {
+    translate: 0 0.2rem;
+  }
+  :global([data-menu][data-open]) span > span {
+    translate: 0 0;
+    rotate: 45deg;
+    transition-delay: 0.2s;
+  }
+  :global([data-menu][data-open]) span > span + span {
+    rotate: -45deg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    span > span {
+      transition: none;
+    }
+  }
+</style>

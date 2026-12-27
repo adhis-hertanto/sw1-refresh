@@ -2,7 +2,7 @@
 /**
  * Header: one short bar held at the top of the screen. From 1024px: logo and "SW1 Solutions" (home) on
  * the left, the links in one row from the fourth of twelve columns, Contact us on the right. Below 1024px it is the logo and
- * a "Menu" text button that opens the Menu.
+ * a "Menu" button with a two-line icon that opens the Menu.
  *
  * Two looks (islands/site-header.ts):
  *   at the top of the page  no background, in the page's tone
@@ -30,6 +30,7 @@ import Link from '@/components/ui/Link.astro';
 import Logo from '@/components/ui/Logo.astro';
 import MegaMenu from './MegaMenu.astro';
 import Menu from './Menu.astro';
+import MenuIcon from './MenuIcon.astro';
 import { getPage, getServices, getSiteSettings } from '@/lib/content';
 import { withBase } from '@/lib/paths';
 
@@ -71,6 +72,19 @@ const menus = {
   },
 };
 
+/** The same links for the full-page menu, in the bar's order. */
+const menuEntries = [
+  ...(whatWeDo?.items ?? []).flatMap((item) =>
+    item.href === '/capabilities'
+      ? [
+          { ...item, links: [{ label: 'View all', href: item.href }, ...menus.capabilities.links] },
+          ...(whoWeAre ? [{ label: menus.who.label, href: null, links: menus.who.links }] : []),
+        ]
+      : [item],
+  ),
+  ...(contact ? [contact] : []),
+];
+
 const link = 'flex h-full items-center text-label font-regular whitespace-nowrap';
 const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
 ---
@@ -108,9 +122,10 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
       aria-expanded="false"
       aria-controls="site-menu"
       data-menu-toggle
-      class="pointer-events-auto cursor-pointer border-0 bg-transparent py-2xs text-label font-regular text-inherit lg:hidden"
+      class="pointer-events-auto flex cursor-pointer items-center gap-2xs border-0 bg-transparent py-2xs text-label font-regular text-inherit lg:hidden"
     >
       Menu
+      <MenuIcon />
     </button>
 
     <nav aria-label="Main" class="hidden h-full lg:col-span-8 lg:block">
@@ -171,7 +186,7 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
     )}
   </div>
 </header>
-<Menu current={current} />
+<Menu current={current} entries={menuEntries} />
 
 <style>
   [data-header] {

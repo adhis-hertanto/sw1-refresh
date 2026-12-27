@@ -55,6 +55,10 @@
     "width": 1088,
     "height": 700
   },
+  "/images/design-build/design-board.webp": {
+    "width": 1088,
+    "height": 700
+  },
   "/images/design-build/hero.webp": {
     "width": 1920,
     "height": 933
@@ -1191,6 +1195,10 @@
     "width": 1920,
     "height": 933
   },
+  "/images/services/change-management/meeting-pod.webp": {
+    "width": 922,
+    "height": 593
+  },
   "/images/services/design-implementation/1.webp": {
     "width": 1088,
     "height": 700
@@ -1270,6 +1278,10 @@
   "/images/services/pcm/hero.webp": {
     "width": 1920,
     "height": 933
+  },
+  "/images/services/pcm/plans-around-table.webp": {
+    "width": 1088,
+    "height": 700
   },
   "/images/services/post-handover/1.webp": {
     "width": 1088,

@@ -109,7 +109,10 @@ const step =
               imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-103"
             />
           </span>
-          <span data-appear-words class="mt-xs block shrink-0 pb-3xs pr-[1.4em] text-title whitespace-nowrap">
+          <span
+            data-appear-words
+            class="mt-xs block shrink-0 pb-3xs text-title max-[26.5rem]:min-h-[calc(2lh+var(--spacing-3xs))] sm:pr-[1.4em] lg:max-[76rem]:min-h-[calc(2lh+var(--spacing-3xs))]"
+          >
             <CardName name={service.title} />
           </span>
         </a>

@@ -6,14 +6,20 @@
  * - Focus moves to the first link on open and returns to the Menu button on close; Tab is
  *   trapped inside the panel and the rest of the page is made inert while open.
  * - Page scroll is locked while open (the panel scrolls inside itself).
- * - The panel fades in and out; reduced motion skips it. Leaving the page (a link in the panel, or
+ * - The panel is uncovered from the top down while its rows rise in one after the other, and the two lines
+ *   of the button's icon cross (`data-open` on the root); closing runs back up. Reduced motion skips it. Leaving the page (a link in the panel, or
  *   restoring the page from the back/forward cache) always leaves it closed.
  *
  * Markup contract: `[data-menu]` root (id referenced by the toggle's aria-controls) containing
- * `[data-menu-panel]` and `[data-menu-close]`.
+ * `[data-menu-panel]`, `[data-menu-close]` and `[data-menu-row]` on whatever rises in turn.
  */
 
-const FOCUSABLE = 'a[href], button:not([disabled])';
+const FOCUSABLE = 'a[href], button:not([disabled]), summary';
+/** Links in a closed group cannot take focus. */
+const FOLDED = 'details:not([open]) > [data-accordion-panel] *';
+
+const ROW_STEP = 60;
+const ROW_DELAY = 200;
 
 /** Reads a CSS time custom property (e.g. "0.55s") as milliseconds. */
 function readDuration(element: Element, name: string): number {
@@ -35,7 +41,8 @@ function setupMenu(root: HTMLElement): void {
   const desktop = window.matchMedia('(min-width: 1024px)');
   const inertedSiblings: Element[] = [];
   let isOpen = false;
-  let animation: Animation | null = null;
+  const rows = panel.querySelectorAll<HTMLElement>('[data-menu-row]');
+  let animations: Animation[] = [];
 
   const setExpanded = (value: boolean): void => {
     toggles.forEach((toggle) => toggle.setAttribute('aria-expanded', String(value)));
@@ -64,17 +71,49 @@ function setupMenu(root: HTMLElement): void {
     for (const child of inertedSiblings.splice(0)) (child as HTMLElement).inert = false;
   };
 
-  /** Fades the root in (`to` 1) or out (`to` 0); resolves immediately under reduced motion. */
-  const fade = (to: 0 | 1): Promise<void> => {
-    animation?.cancel();
+  const stop = (): void => {
+    for (const animation of animations) animation.cancel();
+    animations = [];
+  };
+
+  /** Uncovers the root from the top down, or covers it again from where it is; at once under reduced motion. */
+  const slide = (show: boolean): Promise<void> => {
+    const style = getComputedStyle(root);
+    const from = animations.length > 0 ? style.clipPath : show ? 'inset(0 0 100% 0)' : 'inset(0)';
+    stop();
+    // The browser has to see the icon's first state before it changes, or nothing crosses.
+    if (show) void root.offsetWidth;
+    root.toggleAttribute('data-open', show);
     if (reducedMotion.matches) return Promise.resolve();
-    const run = root.animate([{ opacity: 1 - to }, { opacity: to }], {
-      duration: readDuration(root, '--duration-fast'),
-      easing: getComputedStyle(root).getPropertyValue('--ease-out').trim() || 'ease-out',
-    });
-    animation = run;
+
+    const run = root.animate(
+      { clipPath: [from, show ? 'inset(0)' : 'inset(0 0 100% 0)'] },
+      {
+        duration: readDuration(root, show ? '--duration-slow' : '--duration-base'),
+        easing: style.getPropertyValue('--ease-mask').trim() || 'ease-in-out',
+        fill: 'forwards',
+      },
+    );
+    animations = [run];
+    if (show) {
+      rows.forEach((row, index) => {
+        animations.push(
+          row.animate(
+            { opacity: [0, 1], translate: ['0 2rem', '0 0'] },
+            {
+              duration: readDuration(root, '--duration-slow'),
+              delay: ROW_DELAY + index * ROW_STEP,
+              easing: style.getPropertyValue('--ease-out-expo').trim() || 'ease-out',
+              fill: 'backwards',
+            },
+          ),
+        );
+      });
+    }
     return run.finished.then(
-      () => undefined,
+      () => {
+        if (animations[0] === run && show) run.cancel();
+      },
       () => undefined,
     );
   };
@@ -87,31 +126,36 @@ function setupMenu(root: HTMLElement): void {
     panel.scrollTop = 0;
     setExpanded(true);
     lockPage();
-    void fade(1);
+    void slide(true);
     (panel.querySelector<HTMLElement>('nav a[href]') ?? closeButton).focus({ preventScroll: true });
   };
 
   const close = (restoreFocus = true, instant = false): void => {
     if (!isOpen) return;
     isOpen = false;
+    // At once, so a tap while it closes reaches the Menu button underneath.
+    root.inert = true;
+    root.removeAttribute('data-open');
     setExpanded(false);
     unlockPage();
     if (restoreFocus) toggles[0]?.focus();
     const hide = (): void => {
       if (isOpen) return;
       root.hidden = true;
-      root.inert = true;
+      stop();
     };
     if (instant) {
-      animation?.cancel();
+      stop();
       hide();
     } else {
-      void fade(0).then(hide);
+      void slide(false).then(hide);
     }
   };
 
   const trapFocus = (event: KeyboardEvent): void => {
-    const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
+    const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+      (item) => !item.matches(FOLDED),
+    );
     const first = items[0];
     const last = items[items.length - 1];
     if (!first || !last) return;
@@ -138,7 +182,7 @@ function setupMenu(root: HTMLElement): void {
   const settle = (): void => {
     if (isOpen) close(false, true);
     else if (!root.hidden) {
-      animation?.cancel();
+      stop();
       root.hidden = true;
       root.inert = true;
     }

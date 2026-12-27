@@ -3,15 +3,17 @@
  * Menu: the full-page panel the header's Menu button (below 1024px) opens. It covers the whole
  * viewport (black, white text, independent of the header's tone) and scrolls inside itself when
  * taller than the screen. Contents: a top bar that matches the header (logo left, "Close" and an
- * X right), each settings nav group under a grey label and a hairline rule with large links
- * stacked, and the social links as underlined text at the bottom. Links without a destination
- * (href null) render as plain text. Hidden from 1024px up, where the header shows the links.
+ * X right), the header's own links as large ruled rows, in the same order, and the social links as
+ * underlined text at the bottom. Capabilities and Who we are unfold to their pages, one at a time
+ * (native <details>; islands/accordion animates them). Hidden from 1024px up, where the header shows the links.
  *
- * Behaviour lives in src/islands/menu.ts (open/close, focus, scroll lock, fade).
+ * Behaviour lives in src/islands/menu.ts (open/close, focus, scroll lock, motion).
  *
  * Props
  *   current  Path of the current page; its link gets aria-current and an underline.
+ *   entries  The rows: label and destination (null: plain text), or label and `links` for one that unfolds.
  */
+import MenuIcon from './MenuIcon.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Link from '@/components/ui/Link.astro';
 import Logo from '@/components/ui/Logo.astro';
@@ -21,24 +23,23 @@ import type { NavLink } from '@/lib/types';
 
 interface Props {
   current: string;
+  entries: (NavLink & { links?: NavLink[] })[];
 }
 
+const { current, entries } = Astro.props;
 const settings = await getSiteSettings();
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const path = Astro.props.current.startsWith(base)
-  ? Astro.props.current.slice(base.length)
-  : Astro.props.current;
+const path = current.startsWith(base) ? current.slice(base.length) : current;
 const currentPath = path.replace(/\/$/, '') || '/';
 
-const items: NavLink[] = settings.navGroups.flatMap((group) => group.items);
+/** The deepest link containing the current path (a project page marks Projects). */
+const currentLink = entries
+  .flatMap((entry) => entry.links ?? [entry])
+  .filter((link) => link.href && `${currentPath}/`.startsWith(`${link.href}/`))
+  .sort((a, b) => (b.href ?? '').length - (a.href ?? '').length)[0];
 
-/** The deepest nav item containing the current path (a project page marks Projects). */
-const currentItem = items
-  .filter((item) => item.href !== null)
-  .filter((item) => (item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href as string)))
-  .sort((a, b) => (b.href as string).length - (a.href as string).length)[0];
-
+const row = 'block py-xs text-heading-lg text-white';
 const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
 ---
 
@@ -63,39 +64,70 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
       <button
         type="button"
         data-menu-close
-        class="flex cursor-pointer items-center gap-3xs border-0 bg-transparent py-2xs text-label font-regular text-white"
+        class="flex cursor-pointer items-center gap-2xs border-0 bg-transparent py-2xs text-label font-regular text-white"
       >
         Close
-        <Icon name="close" size={20} />
+        <MenuIcon />
       </button>
     </div>
 
-    <nav aria-label="Site" class="mt-lg flex flex-col">
-      {settings.navGroups.map((group) => (
-        <section class="flex flex-col gap-xs border-t border-rule-dark-soft py-sm">
-          <h2 class="m-0 text-label font-regular text-white-quiet">{group.heading}</h2>
-          <ul class="m-0 flex list-none flex-col p-0">
-            {group.items.map((item) => (
-              <li>
-                {item.href ? (
-                  <Link
-                    href={item.href}
-                    current={item === currentItem}
-                    class:list={['block py-3xs text-heading-lg text-white', item === currentItem && 'underline']}
+    <nav aria-label="Site" class="mt-lg shrink-0">
+      <ul data-accordion class="m-0 list-none p-0">
+        {entries.map((entry) => (
+          <li data-menu-row class="border-t border-rule-dark-soft">
+            {entry.links ? (
+              <details class="group/row">
+                <summary
+                  class:list={[
+                    row,
+                    'flex cursor-pointer list-none items-center justify-between gap-sm [&::-webkit-details-marker]:hidden',
+                  ]}
+                >
+                  <span
+                    class:list={[currentLink && entry.links.includes(currentLink) && 'underline decoration-1 underline-offset-4']}
                   >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <span class="block py-3xs text-heading-lg text-white-quiet">{item.label}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+                    {entry.label}
+                  </span>
+                  <Icon
+                    name="chevron-down"
+                    size={28}
+                    class="transition-[rotate] duration-(--duration-base) ease-(--ease-out) group-[[open]:not([data-closing])]/row:rotate-180"
+                  />
+                </summary>
+                <div data-accordion-panel>
+                  <ul class="m-0 list-none p-0 pb-sm">
+                    {entry.links.map((link) => (
+                      <li>
+                        <Link
+                          href={link.href ?? undefined}
+                          current={link === currentLink}
+                          class:list={['block py-2xs text-title text-white-quiet', link === currentLink && 'text-white! underline']}
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            ) : (
+              <Link
+                href={entry.href ?? undefined}
+                current={entry === currentLink}
+                class:list={[row, entry === currentLink && 'underline']}
+              >
+                {entry.label}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
     </nav>
 
-    <ul class="m-0 mt-auto flex list-none flex-wrap gap-x-md gap-y-xs border-t border-rule-dark-soft p-0 pt-sm">
+    <ul
+      data-menu-row
+      class="m-0 mt-auto flex shrink-0 list-none flex-wrap gap-x-md gap-y-xs border-t border-rule-dark-soft p-0 pt-sm"
+    >
       {settings.socials.map((social) => (
         <li>
           <Link href={social.href ?? undefined} variant="underlined" external class="text-body text-white">
@@ -108,6 +140,8 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
 </div>
 
 <script>
+  import { initAccordions } from '@/islands/accordion';
   import { initMenu } from '@/islands/menu';
   initMenu();
+  initAccordions();
 </script>
