@@ -1,0 +1,96 @@
+---
+/**
+ * HeroDetail: the text of a full-bleed hero (page and project heroes), resting on its bottom edge, as far
+ * from it as from the sides. The large H1 sits on a hairline across the full width; under it a small label
+ * with a white square, the page's own content (default slot) lined up with the nav's links, and a round
+ * outlined button with a falling arrow that scrolls to the next section. Goes in HeroParallax's default slot.
+ *
+ * Only the links, buttons and [data-cursor-ignore] areas take the mouse: the rest lets it through to the hero.
+ *
+ * Props
+ *   title  H1 text
+ *   label  the small label: the parent page's name, or a plain word
+ *   href   makes the label a link to the parent page
+ *   next   id of the section the arrow scrolls to
+ */
+import Heading from '@/components/ui/Heading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Link from '@/components/ui/Link.astro';
+
+interface Props {
+  title: string;
+  label: string;
+  href?: string | undefined;
+  next: string;
+}
+
+const { title, label, href, next } = Astro.props;
+const labelClass =
+  'inline-flex items-center gap-2xs justify-self-start self-start text-label font-regular lg:col-span-3';
+---
+
+<div class="pointer-events-none absolute inset-0 flex flex-col justify-end [&_:is(a,button,[data-cursor-ignore])]:pointer-events-auto">
+  <Heading level={1} size="hero-title" tone="dark" class="px-(--size-margin-page) pb-sm lg:pb-md">
+    {title}
+  </Heading>
+  <span aria-hidden="true" class="h-px bg-white/28"></span>
+  <div class="grid grid-cols-[1fr_auto] content-start gap-x-sm gap-y-md px-(--size-margin-page) pt-sm pb-(--size-margin-page) lg:grid-cols-12">
+    {href ? (
+      <Link href={href} class={labelClass}>
+        <span aria-hidden="true" class="size-[0.5rem] bg-white"></span>
+        {label}
+      </Link>
+    ) : (
+      <p class:list={['m-0', labelClass]}>
+        <span aria-hidden="true" class="size-[0.5rem] bg-white"></span>
+        {label}
+      </p>
+    )}
+    <slot />
+    <a
+      href={`#${next}`}
+      data-scroll-next
+      data-cursor-hide
+      data-appear-block
+      aria-label="Scroll to the next section"
+      class="flex size-(--size-hero-next) items-center justify-center rounded-full border border-white text-white transition-colors duration-(--duration-fast) hover:bg-white hover:text-ink max-lg:col-start-2 max-lg:row-start-1 lg:col-span-2 lg:col-start-11 lg:justify-self-end"
+    >
+      <span class="block size-[45%] overflow-hidden">
+        <Icon name="arrow-down" class="block size-full" />
+      </span>
+    </a>
+  </div>
+</div>
+
+<style>
+  /* The arrow drops out of its own box and comes back in from the top, then rests. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-scroll-next] :global(svg) {
+      animation: scroll-next 1.8s infinite;
+    }
+  }
+  @keyframes scroll-next {
+    0%,
+    45% {
+      translate: 0 0;
+      animation-timing-function: ease-in;
+    }
+    65% {
+      translate: 0 100%;
+      animation-timing-function: step-end;
+    }
+    65.01% {
+      translate: 0 -100%;
+      animation-timing-function: ease-out;
+    }
+    90%,
+    100% {
+      translate: 0 0;
+    }
+  }
+</style>
+
+<script>
+  import { initScrollNext } from '@/islands/scroll-next';
+  initScrollNext();
+</script>

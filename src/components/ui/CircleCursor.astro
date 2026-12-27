@@ -35,7 +35,8 @@ const { for: target, as: Tag = 'div', class: className } = Astro.props;
     [data-circle-cursor] :is(input, textarea, select, label, [data-cursor-ignore], [data-cursor-ignore] *) {
       cursor: auto;
     }
-    [data-circle-cursor] :is(a[href], button) {
+    [data-circle-cursor] :is(a[href], button),
+    [data-circle-cursor] :is(a[href], button) * {
       cursor: pointer;
     }
   }

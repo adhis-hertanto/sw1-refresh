@@ -102,7 +102,6 @@ export const typeScale = {
   'team-role': { size: [12, 14], lineHeight: [17, 20], weight: 300 },
   'job-title': { size: [16, 18], lineHeight: [22, 24], weight: 600 },
   'hero-copy': { size: [16, 20], lineHeight: [24, 28], weight: 300 },
-  'hero-tagline': { size: [17, 20], lineHeight: [23, 26], weight: 300 },
   'culture-item': { size: [17, 18], lineHeight: [23, 26], weight: 300 },
   'value-body': { size: [17, 19], lineHeight: [27, 28], weight: 300 },
   'cert-number': { size: [14, 24], lineHeight: [26, 34], weight: 300 },

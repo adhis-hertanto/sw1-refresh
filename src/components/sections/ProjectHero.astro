@@ -1,14 +1,15 @@
 ---
 /**
  * ProjectHero: full-bleed project hero. The gallery's images are stacked; each new one opens over
- * the last from its centre, like the project cards (instantly under reduced motion); the white H1 is the project title, the subtitle its "Project Title" spec value
- * (the full title when a project has none).
+ * the last from its centre, like the project cards (instantly under reduced motion); the text is laid out by
+ * ui/HeroDetail: the project title, a link to all projects, and in the middle its "Project Title" spec
+ * value (the full title when a project has none) over the View Gallery button.
  *
  * Interaction (islands/project-hero.ts, sharing the index with the gallery modal):
  *   fine pointer  red circle cursor, a left arrow over the left half and a right one over the right; click steps
  *   touch         tap the left/right half, or swipe
  *   keyboard      focus the region, ArrowLeft / ArrowRight
- * The info column ([data-cursor-ignore]) keeps the native cursor and is never a click-through.
+ * The links, the arrow and the gallery block ([data-cursor-ignore]) keep the native cursor and are never a click-through.
  *
  * A bottom-up gradient over the photos keeps the white text legible. Scroll parallax: HeroParallax.
  *
@@ -18,11 +19,11 @@
  * Props
  *   project   Project (title, fullTitle, gallery). The gallery id is the project slug; the button
  *             opens the GalleryModal registered under it.
+ *   next      id of the section the arrow scrolls to
  */
-import Container from '@/components/layout/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import CircleCursor from '@/components/ui/CircleCursor.astro';
-import Heading from '@/components/ui/Heading.astro';
+import HeroDetail from '@/components/ui/HeroDetail.astro';
 import HeroParallax from '@/components/ui/HeroParallax.astro';
 import Image from '@/components/ui/Image.astro';
 import Text from '@/components/ui/Text.astro';
@@ -30,9 +31,10 @@ import type { Project } from '@/lib/types';
 
 interface Props {
   project: Project;
+  next: string;
 }
 
-const { project } = Astro.props;
+const { project, next } = Astro.props;
 const { gallery } = project;
 const stepping = gallery.length > 1;
 const subtitle = project.specs.find((spec) => spec.label === 'Project Title')?.value ?? project.fullTitle;
@@ -85,34 +87,32 @@ const Region = stepping ? CircleCursor : 'div';
             ></span>
             <span
               aria-hidden="true"
-              class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
+              class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.68)_0%,rgb(0_0_0/0.46)_34%,rgb(0_0_0/0.22)_60%,rgb(0_0_0/0)_85%)]"
             ></span>
           </>
         )}
       </Fragment>
-      <Container class="pointer-events-none absolute inset-x-0 bottom-(--size-margin-page)">
-        <div class="flex flex-col gap-xs lg:flex-row lg:items-end lg:justify-between lg:gap-xl">
-          <Heading level={1} size="display" tone="dark">
-            {project.title}
-          </Heading>
-          <div data-cursor-ignore class="pointer-events-auto flex flex-col gap-xs lg:w-1/4">
-            <Text size="label" weight="regular" tone="white-body">
-              {subtitle}
-            </Text>
-            {gallery.length > 0 && (
-              <Button
-                variant="underline"
-                tone="dark"
-                stretch
-                class="max-lg:w-auto max-lg:self-start"
-                data-gallery-open={project.slug}
-              >
-                View Gallery
-              </Button>
-            )}
-          </div>
+      <HeroDetail title={project.title} label="Projects" href="/projects" next={next}>
+        <div
+          data-cursor-ignore
+          class="flex flex-col gap-xs max-lg:col-span-2 max-lg:row-start-2 lg:col-span-3"
+        >
+          <Text size="label" weight="regular" tone="white-body">
+            {subtitle}
+          </Text>
+          {gallery.length > 0 && (
+            <Button
+              variant="underline"
+              tone="dark"
+              stretch
+              class="max-lg:w-auto max-lg:self-start"
+              data-gallery-open={project.slug}
+            >
+              View Gallery
+            </Button>
+          )}
         </div>
-      </Container>
+      </HeroDetail>
     </HeroParallax>
   </Region>
 </section>

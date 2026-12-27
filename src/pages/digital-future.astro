@@ -13,13 +13,23 @@ const { related } = page;
 ---
 
 <BaseLayout title="Futurescape" description={page.intro}>
-  <PageHero title={page.title} subtitle={page.tagline} image={page.hero} />
-  <Overview lead={page.intro} />
+  <PageHero
+    title={page.title}
+    subtitle={page.tagline}
+    image={page.hero}
+    detail={{ label: 'Info', next: 'futurescape-intro' }}
+  />
+  <Overview lead={page.intro} sectionId="futurescape-intro" />
   <PortraitGallery id="futurescape-gallery" label="Futurescape images" images={page.gallery} variant="step" />
   {page.features.map((feature, index) => (
     <SplitFeature feature={feature} reverse={index % 2 === 1} />
   ))}
   {related && (
-    <RelatedProjects id="futurescape-related" heading={related.heading} projects={related.projects} spacing="tight" />
+    <RelatedProjects
+      id="futurescape-related"
+      heading={related.heading}
+      projects={related.projects}
+      spacing="tight"
+    />
   )}
 </BaseLayout>

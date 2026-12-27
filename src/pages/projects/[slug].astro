@@ -23,8 +23,8 @@ const related = await getRelatedProjects(project.slug);
 ---
 
 <BaseLayout title={project.fullTitle} description={project.body[0] ?? project.fullTitle}>
-  <ProjectHero project={project} />
-  <ProjectInfo project={project} />
+  <ProjectHero project={project} next="project-info" />
+  <ProjectInfo project={project} id="project-info" />
   <PhotoGrid project={project} />
   <RelatedProjects id="related" heading="Related projects" projects={related} />
   <GalleryModal project={project} />

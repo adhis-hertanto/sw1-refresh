@@ -1,35 +1,27 @@
 ---
 /**
- * PageHero: the full-bleed image (or video, first frame as poster) hero that opens most pages. The
- * white H1 rests on a white hairline across the vertical centre; the optional subtitle sits at the
- * bottom edge, in the fourth of four columns on wide screens (full width on phones). Legibility
- * layers match the Home hero: a bottom gradient, a top fade behind the header and a light veil.
- * Falls back to a dark placeholder when the image isn't supplied yet.
+ * PageHero: the full-bleed image (or video, first frame as poster) hero of the Capability pages, the
+ * Who we are pages, Sustainability and Futurescape. Text layout: ui/HeroDetail, with the subtitle on
+ * two lines in the middle. Legibility layers: a bottom gradient, a top fade behind the header and a
+ * light veil. Falls back to a dark placeholder when the image isn't supplied yet.
  * Scroll parallax: HeroParallax.
  *
  * Props
  *   title     H1 text
  *   image     Media | null
  *   subtitle  optional one-liner
- *   detail    layout for a page below a parent (Capability pages, Who we are pages): the large H1 sits lower, on a
- *             hairline across the full width; under it the parent's name with a white square
- *             (a link when it has a page, `href`), the subtitle on two lines, lined up with the nav's links, and a round outlined
- *             button with a falling arrow that scrolls to the section with the id `next`. All of it
- *             rests on the bottom edge, as far from it as from the sides
+ *   detail    HeroDetail's label, optional href and next
  */
-import Heading from '@/components/ui/Heading.astro';
-import Icon from '@/components/ui/Icon.astro';
+import HeroDetail from '@/components/ui/HeroDetail.astro';
 import HeroParallax from '@/components/ui/HeroParallax.astro';
 import Image from '@/components/ui/Image.astro';
-import Link from '@/components/ui/Link.astro';
-import Text from '@/components/ui/Text.astro';
 import type { Media } from '@/lib/types';
 
 interface Props {
   title: string;
   image: Media | null;
   subtitle?: string | null;
-  detail?: { label: string; href?: string; next: string };
+  detail: { label: string; href?: string; next: string };
 }
 
 const { title, image, subtitle, detail } = Astro.props;
@@ -40,8 +32,6 @@ const lineLength = Math.min(
 );
 /** Room for just that line, so short and long subtitles all take two lines. */
 const subtitleWidth = `${(lineLength * 0.55).toFixed(1)}em`;
-const parentClass =
-  'inline-flex items-center gap-2xs justify-self-start self-start text-label font-regular lg:col-span-3';
 ---
 
 <section data-tone="dark" class="relative h-(--size-hero-height) bg-placeholder-dark text-white">
@@ -60,12 +50,7 @@ const parentClass =
       />
       <span
         aria-hidden="true"
-        class:list={[
-          'pointer-events-none absolute inset-0',
-          detail
-            ? 'bg-[linear-gradient(to_top,rgb(0_0_0/0.68)_0%,rgb(0_0_0/0.46)_34%,rgb(0_0_0/0.22)_60%,rgb(0_0_0/0)_85%)]'
-            : 'bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]',
-        ]}
+        class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.68)_0%,rgb(0_0_0/0.46)_34%,rgb(0_0_0/0.22)_60%,rgb(0_0_0/0)_85%)]"
       ></span>
       <span
         aria-hidden="true"
@@ -73,101 +58,18 @@ const parentClass =
       ></span>
       <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
     </Fragment>
-    {detail ? (
-      <div class="absolute inset-0 flex flex-col justify-end">
-        <Heading level={1} size="hero-title" tone="dark" class="px-(--size-margin-page) pb-sm lg:pb-md">
-          {title}
-        </Heading>
-        <span aria-hidden="true" class="h-px bg-white/28"></span>
-        <div class="grid grid-cols-[1fr_auto] content-start gap-x-sm gap-y-md px-(--size-margin-page) pt-sm pb-(--size-margin-page) lg:grid-cols-12">
-          {detail.href ? (
-            <Link href={detail.href} class={parentClass}>
-              <span aria-hidden="true" class="size-[0.5rem] bg-white"></span>
-              {detail.label}
-            </Link>
-          ) : (
-            <p class:list={['m-0', parentClass]}>
-              <span aria-hidden="true" class="size-[0.5rem] bg-white"></span>
-              {detail.label}
-            </p>
-          )}
-          {subtitle && (
-            <p
-              style={`max-width: ${subtitleWidth}`}
-              class="m-0 text-heading-xs [text-wrap:balance] max-lg:col-span-2 max-lg:row-start-2 lg:col-span-5"
-            >
-              {/* Hyphenated words stay in one piece. */}
-              {words.map((word) => (
-                <>{word.includes('-') ? <span class="whitespace-nowrap">{word}</span> : word} </>
-              ))}
-            </p>
-          )}
-          <a
-            href={`#${detail.next}`}
-            data-scroll-next
-            data-cursor-hide
-            data-appear-block
-            aria-label="Scroll to the next section"
-            class="flex size-(--size-hero-next) items-center justify-center rounded-full border border-white text-white transition-colors duration-(--duration-fast) hover:bg-white hover:text-ink max-lg:col-start-2 max-lg:row-start-1 lg:col-span-2 lg:col-start-11 lg:justify-self-end"
-          >
-            <span class="block size-[45%] overflow-hidden">
-              <Icon name="arrow-down" class="block size-full" />
-            </span>
-          </a>
-        </div>
-      </div>
-    ) : (
-      <>
-        <div class="absolute inset-x-(--size-margin-page) bottom-1/2 pb-[1rem] lg:pb-[1.25rem]">
-          <Heading level={1} size="display" tone="dark">
-            {title}
-          </Heading>
-        </div>
-        <span
-          aria-hidden="true"
-          class="absolute inset-x-(--size-margin-page) top-1/2 h-px bg-white/28"
-        ></span>
-        {subtitle && (
-          <div class="absolute inset-x-(--size-margin-page) bottom-(--size-margin-page) lg:grid lg:grid-cols-4 lg:gap-x-[1.5rem]">
-            <Text size="hero-tagline" tone="white-body" class="lg:col-start-4 lg:max-w-[16.25rem]">
-              {subtitle}
-            </Text>
-          </div>
-        )}
-      </>
-    )}
+    <HeroDetail title={title} {...detail}>
+      {subtitle && (
+        <p
+          style={`max-width: ${subtitleWidth}`}
+          class="m-0 text-heading-xs [text-wrap:balance] max-lg:col-span-2 max-lg:row-start-2 lg:col-span-5"
+        >
+          {/* Hyphenated words stay in one piece. */}
+          {words.map((word) => (
+            <>{word.includes('-') ? <span class="whitespace-nowrap">{word}</span> : word} </>
+          ))}
+        </p>
+      )}
+    </HeroDetail>
   </HeroParallax>
 </section>
-
-<style>
-  /* The arrow drops out of its own box and comes back in from the top, then rests. */
-  @media (prefers-reduced-motion: no-preference) {
-    [data-scroll-next] :global(svg) {
-      animation: scroll-next 1.8s infinite;
-    }
-  }
-  @keyframes scroll-next {
-    0%,
-    45% {
-      translate: 0 0;
-      animation-timing-function: ease-in;
-    }
-    65% {
-      translate: 0 100%;
-      animation-timing-function: step-end;
-    }
-    65.01% {
-      translate: 0 -100%;
-      animation-timing-function: ease-out;
-    }
-    90%,
-    100% {
-      translate: 0 0;
-    }
-  }
-</style>
-
-<script>
-  import { initScrollNext } from '@/islands/scroll-next';
-  initScrollNext();
-</script>

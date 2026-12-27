@@ -12,6 +12,7 @@
  *
  * Props
  *   project   Project (specs, services, body, testimonial)
+ *   id        id of the section
  */
 import Section from '@/components/layout/Section.astro';
 import Chip from '@/components/ui/Chip.astro';
@@ -21,16 +22,17 @@ import type { Project } from '@/lib/types';
 
 interface Props {
   project: Project;
+  id?: string;
 }
 
-const { project } = Astro.props;
+const { project, id } = Astro.props;
 const { specs, services, body, testimonial } = project;
 const hasLeft = specs.length > 0 || services.length > 0;
 const hasRight = body.length > 0 || testimonial !== null;
 ---
 
 {(hasLeft || hasRight) && (
-  <Section top="md" bottom="md" label="Project details">
+  <Section id={id} top="md" bottom="md" label="Project details">
     <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-x-sm">
       <div class="min-w-0 lg:col-span-3">
         {specs.length > 0 && (
