@@ -8,8 +8,8 @@
  * card of the stage below it comes up. Idempotent.
  */
 
-const START = 0.7;
-const END = 0.2;
+const START = 0.8;
+const END = 0.4;
 
 function setUp(el: HTMLElement): void {
   const box = el.parentElement;
