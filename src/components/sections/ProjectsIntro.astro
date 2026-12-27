@@ -2,7 +2,7 @@
 /**
  * ProjectsIntro: the white statement under the hero. One large paragraph (heading + body copy run
  * together as a single heading) with a small "Play Video" thumbnail floated at its start, the text
- * wrapping around it. The thumbnail (the hero image as poster, darkened, with a white play square and
+ * wrapping around it (on phones it stands centred below the text). The thumbnail (the hero image as poster, darkened, with a white play square and
  * label) is uncovered from bottom to top as one piece, then opens the hero video in a full-screen Modal; it is left out when there is no video.
  *
  * Props
@@ -28,7 +28,7 @@ const modalId = 'home-video';
 ---
 
 <section aria-labelledby="home-projects-title" class="bg-white py-(--size-home-section-top)">
-  <Container class="flow-root">
+  <Container class="max-sm:flex max-sm:flex-col sm:flow-root">
     {video?.video && (
       <button
         type="button"
@@ -36,7 +36,7 @@ const modalId = 'home-video';
         data-appear-reveal
         data-appear-lead
         aria-label="Play video"
-        class="group relative mb-sm block sm:float-left sm:mt-[0.125rem] sm:mr-sm sm:mb-(--size-video-thumb-gap-y) max-sm:aspect-video sm:h-(--size-video-thumb-height) w-[calc(50%-var(--spacing-sm)/2)] sm:w-[calc(25%-var(--spacing-sm)*0.75)] lg:w-[calc((100%-var(--spacing-sm)*5)/6)] cursor-pointer overflow-hidden border-0 bg-placeholder-dark p-0 text-white"
+        class="group relative block max-sm:order-last max-sm:mt-lg max-sm:self-center sm:float-left sm:mt-[0.125rem] sm:mr-sm sm:mb-(--size-video-thumb-gap-y) max-sm:aspect-video sm:h-(--size-video-thumb-height) w-[calc(50%-var(--spacing-sm)/2)] sm:w-[calc(25%-var(--spacing-sm)*0.75)] lg:w-[calc((100%-var(--spacing-sm)*5)/6)] cursor-pointer overflow-hidden border-0 bg-placeholder-dark p-0 text-white"
       >
         <Image
           src={video.src}
