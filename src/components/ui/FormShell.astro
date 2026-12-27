@@ -10,6 +10,7 @@
  *   submitLabel  Label of the submit button.
  *   messages     Validation, error and success copy; travels to the island as data attributes.
  *   upload       The form has a file field.
+ *   wideSubmit   The submit button is as wide as the form.
  *   spacing      'fields' (default) or 'groups': the slot holds groups of fields, further apart.
  */
 import Button from './Button.astro';
@@ -24,6 +25,7 @@ interface Props {
   submitLabel: string;
   messages: FormMessages;
   upload?: boolean;
+  wideSubmit?: boolean;
   spacing?: 'fields' | 'groups';
   class?: string;
 }
@@ -34,6 +36,7 @@ const {
   submitLabel,
   messages,
   upload = false,
+  wideSubmit = false,
   spacing = 'fields',
   class: className,
 } = Astro.props;
@@ -53,7 +56,7 @@ const {
   >
     <slot />
     <p data-form-error role="alert" class="text-small m-0 text-red empty:hidden"></p>
-    <Button type="submit" class="mt-2xs self-start" data-form-submit>
+    <Button type="submit" stretch={wideSubmit} class="mt-2xs self-start" data-form-submit>
       {submitLabel}
     </Button>
   </form>
