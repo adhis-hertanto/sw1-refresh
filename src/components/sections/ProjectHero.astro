@@ -3,7 +3,7 @@
  * ProjectHero: full-bleed project hero. The gallery's images are stacked; each new one opens over
  * the last from its centre, like the project cards (instantly under reduced motion); the text is laid out by
  * ui/HeroDetail: the project title, a link to all projects, and in the middle its "Project Title" spec
- * value (the full title when a project has none) over the View Gallery button.
+ * value (the full title when a project has none) over the View Gallery button (on phones beside the arrow).
  *
  * Interaction (islands/project-hero.ts, sharing the index with the gallery modal):
  *   fine pointer  red circle cursor, a left arrow over the left half and a right one over the right; click steps
@@ -92,18 +92,26 @@ const Region = stepping ? CircleCursor : 'div';
           </>
         )}
       </Fragment>
-      <HeroDetail title={project.title} label="Projects" href="/projects" next={next}>
+      <HeroDetail
+        title={project.title}
+        label="Projects"
+        href="/projects"
+        next={next}
+        arrow={gallery.length > 0 ? 'content-left' : 'label'}
+      >
         <div
           data-cursor-ignore
-          class="flex flex-col gap-xs col-span-4 max-sm:row-start-2 sm:col-start-4 lg:col-span-3 lg:col-start-4"
+          class="flex flex-col gap-xs col-span-4 max-sm:col-start-1 max-sm:row-start-2 sm:col-start-4 lg:col-span-3 lg:col-start-4"
         >
           <Text size="label" weight="regular" tone="white-body">
             {subtitle}
           </Text>
           {gallery.length > 0 && (
-            <Button level="line" data-gallery-open={project.slug}>
-              View Gallery
-            </Button>
+            <div class="max-sm:pl-[calc(var(--size-hero-next)+var(--spacing-sm))]">
+              <Button level="line" data-gallery-open={project.slug}>
+                View Gallery
+              </Button>
+            </div>
           )}
         </div>
       </HeroDetail>
