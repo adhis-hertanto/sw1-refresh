@@ -23,6 +23,8 @@
  * and pictures, then everything else, and queued with a gap between them (start at least 150ms after entering,
  * wait capped at 900ms). When an entrance is over the markers and masks are removed.
  *
+ * Text on light grounds comes in brand red and turns to its own colour just behind the wipe (`redden`).
+ *
  * The footer is covered by the page until the curtain lifts (islands/footer-curtain.ts), so its blocks
  * start when they are uncovered, not when they are inside the viewport.
  *
@@ -65,6 +67,9 @@ const LINE_SPREAD = 700;
 /** Room around the text for letters that reach out of it, and the softness of the wipe's edge (em). */
 const LINE_BLEED = 0.2;
 const SOFT_EDGE = 0.6;
+/** How long the text's own colour runs behind the wipe (ms), and how softly red turns into it (em). */
+const RED_LAG = 120;
+const RED_FADE = 1.5;
 const BLOCK_GAP = 90;
 /** Pictures whose tops are this close (px) are side by side. */
 const SAME_ROW = 8;
@@ -231,6 +236,81 @@ const MASK_PROPERTIES = ['mask-image', 'mask-position', 'mask-size', 'mask-repea
 
 const easeInOut = (t: number): number => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
 
+const RED = 'var(--color-red)';
+const RED_PROPERTIES = [
+  'background-image',
+  'background-size',
+  'background-repeat',
+  'background-origin',
+  'background-clip',
+  '-webkit-background-clip',
+  '-webkit-text-fill-color',
+];
+
+/** Whether a colour is a dark or grey one, as text on white and light grey is (white text stands on dark). */
+const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+const isDark = (color: string): boolean => {
+  if (!probe) return false;
+  probe.fillStyle = color;
+  probe.fillRect(0, 0, 1, 1);
+  const [red = 255, green = 255, blue = 255] = probe.getImageData(0, 0, 1, 1).data;
+  probe.clearRect(0, 0, 1, 1);
+  return Math.max(red, green, blue) < 200;
+};
+
+/**
+ * Lets the text come in red: it is filled with one gradient per line, its own colour then red, that follows the
+ * wipe RED_LAG later. Text in columns or in more than one colour changes as a whole instead.
+ */
+function redden(el: Target, lines: Line[], step: number, size: number, delay: number): void {
+  const style = getComputedStyle(el);
+  if (!(el instanceof HTMLElement) || !isDark(style.color)) return;
+  const total = LINE_DURATION + step * (lines.length - 1) + RED_LAG;
+  const plain =
+    Number(style.columnCount) > 1 ||
+    style.backgroundImage !== 'none' ||
+    Array.from(el.querySelectorAll('*')).some((child) => getComputedStyle(child).color !== style.color);
+  if (plain) {
+    el.animate([{ color: RED }, { color: RED, offset: 0.45 }, {}], {
+      duration: total,
+      delay,
+      fill: 'backwards',
+    });
+    return;
+  }
+
+  const fade = size * RED_FADE;
+  const widths = lines.map((line) => line.width + size);
+  el.style.setProperty(
+    'background-image',
+    widths
+      .map((width) => `linear-gradient(90deg, currentcolor ${width}px, ${RED} ${width + fade}px)`)
+      .join(', '),
+  );
+  el.style.setProperty(
+    'background-size',
+    lines.map((line, index) => `${2 * (widths[index] ?? 0) + fade}px ${line.height}px`).join(', '),
+  );
+  el.style.setProperty('background-repeat', 'no-repeat');
+  el.style.setProperty('background-origin', 'border-box');
+  el.style.setProperty('-webkit-background-clip', 'text');
+  el.style.setProperty('background-clip', 'text');
+  el.style.setProperty('-webkit-text-fill-color', 'transparent');
+  const frames = Math.ceil(total / 40);
+  el.animate(
+    Array.from({ length: frames + 1 }, (_, frame) => ({
+      backgroundPosition: lines
+        .map((line, index) => {
+          const time = (frame / frames) * total - index * step - RED_LAG;
+          const left = 1 - easeInOut(Math.min(1, Math.max(0, time / LINE_DURATION)));
+          return `${(line.x - left * ((widths[index] ?? 0) + fade)).toFixed(1)}px ${line.y.toFixed(1)}px`;
+        })
+        .join(', '),
+    })),
+    { duration: total, delay, fill: 'both' },
+  );
+}
+
 /** Wipes the lines in from left to right, one after another. Returns how long after `delay` the last starts. */
 function wipe(el: Target, delay: number): number {
   const size = parseFloat(getComputedStyle(el).fontSize) || 16;
@@ -261,14 +341,15 @@ function wipe(el: Target, delay: number): number {
       .join(', '),
   }));
   el.animate(keyframes, { duration: total, delay, fill: 'both' });
+  redden(el, lines, step, size, delay);
   return Math.round(spread);
 }
 
-/** Ends the wipe: no animation, no mask. */
+/** Ends the wipe: no animation, no mask, no red. */
 function unmask(el: Target): void {
   for (const animation of el.getAnimations())
     if (!(animation instanceof CSSAnimation) && !(animation instanceof CSSTransition)) animation.cancel();
-  for (const property of MASK_PROPERTIES) el.style.removeProperty(property);
+  for (const property of [...MASK_PROPERTIES, ...RED_PROPERTIES]) el.style.removeProperty(property);
 }
 
 const before = (a: Element, b: Element): number =>
@@ -343,7 +424,7 @@ function setUp(): void {
     let gap = BLOCK_GAP;
     if (mode === 'words') {
       const spread = wipe(el, delay);
-      end += spread;
+      end += spread + RED_LAG;
       gap += Math.round(spread * (item.rank === 0 ? 0.5 : 0.25));
     } else {
       el.style.setProperty('--appear-delay', `${delay}ms`);
