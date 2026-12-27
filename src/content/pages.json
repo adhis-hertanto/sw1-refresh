@@ -496,10 +496,13 @@
     },
     "acf": {
       "hero_title": "Our capabilities",
-      "approach_eyebrow": "Our Approach",
-      "approach_heading": "Discover. Define. Design. Deliver.",
+      "approach_image": {
+        "url": "/images/capabilities/approach.webp",
+        "alt": "Hands marking up a printed floor plan"
+      },
+      "approach_heading": "Our Approach",
       "approach_body": "From the first insight to final handover, we work in close partnership with our clients — making sure every decision moves the project forward. It’s how we stay aligned, keep timelines on track, and deliver on time and with confidence.",
-      "methodology_eyebrow": "Methodology",
+      "methodology_heading": "Methodology",
       "methodology_body": "Our methodology is the engine behind our creativity. It’s a disciplined framework designed to turn insights into action without losing momentum. By combining data-driven logic with a flexible mindset, we stay nimble enough to pivot when needed and focused enough to hit every milestone with precision."
     }
   },

@@ -1,125 +1,57 @@
 ---
 /**
- * CapabilitiesApproach: the dark closing section of the Capabilities page, "Our Approach" then
- * "Methodology". Scrolling drives it (islands/approach-scroll.ts): the section pins for six
- * screens while four arcs draw a circle with the four steps (Discover, Define, Design, Deliver)
- * beside it, the approach paragraph fades in at its centre, then the circle closes and the
- * methodology paragraph takes its place.
- *
- * When that is not live (no JavaScript, reduced motion, or a viewport under 640px tall) it is a
- * plain dark section: the approach paragraph, then the methodology paragraph, centred.
+ * CapabilitiesApproach: "Our Approach" and "Methodology", the closing section of the Capabilities page. A tall photo
+ * on the left stays on screen from 640px up while the two texts, each a heading and a paragraph under a hairline,
+ * scroll past on the right. On phones the photo (4:3) comes first and everything stacks.
+ * White, because the footer below it is light grey.
  *
  * Props
- *   approach     { eyebrow, heading, body }; the heading is "Discover. Define. Design. Deliver." and
- *                names the four steps (the heading itself is visually hidden)
- *   methodology  { eyebrow, body }
+ *   image   Photo on the left
+ *   blocks  { heading, body } for each text, in order
  */
-import Container from '@/components/layout/Container.astro';
-import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Section from '@/components/layout/Section.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Rule from '@/components/ui/Rule.astro';
+import Text from '@/components/ui/Text.astro';
 import type { CapabilitiesPage } from '@/lib/types';
 
 interface Props {
-  approach: CapabilitiesPage['approach'];
-  methodology: CapabilitiesPage['methodology'];
+  image: CapabilitiesPage['approachImage'];
+  blocks: CapabilitiesPage['approach'][];
 }
 
-const { approach, methodology } = Astro.props;
-
-const steps = approach.heading
-  .split('.')
-  .map((step) => step.trim())
-  .filter(Boolean)
-  .slice(0, 4);
-const RADIUS = 380;
-const DOT_RADIUS = RADIUS - 46;
-const dots = steps.map((_, index) => {
-  const angle = (index * 90 * Math.PI) / 180;
-  return { x: (DOT_RADIUS * Math.sin(angle)).toFixed(1), y: (-DOT_RADIUS * Math.cos(angle)).toFixed(1) };
-});
-
-/* One class string per side, written out so Tailwind sees them: top, right, bottom, left. */
-const labelPlace = [
-  'top-[calc(50%_-_var(--ap-r)_-_1.875rem)] left-1/2 -translate-x-1/2 lg:top-[calc(50%_-_var(--ap-r)_-_2.75rem)]',
-  'top-1/2 left-[calc(50%_+_var(--ap-r)_+_0.4375rem)] -translate-y-1/2 [writing-mode:vertical-rl] lg:left-[calc(50%_+_var(--ap-r)_+_2rem)] lg:[writing-mode:horizontal-tb]',
-  'top-[calc(50%_+_var(--ap-r)_+_0.875rem)] left-1/2 -translate-x-1/2 lg:top-[calc(50%_+_var(--ap-r)_+_1.75rem)]',
-  'top-1/2 right-[calc(50%_+_var(--ap-r)_+_0.4375rem)] -translate-y-1/2 rotate-180 [writing-mode:vertical-rl] lg:right-[calc(50%_+_var(--ap-r)_+_2rem)] lg:rotate-0 lg:[writing-mode:horizontal-tb]',
-];
-
-/* Written out in full (not built from a prefix) so Tailwind can see every class. */
-const paragraph =
-  'm-0 text-body-xl text-white [text-wrap:pretty] group-data-live/ap:[font-size:var(--ap-fs)] group-data-live/ap:[line-height:calc(var(--ap-fs)*1.42)]';
-const block =
-  'text-center group-data-live/ap:absolute group-data-live/ap:top-1/2 group-data-live/ap:left-1/2 group-data-live/ap:w-(--ap-tw)';
+const { image, blocks } = Astro.props;
 ---
 
-<div
-  data-approach
-  class="group/ap relative z-20 bg-grey-900 text-white [--ap-fs:0.75rem] [--ap-size:21rem] [--ap-r:calc(var(--ap-size)*0.475)] [--ap-tw:calc(var(--ap-size)*0.6)] data-live:h-[600svh] lg:[--ap-fs:clamp(0.8125rem,calc(var(--ap-size)/36),1.1875rem)] lg:[--ap-size:min(74svh,43.75rem)]"
->
-  <section
-    aria-labelledby="capabilities-approach"
-    data-tone="dark"
-    class="relative py-4xl group-data-live/ap:sticky group-data-live/ap:top-0 group-data-live/ap:h-svh group-data-live/ap:overflow-hidden group-data-live/ap:py-0"
-  >
-    <svg
-      aria-hidden="true"
-      data-appear-skip
-      viewBox="-400 -400 800 800"
-      class="absolute top-1/2 left-1/2 hidden size-(--ap-size) -translate-1/2 overflow-visible group-data-live/ap:block"
+<Section top="lg" bottom="lg" label={blocks[0]?.heading}>
+  <div class="page-grid gap-y-lg">
+    <div
+      data-appear-reveal
+      class="relative col-span-full aspect-4/3 overflow-hidden bg-placeholder-light sm:sticky sm:top-[calc(var(--size-header-height)+var(--spacing-sm))] sm:col-span-4 sm:aspect-4/5 sm:max-h-[calc(100svh-var(--size-header-height)-var(--spacing-sm)*2)] sm:w-full sm:self-start lg:col-span-5"
     >
-      {steps.map(() => (
-        <path
-          data-ap-arc
-          fill="none"
-          stroke-linecap="round"
-          pathLength="100"
-          stroke-dasharray="100 100"
-          stroke-dashoffset="100"
-          class="stroke-white/60 [stroke-width:2.2px] lg:[stroke-width:1.6px]"
-        />
+      <Image
+        src={image?.src}
+        width={image?.width}
+        height={image?.height}
+        alt={image?.alt ?? ''}
+        fill
+        placeholderLabel=""
+        sizes="(min-width: 1024px) 75vw, 100vw"
+      />
+    </div>
+    <div class="col-span-full flex min-w-0 flex-col gap-xl sm:col-span-4 sm:gap-4xl lg:col-span-6 lg:col-start-7">
+      {blocks.map(({ heading, body }) => (
+        <div>
+          <Rule class="mb-md" />
+          <Heading level={2} size="heading-lg" class="mb-lg">
+            {heading}
+          </Heading>
+          <Text size="body-xl" pretty class="lg:max-w-5/6">
+            {body}
+          </Text>
+        </div>
       ))}
-      {dots.map((dot) => (
-        <circle data-ap-dot cx={dot.x} cy={dot.y} r="7" opacity="0" class="fill-white/75 lg:[r:5px]" />
-      ))}
-    </svg>
-    {steps.map((step, index) => (
-      <p
-        data-ap-label
-        aria-hidden="true"
-        class:list={[
-          'text-step-label absolute m-0 hidden whitespace-nowrap text-white uppercase opacity-0 group-data-live/ap:block',
-          labelPlace[index],
-        ]}
-      >
-        <span class="mr-[0.625rem] text-white/50">{String(index + 1).padStart(2, '0')}</span>
-        {step}
-      </p>
-    ))}
-    <Container class="flex flex-col gap-3xl group-data-live/ap:block">
-      <div data-ap-approach class={block}>
-        {approach.eyebrow && (
-          <Eyebrow tone="dark-quiet" size="sm" class="mb-[0.75rem] justify-center lg:mb-[1.25rem]">
-            {approach.eyebrow}
-          </Eyebrow>
-        )}
-        <h2 id="capabilities-approach" class="sr-only">
-          {approach.heading}
-        </h2>
-        <p class={paragraph}>{approach.body}</p>
-      </div>
-      <div data-ap-method class:list={[block, 'group-data-live/ap:opacity-0']}>
-        {methodology.eyebrow && (
-          <Eyebrow as="h2" tone="dark-quiet" size="sm" class="mb-[0.75rem] justify-center lg:mb-[1.25rem]">
-            {methodology.eyebrow}
-          </Eyebrow>
-        )}
-        <p class={paragraph}>{methodology.body}</p>
-      </div>
-    </Container>
-  </section>
-</div>
-
-<script>
-  import { initApproachScroll } from '@/islands/approach-scroll';
-  initApproachScroll();
-</script>
+    </div>
+  </div>
+</Section>

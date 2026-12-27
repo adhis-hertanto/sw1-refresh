@@ -301,8 +301,9 @@ export interface InsightsPage {
 
 export interface CapabilitiesPage {
   title: string;
-  approach: { eyebrow: string | null; heading: string; body: string };
-  methodology: { eyebrow: string | null; body: string };
+  approachImage: Media | null;
+  approach: { heading: string; body: string };
+  methodology: { heading: string; body: string };
 }
 
 export interface ServiceTemplateCopy {
@@ -595,10 +596,10 @@ export interface WPTopicAcf {
 
 export interface WPCapabilitiesAcf {
   hero_title: string;
-  approach_eyebrow: string;
+  approach_image: WPMediaRef;
   approach_heading: string;
   approach_body: string;
-  methodology_eyebrow: string;
+  methodology_heading: string;
   methodology_body: string;
 }
 

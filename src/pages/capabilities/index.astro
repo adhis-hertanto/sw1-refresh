@@ -1,7 +1,7 @@
 ---
 /**
  * Capabilities: a large headline over an endless row of the ten capabilities, then
- * Our Approach and Methodology on a dark pinned stage. Content from the "capabilities" page and
+ * Our Approach and Methodology beside a photo that stays on screen. Content from the "capabilities" page and
  * the services; the footer comes from BaseLayout.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -14,5 +14,5 @@ const [page, services] = await Promise.all([getPage('capabilities'), getServices
 
 <BaseLayout headerTone="dark" title={page.title} description={page.approach.body}>
   <CapabilityCarousel label="Capabilities" services={services} />
-  <CapabilitiesApproach approach={page.approach} methodology={page.methodology} />
+  <CapabilitiesApproach image={page.approachImage} blocks={[page.approach, page.methodology]} />
 </BaseLayout>

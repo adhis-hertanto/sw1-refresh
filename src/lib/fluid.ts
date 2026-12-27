@@ -97,7 +97,6 @@ export const typeScale = {
   eyebrow: { size: [12, 13], lineHeight: [16, 16], tracking: [1.5, 1.5], weight: 600 },
   'eyebrow-label': { size: [14, 15], lineHeight: [16, 16], weight: 600 },
   'eyebrow-label-sm': { size: [13, 15], lineHeight: [16, 16], weight: 600 },
-  'step-label': { size: [10, 13], lineHeight: [16, 16], tracking: [2, 2], weight: 500 },
   micro: { size: [12, 12], lineHeight: [16, 16], weight: 500 },
   control: { size: [12, 13], lineHeight: [16, 16], weight: 600 },
   chip: { size: [10, 11], lineHeight: [14, 14], tracking: [1, 1], weight: 500 },

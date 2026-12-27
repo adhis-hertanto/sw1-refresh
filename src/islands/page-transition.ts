@@ -10,7 +10,7 @@
  *   After islands/card-expand.ts it gets the `card-expand` type instead: the old page, covered by the
  *   next page's hero image, dissolves into the new one.
  * - pagereveal (new page): once the transition is over, a scroll event re-runs the scroll-driven
- *   islands (Home and Join Us stages, Capabilities list and approach, sticky stack) so they match
+ *   islands (Home and Join Us stages, Capabilities list) so they match
  *   the restored scroll position. The splash, the appear animations and the menu wait for or
  *   settle around the transition themselves (lib/page-ready.ts, islands/menu.ts).
  *

@@ -447,12 +447,9 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
 
   capabilities: (acf) => ({
     title: acf.hero_title,
-    approach: {
-      eyebrow: orNull(acf.approach_eyebrow),
-      heading: acf.approach_heading,
-      body: acf.approach_body,
-    },
-    methodology: { eyebrow: orNull(acf.methodology_eyebrow), body: acf.methodology_body },
+    approachImage: toMedia(acf.approach_image),
+    approach: { heading: acf.approach_heading, body: acf.approach_body },
+    methodology: { heading: acf.methodology_heading, body: acf.methodology_body },
   }),
 
   insights: (acf) => ({
