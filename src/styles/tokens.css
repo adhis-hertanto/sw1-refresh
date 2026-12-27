@@ -114,6 +114,10 @@
   --text-display--line-height: max(clamp(3rem, calc(2.35rem + 2.6667vw), 4.75rem), min(5.2778vw, 6.3333rem));
   --text-display--letter-spacing: min(clamp(-0.0938rem, calc(-0.0509rem + -0.0476vw), -0.0625rem), max(-0.1042vw, -0.125rem));
   --text-display--font-weight: 400;
+  --text-hero-title: max(clamp(2.625rem, calc(1rem + 6.6667vw), 7rem), min(7.7778vw, 9.3333rem));
+  --text-hero-title--line-height: max(clamp(2.875rem, calc(1.3429rem + 6.2857vw), 7rem), min(7.7778vw, 9.3333rem));
+  --text-hero-title--letter-spacing: min(clamp(-0.2188rem, calc(-0.0259rem + -0.2143vw), -0.0781rem), max(-0.2431vw, -0.2917rem));
+  --text-hero-title--font-weight: 400;
   --text-heading-panel: max(clamp(2.25rem, calc(1.4143rem + 3.4286vw), 4.5rem), min(5vw, 6rem));
   --text-heading-panel--line-height: max(clamp(2.5rem, calc(1.6643rem + 3.4286vw), 4.75rem), min(5.2778vw, 6.3333rem));
   --text-heading-panel--letter-spacing: min(clamp(-0.0938rem, calc(-0.0295rem + -0.0714vw), -0.0469rem), max(-0.1042vw, -0.125rem));
@@ -464,6 +468,7 @@
   --size-cert-panel-bottom: max(clamp(2rem, calc(1.4429rem + 2.2857vw), 3.5rem), min(3.8889vw, 4.6667rem));
   --size-job-arrow: max(clamp(2.5rem, calc(2.4071rem + 0.381vw), 2.75rem), min(3.0556vw, 3.6667rem));
   --size-job-row-pad: max(clamp(0.875rem, calc(0.7821rem + 0.381vw), 1.125rem), min(1.25vw, 1.5rem));
+  --size-hero-next: max(clamp(2.75rem, calc(2.5643rem + 0.7619vw), 3.25rem), min(3.6111vw, 4.3333rem));
   --size-join-hero-top: max(clamp(7rem, calc(5.7rem + 5.3333vw), 10.5rem), min(11.6667vw, 14rem));
   --size-join-hero-gap: max(clamp(1.5rem, calc(1.1286rem + 1.5238vw), 2.5rem), min(2.7778vw, 3.3333rem));
   --size-join-photo-inset: max(clamp(12.5rem, calc(14.2143rem + -1.9048vw), 13.75rem), min(13.8889vw, 16.6667rem));

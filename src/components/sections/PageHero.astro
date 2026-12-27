@@ -11,10 +11,16 @@
  *   title     H1 text
  *   image     Media | null
  *   subtitle  optional one-liner
+ *   detail    layout for a page below a parent page (Capability pages): the large H1 sits lower, on a
+ *             hairline across the full width; under it the parent page's name with a white square
+ *             (links there), the subtitle lined up with the nav's links, and a round button with a
+ *             falling arrow that scrolls to the section with the id `next`
  */
 import Heading from '@/components/ui/Heading.astro';
+import Icon from '@/components/ui/Icon.astro';
 import HeroParallax from '@/components/ui/HeroParallax.astro';
 import Image from '@/components/ui/Image.astro';
+import Link from '@/components/ui/Link.astro';
 import Text from '@/components/ui/Text.astro';
 import type { Media } from '@/lib/types';
 
@@ -22,9 +28,10 @@ interface Props {
   title: string;
   image: Media | null;
   subtitle?: string | null;
+  detail?: { label: string; href: string; next: string };
 }
 
-const { title, image, subtitle } = Astro.props;
+const { title, image, subtitle, detail } = Astro.props;
 ---
 
 <section data-tone="dark" class="relative h-(--size-hero-height) bg-placeholder-dark text-white">
@@ -43,7 +50,12 @@ const { title, image, subtitle } = Astro.props;
       />
       <span
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]"
+        class:list={[
+          'pointer-events-none absolute inset-0',
+          detail
+            ? 'bg-[linear-gradient(to_top,rgb(0_0_0/0.68)_0%,rgb(0_0_0/0.46)_34%,rgb(0_0_0/0.22)_60%,rgb(0_0_0/0)_85%)]'
+            : 'bg-[linear-gradient(to_top,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.34)_32%,rgb(0_0_0/0)_62%)]',
+        ]}
       ></span>
       <span
         aria-hidden="true"
@@ -51,18 +63,88 @@ const { title, image, subtitle } = Astro.props;
       ></span>
       <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
     </Fragment>
-    <div class="absolute inset-x-(--size-margin-page) bottom-1/2 pb-[1rem] lg:pb-[1.25rem]">
-      <Heading level={1} size="display" tone="dark">
-        {title}
-      </Heading>
-    </div>
-    <span aria-hidden="true" class="absolute inset-x-(--size-margin-page) top-1/2 h-px bg-white/28"></span>
-    {subtitle && (
-      <div class="absolute inset-x-(--size-margin-page) bottom-(--size-margin-page) lg:grid lg:grid-cols-4 lg:gap-x-[1.5rem]">
-        <Text size="hero-tagline" tone="white-body" class="lg:col-start-4 lg:max-w-[16.25rem]">
-          {subtitle}
-        </Text>
+    {detail ? (
+      <div class="absolute inset-0 flex flex-col justify-end">
+        <Heading level={1} size="hero-title" tone="dark" class="px-(--size-margin-page) pb-sm lg:pb-md">
+          {title}
+        </Heading>
+        <span aria-hidden="true" class="h-px bg-white/28"></span>
+        <div class="grid min-h-[32%] grid-cols-[1fr_auto] content-start gap-x-sm gap-y-md px-(--size-margin-page) pt-sm pb-(--size-margin-page) lg:grid-cols-12">
+          <Link
+            href={detail.href}
+            class="inline-flex items-center gap-2xs justify-self-start self-start text-label font-regular lg:col-span-3"
+          >
+            <span aria-hidden="true" class="size-[0.5rem] bg-white"></span>
+            {detail.label}
+          </Link>
+          {subtitle && (
+            <p class="m-0 text-heading-xs [text-wrap:pretty] max-lg:col-span-2 max-lg:row-start-2 lg:col-span-5">
+              {subtitle}
+            </p>
+          )}
+          <a
+            href={`#${detail.next}`}
+            data-scroll-next
+            data-appear-block
+            aria-label="Scroll to the next section"
+            class="flex size-(--size-hero-next) items-center justify-center overflow-hidden rounded-full bg-white text-ink transition-colors duration-(--duration-fast) hover:bg-grey-125 max-lg:col-start-2 max-lg:row-start-1 lg:col-span-2 lg:col-start-11 lg:justify-self-end"
+          >
+            <Icon name="arrow-down" class="size-[45%]" />
+          </a>
+        </div>
       </div>
+    ) : (
+      <>
+        <div class="absolute inset-x-(--size-margin-page) bottom-1/2 pb-[1rem] lg:pb-[1.25rem]">
+          <Heading level={1} size="display" tone="dark">
+            {title}
+          </Heading>
+        </div>
+        <span
+          aria-hidden="true"
+          class="absolute inset-x-(--size-margin-page) top-1/2 h-px bg-white/28"
+        ></span>
+        {subtitle && (
+          <div class="absolute inset-x-(--size-margin-page) bottom-(--size-margin-page) lg:grid lg:grid-cols-4 lg:gap-x-[1.5rem]">
+            <Text size="hero-tagline" tone="white-body" class="lg:col-start-4 lg:max-w-[16.25rem]">
+              {subtitle}
+            </Text>
+          </div>
+        )}
+      </>
     )}
   </HeroParallax>
 </section>
+
+<style>
+  /* The arrow drops out of the button and comes back in from the top, then rests. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-scroll-next] :global(svg) {
+      animation: scroll-next 2.4s infinite;
+    }
+  }
+  @keyframes scroll-next {
+    0%,
+    45% {
+      translate: 0 0;
+      animation-timing-function: ease-in;
+    }
+    65% {
+      translate: 0 220%;
+      animation-timing-function: step-end;
+    }
+    65.01% {
+      translate: 0 -220%;
+      animation-timing-function: ease-out;
+    }
+    90%,
+    100% {
+      translate: 0 0;
+    }
+  }
+</style>
+
+<script>
+  import { initScrollNext } from '@/islands/scroll-next';
+  initScrollNext();
+</script>
