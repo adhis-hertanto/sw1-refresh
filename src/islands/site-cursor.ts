@@ -3,10 +3,10 @@
  *
  * - Follows mouse and pen on hover devices only, easing towards the pointer so it trails slightly
  *   behind (it follows exactly under reduced motion). Hidden for touch and outside the window.
- * - Scales up with a label while something under the pointer asks for one:
- *     [data-circle-cursor] regions   "Prev" over the left half and "Next" over the right, or "Drag"
- *                                    for [data-cursor-drag]. Not while dragging, nor over links,
- *                                    buttons, fields and [data-cursor-ignore].
+ * - Scales up with an arrow while something under the pointer asks for one:
+ *     [data-circle-cursor] regions   left over the left half and right over the right (data-side). Not
+ *                                    while dragging, nor over links, buttons, fields and
+ *                                    [data-cursor-ignore].
  * - Becomes a chip holding the text of the [data-cursor-chip="text"] element under the pointer, kept
  *   inside the window's side edges.
  *   setCursorChip(text | null) does the same for islands that track their own hover (Explore canvas).
@@ -47,11 +47,10 @@ export function setCursorChip(text: string | null): void {
 
 function setUp(root: HTMLElement): void {
   if (root.dataset.siteCursorReady) return;
-  const label = root.querySelector<HTMLElement>('[data-site-cursor-label]');
   const chip = root.querySelector<HTMLElement>('[data-site-cursor-chip]');
   const chipText = chip?.querySelector<HTMLElement>('span');
   const pill = chip?.firstElementChild;
-  if (!label || !chip || !chipText || !(pill instanceof HTMLElement)) return;
+  if (!chip || !chipText || !(pill instanceof HTMLElement)) return;
   root.dataset.siteCursorReady = 'true';
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -91,11 +90,10 @@ function setUp(root: HTMLElement): void {
     frame = requestAnimationFrame(move);
   };
 
-  const labelHere = (): string | null => {
+  const sideHere = (): CursorSide | null => {
     const region = target?.closest<HTMLElement>('[data-circle-cursor]');
     if (!region || dragging || isInteractive(region, target)) return null;
-    if (region.hasAttribute('data-cursor-drag')) return 'Drag';
-    return sideAt(region, pointer.x) === 'prev' ? 'Prev' : 'Next';
+    return sideAt(region, pointer.x);
   };
 
   refresh = (): void => {
@@ -106,12 +104,11 @@ function setUp(root: HTMLElement): void {
       chipReach = pill.offsetWidth / 2 + CHIP_MARGIN;
       follow();
     }
-    const text = labelHere();
+    const side = sideHere();
     root.toggleAttribute('data-visible', visible && !target?.closest('[data-cursor-hide]'));
-    root.toggleAttribute('data-expanded', text !== null);
-    // The old text stays while the circle shrinks.
-    if (text === null || text === label.textContent) return;
-    label.textContent = text;
+    root.toggleAttribute('data-expanded', side !== null);
+    // The old arrow stays while the circle shrinks.
+    if (side) root.dataset.side = side;
   };
 
   const hide = (): void => {

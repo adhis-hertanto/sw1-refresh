@@ -7,10 +7,11 @@
  * variant
  *   drag  (default, service pages) 22:25 images, 3.4 across on wide screens so the next one peeks
  *         in, running edge to edge of the page. Endless in both directions, and locks onto an
- *         image when let go. Mouse users see a dark "Drag" circle cursor.
+ *         image when let go.
  *   step  (Sustainability, Futurescape) 4:5 images, exactly 3 across within the page margins on wide
- *         screens (280px wide on phones). Mouse users see a white circle that reads "Prev" or
- *         "Next" and steps one image per click; dragging still works.
+ *         screens (280px wide on phones).
+ * In both, mouse users see the red circle with a left or right arrow: a click steps one image that
+ * way, and dragging still works.
  *
  * Props
  *   id       Unique id of the track
@@ -36,7 +37,7 @@ const stepping = variant === 'step';
 ---
 
 <Section top="none" bottom="grid" contained={false}>
-  <CircleCursor drag={!stepping} for={stepping ? id : undefined}>
+  <CircleCursor for={stepping ? id : undefined}>
     <Carousel
       id={id}
       label={label}

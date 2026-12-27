@@ -1,14 +1,12 @@
 ---
 /**
  * CircleCursor: wraps a region in which the native cursor is hidden, on mouse devices only, and the
- * site's red circle (SiteCursor) scales up to read "Prev" (left half) or "Next" (right half).
+ * site's red circle (SiteCursor) scales up to show a left arrow (left half) or a right arrow (right half).
  * Touch and keyboard users never depend on it: carousel buttons and keys keep working.
  *
  * for       id of a Carousel: clicking the left/right half scrolls it one item. Without it (or
  *           when the target is not a carousel) `cursor:prev` / `cursor:next` CustomEvents
  *           (detail { side }) bubble from the region for other islands to handle.
- * drag      always read "Drag" and take no clicks (galleries that are only dragged, like the
- *           Service images).
  * as        Wrapper element.
  *
  * Inside the region, links, buttons, form controls and [data-cursor-ignore] elements keep the
@@ -16,20 +14,14 @@
  */
 interface Props {
   for?: string;
-  drag?: boolean;
   as?: 'div' | 'section';
   class?: string;
 }
 
-const { for: target, drag = false, as: Tag = 'div', class: className } = Astro.props;
+const { for: target, as: Tag = 'div', class: className } = Astro.props;
 ---
 
-<Tag
-  data-circle-cursor
-  data-cursor-for={target}
-  data-cursor-drag={drag ? '' : undefined}
-  class:list={['relative', className]}
->
+<Tag data-circle-cursor data-cursor-for={target} class:list={['relative', className]}>
   <slot />
 </Tag>
 

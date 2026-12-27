@@ -6,6 +6,7 @@
  *   other. The set is repeated (aria-hidden copies) until it is wider than the screen.
  * - The row never rests between items: let go anywhere and it glides on a little, then locks the
  *   nearest item to the track's start edge (at once under reduced motion).
+ * - Inside a CircleCursor, a click on its left or right half steps one item (`cursor:prev` / `cursor:next`).
  * - Vertical swipes still scroll the page. Without JavaScript the track is a plain scrolling row.
  */
 import { gsap } from 'gsap';
@@ -37,6 +38,8 @@ function setUp(track: HTMLElement): void {
   let drag: { id: number; startX: number; from: number; moved: boolean } | null = null;
   let last = { x: 0, time: 0, speed: 0 };
   let wheelTimer = 0;
+  /** The last press was a drag, so the click that ends it is not a step. */
+  let dragged = false;
 
   const render = (): void => {
     const total = pitch * items.length;
@@ -83,6 +86,7 @@ function setUp(track: HTMLElement): void {
   track.addEventListener('pointerdown', (event) => {
     if (event.button !== 0 || drag) return;
     gsap.killTweensOf(state);
+    dragged = false;
     drag = { id: event.pointerId, startX: event.clientX, from: state.x, moved: false };
     last = { x: event.clientX, time: event.timeStamp, speed: 0 };
   });
@@ -109,10 +113,18 @@ function setUp(track: HTMLElement): void {
     drag = null;
     track.removeAttribute('data-dragging');
     // Also after a press without a drag: it may have stopped the row between two items.
-    lockNearest(moved && event.timeStamp - last.time < REST ? last.speed : 0);
+    if (moved) lockNearest(event.timeStamp - last.time < REST ? last.speed : 0);
+    else lock(slot);
+    dragged = moved;
   };
   track.addEventListener('pointerup', release);
   track.addEventListener('pointercancel', release);
+  track.addEventListener('click', (event) => {
+    if (dragged) event.stopPropagation();
+  });
+  const region = track.closest('[data-circle-cursor]');
+  region?.addEventListener('cursor:prev', () => lock(slot - 1));
+  region?.addEventListener('cursor:next', () => lock(slot + 1));
   track.addEventListener('dragstart', (event) => event.preventDefault());
 
   track.addEventListener(
@@ -122,6 +134,7 @@ function setUp(track: HTMLElement): void {
       event.preventDefault();
       gsap.killTweensOf(state);
       state.x -= event.deltaX * (event.deltaMode === 1 ? 16 : 1);
+      slot = Math.round(-state.x / pitch);
       render();
       window.clearTimeout(wheelTimer);
       wheelTimer = window.setTimeout(() => {

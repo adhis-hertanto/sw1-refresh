@@ -3,8 +3,7 @@
  * The circle itself is the site cursor's (islands/site-cursor.ts).
  *
  * A mouse click on the region steps the Carousel named by data-cursor-for; otherwise it dispatches
- * `cursor:prev` / `cursor:next` (detail { side }) on the region. [data-cursor-drag] regions take no
- * clicks. Touch and keyboard never use it.
+ * `cursor:prev` / `cursor:next` (detail { side }) on the region. Touch and keyboard never use it.
  */
 import { getCarousel, stepCarousel } from './drag-carousel';
 import { hoverDevice, isInteractive, sideAt } from './site-cursor';
@@ -12,7 +11,6 @@ import { hoverDevice, isInteractive, sideAt } from './site-cursor';
 function setUpRegion(region: HTMLElement): void {
   if (region.dataset.circleCursorReady) return;
   region.dataset.circleCursorReady = 'true';
-  if (region.hasAttribute('data-cursor-drag')) return;
 
   region.addEventListener('click', (event) => {
     // detail 0 = keyboard-initiated; touch and non-hover devices have their own controls.
