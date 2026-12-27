@@ -388,7 +388,7 @@
   --size-menu-width: clamp(22.375rem, calc(20.4714rem + 7.8095vw), 27.5rem);
   --size-button-height: clamp(2.75rem, calc(2.6571rem + 0.381vw), 3rem);
   --size-social-tile: clamp(2.75rem, calc(2.6107rem + 0.5714vw), 3.125rem);
-  --size-cursor-circle: 6.5rem;
+  --size-cursor-circle: 4rem;
   --size-gallery-thumb: clamp(3.5rem, calc(3.1286rem + 1.5238vw), 4.5rem);
   --size-card-related-width: clamp(21.25rem, calc(13.7286rem + 30.8571vw), 41.5rem);
   --size-card-related-height: clamp(18.75rem, calc(12.7143rem + 24.7619vw), 35rem);

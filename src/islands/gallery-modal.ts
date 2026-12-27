@@ -13,8 +13,8 @@
  *   scroll lock and the Close button belong to the Modal island.
  * - While the dialog is open the images change by themselves: [data-gallery-progress] in the active thumbnail
  *   fills up, then the next image follows (back to the first after the last). It starts over whenever the
- *   image changes, and holds while the mouse is on the thumbnails, a finger is on the image, a control has
- *   keyboard focus or the tab is hidden. Not under reduced motion.
+ *   image changes, and holds while a finger is on the image, a control has keyboard focus or the tab
+ *   is hidden. The mouse never holds it. Not under reduced motion.
  * - A new image is stacked on the one before it and opens from its centre (`data-gallery-reveal`, CSS).
  * - The active thumbnail scrolls into view (instantly under reduced motion).
  */
@@ -128,9 +128,6 @@ function setUpModal(root: HTMLElement): void {
     stopProgress();
     holds.clear();
   });
-  const strip = thumbs[0]?.closest('ul');
-  strip?.addEventListener('pointerenter', (event) => hold('thumbs', event.pointerType !== 'touch'));
-  strip?.addEventListener('pointerleave', () => hold('thumbs', false));
   dialog.addEventListener('focusin', (event) =>
     hold('focus', event.target instanceof Element && event.target.matches(':focus-visible')),
   );

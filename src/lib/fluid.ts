@@ -143,7 +143,7 @@ export const sizeScale = {
   'menu-width': [358, 440],
   'button-height': [44, 48],
   'social-tile': [44, 50],
-  'cursor-circle': [104, 104],
+  'cursor-circle': [64, 64],
   'gallery-thumb': [56, 72],
   'card-related-width': [340, 664],
   'card-related-height': [300, 560],

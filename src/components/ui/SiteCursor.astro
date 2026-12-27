@@ -23,7 +23,7 @@ import Icon from '@/components/ui/Icon.astro';
     data-site-cursor-circle
     class="absolute top-[calc(var(--size-cursor-circle)/-2)] left-[calc(var(--size-cursor-circle)/-2)] flex size-(--size-cursor-circle) items-center justify-center rounded-full bg-red p-3xs text-center text-white"
   >
-    <span data-site-cursor-arrow class="grid size-[2rem] [&>*]:col-start-1 [&>*]:row-start-1">
+    <span data-site-cursor-arrow class="grid size-[1.5rem] [&>*]:col-start-1 [&>*]:row-start-1">
       <Icon name="arrow-left" class="size-full" />
       <Icon name="arrow-right" class="size-full" />
     </span>
@@ -64,10 +64,10 @@ import Icon from '@/components/ui/Icon.astro';
     transition: opacity var(--duration-fast) var(--ease-out);
   }
   [data-site-cursor][data-visible] [data-site-cursor-circle] {
-    scale: 0.14;
+    scale: 0.23;
   }
   [data-site-cursor][data-visible][data-link] [data-site-cursor-circle] {
-    scale: 0.21;
+    scale: 0.34;
   }
   [data-site-cursor][data-visible][data-expanded] {
     [data-site-cursor-circle] {
