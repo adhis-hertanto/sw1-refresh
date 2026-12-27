@@ -1,9 +1,10 @@
 ---
 /**
- * Culture: "Our Culture" on Join Us: eyebrow and a hairline, then two columns. On the left the heading, which
- * stays on screen beside the longer right side; there the culture text sits over what people find here, a list
- * of ruled rows with a small number in front of each point. On phones everything stacks. The numbers are
- * decorative (hidden from assistive tech, which reads an ordered list).
+ * Culture: "Our Culture" on Join Us: eyebrow and a hairline, then two columns. On the left the first culture
+ * paragraph as the heading with the others below it as body text; from 1024px they stay on screen beside the
+ * longer right side. There, under a small grey heading, what people find here: a list of ruled rows with a small
+ * number in front of each point. On phones everything stacks. The numbers are decorative (hidden from
+ * assistive tech, which reads an ordered list).
  * It slides up over the held intro (JoinIntro.astro), so it is positioned and has its own ground.
  *
  * Props
@@ -21,6 +22,7 @@ interface Props {
 }
 
 const { culture } = Astro.props;
+const [statement, ...body] = culture.paragraphs;
 ---
 
 <Section class="relative" top="lg" bottom="lg" labelledby="join-culture">
@@ -28,22 +30,20 @@ const { culture } = Astro.props;
     <span id="join-culture">{culture.eyebrow}</span>
   </Eyebrow>
   <Rule class="mt-sm mb-(--size-block-gap)" />
-  <div class="page-grid gap-y-md">
-    <Heading
-      level={3}
-      size="heading-lg"
-      pretty
-      class="col-span-full self-start sm:sticky sm:top-[calc(var(--size-header-height)+var(--spacing-sm))] sm:col-span-3 lg:col-span-5"
-    >
-      {culture.findHeading}
-    </Heading>
-    <div class="col-span-full min-w-0 sm:col-span-5 lg:col-span-6 lg:col-start-7">
-      <div class="flex flex-col gap-(--size-info-para-gap)">
-        {culture.paragraphs.map((paragraph) => (
+  <div class="page-grid gap-y-2xl">
+    <div class="col-span-full min-w-0 self-start sm:col-span-4 lg:sticky lg:top-[calc(var(--size-header-height)+var(--spacing-sm))] lg:col-span-5">
+      <Heading level={3} size="heading-sm" pretty>
+        {statement}
+      </Heading>
+      <div class="mt-md flex flex-col gap-(--size-info-para-gap)">
+        {body.map((paragraph) => (
           <Text size="project-body">{paragraph}</Text>
         ))}
       </div>
-      <ol role="list" class="m-0 mt-xl list-none p-0">
+    </div>
+    <div class="col-span-full min-w-0 sm:col-span-4 lg:col-span-6 lg:col-start-7">
+      <h3 class="m-0 text-heading-xs text-ink-soft">{culture.findHeading}</h3>
+      <ol role="list" class="m-0 mt-md list-none p-0">
         {culture.find.map((item, index) => (
           <li>
             <Rule />
