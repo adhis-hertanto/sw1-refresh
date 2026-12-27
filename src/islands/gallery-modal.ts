@@ -98,6 +98,7 @@ function setUpModal(root: HTMLElement): void {
   };
   slides.forEach((slide) =>
     slide.addEventListener('animationend', () => {
+      if (!slide.hasAttribute('data-gallery-reveal')) return;
       slide.removeAttribute('data-gallery-reveal');
       slides.forEach((item) => item.removeAttribute('data-leaving'));
     }),

@@ -4,7 +4,7 @@
  *
  * size   'md'   Centred panel (max 980px) on lg and up, bottom sheet below 1024px (full width,
  *                max 90dvh, slides up). The About certification modal.
- *        'full' Full-screen black panel at every width (project gallery modal); a top bar holds
+ *        'full' The whole screen at every width, straight on the dark, blurred overlay (project gallery modal); a top bar holds
  *                the `header` slot on the left and Close on the right.
  * tone   'light' white panel, 'dark' black panel. `full` is always dark.
  * label / labelledby   Accessible name (aria-label, or the id of a heading inside the body).
@@ -47,7 +47,7 @@ const hasHeader = Astro.slots.has('header');
     'm-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0',
     'open:flex',
     full ? 'items-stretch' : 'items-end lg:items-center lg:justify-center lg:p-lg',
-    'backdrop:bg-overlay backdrop:opacity-0 backdrop:transition-opacity backdrop:duration-(--duration-base)',
+    'backdrop:bg-overlay backdrop:opacity-0 backdrop:backdrop-blur-overlay backdrop:transition-opacity backdrop:duration-(--duration-base)',
     'data-open:backdrop:opacity-100',
     className,
   ]}
@@ -56,7 +56,8 @@ const hasHeader = Astro.slots.has('header');
     data-modal-panel
     class:list={[
       'relative flex w-full flex-col transition-[opacity,translate] duration-(--duration-base) ease-(--ease-out)',
-      dark ? 'bg-ink text-white' : 'bg-white text-ink',
+      dark ? 'text-white' : 'bg-white text-ink',
+      dark && !full && 'bg-ink',
       full
         ? 'h-full opacity-0 data-open:opacity-100'
         : [

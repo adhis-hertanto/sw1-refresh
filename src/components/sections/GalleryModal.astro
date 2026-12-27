@@ -60,7 +60,7 @@ const arrow = 'max-sm:hidden';
               data-gallery-slide
               data-active={index === 0 ? '' : undefined}
               aria-hidden={index === 0 ? undefined : 'true'}
-              class="invisible absolute inset-0 bg-ink data-active:visible data-leaving:visible"
+              class="invisible absolute inset-0 data-active:visible data-leaving:visible"
             >
               <Image
                 src={image.src}
@@ -117,9 +117,21 @@ const arrow = 'max-sm:hidden';
 )}
 
 <style>
-  /* Set by the island on the image that is opening; the one before it stays whole underneath. */
+  /* Set by the island on the image that is opening; the one before it stays underneath
+     and fades at the end, as photos of another shape do not cover it. */
   [data-gallery-reveal] {
     animation: gallery-reveal 1s var(--ease-open);
+  }
+  [data-leaving] {
+    animation: gallery-leave 1s linear forwards;
+  }
+  @keyframes gallery-leave {
+    55% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
   }
   @keyframes gallery-reveal {
     from {
@@ -130,8 +142,12 @@ const arrow = 'max-sm:hidden';
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    [data-gallery-reveal] {
+    [data-gallery-reveal],
+    [data-leaving] {
       animation: none;
+    }
+    [data-leaving] {
+      visibility: hidden;
     }
   }
 </style>
