@@ -4,7 +4,7 @@
  * again after the third:
  *   1  two small cards and a large one
  *   2  two large cards
- *   3  four small cards
+ *   3  four small cards, with square pictures; those in the first two rows are 4:3, so a row fits on the screen
  * A small card is a quarter of the page wide, a large one half. On phones the order is the same, with small
  * cards two across and large ones as wide as the page.
  * Articles with a body link to their page; the others are plain cards. Renders nothing without posts.
@@ -27,6 +27,7 @@ interface Props {
 const { id, label, posts } = Astro.props;
 /** The three rows, one card after another: true is a large one. */
 const SEQUENCE = [false, false, true, true, true, false, false, false, false];
+const FIRST_OF_ROW_3 = 5;
 const isLarge = (index: number) => SEQUENCE[index % SEQUENCE.length] ?? false;
 ---
 
@@ -39,6 +40,7 @@ const isLarge = (index: number) => SEQUENCE[index % SEQUENCE.length] ?? false;
             post={post}
             href={post.body.length > 0 ? `/insights/${post.slug}` : null}
             large={isLarge(index)}
+            ratio={index % SEQUENCE.length < FIRST_OF_ROW_3 ? '4/3' : 'square'}
           />
         </li>
       ))}

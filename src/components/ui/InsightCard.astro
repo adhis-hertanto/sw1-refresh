@@ -1,6 +1,6 @@
 ---
 /**
- * InsightCard: an article in the Insights grid: a square picture with the date (grey) and the title under it.
+ * InsightCard: an article in the Insights grid: a picture (4:3, or square) with the date (grey) and the title under it.
  * In a small card the title stands below the date; in a large one the date is at the left edge and the title
  * starts at the middle (from 1024px).
  * With an article (`href`) the card is a link: on hover or focus the picture zooms slowly, and a line and a
@@ -10,6 +10,7 @@
  *   post   Post to show (title, dateLabel, featured image)
  *   href   Destination, or null/omitted for a card with no article yet
  *   large  Large card, half the page wide
+ *   ratio  Shape of the picture
  */
 import CardName from '@/components/ui/CardName.astro';
 import Heading from '@/components/ui/Heading.astro';
@@ -22,9 +23,10 @@ interface Props {
   post: Post;
   href?: string | null;
   large?: boolean;
+  ratio?: '4/3' | 'square';
 }
 
-const { post, href = null, large = false } = Astro.props;
+const { post, href = null, large = false, ratio = '4/3' } = Astro.props;
 const Tag = href ? 'a' : 'div';
 const image = post.featuredImage;
 ---
@@ -34,7 +36,13 @@ const image = post.featuredImage;
   draggable={href ? 'false' : undefined}
   class="group block text-ink"
 >
-  <span data-appear-reveal class="relative block aspect-square overflow-hidden bg-placeholder-light">
+  <span
+    data-appear-reveal
+    class:list={[
+      'relative block overflow-hidden bg-placeholder-light',
+      ratio === 'square' ? 'aspect-square' : 'aspect-4/3',
+    ]}
+  >
     <Image
       src={image?.src}
       width={image?.width}
@@ -42,7 +50,7 @@ const image = post.featuredImage;
       alt=""
       fill
       placeholderLabel=""
-      sizes={large ? '(min-width: 640px) 75vw, 150vw' : '(min-width: 640px) 38vw, 75vw'}
+      sizes={large ? '(min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 34vw, 67vw'}
       imgClass={
         href
           ? 'transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-103'
