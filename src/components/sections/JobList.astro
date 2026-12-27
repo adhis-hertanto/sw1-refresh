@@ -2,7 +2,8 @@
 /**
  * JobList: "Join us." heading with the intro beside it (stacked on phones), then the open roles as
  * ruled rows in the style of Home's capabilities (CapabilityList): title and a round grey northeast arrow. Each row links to the
- * role's page (title underlines, arrow inverts on hover).
+ * role's page (on hover or focus a black line draws along the divider from left to right and leaves at the right end,
+ * and the arrow inverts).
  *
  * Props
  *   jobs  Job[] (title, href)
@@ -35,13 +36,9 @@ const { jobs, copy } = Astro.props;
       <li class="border-b border-rule">
         <a
           href={withBase(job.href)}
-          class="group flex items-center justify-between gap-sm py-(--size-cap-row-pad)"
+          class="group relative flex items-center justify-between gap-sm py-(--size-cap-row-pad)"
         >
-          <Heading
-            level={3}
-            size="capability-name"
-            class="underline-offset-[0.375rem] decoration-1 group-hover:underline"
-          >
+          <Heading level={3} size="capability-name">
             {job.title}
           </Heading>
           <span
@@ -53,6 +50,11 @@ const { jobs, copy } = Astro.props;
           >
             <Icon name="arrow-up-right" class="size-(--size-cap-icon)" />
           </span>
+          <span
+            aria-hidden="true"
+            data-appear-skip
+            class="pointer-events-none absolute inset-x-0 -bottom-px h-px origin-right scale-x-0 bg-ink transition-transform duration-[0.7s] ease-(--ease-open) group-hover:origin-left group-hover:scale-x-100 group-focus-visible:origin-left group-focus-visible:scale-x-100 motion-reduce:transition-none"
+          ></span>
         </a>
       </li>
     ))}
