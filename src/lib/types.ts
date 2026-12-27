@@ -261,7 +261,9 @@ export interface JoinUsPage {
   photos: Media[];
   culture: {
     eyebrow: string;
+    /** The first is the heading, the others the text below it. */
     paragraphs: string[];
+    image: Media | null;
     findHeading: string;
     find: string[];
   };
@@ -562,6 +564,7 @@ export interface WPJoinUsAcf {
   intro_gallery: WPMediaRef[];
   culture_eyebrow: string;
   culture_paragraphs: string[];
+  culture_image: WPMediaRef | null;
   find_heading: string;
   find: string[];
   testimonials_eyebrow: string;
