@@ -1,0 +1,37 @@
+---
+/**
+ * Statement: the large sentence that opens a section on Home, as its h2. Ten of the twelve columns wide from
+ * 1024px, the full width below. No word is left alone on the last line: the last three stay together
+ * (the last two on phones, where three may not fit on one line).
+ *
+ * Props
+ *   id    Id of the heading (names the section)
+ *   text  The sentence
+ */
+import Heading from './Heading.astro';
+
+interface Props {
+  id: string;
+  text: string;
+}
+
+const { id, text } = Astro.props;
+const words = text.trim().split(/\s+/);
+const start = `${words.slice(0, -3).join(' ')} `;
+const third = `${words.at(-3)} `;
+const end = words.slice(-2).join(' ');
+---
+
+<Heading
+  level={2}
+  size="statement"
+  id={id}
+  pretty
+  class="lg:max-w-[calc((100%-var(--spacing-sm)*11)/12*10+var(--spacing-sm)*9)]"
+>
+  {start}
+  <span class="sm:whitespace-nowrap">
+    {third}
+    <span class="whitespace-nowrap">{end}</span>
+  </span>
+</Heading>

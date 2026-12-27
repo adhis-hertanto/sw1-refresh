@@ -20,10 +20,10 @@
  *   services  Capabilities, in order (title, slug, hero image).
  */
 import Container from '@/components/layout/Container.astro';
-import Heading from '@/components/ui/Heading.astro';
 import IconButton from '@/components/ui/IconButton.astro';
 import Image from '@/components/ui/Image.astro';
 import TrimLine from '@/components/ui/TrimLine.astro';
+import Statement from '@/components/ui/Statement.astro';
 import { withBase } from '@/lib/paths';
 import type { Service } from '@/lib/types';
 
@@ -41,9 +41,7 @@ const { heading, services } = Astro.props;
   class="bg-white pt-(--size-home-section-top) pb-(--size-grid-bottom) text-ink"
 >
   <Container>
-    <Heading level={2} size="statement" id="home-capabilities-title" pretty class="lg:max-w-[73.75rem]">
-      {heading}
-    </Heading>
+    <Statement id="home-capabilities-title" text={heading} />
     <div class="max-lg:contents lg:mt-(--size-caps-gap) lg:page-grid">
       <ul class="m-0 mt-(--size-caps-gap) list-none p-0 lg:order-2 lg:col-span-8 lg:col-start-5 lg:mt-0">
         {services.map((service, index) => (

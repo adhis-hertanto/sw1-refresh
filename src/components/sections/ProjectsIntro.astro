@@ -10,9 +10,9 @@
  *   body     Second part, run on after the heading.
  *   video    The hero image + video to play (null or no video: no thumbnail).
  */
-import Heading from '@/components/ui/Heading.astro';
 import Image from '@/components/ui/Image.astro';
 import Modal from '@/components/ui/Modal.astro';
+import Statement from '@/components/ui/Statement.astro';
 import Container from '@/components/layout/Container.astro';
 import { withBase } from '@/lib/paths';
 import type { Media } from '@/lib/types';
@@ -62,9 +62,7 @@ const modalId = 'home-video';
         </span>
       </button>
     )}
-    <Heading level={2} size="statement" id="home-projects-title" class="lg:[text-wrap:pretty]">
-      {`${heading} ${body}`}
-    </Heading>
+    <Statement id="home-projects-title" text={`${heading} ${body}`} />
   </Container>
 </section>
 

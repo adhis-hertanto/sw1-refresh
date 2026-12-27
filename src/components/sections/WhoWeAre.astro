@@ -17,9 +17,9 @@
  *            click expands the card into that page, islands/card-expand.ts) for each card, in order.
  */
 import Container from '@/components/layout/Container.astro';
-import Heading from '@/components/ui/Heading.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Image from '@/components/ui/Image.astro';
+import Statement from '@/components/ui/Statement.astro';
 import { withBase } from '@/lib/paths';
 import type { Media } from '@/lib/types';
 
@@ -38,14 +38,7 @@ const { heading, cards } = Astro.props;
   <div data-who-outer>
     <div data-who-frame class="stage:sticky">
       <Container>
-        <Heading
-          level={2}
-          size="statement"
-          id="home-who-title"
-          class="lg:[text-wrap:pretty] lg:max-w-[73.75rem]"
-        >
-          {heading}
-        </Heading>
+        <Statement id="home-who-title" text={heading} />
       </Container>
       <div class="mt-(--gap) overflow-x-auto stage:overflow-visible">
         <ul data-who-track class="relative m-0 flex w-max list-none gap-sm px-(--edge) will-change-transform">
