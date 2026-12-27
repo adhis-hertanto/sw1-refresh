@@ -4,23 +4,89 @@
  * Project details, Services and the Contact page's details share it, so they look alike. Blocks that
  * follow each other keep the same distance.
  *
+ * With `dropdown` the block is folded up on phones (below 640px): the subheading becomes a button with a
+ * chevron that opens it (islands/phone-dropdown.ts). From 640px up, and without JavaScript, it is always open.
+ *
  * Props
- *   heading  The subheading
- *   as       Heading level (default h2)
+ *   heading   The subheading
+ *   as        Heading level (default h2)
+ *   dropdown  Unique id of the panel; makes the block a dropdown on phones
  */
 import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
 import Rule from './Rule.astro';
 
 interface Props {
   heading: string;
   as?: 'h2' | 'h3';
+  dropdown?: string;
 }
 
-const { heading, as = 'h2' } = Astro.props;
+const { heading, as: Tag = 'h2', dropdown } = Astro.props;
 ---
 
-<div class="not-first:mt-(--size-info-block-gap)">
-  <Eyebrow as={as}>{heading}</Eyebrow>
-  <Rule class="my-[0.875rem]" />
-  <slot />
-</div>
+{dropdown ? (
+  <div class="sm:not-first:mt-(--size-info-block-gap)">
+    <Eyebrow as={Tag} class="max-sm:hidden">
+      {heading}
+    </Eyebrow>
+    <Tag class="m-0 text-eyebrow-label text-ink-muted sm:hidden">
+      <button
+        type="button"
+        data-dropdown-toggle
+        aria-expanded="false"
+        aria-controls={dropdown}
+        class="flex w-full cursor-pointer items-center justify-between border-0 bg-transparent px-0 py-[0.875rem] text-left text-inherit"
+      >
+        <span>{heading}</span>
+        <Icon name="chevron-down" class="size-[1.25rem]" />
+      </button>
+    </Tag>
+    <Rule class="sm:my-[0.875rem]" />
+    <div id={dropdown} data-dropdown-panel>
+      <div class="min-h-0 max-sm:overflow-clip">
+        <div class="max-sm:pt-sm max-sm:pb-md">
+          <slot />
+        </div>
+      </div>
+    </div>
+  </div>
+) : (
+  <div class="not-first:mt-(--size-info-block-gap)">
+    <Eyebrow as={Tag}>{heading}</Eyebrow>
+    <Rule class="my-[0.875rem]" />
+    <slot />
+  </div>
+)}
+
+<style>
+  @media (width < 40rem) {
+    :global(html[data-js]) [data-dropdown-panel] {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+    }
+    :global(html[data-js]) [data-dropdown-panel][data-open] {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+  }
+  [data-dropdown-toggle][aria-expanded='true'] :global(svg) {
+    rotate: 180deg;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-dropdown-panel] {
+      transition:
+        grid-template-rows 0.6s var(--ease-open),
+        visibility 0.6s;
+    }
+    [data-dropdown-toggle] :global(svg) {
+      transition: rotate var(--duration-base) var(--ease-out);
+    }
+  }
+</style>
+
+<script>
+  import { initPhoneDropdowns } from '@/islands/phone-dropdown';
+  initPhoneDropdowns();
+</script>
