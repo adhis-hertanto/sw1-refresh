@@ -28,12 +28,12 @@ const { job, copy, apply } = Astro.props;
   aria-label={copy.eyebrow}
   class="col-span-full sm:sticky sm:top-[calc(var(--size-header-height)+var(--spacing-sm))] sm:col-span-3 sm:self-start lg:col-span-4"
 >
-  <div data-appear-block class="rounded-[0.625rem] bg-grey-75 p-sm lg:p-md">
+  <div data-appear-block class="rounded-[0.625rem] bg-grey-75 p-(--card-pad) [--card-pad:var(--spacing-sm)]">
     <p class="m-0 text-heading-xs text-ink">{job.title}</p>
     <Text size="project-body" tone="faint" class="mt-3xs">
       {job.location}
     </Text>
-    <Button href={`#${apply}`} stretch class="mt-2xl" data-scroll-next>
+    <Button href={`#${apply}`} stretch class="mt-[calc(var(--card-pad)*2)]" data-scroll-next>
       {copy.applyLabel}
     </Button>
   </div>
