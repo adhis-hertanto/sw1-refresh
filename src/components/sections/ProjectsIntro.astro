@@ -5,8 +5,8 @@
  * wrapping around it (on phones it stands centred below the text). The thumbnail plays the hero video without
  * sound, darkened, with a white play square and label. It is uncovered from bottom to top as one piece and opens the
  * video in a full-screen Modal; it is left out when there is no video.
- * On phones it grows from half the text's width to the full width of the screen while the page scrolls on to the
- * projects (islands/scroll-grow.ts); under reduced motion and without JavaScript it is full width from the start.
+ * On phones it grows from half the text's width to its full width, margin to margin, while the page scrolls on to
+ * the projects (islands/scroll-grow.ts); under reduced motion and without JavaScript it is full width from the start.
  *
  * Props
  *   heading  First part of the statement.
@@ -33,7 +33,7 @@ const modalId = 'home-video';
 <section aria-labelledby="home-projects-title" class="bg-white py-(--size-home-section-top)">
   <Container class="max-sm:flex max-sm:flex-col sm:flow-root">
     {video?.video && (
-      <div class="max-sm:order-last max-sm:-mx-(--size-margin-page) max-sm:mt-lg sm:contents">
+      <div class="max-sm:order-last max-sm:mt-lg sm:contents">
         <button
           type="button"
           data-modal-open={modalId}
@@ -93,7 +93,7 @@ const modalId = 'home-video';
 <style>
   @media (width < 40rem) and (prefers-reduced-motion: no-preference) {
     :global(html[data-js]) [data-scroll-grow] {
-      --grow-scale: calc(0.44 + 0.56 * var(--grow, 0));
+      --grow-scale: calc(0.48 + 0.52 * var(--grow, 0));
       scale: var(--grow-scale);
       transform-origin: top;
     }
