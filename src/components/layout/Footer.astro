@@ -2,17 +2,18 @@
 /**
  * Footer: light grey (#F7F7F7) block shown on every page (except where a page opts out
  * in BaseLayout). Top: greyed "start a conversation" heading over the large underlined email
- * address, and a two-column list of page links. Bottom: copyright, Back to top and the social
- * links. All copy comes from the site settings.
+ * address, a two-column list of page links, then address and phone. Bottom: copyright,
+ * Back to top and the social links. All copy comes from the site settings.
  *
- * Layout: the links start at the fifth of eight columns from 640px and at the sixth of twelve from
- * 1024px, beside the heading from 768px and under it below that. At every width Back to top lines up
- * with the first column of links and the social links with the second.
+ * Layout: below 1024px everything stacks and the bottom row reads socials + Back to top, then
+ * the copyright; from 1024px the heading, links and address (6/3/3 columns) sit over a bottom
+ * row holding the copyright, Back to top and socials in the same columns.
  */
 import Container from './Container.astro';
 import Heading from '@/components/ui/Heading.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Link from '@/components/ui/Link.astro';
+import Text from '@/components/ui/Text.astro';
 import { getSiteSettings } from '@/lib/content';
 
 const settings = await getSiteSettings();
@@ -26,16 +27,17 @@ const order = ['Home', 'Projects', 'Capabilities', 'Studio', 'About', 'Join us',
 const links = order.flatMap((label) => items.filter((item) => item.label === label));
 const columns = [links.slice(0, 5), links.slice(5)];
 
+const address = settings.address.slice(1).join(', ');
 const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
 ---
 
 <footer class="bg-grey-50 text-ink">
   <Container
     bleed
-    class="flex flex-col justify-between gap-4xl lg:min-h-(--size-footer-height) px-(--size-margin-page) pt-(--size-footer-top) pb-(--size-footer-bottom)"
+    class="flex min-h-(--size-footer-height) flex-col justify-between gap-2xl px-(--size-margin-page) pt-(--size-footer-top) pb-(--size-footer-bottom)"
   >
     <div class="page-grid gap-y-lg">
-      <div class="col-span-4 sm:max-[48rem]:col-span-full lg:col-span-5">
+      <div class="col-span-full lg:col-span-5">
         <Heading level={2} size="intro" class="text-ink/30!">
           {settings.footerHeading}
         </Heading>
@@ -47,7 +49,7 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
         </Link>
       </div>
 
-      <nav aria-label="Footer" class="col-span-4 grid grid-cols-subgrid sm:max-lg:col-start-5">
+      <nav aria-label="Footer" class="col-span-4 grid grid-cols-subgrid">
         {columns.map((column) => (
           <ul class="col-span-2 m-0 flex list-none flex-col p-0">
             {column.map((item) => (
@@ -60,17 +62,24 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
           </ul>
         ))}
       </nav>
+
+      <div class="col-span-4 lg:col-span-3">
+        <Text size="body-sm">{address}</Text>
+        <Text size="body-sm" class="mt-sm">
+          <Link href={settings.phone.href}>{settings.phone.display}</Link>
+        </Text>
+      </div>
     </div>
 
     <div class="page-grid items-baseline gap-y-2xs text-body-sm">
       <p class="order-3 col-span-4 m-0 sm:order-1 lg:col-span-5">
         {settings.copyright}
       </p>
-      <a href="#" data-scroll-next class="order-1 col-span-2 inline-flex items-center gap-3xs text-ink/30 no-underline underline-offset-4 hover:underline justify-self-start sm:order-2">
+      <a href="#" data-scroll-next class="order-2 col-span-2 inline-flex items-center gap-3xs text-ink/30 no-underline underline-offset-4 hover:underline max-sm:justify-self-end sm:justify-self-start lg:col-span-4">
         Back to top
         <Icon name="arrow-up" size={16} />
       </a>
-      <ul class="order-2 col-span-2 m-0 flex list-none flex-wrap gap-x-2xs p-0 sm:order-3">
+      <ul class="order-1 col-span-2 m-0 flex list-none flex-wrap gap-x-2xs p-0 sm:order-3 lg:col-span-3">
         {settings.socials.map((social, index) => (
           <li>
             <Link href={social.href ?? undefined} external>
