@@ -1,7 +1,7 @@
 ---
 /**
  * SocialGrid: "behind the renders" heading with the Instagram handle, over a grid of post tiles:
- * 4 columns x 2 rows from 1024px, 2 columns x 3 rows below (the last two are hidden). Tiles are
+ * four across in 2 rows from 640px, two across in 3 rows below (the last two are hidden). Tiles are
  * plain images (posts carry no links yet); on fine pointers hovering one dims it and shows the
  * Instagram icon. The handle is a link only when the profile URL exists.
  *
@@ -39,9 +39,14 @@ const mobileTiles = 6;
       </Text>
     </Link>
   </div>
-  <div class="mt-lg grid grid-cols-2 gap-(--size-grid-gap) lg:grid-cols-4">
+  <div class="mt-lg page-grid gap-y-sm">
     {social.posts.slice(0, desktopTiles).map((post, index) => (
-      <div class:list={['group relative aspect-square', index >= mobileTiles && 'hidden lg:block']}>
+      <div
+        class:list={[
+          'group relative col-span-2 aspect-square lg:col-span-3',
+          index >= mobileTiles && 'hidden sm:block',
+        ]}
+      >
         <Image
           src={post?.src}
           width={post?.width}
@@ -49,7 +54,7 @@ const mobileTiles = 6;
           alt=""
           fill
           placeholderLabel=""
-          sizes="(min-width: 1024px) 25vw, 50vw"
+          sizes="(min-width: 640px) 25vw, 50vw"
         />
         <span
           aria-hidden="true"

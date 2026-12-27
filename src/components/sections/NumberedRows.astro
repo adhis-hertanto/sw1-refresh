@@ -36,11 +36,14 @@ const { eyebrow, heading, rows, id } = Astro.props;
   </Heading>
   <ol class="m-0 mt-(--size-row-head-gap) flex list-none flex-col p-0">
     {rows.map((row) => (
-      <li class="grid grid-cols-1 gap-[0.75rem] border-t border-rule pt-(--size-row-top) pb-(--size-block-gap) lg:grid-cols-2 lg:gap-lg">
-        <p class="text-numeral-lg m-0 whitespace-nowrap text-grey-100" aria-hidden="true">
+      <li class="page-grid gap-y-[0.75rem] border-t border-rule pt-(--size-row-top) pb-(--size-block-gap)">
+        <p
+          class="text-numeral-lg col-span-4 m-0 whitespace-nowrap text-grey-100 lg:col-span-6"
+          aria-hidden="true"
+        >
           {row.figure}
         </p>
-        <Text size="body-xl" class="lg:max-w-5/6">
+        <Text size="body-xl" class="col-span-4 lg:col-span-5">
           <span class="sr-only">{row.figure} </span>
           {row.text}
         </Text>

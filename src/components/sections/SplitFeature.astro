@@ -60,7 +60,7 @@ const { heading, paragraphs, list, closing, image } = feature;
         )}
       </div>
     </div>
-    <div slot="end" class="max-lg:mt-2xs">
+    <div slot="end" class="max-sm:mt-2xs">
       <Image
         src={image?.src}
         width={image?.width}
@@ -68,7 +68,7 @@ const { heading, paragraphs, list, closing, image } = feature;
         alt={image?.alt ?? ''}
         ratio="4 / 5"
         placeholderLabel=""
-        sizes="(min-width: 1024px) 50vw, 100vw"
+        sizes="(min-width: 640px) 50vw, 100vw"
       />
     </div>
   </TwoColumn>

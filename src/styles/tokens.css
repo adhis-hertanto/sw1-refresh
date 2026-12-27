@@ -15,12 +15,11 @@
   --spacing-*: initial;
   --radius-*: initial;
   --shadow-*: initial;
-  /* Mega menus follow the nav's own text size: links a third larger, the photo sixteen times as wide.
-     The vw limits only bite on the narrowest laptops, so two columns and the photo always fit. */
-  --text-mega-link: min(calc(var(--text-label) * 4 / 3), calc(0.15rem + 1.6vw));
+  /* Mega menus follow the nav's own text size: links a third larger. The vw
+     limit only bites on laptops, so the longest link always fits its columns of the page grid. */
+  --text-mega-link: min(calc(var(--text-label) * 4 / 3), calc(1.5vw - 0.05rem));
   --text-mega-link--line-height: 1.45;
   --text-mega-link--font-weight: 400;
-  --size-mega-photo: min(calc(var(--text-label) * 16), calc(23.5vw - 6.15rem));
   --shadow-glass:
     0 0.75rem 2.5rem rgb(0 0 0 / 0.16), 0 0.125rem 0.5rem rgb(0 0 0 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.7);
   --blur-glass: 1.25rem;
@@ -410,11 +409,9 @@
   --size-footer-bottom: max(clamp(1.5rem, calc(2.1857rem + -0.7619vw), 2rem), min(1.6667vw, 2rem));
   --size-footer-height: max(clamp(27.5rem, calc(41.3857rem + -15.4286vw), 37.625rem), min(30.5556vw, 36.6667rem));
   --size-page-top: max(clamp(7rem, calc(4.9571rem + 8.381vw), 12.5rem), min(13.8889vw, 16.6667rem));
-  --size-grid-gap: max(clamp(0.625rem, calc(0.5786rem + 0.1905vw), 0.75rem), min(0.8333vw, 1rem));
   --size-grid-row-gap: max(clamp(2.5rem, calc(1.2rem + 5.3333vw), 6rem), min(6.6667vw, 8rem));
   --size-grid-bottom: max(clamp(4rem, calc(2.7rem + 5.3333vw), 7.5rem), min(8.3333vw, 10rem));
   --size-grid-caption-gap: max(clamp(0.625rem, calc(0.5321rem + 0.381vw), 0.875rem), min(0.9722vw, 1.1667rem));
-  --size-team-col-gap: max(clamp(0.5rem, calc(0.4536rem + 0.1905vw), 0.625rem), min(0.6944vw, 0.8333rem));
   --size-team-row-gap: max(clamp(1.75rem, calc(1.1rem + 2.6667vw), 3.5rem), min(3.8889vw, 4.6667rem));
   --size-team-caption-gap: max(clamp(0.625rem, calc(0.4393rem + 0.7619vw), 1.125rem), min(1.25vw, 1.5rem));
   --size-team-rule-bottom: max(clamp(1.5rem, calc(1.3143rem + 0.7619vw), 2rem), min(2.2222vw, 2.6667rem));
@@ -425,14 +422,11 @@
   --size-who-gap: max(clamp(2.5rem, calc(1.7571rem + 3.0476vw), 4.5rem), min(5vw, 6rem));
   --size-card-label-gap: max(clamp(0.5rem, calc(0.4071rem + 0.381vw), 0.75rem), min(0.8333vw, 1rem));
   --size-caps-gap: max(clamp(3rem, calc(0.8643rem + 8.7619vw), 8.75rem), min(9.7222vw, 11.6667rem));
-  --size-cap-image: max(clamp(12.25rem, calc(8.9071rem + 13.7143vw), 21.25rem), min(23.6111vw, 28.3333rem));
   --size-cap-image-bottom: max(clamp(1rem, calc(0.2571rem + 3.0476vw), 3rem), min(3.3333vw, 4rem));
   --size-cap-row-pad: max(clamp(1.125rem, calc(0.8464rem + 1.1429vw), 1.875rem), min(2.0833vw, 2.5rem));
   --size-cap-button: max(clamp(2.5rem, calc(2.3143rem + 0.7619vw), 3rem), min(3.3333vw, 4rem));
   --size-cap-icon: max(clamp(1.5rem, calc(1.4071rem + 0.381vw), 1.75rem), min(1.9444vw, 2.3333rem));
-  --size-video-thumb-width: max(clamp(7.25rem, calc(5.5786rem + 6.8571vw), 11.75rem), min(13.0556vw, 15.6667rem));
   --size-video-thumb-height: max(clamp(3.75rem, calc(2.7286rem + 4.1905vw), 6.5rem), min(7.2222vw, 8.6667rem));
-  --size-video-thumb-gap-x: max(clamp(0.75rem, calc(0.4714rem + 1.1429vw), 1.5rem), min(1.6667vw, 2rem));
   --size-video-thumb-gap-y: max(clamp(0.5625rem, calc(0.4464rem + 0.4762vw), 0.875rem), min(0.9722vw, 1.1667rem));
   --size-play-square: max(clamp(1.625rem, calc(1.4393rem + 0.7619vw), 2.125rem), min(2.3611vw, 2.8333rem));
   --size-play-icon: max(clamp(0.6875rem, calc(0.6179rem + 0.2857vw), 0.875rem), min(0.9722vw, 1.1667rem));
@@ -452,10 +446,6 @@
   --size-job-arrow: max(clamp(2.5rem, calc(2.4071rem + 0.381vw), 2.75rem), min(3.0556vw, 3.6667rem));
   --size-job-row-pad: max(clamp(0.875rem, calc(0.7821rem + 0.381vw), 1.125rem), min(1.25vw, 1.5rem));
   --size-hero-next: max(clamp(2.75rem, calc(2.5643rem + 0.7619vw), 3.25rem), min(3.6111vw, 4.3333rem));
-  --size-stage-pad-top: max(clamp(2rem, calc(1.4429rem + 2.2857vw), 3.5rem), min(3.8889vw, 4.6667rem));
-  --size-card-pad-x: max(clamp(1.25rem, calc(0.6rem + 2.6667vw), 3rem), min(3.3333vw, 4rem));
-  --size-card-pad-bottom: max(clamp(1.5rem, calc(1.1286rem + 1.5238vw), 2.5rem), min(2.7778vw, 3.3333rem));
-  --size-culture-bottom: max(clamp(3rem, calc(3.6857rem + -0.7619vw), 3.5rem), min(3.3333vw, 4rem));
   --size-spec-row-pad: max(clamp(0.875rem, calc(1.0464rem + -0.1905vw), 1rem), min(0.9722vw, 1.1667rem));
   --size-info-block-gap: max(clamp(3.5rem, calc(3.3143rem + 0.7619vw), 4rem), min(4.4444vw, 5.3333rem));
   --size-info-para-gap: max(clamp(1.25rem, calc(1.2036rem + 0.1905vw), 1.375rem), min(1.5278vw, 1.8333rem));
@@ -466,7 +456,6 @@
   --size-feature-list-gap: max(clamp(0.5rem, calc(0.4536rem + 0.1905vw), 0.625rem), min(0.6944vw, 0.8333rem));
   --size-feature-closing-top: max(clamp(1.25rem, calc(1.1571rem + 0.381vw), 1.5rem), min(1.6667vw, 2rem));
   --size-related-rule-top: max(clamp(1.25rem, calc(0.8786rem + 1.5238vw), 2.25rem), min(2.5vw, 3rem));
-  --size-related-gap: max(clamp(0.625rem, calc(0.3929rem + 0.9524vw), 1.25rem), min(1.3889vw, 1.6667rem));
   --size-related-link-icon: max(clamp(2.5rem, calc(2.3143rem + 0.7619vw), 3rem), min(3.3333vw, 4rem));
   --size-related-link-gap: max(clamp(0.75rem, calc(0.6571rem + 0.381vw), 1rem), min(1.1111vw, 1.3333rem));
   --size-insight-row-top: max(clamp(1.25rem, calc(1.1571rem + 0.381vw), 1.5rem), min(1.6667vw, 2rem));

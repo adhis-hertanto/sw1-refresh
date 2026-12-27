@@ -6,12 +6,10 @@
  *
  * id          Required when external controls, a counter or a CircleCursor refer to it.
  * label       aria-label of the region (e.g. "Company values").
- * gap         'sm' (10px mobile / 16px desktop) | 'md' (16px mobile / 24px desktop) | 'tight'
- *             (8px mobile / 10px desktop).
+ * gap         'sm' (10px mobile / 16px desktop) | 'md' (16px mobile / 24px desktop, the page grid's gutter).
  * itemWidth   'value' | 'portrait' | 'related' use --size-card-{value,portrait,related}-width;
- *             'gallery' is the portrait width on narrow screens and, from 1024px, 3.4 items across
- *             the track (a fourth image peeks in); 'third' is 280px on narrow screens and, from
- *             1024px, exactly three items across the track's content box (nothing peeks in);
+ *             'columns' is three columns of the page grid (four from 1024px, so exactly three
+ *             items across), for a track padded with the page margin and gap 'md';
  *             'auto' leaves widths to the items.
  * bleed       false: track stays inside its container. true / 'right': runs to the viewport's
  *             right edge while starting at the page margin. 'both': runs to both edges, with the
@@ -30,8 +28,8 @@
 interface Props {
   id?: string;
   label: string;
-  gap?: 'sm' | 'md' | 'tight';
-  itemWidth?: 'value' | 'portrait' | 'gallery' | 'third' | 'related' | 'auto';
+  gap?: 'sm' | 'md';
+  itemWidth?: 'value' | 'portrait' | 'columns' | 'related' | 'auto';
   bleed?: boolean | 'right' | 'both';
   snap?: boolean;
   loop?: boolean;
@@ -51,12 +49,12 @@ const {
 
 const bleedMode = bleed === true ? 'right' : bleed;
 
-const gaps = { sm: 'gap-xs', md: 'gap-sm', tight: 'gap-2xs lg:gap-[0.625rem]' };
+const gaps = { sm: 'gap-xs', md: 'gap-sm' };
 const widths = {
   value: '[&>*]:w-(--size-card-value-width)',
   portrait: '[&>*]:w-(--size-card-portrait-width)',
-  gallery: '[&>*]:w-(--size-card-portrait-width) lg:[&>*]:w-[calc((100%-1.25rem)/3.4)]',
-  third: '[&>*]:w-[17.5rem] lg:[&>*]:w-[calc((100%-2rem)/3)]',
+  columns:
+    '[&>*]:w-[calc(75%-var(--spacing-sm)*0.25)] sm:[&>*]:w-[calc(37.5%-var(--spacing-sm)*0.625)] lg:[&>*]:w-[calc((100%-var(--spacing-sm)*2)/3)]',
   related: '[&>*]:w-(--size-card-related-width)',
   auto: '',
 };

@@ -1,7 +1,7 @@
 ---
 /**
  * TeamGrid: "The Team" heading with the member count, a hairline, then photo, name and role for
- * every team member. 2 columns on phones, 3 from 768px, 6 from 1024px. Photos are 3:4 and crop
+ * every team member. Two columns of the page grid each: 2 across on phones, 4 from 640px, 6 from 1024px. Photos are 3:4 and crop
  * towards the top of the portrait; cards are static (no links or hover).
  *
  * Props
@@ -28,9 +28,9 @@ const { members } = Astro.props;
     <p class="text-team-title m-0 text-ink">({members.length})</p>
   </div>
   <div class="mt-sm mb-(--size-team-rule-bottom) h-px bg-rule"></div>
-  <ul class="m-0 grid list-none grid-cols-2 gap-x-(--size-team-col-gap) gap-y-(--size-team-row-gap) p-0 md:grid-cols-3 lg:grid-cols-6">
+  <ul class="m-0 page-grid list-none gap-y-(--size-team-row-gap) p-0">
     {members.map((member) => (
-      <li class="min-w-0">
+      <li class="col-span-2 min-w-0">
         <figure class="m-0 flex flex-col gap-(--size-team-caption-gap)">
           <Image
             src={member.photo?.src}
@@ -39,7 +39,7 @@ const { members } = Astro.props;
             alt={member.name}
             ratio="3 / 4"
             position="center 25%"
-            sizes="(min-width: 1920px) 300px, (min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw"
+            sizes="(min-width: 1920px) 300px, (min-width: 1024px) 16vw, (min-width: 640px) 25vw, 50vw"
           />
           <figcaption class="flex flex-col">
             <Text as="span" size="team-name">

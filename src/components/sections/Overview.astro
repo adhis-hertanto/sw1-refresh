@@ -55,10 +55,10 @@ const {
       {lead}
     </Text>
     {paragraphs.length > 0 && (
-      <div class="mt-(--size-story-row-top) lg:grid lg:grid-cols-[4fr_8fr] lg:gap-x-[4rem]">
-        <div class="lg:col-start-2 lg:max-w-[56.25rem] lg:columns-2 lg:gap-x-[2.5rem]">
+      <div class="mt-(--size-story-row-top) page-grid">
+        <div class="col-span-4 sm:col-span-8 sm:columns-2 sm:gap-x-sm lg:col-start-5">
           {paragraphs.map((html) => (
-            <Text class="mb-[1rem] max-lg:last:mb-0 lg:mb-[1.125rem]">
+            <Text class="mb-[1rem] max-sm:last:mb-0 lg:mb-[1.125rem]">
               <Fragment set:html={html} />
             </Text>
           ))}

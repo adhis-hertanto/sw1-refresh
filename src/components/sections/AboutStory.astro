@@ -45,10 +45,10 @@ const { eyebrow, lead, paragraphs, founder, sectionId } = Astro.props;
   <Text size="story-lead" pretty>
     {lead}
   </Text>
-  <div class="mt-(--size-story-row-top) flex flex-col gap-[3.5rem] lg:grid lg:grid-cols-[4fr_8fr] lg:items-end lg:gap-x-[4rem]">
-    <div class="lg:order-2 lg:max-w-[56.25rem] lg:columns-2 lg:gap-x-[2.5rem]">
+  <div class="mt-(--size-story-row-top) page-grid items-end gap-y-[3.5rem]">
+    <div class="col-span-4 sm:order-2 sm:col-span-5 lg:col-span-8 lg:col-start-5 lg:columns-2 lg:gap-x-sm">
       {paragraphs.map((html) => (
-        <Text class="mb-[1rem] max-lg:last:mb-0 lg:mb-[1.125rem]">
+        <Text class="mb-[1rem] max-sm:last:mb-0 lg:mb-[1.125rem]">
           <Fragment set:html={html} />
         </Text>
       ))}

@@ -1,13 +1,14 @@
 ---
 /**
- * TwoColumn: the boards' asymmetric 12-column splits. Stacks below 1024px.
- * Use slot="start" and slot="end". `reverse` swaps the columns on wide screens only.
+ * TwoColumn: two blocks side by side on the page grid from 640px, stacked below that.
+ * Use slot="start" and slot="end". `reverse` swaps the sides once they are side by side.
  *
- * ratio  4/8 (eyebrow + content) · 5/7 · 6/6
- * gap    md 64→28 · lg 96→48
+ * ratio  Columns of the left and right side from 1024px: 4/8 (eyebrow + content) · 5/6 (the right side
+ *        starts halfway) · 6/6. On the 8 columns below that: 3/5, 3/5 and 4/4.
+ * gap    Space between them when stacked: md 20 · lg 24
  */
 interface Props {
-  ratio?: '4/8' | '5/7' | '6/6';
+  ratio?: '4/8' | '5/6' | '6/6';
   gap?: 'md' | 'lg';
   reverse?: boolean;
   align?: 'start' | 'center' | 'end' | 'stretch';
@@ -16,27 +17,24 @@ interface Props {
 
 const { ratio = '4/8', gap = 'md', reverse = false, align = 'start', class: className } = Astro.props;
 
-const cols = {
-  '4/8': 'lg:grid-cols-[4fr_8fr]',
-  '5/7': 'lg:grid-cols-[5fr_7fr]',
-  '6/6': 'lg:grid-cols-2',
+const lefts = {
+  '4/8': 'sm:col-span-3 lg:col-span-4',
+  '5/6': 'sm:col-span-3 lg:col-span-5',
+  '6/6': 'sm:col-span-4 lg:col-span-6',
+};
+const rights = {
+  '4/8': 'sm:col-span-5 lg:col-span-8',
+  '5/6': 'sm:col-span-5 lg:col-span-6 lg:col-start-7',
+  '6/6': 'sm:col-span-4 lg:col-span-6',
 };
 const aligns = { start: 'items-start', center: 'items-center', end: 'items-end', stretch: 'items-stretch' };
 ---
 
-<div
-  class:list={[
-    'grid grid-cols-1',
-    cols[ratio],
-    gap === 'lg' ? 'gap-x-3xl gap-y-lg' : 'gap-x-xl gap-y-md',
-    aligns[align],
-    className,
-  ]}
->
-  <div class:list={['min-w-0', reverse && 'lg:order-2']}>
+<div class:list={['page-grid', gap === 'lg' ? 'gap-y-lg' : 'gap-y-md', aligns[align], className]}>
+  <div class:list={['col-span-full min-w-0', reverse ? ['sm:order-2', rights[ratio]] : lefts[ratio]]}>
     <slot name="start" />
   </div>
-  <div class:list={['min-w-0', reverse && 'lg:order-1']}>
+  <div class:list={['col-span-full min-w-0', reverse ? ['sm:order-1', lefts[ratio]] : rights[ratio]]}>
     <slot name="end" />
   </div>
 </div>

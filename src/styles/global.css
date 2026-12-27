@@ -27,6 +27,24 @@
 @custom-variant splash-load (html[data-splash='load'] &);
 @custom-variant splash-fly (html[data-splash='fly'] &);
 
+/*
+ * The page grid, the only column grid of the site: 4 columns on phones, 8 from 640px, 12 from 1024px, one
+ * gutter (--spacing-sm). It fills the width between the page margins (a Container), so every edge it
+ * places falls on the same columns on every page. Blocks span its columns; a block that lays out its own
+ * parts does so on the same columns with grid-cols-subgrid.
+ */
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--spacing-sm);
+  @variant sm {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  @variant lg {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
 @font-face {
   font-family: 'HK Grotesk';
   src: url('/fonts/HKGrotesk-Light.woff2') format('woff2');

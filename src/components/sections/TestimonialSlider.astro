@@ -39,9 +39,12 @@ const stepping = items.length > 1;
         <span id="testimonials-title">{eyebrow}</span>
       </Eyebrow>
     )}
-    <div data-slideshow-swipe class="mx-auto grid touch-pan-y lg:max-w-3/4">
+    <div data-slideshow-swipe class="page-grid touch-pan-y">
       {items.map((item, index) => (
-        <Slide active={index === 0}>
+        <Slide
+          active={index === 0}
+          class="col-span-4 sm:col-span-6 sm:col-start-2 lg:col-span-8 lg:col-start-3"
+        >
           <figure class="m-0 flex flex-col items-center">
             <Text as="blockquote" size="quote" pretty>
               &ldquo;{item.quote}&rdquo;

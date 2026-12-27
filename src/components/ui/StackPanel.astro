@@ -84,14 +84,14 @@ const { order, labelledby, image, priority = false, fade = false } = Astro.props
         <div class="absolute top-[7rem] left-0 lg:top-1/2">
           <slot name="label" />
         </div>
-        <div class="absolute top-[46%] right-0 left-0 flex flex-col items-start gap-sm lg:top-1/2 lg:left-2/3 lg:max-w-[28.75rem]">
+        <div class="absolute top-[46%] right-0 left-0 flex flex-col items-start gap-sm sm:left-[calc((100%+var(--spacing-sm))/2)] lg:top-1/2 lg:left-[calc((100%+var(--spacing-sm))*2/3)]">
           <slot />
         </div>
-        <div class="absolute inset-x-0 bottom-(--size-stack-bottom) grid grid-cols-[3.75rem_1fr] items-end lg:grid-cols-[1fr_5fr]">
-          <div aria-hidden="true">
+        <div class="absolute inset-x-0 bottom-(--size-stack-bottom) page-grid items-end">
+          <div aria-hidden="true" class="lg:col-span-2">
             <slot name="numeral" />
           </div>
-          <div>
+          <div class="col-span-3 sm:col-span-7 lg:col-span-10">
             <slot name="title" />
           </div>
         </div>

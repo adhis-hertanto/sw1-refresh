@@ -38,13 +38,13 @@ const shown = projects.slice(0, 3);
     class:list={['bg-white', tight ? 'pb-(--size-grid-bottom)' : 'pb-4xl']}
   >
     <Container class={tight ? 'pt-(--size-related-top-tight)' : 'pt-(--size-related-top)'}>
-      <div class="grid grid-cols-1 gap-x-sm lg:grid-cols-[1fr_auto] lg:items-center">
+      <div class="grid grid-cols-1 gap-x-sm sm:grid-cols-[1fr_auto] sm:items-center">
         <Heading id={`${id}-title`} size="heading-lg">
           {heading}
         </Heading>
         <a
           href={withBase('/projects')}
-          class="flex items-center gap-(--size-related-link-gap) text-related-link text-ink max-lg:order-last max-lg:mt-2xl max-lg:justify-self-center lg:col-start-2 lg:row-start-1"
+          class="flex items-center gap-(--size-related-link-gap) text-related-link text-ink max-sm:order-last max-sm:mt-2xl max-sm:justify-self-start sm:col-start-2 sm:row-start-1"
         >
           View all projects
           <span
@@ -54,10 +54,17 @@ const shown = projects.slice(0, 3);
             <Icon name="arrow-right" size={20} />
           </span>
         </a>
-        <hr class="m-0 mt-(--size-related-rule-top) mb-lg h-px border-0 bg-rule lg:col-span-2" />
-        <div class="grid grid-cols-2 gap-x-(--size-related-gap) gap-y-[28px] lg:col-span-2 lg:grid-cols-[2fr_1fr_1fr] lg:items-start">
+        <hr class="m-0 mt-(--size-related-rule-top) mb-lg h-px border-0 bg-rule sm:col-span-2" />
+        <div class="page-grid items-start gap-y-[28px] sm:col-span-2">
           {shown.map((project, index) => (
-            <div class:list={['min-w-0', index === 0 && 'max-lg:col-span-2']}>
+            <div
+              class:list={[
+                'min-w-0',
+                index === 0
+                  ? 'col-span-4 sm:col-span-8 lg:col-span-6'
+                  : 'col-span-2 sm:col-span-4 lg:col-span-3',
+              ]}
+            >
               <ProjectCard
                 project={project}
                 sizes={index === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'}

@@ -5,11 +5,11 @@
  * neutral placeholder is shown).
  *
  * variant
- *   drag  (default, service pages) 22:25 images, 3.4 across on wide screens so the next one peeks
- *         in, running edge to edge of the page. Endless in both directions, and locks onto an
- *         image when let go.
- *   step  (Sustainability, Futurescape) 4:5 images, exactly 3 across within the page margins on wide
- *         screens (280px wide on phones).
+ *   drag  (default, service pages) 22:25 images, each on four columns of the page grid (three on narrow screens),
+ *         running edge to edge of the page. Endless in both directions, and locks an image to the page
+ *         margin when let go.
+ *   step  (Sustainability, Futurescape) 4:5 images on the same columns, exactly 3 across within the page margins
+ *         on wide screens.
  * In both, mouse users see the red circle with a left or right arrow: a click steps one image that
  * way, and dragging still works.
  *
@@ -41,15 +41,15 @@ const stepping = variant === 'step';
     <Carousel
       id={id}
       label={label}
-      itemWidth={stepping ? 'third' : 'gallery'}
-      gap={stepping ? 'sm' : 'tight'}
+      itemWidth="columns"
+      gap="md"
       snap={stepping}
       loop={!stepping}
-      class:list={
-        stepping
-          ? 'px-(--size-margin-page) scroll-pl-(--size-margin-page)'
-          : 'max-lg:snap-x max-lg:snap-mandatory max-lg:data-dragging:snap-none max-lg:[&>*]:snap-start'
-      }
+      class:list={[
+        'px-(--size-margin-page) scroll-pl-(--size-margin-page)',
+        !stepping &&
+          'max-lg:snap-x max-lg:snap-mandatory max-lg:data-dragging:snap-none max-lg:[&>*]:snap-start',
+      ]}
     >
       {images.map((image) => (
         <Image
@@ -59,7 +59,7 @@ const stepping = variant === 'step';
           alt={image?.alt ?? ''}
           ratio={stepping ? '4 / 5' : '22 / 25'}
           placeholderLabel=""
-          sizes={stepping ? '(min-width: 1024px) 31vw, 280px' : '(min-width: 1024px) 30vw, 300px'}
+          sizes="(min-width: 1024px) 31vw, (min-width: 640px) 36vw, 72vw"
         />
       ))}
     </Carousel>

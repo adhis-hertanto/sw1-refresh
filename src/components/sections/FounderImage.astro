@@ -21,8 +21,8 @@ interface Props {
 const { image, name, role } = Astro.props;
 ---
 
-<figure class="m-0 lg:w-3/5 lg:self-end">
-  <div data-appear-reveal class="relative aspect-3/2 overflow-hidden bg-placeholder-dark lg:aspect-4/5">
+<figure class="col-span-4 m-0 sm:col-span-3">
+  <div data-appear-reveal class="relative aspect-3/2 overflow-hidden bg-placeholder-dark sm:aspect-4/5">
     <Image
       src={image?.src}
       width={image?.width}
@@ -31,7 +31,7 @@ const { image, name, role } = Astro.props;
       fill
       tone="dark"
       placeholderLabel=""
-      sizes="(min-width: 1024px) 30vw, 100vw"
+      sizes="(min-width: 640px) 36vw, 100vw"
     />
   </div>
   <Text as="figcaption" size="founder-caption" class="mt-[0.75rem] lg:mt-[1rem]">

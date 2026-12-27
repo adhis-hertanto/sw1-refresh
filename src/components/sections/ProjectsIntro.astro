@@ -34,7 +34,7 @@ const modalId = 'home-video';
         type="button"
         data-modal-open={modalId}
         aria-label="Play video"
-        class="group relative float-left mt-[0.125rem] mr-(--size-video-thumb-gap-x) mb-(--size-video-thumb-gap-y) h-(--size-video-thumb-height) w-(--size-video-thumb-width) cursor-pointer overflow-hidden border-0 bg-placeholder-dark p-0 text-white"
+        class="group relative mb-sm block sm:float-left sm:mt-[0.125rem] sm:mr-sm sm:mb-(--size-video-thumb-gap-y) max-sm:aspect-video sm:h-(--size-video-thumb-height) w-[calc(50%-var(--spacing-sm)/2)] sm:w-[calc(25%-var(--spacing-sm)*0.75)] lg:w-[calc((100%-var(--spacing-sm)*5)/6)] cursor-pointer overflow-hidden border-0 bg-placeholder-dark p-0 text-white"
       >
         <Image
           src={video.src}
@@ -43,7 +43,7 @@ const modalId = 'home-video';
           alt=""
           fill
           tone="dark"
-          sizes="188px"
+          sizes="(min-width: 1024px) 16vw, (min-width: 640px) 24vw, 46vw"
           imgClass="transition-transform duration-(--duration-base) ease-(--ease-out) group-hover:scale-105"
         />
         <span aria-hidden="true" class="absolute inset-0 bg-ink/30"></span>

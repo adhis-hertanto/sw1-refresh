@@ -73,6 +73,10 @@ To change a size, edit its pair in `fluid.ts` and run `npm run tokens`; this rew
 
 Tailwind's default theme is reset, so only these tokens exist (no `p-4`, no `text-xl`). Breakpoints are `sm` (640px) and `lg` (1024px) and are used only for structural changes (stacking, column counts), never for sizes.
 
+### Grid
+
+Every section sits on one page grid, the `page-grid` utility in `src/styles/global.css`: 4 columns on phones, 8 from 640px, 12 from 1024px, with `--spacing-sm` as the gutter, between the page margins. Give each block a column span (`col-span-4 lg:col-span-6`) instead of its own column template, gap or maximum width. The floating photo stages, the angled Who we are cards and centred text are the only exceptions.
+
 ## Components
 
 - Every visual decision lives in exactly one component; variations are props (`<Button variant="outline" tone="dark">`). Each component starts with a comment listing its props.

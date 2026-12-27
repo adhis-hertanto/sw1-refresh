@@ -1,8 +1,6 @@
 ---
 /**
- * Eyebrow: short label above a heading or section, after a small square (red, white on dark), as in
- * the heroes and menus. SemiBold sentence case (no capitals, no
- * tracking), 64% ink (72% white on dark; `dark-quiet` is 64% white). `size="sm"` steps the phone size
+ * Eyebrow: short label above a heading or section. SemiBold sentence case (no capitals, no tracking), 64% ink (72% white on dark; `dark-quiet` is 64% white). `size="sm"` steps the phone size
  * down from 14px to 13px (Capabilities approach). The text sits in its own span so a parent can centre
  * or align it with flex utilities. Its words rise in on scroll (islands/appear.ts), ahead of the body text.
  */
@@ -21,17 +19,12 @@ const tones = { light: 'text-ink-muted', dark: 'text-white-muted', 'dark-quiet':
 <Tag
   data-appear-lead
   class:list={[
-    'm-0 flex items-center gap-2xs',
+    'm-0 flex items-center',
     size === 'sm' ? 'text-eyebrow-label-sm' : 'text-eyebrow-label',
     tones[tone],
     className,
   ]}
 >
-  <span
-    aria-hidden="true"
-    data-appear-mark
-    class:list={['size-[0.5rem] shrink-0', tone === 'light' ? 'bg-red' : 'bg-white']}
-  ></span>
   <span>
     <slot />
   </span>

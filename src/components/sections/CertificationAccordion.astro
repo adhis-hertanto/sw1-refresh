@@ -49,30 +49,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="mt-(--size-cert-list-top) border-b border-rule">
     {certifications.map((cert, index) => (
       <details name="certifications" class="group border-t border-rule">
-        <summary class="group/row flex cursor-pointer list-none items-start gap-[14px] py-(--size-cert-row-pad) lg:grid lg:grid-cols-12 lg:gap-x-[1.5rem] [&::-webkit-details-marker]:hidden">
-          <Text
-            as="span"
-            size="cert-number"
-            tone="faint"
-            class="w-[1.5rem] shrink-0 lg:col-span-1 lg:w-auto lg:text-ink"
-          >
+        <summary class="group/row page-grid relative cursor-pointer list-none items-start py-(--size-cert-row-pad) [&::-webkit-details-marker]:hidden">
+          <Text as="span" size="cert-number" tone="faint" class="lg:text-ink">
             {pad(index + 1)}
           </Text>
           <Heading
             level={3}
             size="cert-title"
-            class="min-w-0 flex-1 underline-offset-[6px] decoration-1 group-hover/row:underline lg:col-span-9 lg:col-start-2"
+            class="col-span-3 col-start-2 row-start-1 min-w-0 underline-offset-[6px] decoration-1 group-hover/row:underline max-sm:pr-lg sm:col-span-6 sm:col-start-2 lg:col-span-9 lg:col-start-2"
           >
             {cert.title}
           </Heading>
           <Icon
             name="plus"
-            class="mt-px size-(--size-cap-icon) shrink-0 transition-transform duration-(--duration-fast) group-open:rotate-45 lg:col-start-12 lg:mt-0 lg:justify-self-end"
+            class="col-start-4 row-start-1 mt-px size-(--size-cap-icon) justify-self-end transition-transform duration-(--duration-fast) group-open:rotate-45 sm:col-start-8 lg:col-start-12 lg:mt-0"
           />
         </summary>
-        <div class="flex flex-col gap-sm pb-(--size-cert-panel-bottom) lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-[1.5rem]">
-          <CertificationLogo logo={cert.logo} class="w-full lg:col-span-4 lg:col-start-9 lg:row-start-1" />
-          <div class="flex flex-col gap-sm lg:col-span-6 lg:col-start-2 lg:row-start-1 lg:gap-[1.75rem]">
+        <div class="page-grid items-start gap-y-sm pb-(--size-cert-panel-bottom)">
+          <CertificationLogo
+            logo={cert.logo}
+            class="col-span-4 w-full sm:col-span-3 sm:col-start-6 sm:row-start-1 lg:col-span-4 lg:col-start-9"
+          />
+          <div class="col-span-4 flex flex-col gap-sm sm:col-start-2 sm:row-start-1 lg:col-span-6 lg:col-start-2 lg:gap-[1.75rem]">
             <ul class="m-0 flex list-disc flex-col gap-[0.625rem] pl-[1.125rem] lg:gap-[0.875rem] lg:pl-5">
               {cert.points.map((point) => (
                 <Text as="li" size="cert-point" tone="body">

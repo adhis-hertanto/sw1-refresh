@@ -29,16 +29,10 @@ const lines = heading.split('\n');
   aria-labelledby="about-values-title"
   data-tone="dark"
   data-value-picker
-  class="grid bg-grey-900 text-white lg:grid-cols-2"
+  class="page-grid bg-grey-900 px-(--size-margin-page) text-white"
 >
-  <div class="px-(--size-margin-page) py-(--size-values-pad)">
-    <Heading
-      id="about-values-title"
-      level={2}
-      size="values-title"
-      tone="dark"
-      class="mb-(--size-block-gap) lg:max-w-[38.75rem]"
-    >
+  <div class="col-span-full py-(--size-values-pad) lg:col-span-5">
+    <Heading id="about-values-title" level={2} size="values-title" tone="dark" class="mb-(--size-block-gap)">
       {lines.map((line, index) => (
         <Fragment>
           {index > 0 && (
@@ -63,7 +57,7 @@ const lines = heading.split('\n');
           <Text
             size="value-body"
             tone="white"
-            class="hidden max-w-[40rem] pb-(--size-value-body-pad) group-data-active:block lg:min-h-[3.5rem]"
+            class="hidden pb-(--size-value-body-pad) group-data-active:block lg:min-h-[3.5rem]"
           >
             {value.body}
           </Text>
@@ -73,7 +67,7 @@ const lines = heading.split('\n');
   </div>
   <div
     aria-hidden="true"
-    class="relative aspect-4/3 overflow-hidden bg-grey-800 max-lg:order-first lg:aspect-auto"
+    class="relative col-span-full -mx-(--size-margin-page) aspect-4/3 overflow-hidden bg-grey-800 max-lg:order-first lg:col-span-6 lg:col-start-7 lg:ml-0 lg:aspect-auto"
   >
     {values.map((value, index) => (
       <span

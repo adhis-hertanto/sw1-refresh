@@ -36,8 +36,8 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
     bleed
     class="flex min-h-(--size-footer-height) flex-col justify-between gap-2xl px-(--size-margin-page) pt-(--size-footer-top) pb-(--size-footer-bottom)"
   >
-    <div class="grid grid-cols-1 gap-lg lg:grid-cols-12 lg:gap-sm">
-      <div class="lg:col-span-6">
+    <div class="page-grid gap-y-lg">
+      <div class="col-span-full lg:col-span-5">
         <Heading level={2} size="intro" class="text-ink/30!">
           {settings.footerHeading}
         </Heading>
@@ -51,9 +51,9 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
         )}
       </div>
 
-      <nav aria-label="Footer" class="grid grid-cols-2 gap-sm lg:col-span-3">
+      <nav aria-label="Footer" class="col-span-4 grid grid-cols-subgrid">
         {columns.map((column) => (
-          <ul class="m-0 flex list-none flex-col p-0">
+          <ul class="col-span-2 m-0 flex list-none flex-col p-0">
             {column.map((item) => (
               <li>
                 <Link href={item.href ?? undefined} class="block text-nav">
@@ -65,7 +65,7 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
         ))}
       </nav>
 
-      <div class="lg:col-span-3">
+      <div class="col-span-4 lg:col-span-3">
         <Text size="body-sm">{address}</Text>
         <Text size="body-sm" class="mt-sm">
           <Link href={`mailto:${settings.email}`}>{settings.email}</Link>
@@ -75,14 +75,14 @@ const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
       </div>
     </div>
 
-    <div class="grid grid-cols-2 items-baseline gap-x-sm gap-y-2xs text-body-sm lg:grid-cols-12">
-      <p class="order-3 col-span-2 m-0 lg:order-1 lg:col-span-6">
+    <div class="page-grid items-baseline gap-y-2xs text-body-sm">
+      <p class="order-3 col-span-4 m-0 sm:order-1 lg:col-span-5">
         {settings.copyright}
       </p>
-      <a href="#" class="order-2 justify-self-end text-ink/30 no-underline hover:underline underline-offset-4 lg:col-span-3 lg:justify-self-start">
+      <a href="#" class="order-2 col-span-2 text-ink/30 no-underline underline-offset-4 hover:underline max-sm:justify-self-end sm:justify-self-start lg:col-span-4">
         Back to top
       </a>
-      <ul class="order-1 m-0 flex list-none flex-wrap gap-x-2xs p-0 lg:order-3 lg:col-span-3">
+      <ul class="order-1 col-span-2 m-0 flex list-none flex-wrap gap-x-2xs p-0 sm:order-3 lg:col-span-3">
         {settings.socials.map((social, index) => (
           <li>
             <Link href={social.href ?? undefined} external>

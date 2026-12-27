@@ -24,11 +24,11 @@ const { jobs, copy } = Astro.props;
 ---
 
 <Section top="xs" bottom="xl" labelledby="join-jobs">
-  <div class="flex flex-col gap-xs lg:flex-row lg:items-end lg:justify-between lg:gap-3xl">
-    <Heading level={2} size="heading-lg" id="join-jobs">
+  <div class="page-grid items-end gap-y-xs">
+    <Heading level={2} size="heading-lg" id="join-jobs" class="col-span-4">
       {copy.heading}
     </Heading>
-    <Text class="lg:max-w-[26.25rem]">{copy.intro}</Text>
+    <Text class="col-span-4 lg:col-start-9">{copy.intro}</Text>
   </div>
   <ul class="m-0 mt-md list-none border-b border-rule p-0 lg:mt-[2.5rem]">
     {jobs.map((job) => {
