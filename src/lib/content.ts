@@ -454,8 +454,6 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
   'job-application': (acf) => ({
     title: acf.heading,
     eyebrow: acf.eyebrow,
-    roleLabel: acf.role_label,
-    locationLabel: acf.location_label,
     applyLabel: acf.apply_label,
     backLabel: acf.back_label,
     form: {

@@ -3,7 +3,8 @@
  * Button: every button and button-styled link with a text label. Icon-only ones are IconButton, and both
  * behave alike: the hover look opens through a round mask that follows the mouse (islands/hover-fill). Here
  * the button also grows a little to let a north-east arrow in after the label.
- * Fully rounded, as wide as its label, with the same space on all sides.
+ * Fully rounded, as wide as its label, with the same space on all sides. With `stretch` it is as wide as its
+ * container instead, the label on the left and the arrow always there on the right.
  *
  * Levels
  *   solid      The main action on a page. Black fill, white label; red fill on hover.
@@ -27,11 +28,20 @@ interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
   level?: Level;
   href?: string | undefined;
   inert?: boolean;
+  stretch?: boolean;
   class?: string;
   [data: `data-${string}`]: unknown;
 }
 
-const { level = 'solid', href, inert = false, type = 'button', class: className, ...rest } = Astro.props;
+const {
+  level = 'solid',
+  href,
+  inert = false,
+  stretch = false,
+  type = 'button',
+  class: className,
+  ...rest
+} = Astro.props;
 const data = Object.fromEntries(Object.entries(rest).filter(([name]) => name.startsWith('data-')));
 
 const line = level === 'line';
@@ -48,12 +58,14 @@ const hoverLooks: Record<Exclude<Level, 'line'>, string> = {
   secondary: 'bg-red text-white',
   tertiary: 'bg-red text-white',
 };
-const arrow =
-  'flex w-0 shrink-0 justify-end overflow-hidden transition-[width] duration-[0.45s] ease-(--ease-open) group-hover/button:w-[1.625rem] group-focus-visible/button:w-[1.625rem] motion-reduce:transition-none';
+const arrow = stretch
+  ? 'flex shrink-0'
+  : 'flex w-0 shrink-0 justify-end overflow-hidden transition-[width] duration-[0.45s] ease-(--ease-open) group-hover/button:w-[1.625rem] group-focus-visible/button:w-[1.625rem] motion-reduce:transition-none';
 
 const classes = [
   'group/button relative inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap no-underline select-none disabled:pointer-events-none disabled:opacity-30',
   !line && 'rounded-full border p-[1rem] text-label',
+  stretch && 'w-full justify-between px-[1.5rem]',
   looks[level],
   inert && 'pointer-events-none cursor-default',
   className,
@@ -81,6 +93,7 @@ const attributes = inert
         data-hover-fill
         class:list={[
           'pointer-events-none absolute -inset-px flex items-center rounded-full p-[calc(1rem+1px)] [--fill-r:0%] group-hover/button:[--fill-r:142%] group-focus-visible/button:[--fill-r:142%]',
+          stretch && 'justify-between px-[calc(1.5rem+1px)]',
           hoverLooks[level],
         ]}
       >

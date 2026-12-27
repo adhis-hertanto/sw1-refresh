@@ -237,8 +237,6 @@ export interface ContactPage {
 export interface JobApplicationPage {
   title: string;
   eyebrow: string;
-  roleLabel: string;
-  locationLabel: string;
   applyLabel: string;
   backLabel: string;
   form: {
@@ -540,8 +538,6 @@ export interface WPContactAcf {
 export interface WPJobApplicationAcf {
   heading: string;
   eyebrow: string;
-  role_label: string;
-  location_label: string;
   apply_label: string;
   back_label: string;
   form_groups: { heading: string; fields: FormFieldCopy[] }[];

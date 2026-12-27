@@ -568,8 +568,6 @@
     "acf": {
       "heading": "Job Application",
       "eyebrow": "Job Vacancies",
-      "role_label": "Job Role",
-      "location_label": "Location",
       "apply_label": "Apply Now",
       "back_label": "Back to Join us",
       "form_groups": [
