@@ -267,8 +267,6 @@ export interface JoinUsPage {
   };
   testimonials: { eyebrow: string | null; items: Testimonial[] };
   social: {
-    eyebrow: string | null;
-    heading: string;
     handle: string;
     href: string | null;
     posts: (Media | null)[];
@@ -570,8 +568,6 @@ export interface WPJoinUsAcf {
   find: string[];
   testimonials_eyebrow: string;
   testimonials: { quote: string; name: string; role: string; photo: WPMediaRef | null }[];
-  social_eyebrow: string;
-  social_heading: string;
   social_handle: string;
   social_url: string | null;
   social_posts: (WPMediaRef | null)[];

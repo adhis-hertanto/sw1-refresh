@@ -318,27 +318,21 @@
           }
         }
       ],
-      "social_eyebrow": "",
-      "social_heading": "This is SW1, behind the renders.",
       "social_handle": "@sw1solutions",
       "social_url": null,
       "social_posts": [
-        {
-          "url": "/images/join/culture-1.webp",
-          "alt": ""
-        },
-        {
-          "url": "/images/join/culture-2.webp",
-          "alt": ""
-        },
-        {
-          "url": "/images/join/culture-3.webp",
-          "alt": ""
-        },
-        {
-          "url": "/images/join/culture-4.webp",
-          "alt": ""
-        }
+        { "url": "/images/join/instagram/post-01.webp", "alt": "Reel: Secret Santa has come" },
+        { "url": "/images/join/instagram/post-02.webp", "alt": "" },
+        { "url": "/images/join/instagram/post-03.webp", "alt": "Reel: Deepavali fashion show 2026" },
+        { "url": "/images/join/instagram/post-04.webp", "alt": "Reel: Confessions, Malaysia Day edition" },
+        { "url": "/images/join/instagram/post-05.webp", "alt": "Map of Malaysia drawn in dots" },
+        { "url": "/images/join/instagram/post-06.webp", "alt": "" },
+        { "url": "/images/join/instagram/post-07.webp", "alt": "" },
+        { "url": "/images/join/instagram/post-08.webp", "alt": "" },
+        { "url": "/images/join/instagram/post-09.webp", "alt": "10 year long service award, Happy Labour Day" },
+        { "url": "/images/join/instagram/post-10.webp", "alt": "Reel: arriving at the SW1 Solutions office" },
+        { "url": "/images/join/instagram/post-11.webp", "alt": "Portraits of the team around the word Day" },
+        { "url": "/images/join/instagram/post-12.webp", "alt": "Portraits of the team around the word Labour" }
       ],
       "jobs_heading": "Join us.",
       "jobs_intro": "Browse open roles below — or reach out if you think you’re a fit."

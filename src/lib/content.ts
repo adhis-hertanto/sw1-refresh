@@ -433,8 +433,6 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
       items: acf.testimonials.map((item) => ({ ...item, photo: toMedia(item.photo) })),
     },
     social: {
-      eyebrow: orNull(acf.social_eyebrow),
-      heading: acf.social_heading,
       handle: acf.social_handle,
       href: acf.social_url,
       posts: acf.social_posts.map((ref) => toMedia(ref)),
