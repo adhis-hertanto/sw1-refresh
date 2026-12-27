@@ -563,6 +563,11 @@
     },
     "acf": {
       "hero_title": "Insights",
+      "hero_image": {
+        "url": "/images/insights/hero.webp",
+        "alt": "",
+        "video": "/videos/join-hero.mp4"
+      },
       "back_label": "Back to articles",
       "related_heading": "Related articles",
       "read_label": "Read article"

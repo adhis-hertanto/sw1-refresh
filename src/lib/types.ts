@@ -246,6 +246,7 @@ export interface TopicPage {
 
 export interface InsightsPage {
   title: string;
+  hero: Media | null;
   backLabel: string;
   relatedHeading: string;
   readLabel: string;
@@ -530,6 +531,7 @@ export interface WPCapabilitiesAcf {
 
 export interface WPInsightsAcf {
   hero_title: string;
+  hero_image: WPMediaRef | null;
   back_label: string;
   related_heading: string;
   read_label: string;
