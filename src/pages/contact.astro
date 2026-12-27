@@ -1,7 +1,7 @@
 ---
 /**
  * Contact: no hero. Heading and rule, then the enquiry details (left on wide screens) beside the
- * intro and form. On narrow screens the order is intro, form, details.
+ * intro and form, where they stay on screen while the form scrolls. On narrow screens the order is intro, form, details.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/layout/Section.astro';
@@ -22,12 +22,15 @@ const [contact, settings] = await Promise.all([getPage('contact'), getSiteSettin
       {contact.title}
     </Heading>
     <Rule class="mt-lg mb-xl" />
-    <TwoColumn ratio="5/6" gap="lg" reverse>
+    <TwoColumn ratio="5/6" gap="lg" align="stretch" reverse>
       <div slot="start" class="flex flex-col gap-lg">
         <Text size="body-xl">{contact.intro}</Text>
         <ContactForm heading={contact.formHeading} form={contact.form} />
       </div>
-      <div slot="end" class="max-sm:mt-xl">
+      <div
+        slot="end"
+        class="max-sm:mt-xl sm:sticky sm:top-[calc(var(--size-header-height)+var(--spacing-sm))]"
+      >
         <ContactDetails
           enquiriesHeading={contact.enquiriesHeading}
           addressHeading={contact.addressHeading}

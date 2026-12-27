@@ -3,9 +3,10 @@
  * TeamGrid: "The Team" heading with the member count, a hairline, then photo, name and role for
  * every team member. Two columns of the page grid each: 2 across on phones, 4 from 640px, 6 from 1024px. Photos are 3:4 and crop
  * towards the top of the portrait; cards are static (no links or hover).
+ * The order is shuffled on every page load (without JavaScript: as given).
  *
  * Props
- *   members  TeamMember[], in display order
+ *   members  TeamMember[]
  */
 import Section from '@/components/layout/Section.astro';
 import Heading from '@/components/ui/Heading.astro';
@@ -29,7 +30,7 @@ const { members } = Astro.props;
     <p class="text-team-title m-0 text-ink">({members.length})</p>
   </div>
   <Rule class="mt-sm mb-(--size-team-rule-bottom)" />
-  <ul class="m-0 page-grid list-none gap-y-(--size-team-row-gap) p-0">
+  <ul data-team-grid class="m-0 page-grid list-none gap-y-(--size-team-row-gap) p-0">
     {members.map((member) => (
       <li class="col-span-2 min-w-0">
         <figure class="m-0 flex flex-col gap-(--size-team-caption-gap)">
@@ -46,7 +47,7 @@ const { members } = Astro.props;
             <Text as="span" size="team-name">
               {member.name}
             </Text>
-            <Text as="span" size="team-role">
+            <Text as="span" size="team-role" tone="faint">
               {member.role}
             </Text>
           </figcaption>
@@ -54,4 +55,16 @@ const { members } = Astro.props;
       </li>
     ))}
   </ul>
+  {/* Runs as the list is read, before it is first painted, so nobody is seen changing places. */}
+  <script is:inline>
+    {
+      const grid = document.querySelector('[data-team-grid]');
+      const people = Array.from(grid.children);
+      for (let i = people.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [people[i], people[j]] = [people[j], people[i]];
+      }
+      grid.append(...people);
+    }
+  </script>
 </Section>
