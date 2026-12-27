@@ -3,7 +3,7 @@
  * ProjectInfo: project facts and story. From 1024px a 12-column grid (details in columns 1-3, story
  * in columns 7-12); below that they stack in reading order.
  * Left: "Project details" heading, spec rows (muted label, left-aligned value, 1/3 : 2/3 on desktop,
- * half and half on mobile), then "Services" over a rule with outlined chips. Right: body paragraphs,
+ * half and half on mobile), then "Services" over a rule with light grey chips. Right: body paragraphs,
  * then the testimonial (quote with a 2px brand-red rule on its left: the one place red appears on
  * the page, attribution below).
  *
@@ -38,9 +38,9 @@ const hasRight = body.length > 0 || testimonial !== null;
             <Heading level={2} size="details-title" class="mb-[20px]">
               Project details
             </Heading>
-            <dl class="m-0 border-t border-rule">
+            <dl class="m-0 border-t border-rule pt-(--size-info-chips-pad)">
               {specs.map((spec) => (
-                <div class="grid grid-cols-2 gap-x-sm border-b border-rule py-(--size-spec-row-pad) lg:grid-cols-3">
+                <div class="grid grid-cols-2 gap-x-sm pb-(--size-spec-row-pad) last:pb-0 lg:grid-cols-3">
                   <Text as="dt" size="spec-row" tone="faint">
                     {spec.label}
                   </Text>

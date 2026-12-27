@@ -7,7 +7,7 @@
  * projects stage above to the white of Capabilities below.
  *
  * All cards are the same size (1310:1107, never taller than the screen). On hover or keyboard focus
- * a dark overlay fades in with the card's name in the centre; touch screens, which cannot hover,
+ * a dark overlay fades in with the card's name and a northeast arrow in the centre; touch screens, which cannot hover,
  * always show it. A card with no destination (href null) renders as a plain tile.
  * Without JavaScript or with reduced motion the cards are a normal row that scrolls sideways.
  *
@@ -18,6 +18,7 @@
  */
 import Container from '@/components/layout/Container.astro';
 import Heading from '@/components/ui/Heading.astro';
+import Icon from '@/components/ui/Icon.astro';
 import Image from '@/components/ui/Image.astro';
 import { withBase } from '@/lib/paths';
 import type { Media } from '@/lib/types';
@@ -77,7 +78,15 @@ const { heading, cards } = Astro.props;
                     data-appear-skip
                     class="absolute inset-0 z-1 flex items-center justify-center bg-scrim p-sm text-center text-statement"
                   >
-                    {card.label}
+                    <span>
+                      {card.label}
+                      {card.href && (
+                        <Icon
+                          name="arrow-up-right"
+                          class="ml-[0.05em] inline-block size-[0.85em] align-[-0.1em]"
+                        />
+                      )}
+                    </span>
                   </span>
                 </Tag>
               </li>
@@ -108,6 +117,15 @@ const { heading, cards } = Astro.props;
     [data-who-name] {
       opacity: 0;
       transition: opacity var(--duration-base) var(--ease-out);
+    }
+    /* The arrow slides up into place just after the name appears. */
+    [data-who-name] :global(svg) {
+      translate: -0.35em 0.35em;
+      transition: translate var(--duration-slow) var(--ease-out-expo);
+    }
+    a:is(:hover, :focus-visible) > [data-who-name] :global(svg) {
+      translate: none;
+      transition-delay: 0.1s;
     }
     a:hover > [data-who-name],
     div:hover > [data-who-name],
