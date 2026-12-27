@@ -3,6 +3,7 @@
  * components/sections/CertificationAccordion.astro). Opening one closes the others in the same [data-accordion].
  *
  * The panel's height runs to its new size while its content fades and rises; a click half way turns it round from where it is.
+ * Anything marked [data-accordion-reveal] in it is uncovered from bottom to top meanwhile.
  * A closing row keeps `open` until its panel is shut and carries `data-closing` meanwhile, for the icon.
  * Without JavaScript the rows open natively, one at a time through their shared `name`; with
  * reduced motion they switch at once.
@@ -10,6 +11,9 @@
  * Markup contract: [data-accordion] holding <details>, each a <summary> then [data-accordion-panel] with one child.
  */
 const DURATION = 600;
+/** The picture's reveal, like the photos elsewhere (appear-reveal in styles/global.css). */
+const REVEAL_DURATION = 1200;
+const REVEAL_DELAY = 150;
 
 const prefersReducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -48,6 +52,14 @@ function setUp(root: HTMLElement): void {
       { opacity: [fromOpacity, open ? '1' : '0'], translate: open ? ['0 1.5rem', '0 0'] : ['0 0', '0 0'] },
       { duration: open ? DURATION : DURATION / 2, easing, fill: 'forwards' },
     );
+    if (open && from === 0) {
+      for (const picture of panel.querySelectorAll('[data-accordion-reveal]')) {
+        picture.animate(
+          { clipPath: ['inset(100% 0 0 0)', 'inset(0)'] },
+          { duration: REVEAL_DURATION, delay: REVEAL_DELAY, easing, fill: 'backwards' },
+        );
+      }
+    }
     run.onfinish = () => {
       finish();
       for (const animation of [...panel.getAnimations(), ...content.getAnimations()]) animation.cancel();

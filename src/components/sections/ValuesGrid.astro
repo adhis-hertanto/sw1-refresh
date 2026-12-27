@@ -1,7 +1,7 @@
 ---
 /**
- * ValuesGrid: the company values, opened like Overview: eyebrow, a hairline, the large heading. Below it each
- * value is a stack of a large pale-grey number, its name and its text, on the page grid: one across on
+ * ValuesGrid: the company values, opened like Overview: eyebrow, a hairline, the large heading. Below it, on the light
+ * grey ground, each value is a white card with a large pale-grey number, its name and its text, on the page grid: one across on
  * phones, 2 from 640px, 3 from 1024px. The numbers are decorative (hidden from assistive tech, which reads
  * an ordered list).
  *
@@ -27,7 +27,7 @@ const { eyebrow, heading, values } = Astro.props;
 const lines = heading.split('\n');
 ---
 
-<Section top="none" bottom="lg" labelledby="about-values-title">
+<Section tone="grey" top="lg" bottom="lg" labelledby="about-values-title">
   <Eyebrow>{eyebrow}</Eyebrow>
   <Rule class="mt-sm mb-(--size-block-gap)" />
   <Heading id="about-values-title" level={2} size="story-lead">
@@ -42,13 +42,13 @@ const lines = heading.split('\n');
       </Fragment>
     ))}
   </Heading>
-  <ol role="list" class="m-0 mt-(--size-story-row-top) page-grid list-none gap-y-(--size-story-row-top) p-0">
+  <ol role="list" class="m-0 mt-(--size-story-row-top) page-grid list-none gap-y-sm p-0">
     {values.map((value, index) => (
-      <li class="col-span-4">
+      <li data-appear-block class="col-span-4 rounded-[0.625rem] bg-white p-md">
         <p aria-hidden="true" class="m-0 text-numeral-lg text-grey-100">
           {String(index + 1).padStart(2, '0')}
         </p>
-        <Heading level={3} size="heading-xs" class="mt-md">
+        <Heading level={3} size="heading-xs" class="mt-2xl">
           {value.title}
         </Heading>
         <Text class="mt-2xs lg:max-w-[24rem]">{value.body}</Text>

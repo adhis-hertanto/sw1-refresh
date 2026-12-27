@@ -10,7 +10,7 @@ export function initHoverFills(): void {
   document.querySelectorAll<HTMLElement>('[data-hover-fill]').forEach((fill) => {
     if (fill.dataset.hoverFillReady) return;
     fill.dataset.hoverFillReady = 'true';
-    const area = fill.closest<HTMLElement>(fill.dataset.hoverFill === 'group' ? '.group' : 'a, button');
+    const area = fill.closest<HTMLElement>(fill.dataset.hoverFill === 'group' ? '.group' : 'a, button, [data-inert]');
     if (!area) return;
     const centre = (event: PointerEvent): void => {
       if (event.pointerType === 'touch') return;

@@ -1,10 +1,10 @@
 ---
 /**
  * CertificationAccordion: white section opened like Overview (eyebrow, a hairline, the large heading, the
- * paragraph in the right 8/12), then the four accreditations as a ruled list. Each row is a native <details>
+ * paragraph beside it from 1024px), then the four accreditations as a ruled list. Each row is a native <details>
  * (one open at a time, all collapsed to start; islands/accordion animates it): number, title and a round button
  * whose plus turns to a cross. On hover or focus a red line draws along the row's divider and the button turns
- * red, like Home's capabilities and the job vacancies. Open, it shows the logo, the bullet points and the
+ * red, like Home's capabilities and the job vacancies. Open, it shows (the logo uncovered from bottom to top) the logo, the bullet points and the
  * document buttons; the logo sits first on phones and in the right-hand four columns from 1024px.
  * A document with no link yet renders as an inert button.
  *
@@ -37,23 +37,23 @@ const lines = heading.split('\n');
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Section top="none" bottom="lg" labelledby="about-certs-title">
+<Section top="lg" bottom="lg" labelledby="about-certs-title">
   <Eyebrow>{eyebrow}</Eyebrow>
   <Rule class="mt-sm mb-(--size-block-gap)" />
-  <Heading id="about-certs-title" level={2} size="story-lead">
-    {lines.map((line, index) => (
-      <Fragment>
-        {index > 0 && (
-          <>
-            <br class="max-lg:hidden" />{' '}
-          </>
-        )}
-        {line}
-      </Fragment>
-    ))}
-  </Heading>
-  <div class="mt-(--size-story-row-top) page-grid">
-    <Text class="col-span-full lg:col-span-6 lg:col-start-5">{intro}</Text>
+  <div class="page-grid items-baseline gap-y-md">
+    <Heading id="about-certs-title" level={2} size="story-lead" class="col-span-full lg:col-span-6">
+      {lines.map((line, index) => (
+        <Fragment>
+          {index > 0 && (
+            <>
+              <br class="max-lg:hidden" />{' '}
+            </>
+          )}
+          {line}
+        </Fragment>
+      ))}
+    </Heading>
+    <Text class="col-span-full lg:col-span-6 lg:col-start-7">{intro}</Text>
   </div>
   <div data-accordion class="mt-(--size-cert-list-top)">
     {certifications.map((cert, index) => (
@@ -79,10 +79,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </summary>
         <div data-accordion-panel data-appear-skip>
           <div class="page-grid items-start gap-y-sm pb-(--size-cert-panel-bottom)">
-            <CertificationLogo
-              logo={cert.logo}
-              class="col-span-4 w-full sm:col-span-3 sm:col-start-6 sm:row-start-1 lg:col-span-4 lg:col-start-9"
-            />
+            <div
+              data-accordion-reveal
+              class="col-span-4 sm:col-span-3 sm:col-start-6 sm:row-start-1 lg:col-span-4 lg:col-start-9"
+            >
+              <CertificationLogo logo={cert.logo} class="w-full" />
+            </div>
             <div class="col-span-4 flex flex-col gap-sm sm:col-start-2 sm:row-start-1 lg:col-span-6 lg:col-start-2 lg:gap-[1.75rem]">
               <ul
                 role="list"
@@ -97,7 +99,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               {cert.documents.length > 0 && (
                 <div class="flex flex-wrap gap-[0.625rem] lg:gap-[0.75rem]">
                   {cert.documents.map((doc) => (
-                    <Button level="secondary" href={doc.href ?? undefined} inert={!doc.href}>
+                    <Button icon="download" level="secondary" href={doc.href ?? undefined} inert={!doc.href}>
                       {doc.label}
                     </Button>
                   ))}
