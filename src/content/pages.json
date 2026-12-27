@@ -259,6 +259,12 @@
         "url": "/images/join/people/whiteboard-session.webp",
         "alt": "Colleagues around a table while one of them points at a whiteboard"
       },
+      "culture_gallery": [
+        { "url": "/images/join/people/two-men-material-swatches.webp", "alt": "" },
+        { "url": "/images/join/people/man-at-library-shelves.webp", "alt": "" },
+        { "url": "/images/join/people/listening-in-meeting.webp", "alt": "" },
+        { "url": "/images/join/people/choosing-a-book.webp", "alt": "" }
+      ],
       "intro_gallery": [
         { "url": "/images/join/people/three-laughing-lounge.webp", "alt": "" },
         { "url": "/images/join/culture-3.webp", "alt": "" },

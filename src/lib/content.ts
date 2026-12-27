@@ -426,6 +426,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
       eyebrow: acf.culture_eyebrow,
       paragraphs: acf.culture_paragraphs,
       image: toMedia(acf.culture_image),
+      photos: toMediaList(acf.culture_gallery),
       findHeading: acf.find_heading,
       find: acf.find,
     },

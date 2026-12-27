@@ -6,10 +6,11 @@
  * then, under an eyebrow, what people find here: a list of ruled rows with a small number in front of each
  * point. On phones everything stacks. The numbers are decorative (hidden from assistive tech, which reads an
  * ordered list).
+ * Every few seconds the photo changes to the next one (islands/photo-cycle.ts).
  * It slides up over the held intro (JoinIntro.astro), so it is positioned and has its own ground.
  *
  * Props
- *   culture  { eyebrow, paragraphs, image, findHeading, find }
+ *   culture  { eyebrow, paragraphs, image, photos, findHeading, find }
  */
 import Section from '@/components/layout/Section.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
@@ -17,6 +18,7 @@ import Heading from '@/components/ui/Heading.astro';
 import Image from '@/components/ui/Image.astro';
 import Rule from '@/components/ui/Rule.astro';
 import Text from '@/components/ui/Text.astro';
+import { withBase } from '@/lib/paths';
 import type { JoinUsPage } from '@/lib/types';
 
 interface Props {
@@ -39,6 +41,7 @@ const [statement, ...body] = culture.paragraphs;
       </Heading>
       <div
         data-appear-reveal
+        data-photo-cycle={JSON.stringify(culture.photos.map((photo) => withBase(photo.src)))}
         class="relative aspect-3/2 overflow-hidden bg-placeholder-light max-lg:w-full sm:max-lg:w-[calc(50%-var(--spacing-sm)/2)] lg:max-h-[calc((60cqw-var(--spacing-sm)*0.4)/1.5)] lg:min-h-[7rem] lg:flex-1 lg:self-start"
       >
         <Image
@@ -78,3 +81,8 @@ const [statement, ...body] = culture.paragraphs;
     </div>
   </div>
 </Section>
+
+<script>
+  import { initPhotoCycles } from '@/islands/photo-cycle';
+  initPhotoCycles();
+</script>

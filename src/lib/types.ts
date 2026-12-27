@@ -264,6 +264,8 @@ export interface JoinUsPage {
     /** The first is the heading, the others the body text. */
     paragraphs: string[];
     image: Media | null;
+    /** Photos the image changes to, one after another. */
+    photos: Media[];
     findHeading: string;
     find: string[];
   };
@@ -565,6 +567,7 @@ export interface WPJoinUsAcf {
   culture_eyebrow: string;
   culture_paragraphs: string[];
   culture_image: WPMediaRef | null;
+  culture_gallery: WPMediaRef[];
   find_heading: string;
   find: string[];
   testimonials_eyebrow: string;
