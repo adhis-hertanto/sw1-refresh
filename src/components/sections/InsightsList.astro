@@ -3,8 +3,8 @@
  * InsightsList: all articles as cards, below the Insights hero. Two kinds of row take turns:
  *   1  two small cards and a large one, with 4:3 pictures, so the row fits on the screen
  *   2  four small cards, with square pictures
- * A small card is a quarter of the page wide, a large one half. On phones the order is the same, with small
- * cards two across and large ones as wide as the page.
+ * A small card is a quarter of the page wide, a large one half. On phones all cards are alike and stacked,
+ * as wide as the page.
  * Articles with a body link to their page; the others are plain cards. Renders nothing without posts.
  *
  * Props
@@ -33,7 +33,7 @@ const isLarge = (index: number) => SEQUENCE[index % SEQUENCE.length] ?? false;
   <Section id={id} label={label} top="section" bottom="grid">
     <ul role="list" class="m-0 page-grid list-none items-start gap-y-(--size-grid-row-gap) p-0">
       {posts.map((post, index) => (
-        <li class={isLarge(index) ? 'col-span-4 lg:col-span-6' : 'col-span-2 lg:col-span-3'}>
+        <li class={isLarge(index) ? 'col-span-4 lg:col-span-6' : 'col-span-4 sm:col-span-2 lg:col-span-3'}>
           <InsightCard
             post={post}
             href={post.body.length > 0 ? `/insights/${post.slug}` : null}

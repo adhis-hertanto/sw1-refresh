@@ -10,7 +10,7 @@
  *   post   Post to show (title, dateLabel, featured image)
  *   href   Destination, or null/omitted for a card with no article yet
  *   large  Large card, half the page wide
- *   ratio  Shape of the picture
+ *   ratio  Shape of the picture from 640px; 4:3 on phones
  */
 import CardName from '@/components/ui/CardName.astro';
 import Heading from '@/components/ui/Heading.astro';
@@ -40,7 +40,8 @@ const image = post.featuredImage;
     data-appear-reveal
     class:list={[
       'relative block overflow-hidden bg-placeholder-light',
-      ratio === 'square' ? 'aspect-square' : 'aspect-4/3',
+      'aspect-4/3',
+      ratio === 'square' && 'sm:aspect-square',
     ]}
   >
     <Image
@@ -50,7 +51,7 @@ const image = post.featuredImage;
       alt=""
       fill
       placeholderLabel=""
-      sizes={large ? '(min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 34vw, 67vw'}
+      sizes={large ? '(min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 34vw, 100vw'}
       imgClass={
         href
           ? 'transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-103'
