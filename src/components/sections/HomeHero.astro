@@ -48,7 +48,13 @@ const { title, image } = Astro.props;
       <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
     </Fragment>
     <div class="absolute inset-x-(--size-margin-page) bottom-[calc(var(--size-margin-page)*2)]">
-      <Heading level={1} size="display" tone="dark" class="lg:max-w-[51.25rem]">
+      {/* Two lines at every width: narrower than 390px the size follows the screen. */}
+      <Heading
+        level={1}
+        size="home-title"
+        tone="dark"
+        class="[text-wrap:balance] max-[24.375rem]:text-[9.23vw] lg:max-w-[51.25rem]"
+      >
         {title}
       </Heading>
     </div>

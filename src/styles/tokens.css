@@ -115,6 +115,10 @@
   --text-display--line-height: clamp(3rem, calc(2.35rem + 2.6667vw), 4.75rem);
   --text-display--letter-spacing: clamp(-0.0938rem, calc(-0.0509rem + -0.0476vw), -0.0625rem);
   --text-display--font-weight: 400;
+  --text-home-title: clamp(2.25rem, calc(1.4143rem + 3.4286vw), 4.5rem);
+  --text-home-title--line-height: clamp(2.5rem, calc(1.6643rem + 3.4286vw), 4.75rem);
+  --text-home-title--letter-spacing: clamp(-0.0938rem, calc(-0.0295rem + -0.0714vw), -0.0469rem);
+  --text-home-title--font-weight: 400;
   --text-hero-title: clamp(2.625rem, calc(1rem + 6.6667vw), 7rem);
   --text-hero-title--line-height: clamp(2.875rem, calc(1.3429rem + 6.2857vw), 7rem);
   --text-hero-title--letter-spacing: clamp(-0.2188rem, calc(-0.0259rem + -0.2143vw), -0.0781rem);

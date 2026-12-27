@@ -52,6 +52,7 @@ export const typeScale = {
   ghost: { size: [120, 260], lineHeight: [120, 260], tracking: [-3, -8], weight: 400 },
   'numeral-lg': { size: [56, 96], lineHeight: [56, 88], tracking: [-1, -2], weight: 500 },
   display: { size: [44, 72], lineHeight: [48, 76], tracking: [-1, -1.5], weight: 400 },
+  'home-title': { size: [36, 72], lineHeight: [40, 76], tracking: [-0.75, -1.5], weight: 400 },
   'hero-title': { size: [42, 112], lineHeight: [46, 112], tracking: [-1.25, -3.5], weight: 400 },
   'heading-panel': { size: [36, 72], lineHeight: [40, 76], tracking: [-0.75, -1.5], weight: 400 },
   'heading-xl': { size: [32, 64], lineHeight: [36, 68], tracking: [-0.5, -1.25], weight: 400 },
