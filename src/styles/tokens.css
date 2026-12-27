@@ -410,8 +410,6 @@
   --size-feature-list-gap: clamp(0.5rem, calc(0.4536rem + 0.1905vw), 0.625rem);
   --size-feature-closing-top: clamp(1.25rem, calc(1.1571rem + 0.381vw), 1.5rem);
   --size-related-rule-top: clamp(1.25rem, calc(0.8786rem + 1.5238vw), 2.25rem);
-  --size-insight-row-top: clamp(1.25rem, calc(1.1571rem + 0.381vw), 1.5rem);
-  --size-insight-row-bottom: clamp(1.5rem, calc(1.8429rem + -0.381vw), 1.75rem);
   --size-article-top: clamp(6.5rem, calc(5.0143rem + 6.0952vw), 10.5rem);
   --size-article-gap: clamp(1.5rem, calc(1.3143rem + 0.7619vw), 2rem);
   --size-article-date-gap: clamp(1.25rem, calc(0.9714rem + 1.1429vw), 2rem);

@@ -19,7 +19,7 @@ import Heading, { type HeadingSize } from '@/components/ui/Heading.astro';
 import IconButton from '@/components/ui/IconButton.astro';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import Image from '@/components/ui/Image.astro';
-import InsightRow from '@/components/ui/InsightRow.astro';
+import InsightCard from '@/components/ui/InsightCard.astro';
 import Lead from '@/components/ui/Lead.astro';
 import Link from '@/components/ui/Link.astro';
 import Logo from '@/components/ui/Logo.astro';
@@ -320,12 +320,12 @@ const pair = ([m, d]: readonly [number, number]) => `${m} → ${d}px`;
     {article && cardOnly && (
       <>
         <TwoColumn>
-          <Eyebrow slot="start">Insight row · article card</Eyebrow>
+          <Eyebrow slot="start">Insight card · article card</Eyebrow>
           <div slot="end" class="flex flex-col gap-lg">
-            <ul role="list" class="m-0 list-none border-b border-rule p-0">
-              <InsightRow post={article} href={`/insights/${article.slug}`} />
-              <InsightRow post={cardOnly} />
-            </ul>
+            <div class="grid max-w-[40rem] grid-cols-2 gap-sm">
+              <InsightCard post={article} href={`/insights/${article.slug}`} />
+              <InsightCard post={cardOnly} />
+            </div>
             <div class="grid max-w-[40rem] grid-cols-2 gap-sm">
               <ArticleCard post={article} href={`/insights/${article.slug}`} readLabel="Read article" />
               <ArticleCard post={cardOnly} readLabel="Read article" />

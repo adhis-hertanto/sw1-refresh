@@ -1,0 +1,61 @@
+---
+/**
+ * InsightCard: an article in the Insights grid: a square picture with the date (grey) and the title under it.
+ * In a small card the title stands below the date; in a large one the date is at the left edge and the title
+ * starts at the middle (from 1024px).
+ * With an article (`href`) the card is a link: on hover or focus the picture zooms slowly, and a line and a
+ * north-east arrow join the title like on the project cards. Without one it is a plain card.
+ *
+ * Props
+ *   post   Post to show (title, dateLabel, featured image)
+ *   href   Destination, or null/omitted for a card with no article yet
+ *   large  Large card, half the page wide
+ */
+import CardName from '@/components/ui/CardName.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
+import { withBase } from '@/lib/paths';
+import type { Post } from '@/lib/types';
+
+interface Props {
+  post: Post;
+  href?: string | null;
+  large?: boolean;
+}
+
+const { post, href = null, large = false } = Astro.props;
+const Tag = href ? 'a' : 'div';
+const image = post.featuredImage;
+---
+
+<Tag
+  href={href ? withBase(href) : undefined}
+  draggable={href ? 'false' : undefined}
+  class="group block text-ink"
+>
+  <span data-appear-reveal class="relative block aspect-square overflow-hidden bg-placeholder-light">
+    <Image
+      src={image?.src}
+      width={image?.width}
+      height={image?.height}
+      alt=""
+      fill
+      placeholderLabel=""
+      sizes={large ? '(min-width: 640px) 75vw, 150vw' : '(min-width: 640px) 38vw, 75vw'}
+      imgClass={
+        href
+          ? 'transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-103'
+          : undefined
+      }
+    />
+  </span>
+  <span class:list={['mt-xs block', large && 'lg:grid lg:grid-cols-2 lg:gap-x-sm']}>
+    <Text as="span" size="insight-date" tone="faint" class="block">
+      {post.dateLabel}
+    </Text>
+    <Heading level={2} size="title-sm" class:list={['pr-[1.4em] max-lg:mt-3xs', !large && 'mt-3xs']}>
+      <CardName name={post.title} />
+    </Heading>
+  </span>
+</Tag>

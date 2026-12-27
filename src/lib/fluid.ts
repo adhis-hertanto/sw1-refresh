@@ -188,8 +188,6 @@ export const sizeScale = {
   'feature-list-gap': [8, 10],
   'feature-closing-top': [20, 24],
   'related-rule-top': [20, 36],
-  'insight-row-top': [20, 24],
-  'insight-row-bottom': [28, 24],
   'article-top': [104, 168],
   'article-gap': [24, 32],
   'article-date-gap': [20, 32],

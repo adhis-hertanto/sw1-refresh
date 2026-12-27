@@ -386,16 +386,23 @@ function setUp(): void {
   const observerFor = (item: Item): IntersectionObserver =>
     item.mode === 'reveal' ? revealObserver : observer;
 
-  /** Pictures of a carousel that are off to the side are simply there once the row has been revealed. */
+  /**
+   * Pictures of a carousel that are off to the side are simply there once the row has been revealed, and in an
+   * endless one ([data-loop]), which moves by itself, so is the text under them.
+   */
   const showRest = (batch: Item[]): void => {
     const tracks = new Set(
       batch.filter((item) => item.mode === 'reveal').map((item) => item.el.closest('[data-carousel]')),
     );
     for (const item of Array.from(pending)) {
-      const track = item.mode === 'reveal' ? item.el.closest('[data-carousel]') : null;
+      const track = item.el.closest('[data-carousel]');
       if (!track || !tracks.has(track)) continue;
+      if (item.mode !== 'reveal') {
+        const { left, right } = item.el.getBoundingClientRect();
+        if (!track.matches('[data-loop]') || (right > 0 && left < window.innerWidth)) continue;
+      }
       pending.delete(item);
-      revealObserver.unobserve(item.el);
+      observerFor(item).unobserve(item.el);
       item.el.removeAttribute('data-appear');
     }
   };

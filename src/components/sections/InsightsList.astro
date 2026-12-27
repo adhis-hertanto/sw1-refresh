@@ -1,7 +1,13 @@
 ---
 /**
- * InsightsList: one row per article between hairline rules, below the Insights hero. Articles with a
- * body link to their page; the others are plain rows. Renders nothing without posts.
+ * InsightsList: all articles as cards, below the Insights hero. The rows vary in a fixed order that starts
+ * again after the third:
+ *   1  two small cards and a large one
+ *   2  two large cards
+ *   3  four small cards
+ * A small card is a quarter of the page wide, a large one half. On phones the order is the same, with small
+ * cards two across and large ones as wide as the page.
+ * Articles with a body link to their page; the others are plain cards. Renders nothing without posts.
  *
  * Props
  *   id     Id of the section, for links that scroll to it
@@ -9,7 +15,7 @@
  *   posts  All posts, in list order
  */
 import Section from '@/components/layout/Section.astro';
-import InsightRow from '@/components/ui/InsightRow.astro';
+import InsightCard from '@/components/ui/InsightCard.astro';
 import type { Post } from '@/lib/types';
 
 interface Props {
@@ -19,13 +25,22 @@ interface Props {
 }
 
 const { id, label, posts } = Astro.props;
+/** The three rows, one card after another: true is a large one. */
+const SEQUENCE = [false, false, true, true, true, false, false, false, false];
+const isLarge = (index: number) => SEQUENCE[index % SEQUENCE.length] ?? false;
 ---
 
 {posts.length > 0 && (
   <Section id={id} label={label} top="section" bottom="grid">
-    <ul role="list" class="m-0 list-none border-b border-rule p-0">
-      {posts.map((post) => (
-        <InsightRow post={post} href={post.body.length > 0 ? `/insights/${post.slug}` : null} />
+    <ul role="list" class="m-0 page-grid list-none items-start gap-y-(--size-grid-row-gap) p-0">
+      {posts.map((post, index) => (
+        <li class={isLarge(index) ? 'col-span-4 lg:col-span-6' : 'col-span-2 lg:col-span-3'}>
+          <InsightCard
+            post={post}
+            href={post.body.length > 0 ? `/insights/${post.slug}` : null}
+            large={isLarge(index)}
+          />
+        </li>
       ))}
     </ul>
   </Section>
