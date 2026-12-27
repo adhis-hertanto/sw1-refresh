@@ -7,7 +7,7 @@
  * The hover look opens through a round mask that follows the mouse (islands/hover-fill).
  *
  * Renders <a> with `href`, else <button>. With `decorative` it is a <span> inside a larger link: it then
- * changes with the hover or keyboard focus of the closest `group` around it and is hidden from assistive tech.
+ * changes with the hover, keyboard focus or [data-active] of the closest `group` around it and is hidden from assistive tech.
  * The red cursor dot steps aside over a real one, so it never covers the icon.
  *
  * Props
@@ -43,7 +43,7 @@ const hoverLooks = {
   tertiary: '-inset-px p-px bg-red text-white',
 };
 const open = decorative
-  ? 'group-hover:[--fill-r:142%] group-focus-visible:[--fill-r:142%] group-has-focus-visible:[--fill-r:142%]'
+  ? 'group-hover:[--fill-r:142%] group-data-active:[--fill-r:142%] group-focus-visible:[--fill-r:142%] group-has-focus-visible:[--fill-r:142%]'
   : 'group-hover/icon:[--fill-r:142%]';
 const iconClass = level === 'secondary' ? 'size-(--size-cap-icon)' : 'size-[45%]';
 const classes = [
