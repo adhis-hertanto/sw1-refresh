@@ -1,9 +1,9 @@
 ---
 /**
- * Culture: "Our Culture" on Join Us, opened like Overview: eyebrow, a hairline, then the statement, whose later
- * paragraphs run on in grey. Under a second hairline, a label on the left and, past an upright hairline, what
- * people find here on the right: large pale-grey numbers over their text, two across (one on phones), as in
- * About's values. The numbers are decorative (hidden from assistive tech, which reads an ordered list).
+ * Culture: "Our Culture" on Join Us: eyebrow and a hairline, then two columns. On the left the heading, which
+ * stays on screen beside the longer right side; there the culture text sits over what people find here, a list
+ * of ruled rows with a small number in front of each point. On phones everything stacks. The numbers are
+ * decorative (hidden from assistive tech, which reads an ordered list).
  * It slides up over the held intro (JoinIntro.astro), so it is positioned and has its own ground.
  *
  * Props
@@ -28,33 +28,35 @@ const { culture } = Astro.props;
     <span id="join-culture">{culture.eyebrow}</span>
   </Eyebrow>
   <Rule class="mt-sm mb-(--size-block-gap)" />
-  <div class="flex flex-col gap-md">
-    {culture.paragraphs.map((paragraph, index) => (
-      <Text size="story-lead" tone={index === 0 ? 'ink' : 'faint'} pretty>
-        {paragraph}
-      </Text>
-    ))}
-  </div>
-  <Rule class="mt-(--size-story-row-top)" />
-  <div class="page-grid">
-    <Heading level={3} size="heading-xs" class="col-span-full pt-md lg:col-span-6">
+  <div class="page-grid gap-y-md">
+    <Heading
+      level={3}
+      size="heading-lg"
+      pretty
+      class="col-span-full self-start sm:sticky sm:top-[calc(var(--size-header-height)+var(--spacing-sm))] sm:col-span-3 lg:col-span-5"
+    >
       {culture.findHeading}
     </Heading>
-    <div class="relative col-span-full pt-md lg:col-span-6 lg:col-start-7">
-      <hr
-        aria-hidden="true"
-        class="absolute inset-y-0 -left-sm m-0 h-auto w-px border-0 bg-rule max-lg:hidden"
-      />
-      <ol role="list" class="m-0 grid list-none gap-x-sm gap-y-2xl p-0 sm:grid-cols-2">
+    <div class="col-span-full min-w-0 sm:col-span-5 lg:col-span-6 lg:col-start-7">
+      <div class="flex flex-col gap-(--size-info-para-gap)">
+        {culture.paragraphs.map((paragraph) => (
+          <Text size="project-body">{paragraph}</Text>
+        ))}
+      </div>
+      <ol role="list" class="m-0 mt-xl list-none p-0">
         {culture.find.map((item, index) => (
           <li>
-            <p aria-hidden="true" class="m-0 text-numeral-lg text-grey-100">
-              {String(index + 1).padStart(2, '0')}
-            </p>
-            <p class="m-0 mt-md text-heading-xs lg:max-w-[20rem]">{item}</p>
+            <Rule />
+            <div class="grid grid-cols-4 items-baseline gap-x-sm py-lg lg:grid-cols-6">
+              <span aria-hidden="true" class="text-project-body lg:col-span-2">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <p class="col-span-3 m-0 text-heading-xs lg:col-span-4 [text-wrap:pretty]">{item}</p>
+            </div>
           </li>
         ))}
       </ol>
+      <Rule />
     </div>
   </div>
 </Section>
