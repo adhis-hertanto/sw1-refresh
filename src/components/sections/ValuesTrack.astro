@@ -65,7 +65,7 @@ const lines = heading.split('\n');
               <div
                 data-appear-reveal
                 data-cursor-hide
-                class="group relative flex h-full min-h-(--card-height) flex-col justify-between gap-md bg-white p-md"
+                class="group relative flex h-full min-h-(--card-height) flex-col justify-between gap-md rounded-card bg-white p-md"
               >
                 <p aria-hidden="true" class="m-0 text-numeral-lg text-grey-100">
                   {String(index + 1).padStart(2, '0')}
@@ -80,7 +80,7 @@ const lines = heading.split('\n');
                   aria-hidden="true"
                   data-appear-skip
                   data-hover-fill="group"
-                  class="pointer-events-none absolute inset-0 flex flex-col justify-between gap-md bg-red p-md text-white [--fill-r:0%] group-hover:[--fill-r:142%]"
+                  class="pointer-events-none absolute inset-0 flex flex-col justify-between gap-md rounded-card bg-red p-md text-white [--fill-r:0%] group-hover:[--fill-r:142%]"
                 >
                   <p class="m-0 text-numeral-lg">{String(index + 1).padStart(2, '0')}</p>
                   <div>

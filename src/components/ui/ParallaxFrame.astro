@@ -23,7 +23,7 @@ const { reach = 0.18, class: className } = Astro.props;
   data-parallax
   data-appear-reveal
   style={{ '--reach': reach }}
-  class:list={['relative overflow-hidden bg-placeholder-light', className]}
+  class:list={['relative overflow-hidden rounded-card bg-placeholder-light', className]}
 >
   <div data-parallax-layer class="absolute inset-x-0 inset-y-[calc(var(--reach)*-100%)]">
     <slot />

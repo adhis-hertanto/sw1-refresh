@@ -56,11 +56,11 @@ const { heading, cards } = Astro.props;
                 <Tag
                   href={card.href ? withBase(card.href) : undefined}
                   data-appear-reveal
-                  class="group relative block aspect-1310/1107 overflow-hidden bg-placeholder-dark text-white -outline-offset-4"
+                  class="group relative block aspect-1310/1107 overflow-hidden rounded-card bg-placeholder-dark text-white -outline-offset-4"
                 >
                   <span
                     data-expand-to={card.image ? withBase(card.image.src) : undefined}
-                    class="absolute inset-0 block"
+                    class="absolute inset-0 block rounded-[inherit]"
                   >
                     <Image
                       src={card.image?.src}

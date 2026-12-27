@@ -38,7 +38,7 @@ const { post, backLabel } = Astro.props;
           <Fragment set:html={block.html} />
         </Text>
       ) : (
-        <div class="relative aspect-3/2 overflow-hidden bg-placeholder-light">
+        <div class="relative aspect-3/2 overflow-hidden rounded-card bg-placeholder-light">
           <Image
             src={block.media.src}
             width={block.media.width}

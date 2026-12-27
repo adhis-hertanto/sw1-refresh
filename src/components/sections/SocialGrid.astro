@@ -36,7 +36,7 @@ const { social } = Astro.props;
   <ul role="list" class="m-0 page-grid list-none gap-y-sm p-0">
     {social.posts.map((post) => (
       <li class="col-span-2 lg:col-span-3">
-        <div data-appear-reveal class="group relative aspect-square overflow-hidden">
+        <div data-appear-reveal class="group relative aspect-square overflow-hidden rounded-card">
           <Image
             src={post?.src}
             width={post?.width}
@@ -46,7 +46,7 @@ const { social } = Astro.props;
             placeholderLabel=""
             sizes="(min-width: 640px) 25vw, 50vw"
           />
-          <span aria-hidden="true" class="pointer-events-none absolute inset-0 border border-rule"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-card border border-rule"></span>
           <span
             aria-hidden="true"
             class="absolute inset-0 hidden items-center justify-center bg-scrim text-white opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:flex pointer-fine:group-hover:opacity-100"

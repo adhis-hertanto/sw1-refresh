@@ -110,6 +110,7 @@ function expand(link: HTMLAnchorElement, frame: HTMLElement): void {
     top: outline.top + (outline.height - height) / 2,
     width,
     height,
+    borderRadius: getComputedStyle(frame).borderRadius,
     rotation: Number(tilted?.dataset.tilt ?? 0),
   });
   document.body.append(box);
@@ -121,6 +122,7 @@ function expand(link: HTMLAnchorElement, frame: HTMLElement): void {
     top: 0,
     width: window.innerWidth,
     height: window.innerHeight,
+    borderRadius: 0,
     rotation: 0,
     duration: DURATION,
     ease: 'expo.inOut',

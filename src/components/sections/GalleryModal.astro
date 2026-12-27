@@ -62,16 +62,23 @@ const arrow = 'max-sm:hidden';
               aria-hidden={index === 0 ? undefined : 'true'}
               class="invisible absolute inset-0 data-active:visible data-leaving:visible"
             >
-              <Image
-                src={image.src}
-                width={image.width}
-                height={image.height}
-                alt={image.alt}
-                fill
-                fit="contain"
-                tone="dark"
-                sizes="100vw"
-              />
+              {/* The whole photo, as large as the stage allows, in a box of its own size so its corners can be round. */}
+              <div class="absolute inset-0 flex items-center justify-center [container-type:size]">
+                <div
+                  style={{ '--ratio': image.width / image.height }}
+                  class="relative aspect-(--ratio) w-[min(100cqw,100cqh*var(--ratio))] overflow-hidden rounded-card"
+                >
+                  <Image
+                    src={image.src}
+                    width={image.width}
+                    height={image.height}
+                    alt={image.alt}
+                    fill
+                    tone="dark"
+                    sizes="100vw"
+                  />
+                </div>
+              </div>
             </div>
           ))}
         </div>
@@ -90,7 +97,7 @@ const arrow = 'max-sm:hidden';
                   data-active={index === 0 ? '' : undefined}
                   aria-current={index === 0 ? 'true' : 'false'}
                   aria-label={`Image ${index + 1}`}
-                  class="relative block size-(--size-gallery-thumb) cursor-pointer overflow-hidden border-2 border-transparent bg-placeholder-dark p-0 data-active:border-white"
+                  class="relative block size-(--size-gallery-thumb) cursor-pointer overflow-hidden rounded-tag border-2 border-transparent bg-placeholder-dark p-0 data-active:border-white"
                 >
                   <Image
                     src={image.src}

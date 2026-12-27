@@ -4,7 +4,7 @@
  *
  * type       'text' | 'email' | 'tel' | 'url' | 'file' | 'textarea' (default 'text'). 'url' only brings up the
  *            right keyboard: addresses typed without https:// are fine.
- *            The familiar web form field: square corners, light border (black on a light grey
+ *            The familiar web form field: rounded like the cards, light border (black on a light grey
  *            fill under the mouse), focus ring, label and text in the site's body
  *            size. A file field is a box to click or drop a file on.
  * accept     File extensions a file field takes, comma separated.
@@ -53,7 +53,7 @@ const {
 
 const errorId = `${id}-error`;
 const control = [
-  'block w-full border border-ink/25 bg-white text-project-body text-ink shadow-field',
+  'block w-full rounded-card border border-ink/25 bg-white text-project-body text-ink shadow-field',
   'px-[0.875rem] py-[0.5625rem] placeholder:text-ink-soft',
   'transition-colors duration-(--duration-fast) hover:border-ink hover:bg-grey-75',
   'focus:border-ink focus:bg-white focus:outline-1 focus:-outline-offset-1 focus:outline-ink',
@@ -76,7 +76,7 @@ const shared = { id, name, required, 'aria-describedby': errorId };
       class:list={[control, 'min-h-[11.25rem] resize-y']}
     />
   ) : type === 'file' ? (
-    <div class="relative flex flex-col items-center border border-dashed border-field bg-white px-sm py-md text-center text-project-body text-ink transition-colors duration-(--duration-fast) hover:border-ink hover:bg-grey-75 has-focus-visible:outline-2 has-focus-visible:outline-ink group-data-invalid:border-red">
+    <div class="relative flex flex-col items-center rounded-card border border-dashed border-field bg-white px-sm py-md text-center text-project-body text-ink transition-colors duration-(--duration-fast) hover:border-ink hover:bg-grey-75 has-focus-visible:outline-2 has-focus-visible:outline-ink group-data-invalid:border-red">
       <span class="max-w-full [overflow-wrap:anywhere]" data-file-name aria-hidden="true">
         <span class="font-regular underline underline-offset-4">Upload a file</span> or drag and drop
       </span>

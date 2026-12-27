@@ -3,7 +3,7 @@
  * Button: every button and button-styled link with a text label. Icon-only ones are IconButton, and both
  * behave alike: the hover look opens through a round mask that follows the mouse (islands/hover-fill). Here
  * the button also grows a little to let a north-east arrow in after the label.
- * Fully rounded, as wide as its label, with the same space on all sides. With `stretch` it is as wide as its
+ * Rounded like the cards, as wide as its label, with the same space on all sides. With `stretch` it is as wide as its
  * container instead, the label on the left and the arrow always there on the right.
  *
  * With `icon` that icon takes the arrow's place and is always there (Download).
@@ -68,7 +68,7 @@ const arrow = stretch
 
 const classes = [
   'group/button relative inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap no-underline select-none disabled:pointer-events-none disabled:opacity-30',
-  !line && 'rounded-full border p-[1rem] text-label',
+  !line && 'rounded-card border p-[1rem] text-label',
   stretch && 'w-full justify-between px-[1.5rem]',
   looks[level],
   inert && 'cursor-default',
@@ -99,7 +99,7 @@ const attributes = inert
         aria-hidden="true"
         data-hover-fill
         class:list={[
-          'pointer-events-none absolute -inset-px flex items-center rounded-full p-[calc(1rem+1px)] [--fill-r:0%] group-hover/button:[--fill-r:142%] group-focus-visible/button:[--fill-r:142%]',
+          'pointer-events-none absolute -inset-px flex items-center rounded-card p-[calc(1rem+1px)] [--fill-r:0%] group-hover/button:[--fill-r:142%] group-focus-visible/button:[--fill-r:142%]',
           stretch && 'justify-between px-[calc(1.5rem+1px)]',
           hoverLooks[level],
         ]}

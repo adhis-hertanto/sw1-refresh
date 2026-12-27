@@ -1,6 +1,6 @@
 ---
 /**
- * IconButton: every round button that holds only an icon. Three levels:
+ * IconButton: every button that holds only an icon. Three levels:
  *   primary    On dark grounds. No fill, white outline and icon; white fill, black icon on hover.
  *   secondary  At the end of a row or link. Very light grey fill, black icon; red fill, white icon on hover.
  *   tertiary   On light grounds, on its own. No fill, grey outline, black icon; red fill, white icon on hover.
@@ -47,7 +47,7 @@ const open = decorative
   : 'group-hover/icon:[--fill-r:142%]';
 const iconClass = level === 'secondary' ? 'size-(--size-cap-icon)' : 'size-[45%]';
 const classes = [
-  'relative flex shrink-0 items-center justify-center rounded-full transition-opacity duration-(--duration-fast)',
+  'relative flex shrink-0 items-center justify-center rounded-card transition-opacity duration-(--duration-fast)',
   looks[level],
   !decorative && 'group/icon cursor-pointer p-0 disabled:pointer-events-none disabled:opacity-30',
   className,
@@ -72,7 +72,7 @@ const attributes = decorative
     data-appear-skip
     data-hover-fill={decorative ? 'group' : ''}
     class:list={[
-      'pointer-events-none absolute flex items-center justify-center rounded-full [--fill-r:0%]',
+      'pointer-events-none absolute flex items-center justify-center rounded-card [--fill-r:0%]',
       hoverLooks[level],
       open,
     ]}

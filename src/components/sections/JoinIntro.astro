@@ -121,7 +121,7 @@ const cards = board.flatMap((spots, index) => {
           <p class="m-0 [text-wrap:balance]">{paragraph}</p>
         ))}
       </div>
-      <div class="relative mx-auto mt-2xl aspect-4/3 w-full overflow-hidden bg-placeholder-light lg:w-[42vw] stage:hidden">
+      <div class="relative mx-auto mt-2xl aspect-4/3 w-full overflow-hidden rounded-card bg-placeholder-light lg:w-[42vw] stage:hidden">
         <Image
           src={photo?.src}
           width={photo?.width}
@@ -136,7 +136,7 @@ const cards = board.flatMap((spots, index) => {
     <ul data-appear-skip aria-hidden="true" class="m-0 hidden list-none p-0 stage:invisible stage:block">
       {cards.map((card) => (
         <StageCard spots={card.spots} photo={card.photo}>
-          <div class="group relative size-full overflow-hidden bg-placeholder-light">
+          <div class="group relative size-full overflow-hidden rounded-card bg-placeholder-light">
             <Image
               src={card.photo.src}
               width={card.photo.width}

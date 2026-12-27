@@ -39,13 +39,13 @@ const { label, items, current } = Astro.props;
   data-view-toggle
   class="pointer-events-none sticky bottom-(--size-toggle-bottom) z-1 flex h-0 items-end justify-center"
 >
-  <div class="pointer-events-auto flex gap-3xs rounded-full bg-white/70 p-3xs shadow-glass backdrop-blur-glass backdrop-saturate-180">
+  <div class="pointer-events-auto flex gap-3xs rounded-[calc(var(--radius-card)+var(--spacing-3xs))] bg-white/70 p-3xs shadow-glass backdrop-blur-glass backdrop-saturate-180">
     {items.map((item) => (
       <a
         href={withBase(item.href)}
         data-view-option={item.key}
         aria-current={item.key === current ? 'page' : undefined}
-        class="text-label flex h-(--size-button-height) min-w-[8rem] items-center justify-center rounded-full px-xs gap-2xs tracking-[0.0625rem] text-ink-soft uppercase transition-colors duration-(--duration-fast) hover:bg-ink/5 hover:text-ink aria-[current=page]:bg-ink/10 aria-[current=page]:text-ink"
+        class="text-label flex h-(--size-button-height) min-w-[8rem] items-center justify-center rounded-card px-xs gap-2xs tracking-[0.0625rem] text-ink-soft uppercase transition-colors duration-(--duration-fast) hover:bg-ink/5 hover:text-ink aria-[current=page]:bg-ink/10 aria-[current=page]:text-ink"
       >
         {item.icon && <Icon name={item.icon} size={16} weight={400} />}
         <span>{item.label}</span>

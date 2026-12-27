@@ -37,7 +37,7 @@ const frames = {
     data-appear-reveal
     data-project-photos={JSON.stringify(project.photos.map(withBase))}
     data-expand-to={project.hero ? withBase(project.hero) : undefined}
-    class:list={['relative overflow-hidden bg-placeholder-light', frames[variant]]}
+    class:list={['relative overflow-hidden rounded-card bg-placeholder-light', frames[variant]]}
   >
     <Image
       src={thumbnail?.src}
