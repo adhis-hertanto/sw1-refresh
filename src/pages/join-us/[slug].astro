@@ -1,6 +1,6 @@
 ---
 /**
- * Job: one page per open role, no photos. The title, then a card with the role, location and "Apply now" that
+ * Job: one page per open role, no photos. A link back to Join us, the title, then a card with the role, location and "Apply now" that
  * stays beside the job description and, below a divider, the application form.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -8,8 +8,9 @@ import Section from '@/components/layout/Section.astro';
 import JobApplicationForm from '@/components/sections/JobApplicationForm.astro';
 import JobCard from '@/components/sections/JobCard.astro';
 import JobOverview from '@/components/sections/JobOverview.astro';
-import Eyebrow from '@/components/ui/Eyebrow.astro';
 import Heading from '@/components/ui/Heading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Link from '@/components/ui/Link.astro';
 import Rule from '@/components/ui/Rule.astro';
 import { getJobs, getPage } from '@/lib/content';
 
@@ -25,7 +26,10 @@ if (!job) throw new Error(`Unknown job: ${slug}`);
 
 <BaseLayout headerTone="dark" title={job.title} description={job.sections[0]?.text ?? undefined}>
   <Section top="page" bottom="lg" labelledby="job-title">
-    <Eyebrow class="mb-xs">{copy.eyebrow}</Eyebrow>
+    <Link href="/join-us" class="mb-sm inline-flex items-center gap-2xs text-spec-row">
+      <Icon name="arrow-left" size={16} />
+      {copy.backLabel}
+    </Link>
     <Heading level={1} size="display" id="job-title">
       {job.title}
     </Heading>

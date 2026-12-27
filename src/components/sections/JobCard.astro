@@ -2,7 +2,7 @@
 /**
  * JobCard: the summary beside a vacancy: a light grey card with the role, the location below it and a
  * full-width "Apply now" that glides to the application form. Beside the text it stays on screen while the
- * page scrolls; on phones it comes first and scrolls away. A link back to the open roles follows it.
+ * page scrolls; on phones it comes first and scrolls away.
  *
  * Props
  *   job    The role
@@ -10,8 +10,6 @@
  *   apply  Id of the application section
  */
 import Button from '@/components/ui/Button.astro';
-import Icon from '@/components/ui/Icon.astro';
-import Link from '@/components/ui/Link.astro';
 import Text from '@/components/ui/Text.astro';
 import type { Job, JobApplicationPage } from '@/lib/types';
 
@@ -37,8 +35,4 @@ const { job, copy, apply } = Astro.props;
       {copy.applyLabel}
     </Button>
   </div>
-  <Link href="/join-us" class="mt-sm inline-flex items-center gap-2xs text-spec-row max-sm:hidden">
-    <Icon name="arrow-left" size={16} />
-    {copy.backLabel}
-  </Link>
 </aside>
