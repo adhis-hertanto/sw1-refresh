@@ -326,14 +326,11 @@ async function toTopicPage(acf: WPTopicAcf): Promise<TopicPage> {
   };
 }
 
-/** Pages that open on a full-bleed PageHero, among those Home's Who we are cards can link to. */
-const FULL_BLEED = ['about', 'studio', 'sustainability', 'insights', 'join-us'];
-
-function heroImageOf(url: string | null): string | null {
+/** The hero image or video of the page a Home Who we are card links to. */
+function heroOf(url: string | null): Media | null {
   const slug = url?.replace(/^\/|\/$/g, '') ?? '';
   const page = (pagesJson as WPAnyPage[]).find((item) => item.slug === slug);
-  if (!page || !FULL_BLEED.includes(slug) || !('hero_image' in page.acf)) return null;
-  return toMedia(page.acf.hero_image)?.src ?? null;
+  return page && 'hero_image' in page.acf ? toMedia(page.acf.hero_image) : null;
 }
 
 type PageMapper<K extends PageSlug> = (acf: WPPageAcfMap[K]) => PageMap[K] | Promise<PageMap[K]>;
@@ -351,8 +348,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
       cards: acf.who_cards.map((card) => ({
         label: card.label,
         href: card.url,
-        image: toMedia(card.image),
-        hero: heroImageOf(card.url),
+        image: heroOf(card.url),
       })),
     },
     capabilities: { heading: acf.capabilities_heading },

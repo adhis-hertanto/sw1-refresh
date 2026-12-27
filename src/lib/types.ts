@@ -162,8 +162,8 @@ export interface HomePage {
   projects: { heading: string; body: string; cta: NavLink };
   whoWeAre: {
     heading: string;
-    /** hero: the image the linked page opens on, for pages with a full-bleed hero (URL). */
-    cards: { label: string; href: string | null; image: Media | null; hero: string | null }[];
+    /** image: the hero image or video of the linked page. */
+    cards: { label: string; href: string | null; image: Media | null }[];
   };
   capabilities: { heading: string };
 }
@@ -445,7 +445,7 @@ export interface WPHomeAcf {
   projects_cta_label: string;
   projects_cta_url: string | null;
   who_heading: string;
-  who_cards: { label: string; url: string | null; image: WPMediaRef | null }[];
+  who_cards: { label: string; url: string | null }[];
   capabilities_heading: string;
 }
 

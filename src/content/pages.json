@@ -19,40 +19,10 @@
       "projects_cta_url": "/projects",
       "who_heading": "We’re a team of thinkers, builders, strategists, and doers — brought together by purpose.",
       "who_cards": [
-        {
-          "label": "Studio",
-          "url": "/studio",
-          "image": {
-            "url": "/images/home/whoweare-3.webp",
-            "alt": "",
-            "video": "/videos/home-whoweare-studio.mp4"
-          }
-        },
-        {
-          "label": "Join us",
-          "url": "/join-us",
-          "image": {
-            "url": "/images/join/intro.webp",
-            "alt": ""
-          }
-        },
-        {
-          "label": "Insights",
-          "url": "/insights",
-          "image": {
-            "url": "/images/insights/hero.webp",
-            "alt": "",
-            "video": "/videos/home-whoweare-insights.mp4"
-          }
-        },
-        {
-          "label": "About",
-          "url": "/about",
-          "image": {
-            "url": "/images/home/whoweare-2.webp",
-            "alt": ""
-          }
-        }
+        { "label": "Studio", "url": "/studio" },
+        { "label": "Join us", "url": "/join-us" },
+        { "label": "Insights", "url": "/insights" },
+        { "label": "About", "url": "/about" }
       ],
       "capabilities_heading": "End-to-end workplace solutions — designed for today, built for tomorrow, and executed without compromise."
     }

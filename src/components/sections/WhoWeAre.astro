@@ -13,8 +13,8 @@
  *
  * Props
  *   heading  Section heading.
- *   cards    Name, destination (or null), image and the destination's full-bleed hero image (or null; with
- *            one, a click expands the card into that page, islands/card-expand.ts) for each card, in order.
+ *   cards    Name, destination (or null) and the destination's own hero image or video (or null; with one, a
+ *            click expands the card into that page, islands/card-expand.ts) for each card, in order.
  */
 import Container from '@/components/layout/Container.astro';
 import Heading from '@/components/ui/Heading.astro';
@@ -25,7 +25,7 @@ import type { Media } from '@/lib/types';
 
 interface Props {
   heading: string;
-  cards: { label: string; href: string | null; image: Media | null; hero: string | null }[];
+  cards: { label: string; href: string | null; image: Media | null }[];
 }
 
 const { heading, cards } = Astro.props;
@@ -59,7 +59,7 @@ const { heading, cards } = Astro.props;
                   class="group relative block aspect-1310/1107 overflow-hidden bg-placeholder-dark text-white -outline-offset-4"
                 >
                   <span
-                    data-expand-to={card.hero ? withBase(card.hero) : undefined}
+                    data-expand-to={card.image ? withBase(card.image.src) : undefined}
                     class="absolute inset-0 block"
                   >
                     <Image
