@@ -346,6 +346,8 @@ export interface WPProjectAcf {
   testimonial: { quote: string; attribution: string } | null;
   gallery: WPMediaRef[];
   thumbnail: WPMediaRef | null;
+  /** URL of the gallery photo the thumbnail is a smaller copy of, if any: cards skip it on hover. */
+  thumbnail_of?: string;
 }
 /** Custom post type "project". The body paragraphs live in content.rendered as <p> HTML. */
 export type WPProject = WPContentEntity<WPProjectAcf>;

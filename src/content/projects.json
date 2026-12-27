@@ -237,7 +237,8 @@
       "thumbnail": {
         "url": "/images/projects/wall-s-magnum/main.webp",
         "alt": "Wall’s Magnum Corporate Office"
-      }
+      },
+      "thumbnail_of": "/images/projects/wall-s-magnum/01.webp"
     }
   },
   {
@@ -312,7 +313,8 @@
       "thumbnail": {
         "url": "/images/projects/foreign-embassy/main.webp",
         "alt": "Embassy Headquarters"
-      }
+      },
+      "thumbnail_of": "/images/projects/foreign-embassy/02.webp"
     }
   },
   {
@@ -561,7 +563,8 @@
       "thumbnail": {
         "url": "/images/projects/collins-aerospace/main.webp",
         "alt": "Collins Aerospace Corporate Office"
-      }
+      },
+      "thumbnail_of": "/images/projects/collins-aerospace/01.webp"
     }
   },
   {
@@ -644,7 +647,8 @@
       "thumbnail": {
         "url": "/images/projects/endeavour/main.webp",
         "alt": "Endeavour Chambers"
-      }
+      },
+      "thumbnail_of": "/images/projects/endeavour/01.webp"
     }
   },
   {
@@ -810,7 +814,8 @@
       "thumbnail": {
         "url": "/images/projects/execujet/main.webp",
         "alt": "ExecuJet Workplace"
-      }
+      },
+      "thumbnail_of": "/images/projects/execujet/01.webp"
     }
   },
   {
@@ -893,7 +898,8 @@
       "thumbnail": {
         "url": "/images/projects/kimberly-clark/main.webp",
         "alt": "Kimberly-Clark Workplace Design"
-      }
+      },
+      "thumbnail_of": "/images/projects/kimberly-clark/01.webp"
     }
   },
   {
@@ -976,7 +982,8 @@
       "thumbnail": {
         "url": "/images/projects/tenaga-nasional-berhad/main.webp",
         "alt": "TNB Platinum"
-      }
+      },
+      "thumbnail_of": "/images/projects/tenaga-nasional-berhad/01.webp"
     }
   },
   {
@@ -1055,7 +1062,8 @@
       "thumbnail": {
         "url": "/images/projects/etiqa-twins/main.webp",
         "alt": "Etiqa Twins Lobby & Common Areas"
-      }
+      },
+      "thumbnail_of": "/images/projects/etiqa-twins/01.webp"
     }
   },
   {
@@ -1138,7 +1146,8 @@
       "thumbnail": {
         "url": "/images/projects/japanese-multinational-corporation/main.webp",
         "alt": "Japanese Multinational Corporation Workplace"
-      }
+      },
+      "thumbnail_of": "/images/projects/japanese-multinational-corporation/01.webp"
     }
   },
   {
@@ -1304,7 +1313,8 @@
       "thumbnail": {
         "url": "/images/projects/unilever/main.webp",
         "alt": "Unilever Kuala Lumpur Workplace"
-      }
+      },
+      "thumbnail_of": "/images/projects/unilever/01.webp"
     }
   },
   {
@@ -1477,7 +1487,8 @@
       "thumbnail": {
         "url": "/images/projects/cbre-gws/main.webp",
         "alt": "CBRE GWS Malaysia HQ"
-      }
+      },
+      "thumbnail_of": "/images/projects/cbre-gws/01.webp"
     }
   },
   {
@@ -1552,7 +1563,8 @@
       "thumbnail": {
         "url": "/images/projects/prudential-the-exchange/main.webp",
         "alt": "Prudential Regional Training and Conference Centre"
-      }
+      },
+      "thumbnail_of": "/images/projects/prudential-the-exchange/01.webp"
     }
   },
   {
@@ -1627,7 +1639,8 @@
       "thumbnail": {
         "url": "/images/projects/lfkl/main.webp",
         "alt": "LFKL Science Laboratories"
-      }
+      },
+      "thumbnail_of": "/images/projects/lfkl/01.webp"
     }
   },
   {
@@ -1710,7 +1723,8 @@
       "thumbnail": {
         "url": "/images/projects/prudential-hq/main.webp",
         "alt": "Prudential Headquarters"
-      }
+      },
+      "thumbnail_of": "/images/projects/prudential-hq/01.webp"
     }
   },
   {
@@ -1779,7 +1793,8 @@
       "thumbnail": {
         "url": "/images/projects/prudential-retail/main.webp",
         "alt": "Prudential Retail Flagship Store"
-      }
+      },
+      "thumbnail_of": "/images/projects/prudential-retail/01.webp"
     }
   },
   {
@@ -1862,7 +1877,8 @@
       "thumbnail": {
         "url": "/images/projects/celcom/main.webp",
         "alt": "Celcom Regional HQ"
-      }
+      },
+      "thumbnail_of": "/images/projects/celcom/01.webp"
     }
   },
   {
@@ -1945,7 +1961,8 @@
       "thumbnail": {
         "url": "/images/projects/co-working-space/main.webp",
         "alt": "Co-working Space"
-      }
+      },
+      "thumbnail_of": "/images/projects/co-working-space/01.webp"
     }
   },
   {
@@ -2031,7 +2048,8 @@
       "thumbnail": {
         "url": "/images/projects/multinational-pharmaceutical-company/main.webp",
         "alt": "Shared Services Center (Asia Pacific)"
-      }
+      },
+      "thumbnail_of": "/images/projects/multinational-pharmaceutical-company/01.webp"
     }
   }
 ]
