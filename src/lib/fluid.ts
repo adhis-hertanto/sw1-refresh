@@ -230,7 +230,7 @@ export const sizeScale = {
   'culture-bottom': [56, 48],
   'spec-row-pad': [16, 14],
   'info-block-gap': [56, 64],
-  'info-chips-pad': [12, 14],
+  'info-chips-pad': [8, 8],
   'info-para-gap': [20, 22],
   'related-top': [40, 72],
   'related-top-tight': [8, 24],

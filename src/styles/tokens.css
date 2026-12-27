@@ -481,7 +481,7 @@
   --size-culture-bottom: max(clamp(3rem, calc(3.6857rem + -0.7619vw), 3.5rem), min(3.3333vw, 4rem));
   --size-spec-row-pad: max(clamp(0.875rem, calc(1.0464rem + -0.1905vw), 1rem), min(0.9722vw, 1.1667rem));
   --size-info-block-gap: max(clamp(3.5rem, calc(3.3143rem + 0.7619vw), 4rem), min(4.4444vw, 5.3333rem));
-  --size-info-chips-pad: max(clamp(0.75rem, calc(0.7036rem + 0.1905vw), 0.875rem), min(0.9722vw, 1.1667rem));
+  --size-info-chips-pad: max(0.5rem, min(0.5556vw, 0.6667rem));
   --size-info-para-gap: max(clamp(1.25rem, calc(1.2036rem + 0.1905vw), 1.375rem), min(1.5278vw, 1.8333rem));
   --size-related-top: max(clamp(2.5rem, calc(1.7571rem + 3.0476vw), 4.5rem), min(5vw, 6rem));
   --size-related-top-tight: max(clamp(0.5rem, calc(0.1286rem + 1.5238vw), 1.5rem), min(1.6667vw, 2rem));
