@@ -68,12 +68,14 @@ const { heading, services } = Astro.props;
       </ul>
       <div
         aria-hidden="true"
-        class="page-grid pointer-events-none sticky bottom-(--size-cap-image-bottom) z-2 h-0 lg:static lg:order-1 lg:col-span-3 lg:flex lg:h-auto lg:flex-col lg:justify-end"
+        class="pointer-events-none sticky bottom-(--size-cap-image-bottom) z-2 h-0 lg:static lg:order-1 lg:col-span-3 lg:flex lg:h-auto lg:flex-col lg:justify-end"
       >
+        {/* As wide as 2 of 4 columns (3 of 8 on tablets), without a grid: Safari misplaces an absolute child when
+            a grid holds nothing else, which made the page wider than the phone. */}
         <div
           data-cap-frame
           data-active
-          class="absolute inset-x-0 bottom-0 col-start-3 col-end-5 isolate aspect-9/10 sm:col-start-6 sm:col-end-9 overflow-hidden bg-placeholder-light [clip-path:inset(50%)] transition-[clip-path] duration-[0.9s] ease-(--ease-open) data-active:[clip-path:inset(0)] lg:sticky lg:inset-x-auto lg:bottom-(--size-cap-image-bottom)"
+          class="absolute right-0 bottom-0 isolate aspect-9/10 w-[calc(50%-var(--spacing-sm)*0.5)] overflow-hidden sm:w-[calc(37.5%-var(--spacing-sm)*0.625)] bg-placeholder-light [clip-path:inset(50%)] transition-[clip-path] duration-[0.9s] ease-(--ease-open) data-active:[clip-path:inset(0)] lg:sticky lg:right-auto lg:w-auto lg:bottom-(--size-cap-image-bottom)"
         >
           {services.map((service, index) => (
             <span
