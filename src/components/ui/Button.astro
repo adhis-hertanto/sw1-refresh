@@ -7,7 +7,8 @@
  *   soft       Light grey block (#F1F1F1, darker on hover), label + icon (document downloads).
  *   outline    Bordered, label + optional icon. Hover inverts. size="sm" for compact controls (Close).
  *   square     Square icon-only control (carousel prev/next). Hover inverts. Needs `label`.
- *   circle     Round outlined icon-only control, like the heroes' scroll button. Hover fills it. Needs `label`.
+ *   circle     Round outlined icon-only control, like the heroes' scroll button. On light grounds a grey
+ *              outline that fills red on hover. Needs `label`.
  *   underline  Text button with a bottom rule and trailing icon (e.g. View Gallery +).
  *
  * Renders <a> when `href` is set, otherwise <button>. With `inert`, renders a
@@ -88,7 +89,7 @@ const variants: Record<Variant, string> = {
     'size-(--size-hero-next) items-center justify-center rounded-full border bg-transparent transition-colors duration-(--duration-fast)',
     dark
       ? 'border-white text-white hover:bg-white hover:text-ink'
-      : 'border-ink text-ink hover:bg-ink hover:text-white',
+      : 'border-ink/30 text-ink hover:border-red hover:bg-red hover:text-white',
   ].join(' '),
   underline: [
     'text-control items-center justify-between gap-[12px] border-b bg-transparent pb-[10px] max-lg:h-(--size-button-height) max-lg:pb-0',

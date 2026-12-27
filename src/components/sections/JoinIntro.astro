@@ -1,7 +1,7 @@
 ---
 /**
  * JoinIntro: the intro of Join Us, told like Home's All Projects stage but about the people. The text
- * scrolls up to the middle of the screen and holds there while photos of people at work rise from
+ * scrolls up to the middle of the screen and holds there while photos of the team, at work and out together, rise from
  * below the screen, past it and out at the top; then the section after it slides up over the held screen while
  * the text sinks back a little and fades.
  * Hovering a photo fades the other photos and the text.
@@ -17,7 +17,7 @@
  *   id          Id of the section, for the hero's arrow.
  *   paragraphs  The intro.
  *   photo       The photo of the static layout.
- *   photos      Photos of people at work, floated in this order.
+ *   photos      Photos of the team, floated in this order.
  */
 import Image from '@/components/ui/Image.astro';
 import StageCard from '@/components/ui/StageCard.astro';
@@ -33,58 +33,62 @@ interface Props {
 
 const { id, paragraphs, photo, photos } = Astro.props;
 
-/** Where each photo floats, in the photos' order. No entry is under 0.45, so every one rises in from below. */
+/**
+ * Where each photo floats, in the photos' order. On desktop they rise in a lane on either side of the text;
+ * only three (x 25, 60 and 63) pass over its edge, one at a time. No entry is under 0.45, so every one rises in from below.
+ */
 const board: CardSpots[] = [
   {
-    desktop: { x: 4, w: 230, z: 4, s: 1.15, e: 0.45 },
-    phone: { x: 4, w: 130, z: 4, s: 1.15, e: 0.45 },
+    desktop: { x: 2.5, w: 205, z: 4, s: 1.1, e: 0.45 },
+    phone: { x: 4, w: 78, z: 4, s: 1.1, e: 0.45 },
   },
   {
-    desktop: { x: 78, w: 200, z: 4, s: 0.85, e: 0.6 },
-    phone: { x: 62, w: 110, z: 4, s: 0.85, e: 0.67 },
+    desktop: { x: 77, w: 205, z: 4, s: 0.9, e: 0.66 },
+    phone: { x: 73, w: 85, z: 4, s: 0.9, e: 0.75 },
   },
   {
-    desktop: { x: 10, w: 220, z: 4, s: 0.85, e: 0.83 },
-    phone: { x: 26, w: 140, z: 4, s: 1.15, e: 0.91 },
+    desktop: { x: 2.5, w: 200, z: 4, s: 1.1, e: 0.93 },
   },
   {
-    desktop: { x: 71, w: 240, z: 4, s: 1.15, e: 1.02 },
-    phone: { x: 52, w: 125, z: 4, s: 0.85, e: 1.14 },
+    desktop: { x: 63, w: 165, z: 4, s: 1, e: 1.08 },
+    phone: { x: 4, w: 81, z: 4, s: 1.1, e: 1.05 },
   },
   {
-    desktop: { x: 6, w: 200, z: 4, s: 1.15, e: 1.22 },
-    phone: { x: 6, w: 110, z: 4, s: 1.15, e: 1.38 },
+    desktop: { x: 6, w: 215, z: 4, s: 1.1, e: 1.42 },
+    phone: { x: 73, w: 85, z: 4, s: 0.9, e: 1.35 },
   },
   {
-    desktop: { x: 66, w: 230, z: 4, s: 0.85, e: 1.4 },
-    phone: { x: 48, w: 130, z: 4, s: 1.15, e: 1.6 },
+    desktop: { x: 75, w: 220, z: 4, s: 0.9, e: 1.22 },
+    phone: { x: 4, w: 81, z: 4, s: 1.1, e: 1.65 },
   },
   {
-    desktop: { x: 17, w: 190, z: 4, s: 1.15, e: 1.6 },
-    phone: { x: 10, w: 105, z: 4, s: 0.85, e: 1.81 },
+    desktop: { x: 79, w: 195, z: 4, s: 0.9, e: 1.72 },
+    phone: { x: 73, w: 81, z: 4, s: 0.9, e: 1.95 },
   },
   {
-    desktop: { x: 1, w: 230, z: 4, s: 0.85, e: 1.76 },
-    phone: { x: 40, w: 135, z: 4, s: 0.85, e: 2.05 },
+    desktop: { x: 25, w: 165, z: 4, s: 1, e: 1.86 },
   },
   {
-    desktop: { x: 82, w: 200, z: 4, s: 1.15, e: 1.96 },
-    phone: { x: 64, w: 110, z: 4, s: 1.15, e: 2.27 },
+    desktop: { x: 2.5, w: 215, z: 4, s: 1.1, e: 1.95 },
+    phone: { x: 4, w: 81, z: 4, s: 1.1, e: 2.25 },
   },
   {
-    desktop: { x: 62, w: 220, z: 4, s: 1.15, e: 2.17 },
-    phone: { x: 4, w: 130, z: 4, s: 1.15, e: 2.5 },
-  },
-  { desktop: { x: 16, w: 200, z: 4, s: 0.85, e: 2.31 } },
-  {
-    desktop: { x: 74, w: 220, z: 4, s: 0.85, e: 2.53 },
-    phone: { x: 46, w: 130, z: 4, s: 0.85, e: 2.7 },
+    desktop: { x: 75, w: 210, z: 4, s: 0.9, e: 2.22 },
   },
   {
-    desktop: { x: 5, w: 200, z: 4, s: 1.15, e: 2.72 },
-    phone: { x: 14, w: 110, z: 4, s: 1.15, e: 2.93 },
+    desktop: { x: 8, w: 190, z: 4, s: 1.1, e: 2.42 },
+    phone: { x: 73, w: 83, z: 4, s: 0.9, e: 2.55 },
   },
-  { desktop: { x: 62, w: 190, z: 4, s: 1.15, e: 2.93 } },
+  {
+    desktop: { x: 60, w: 160, z: 4, s: 1, e: 2.6 },
+  },
+  {
+    desktop: { x: 74, w: 210, z: 4, s: 0.9, e: 2.72 },
+    phone: { x: 4, w: 78, z: 4, s: 1.1, e: 2.85 },
+  },
+  {
+    desktop: { x: 2.5, w: 210, z: 4, s: 1.1, e: 2.88 },
+  },
 ];
 
 const cards = board.flatMap((spots, index) => {
@@ -111,7 +115,7 @@ const cards = board.flatMap((spots, index) => {
       <div
         data-stage-leave
         data-join-text
-        class="mx-auto flex max-w-[max(58rem,64vw)] flex-col gap-xl text-center text-statement text-ink will-change-[transform,opacity] max-[22rem]:text-heading-xs"
+        class="mx-auto flex max-w-[34rem] flex-col gap-lg text-center text-heading-xs text-ink will-change-[transform,opacity] lg:max-w-[min(44vw,52.8rem)] lg:text-heading-sm"
       >
         {paragraphs.map((paragraph) => (
           <p class="m-0 [text-wrap:balance]">{paragraph}</p>
