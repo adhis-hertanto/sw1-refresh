@@ -59,6 +59,7 @@ interface Geometry {
 
 function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): void {
   const cards = Array.from(primary.querySelectorAll<HTMLElement>('[data-explore-card]'));
+  const ratios = cards.map((card) => Number(card.dataset.ratio) || 4 / 3);
   const tiles: HTMLElement[] = [primary];
   let geometry: Geometry | null = null;
   let width = 0;
@@ -95,7 +96,7 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
   function measure(): Geometry {
     const name: ExploreLayoutName = width < MOBILE_MAX_WIDTH ? 'mobile' : 'desktop';
     const scale = name === 'mobile' ? 1 : Math.max(width / DESKTOP_REFERENCE_WIDTH, MIN_SCALE);
-    const layout = exploreLayout(name, cards.length);
+    const layout = exploreLayout(name, ratios);
     const tileWidth = layout.tileWidth * scale;
     const tileHeight = layout.tileHeight * scale;
     const overhangX = layout.overhangX * scale;
@@ -155,7 +156,7 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     }
 
     if (!previous) {
-      const start = exploreLayout(next.name, cards.length).start;
+      const start = exploreLayout(next.name, ratios).start;
       ox = start.x * next.scale;
       oy = start.y * next.scale;
     } else {

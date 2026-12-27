@@ -8,7 +8,7 @@
  * Props
  *   project  ProjectSummary to link to
  *   variant  'related' 16:10 image, sized by the Related projects grid around it
- *            'grid'    image in its own proportions (4:3 without one) with a larger name, sized by the Projects grid around it
+ *            'grid'    4:3 image with a larger name, sized by the Projects grid around it
  *   sizes    Optional `sizes` for the image (the grid variant varies in width)
  */
 import CardName from '@/components/ui/CardName.astro';
@@ -25,12 +25,10 @@ interface Props {
 const { project, variant = 'related', sizes } = Astro.props;
 const { thumbnail } = project;
 
-const ratio =
-  variant === 'related'
-    ? '16 / 10'
-    : thumbnail?.width && thumbnail.height
-      ? `${thumbnail.width} / ${thumbnail.height}`
-      : '4 / 3';
+const frames = {
+  related: 'aspect-16/10',
+  grid: 'aspect-4/3',
+};
 ---
 
 <a href={withBase(`/projects/${project.slug}`)} draggable="false" class="group block text-ink">
@@ -38,8 +36,7 @@ const ratio =
     data-appear-reveal
     data-project-photos={JSON.stringify(project.photos.map(withBase))}
     data-expand-to={project.hero ? withBase(project.hero) : undefined}
-    class="relative overflow-hidden bg-placeholder-light"
-    style={{ aspectRatio: ratio }}
+    class:list={['relative overflow-hidden bg-placeholder-light', frames[variant]]}
   >
     <Image
       src={thumbnail?.src}

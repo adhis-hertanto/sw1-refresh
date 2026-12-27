@@ -2,7 +2,7 @@
 /**
  * ProjectsExplore: the Explore view of /projects. A full-viewport, infinitely pannable
  * canvas: light grey ground with a hairline grid, the large ghost "Projects" title and
- * every project card scattered over it. The explore-canvas island pans it (drag, wheel,
+ * every project card scattered over it, each photo in its own proportions. The explore-canvas island pans it (drag, wheel,
  * touch, arrow keys), repeats the tile so the canvas never ends, dims the other cards on
  * hover and shows its title in the red site cursor. Cards scale up from nothing as they come into
  * view and drift slightly with the mouse, like Home's projects stage. The
@@ -14,7 +14,7 @@
  *
  * Props
  *   projects  All projects, in list order
- * Hooks: data-explore-canvas, data-explore-tile, data-explore-card (+ data-index).
+ * Hooks: data-explore-canvas, data-explore-tile, data-explore-card (+ data-index, data-ratio).
  * Hidden (not removed) while the Grid view is showing.
  */
 import GridGround from '@/components/ui/GridGround.astro';
@@ -29,7 +29,10 @@ interface Props {
 }
 
 const { projects } = Astro.props;
-const layout = exploreLayout('desktop', projects.length);
+const ratioOf = ({ thumbnail }: ProjectSummary): number =>
+  thumbnail?.width && thumbnail.height ? thumbnail.width / thumbnail.height : 4 / 3;
+const ratios = projects.map(ratioOf);
+const layout = exploreLayout('desktop', ratios);
 ---
 
 <section data-view-panel class="h-dvh in-data-view-grid:hidden" aria-label="Projects, explore view">
@@ -64,6 +67,7 @@ const layout = exploreLayout('desktop', projects.length);
             draggable="false"
             data-explore-card
             data-index={index}
+            data-ratio={ratios[index]?.toFixed(4)}
             data-title={project.title}
             class="group/card absolute top-0 left-0 block transition-opacity duration-(--duration-base) ease-(--ease-out) group-data-dragging/canvas:cursor-grabbing group-data-dim/canvas:not-data-active:opacity-45"
             style={

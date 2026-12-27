@@ -1,12 +1,10 @@
 ---
 /**
  * ProjectsGrid: the Grid view of /projects. A large "Projects" title with the project count
- * as a grey superscript, then every project as a photo in its own proportions with its name underneath, lined up along the
- * top of each row. One
+ * as a grey superscript, then every project as a 4:3 photo with its name underneath. One
  * column on phones, two on tablets, four from lg. Some projects are twice as wide so the
  * rows vary: on tablets every third card (a wide card, then a pair); on desktop a repeating
  * run of 14 cards with the 1st and 10th wide (rows of 2+1+1, 1+1+1+1, 1+1+2, 1+1+1+1).
- * An upright photo is never the wide one on desktop, where it would be taller than the screen: the card next to it is.
  *
  * Every card is in the HTML, so the page needs no JavaScript.
  *
@@ -25,22 +23,9 @@ interface Props {
 
 const { projects } = Astro.props;
 
-const isUpright = (index: number): boolean => {
-  const photo = projects[index]?.thumbnail;
-  return !!photo?.width && !!photo.height && photo.height > photo.width;
-};
-/** The wide card of each three-card row on desktop: the first or the last, or its neighbour if that one is upright. */
-const wideCards = new Set(
-  projects.flatMap((_, index) => {
-    if (index % 14 === 0) return [isUpright(index) ? index + 1 : index];
-    if (index % 14 === 9) return [isUpright(index) ? index - 1 : index];
-    return [];
-  }),
-);
-
 const items = projects.map((project, index) => {
   const wideOnTablet = index % 3 === 0;
-  const wideOnDesktop = wideCards.has(index);
+  const wideOnDesktop = index % 14 === 0 || index % 14 === 9;
   return {
     project,
     class: wideOnTablet

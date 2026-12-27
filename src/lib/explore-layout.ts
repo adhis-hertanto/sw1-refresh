@@ -3,7 +3,8 @@
  *
  * The canvas repeats one "tile" that holds every project card. Positions come from the
  * design board's deterministic maths (a linear congruential generator, seed 7), so the
- * layout is identical on every build. Two layouts exist: desktop (cards at design size)
+ * layout is identical on every build. Each card keeps its photo's own proportions, at the area of the board's
+ * card in that place, and stays inside its cell so no two cards overlap. Two layouts exist: desktop (cards at design size)
  * and mobile (cards at 46% in a smaller tile). Everything here is in design units; the
  * canvas island multiplies by a scale to fit the viewport.
  */
@@ -48,8 +49,12 @@ const PARAMS: Record<
   mobile: { tileWidth: 1100, tileHeight: 1250, scale: 0.46, start: { x: -60, y: -80 } },
 };
 
-/** Builds the layout for `count` cards (row-major, in list order). */
-export function exploreLayout(name: ExploreLayoutName, count: number): ExploreLayout {
+/** The most of its cell a card may take, each way, and the least space to the next card (design units at scale 1). */
+const MAX_SHARE = 0.86;
+const GAP = 40;
+
+/** Builds the layout for one card per photo proportion (width / height; row-major, in list order). */
+export function exploreLayout(name: ExploreLayoutName, ratios: readonly number[]): ExploreLayout {
   const { tileWidth, tileHeight, scale, start } = PARAMS[name];
   const cellWidth = tileWidth / COLUMNS;
   const cellHeight = tileHeight / ROWS;
@@ -59,16 +64,22 @@ export function exploreLayout(name: ExploreLayoutName, count: number): ExploreLa
     return seed / 233280;
   };
 
-  const items = Array.from({ length: count }, (_, i): ExploreItem => {
+  const items = ratios.map((ratio, i): ExploreItem => {
     const column = i % COLUMNS;
     const row = Math.floor(i / COLUMNS);
     const [baseWidth, baseHeight] = SIZES[(i * 7 + row) % SIZES.length] ?? DEFAULT_SIZE;
-    const width = Math.round(baseWidth * scale);
-    const height = Math.round(baseHeight * scale);
+    const fittedWidth = Math.min(
+      Math.sqrt(baseWidth * baseHeight * ratio) * scale,
+      cellWidth * MAX_SHARE,
+      cellHeight * MAX_SHARE * ratio,
+    );
+    const width = Math.round(fittedWidth);
+    const height = Math.round(fittedWidth / ratio);
+    const roomX = Math.max(0, cellWidth - width - GAP * scale);
     const x = Math.round(
       column * cellWidth +
         (row % 2 ? cellWidth * 0.35 : 0) +
-        random() * Math.max(0, cellWidth * 0.55 - width * 0.4),
+        random() * Math.min(roomX, Math.max(0, cellWidth * 0.55 - width * 0.4)),
     );
     const y = Math.round(row * cellHeight + random() * Math.max(0, cellHeight - height) * 0.8);
     return { x: x % tileWidth, y: y % tileHeight, width, height };
