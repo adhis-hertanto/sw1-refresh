@@ -35,10 +35,10 @@ const hasRight = body.length > 0 || testimonial !== null;
       <div class="min-w-0 lg:col-span-3">
         {specs.length > 0 && (
           <>
-            <Heading level={2} size="details-title" class="mb-[14px]">
+            <Heading level={2} size="details-title" class="mb-[10px]">
               Project details
             </Heading>
-            <dl class="m-0">
+            <dl class="m-0 border-t border-rule pt-[10px]">
               {specs.map((spec) => (
                 <div class="grid grid-cols-2 gap-x-sm pb-(--size-spec-row-pad) last:pb-0 lg:grid-cols-3">
                   <Text as="dt" size="spec-row" tone="faint">
@@ -57,11 +57,11 @@ const hasRight = body.length > 0 || testimonial !== null;
             <Heading
               level={3}
               size="details-title"
-              class:list={['mb-[14px]', specs.length > 0 && 'mt-(--size-info-block-gap)']}
+              class:list={['mb-[10px]', specs.length > 0 && 'mt-(--size-info-block-gap)']}
             >
               Services
             </Heading>
-            <ul class="m-0 flex list-none flex-wrap gap-2xs p-0">
+            <ul class="m-0 flex list-none flex-wrap gap-2xs border-t border-rule p-0 pt-[16px]">
               {services.map((service) => (
                 <Chip as="li" variant="service">
                   {service}

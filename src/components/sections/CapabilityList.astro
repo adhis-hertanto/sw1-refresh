@@ -2,8 +2,8 @@
 /**
  * CapabilityList: white section with a large heading, then the ten capabilities as a list
  * of big names (separated by hairlines) beside a sticky photo. The row that has scrolled to the
- * middle of the screen is the active one: its name turns black (the others stay pale grey), a northeast
- * arrow appears at its end and that capability's photo opens over the last one from its centre.
+ * middle of the screen is the active one: its name turns black (the others stay pale grey), a round northeast
+ * arrow button appears at its end and that capability's photo opens over the last one from its centre.
  * Hovering another name makes that one active until the pointer leaves the list or the page scrolls.
  * On desktop a row can be hovered and clicked across the full width, photo column included.
  * Every name links to its capability page.
@@ -58,9 +58,9 @@ const { heading, services } = Astro.props;
               <span class="text-capability-name">{service.title}</span>
               <span
                 aria-hidden="true"
-                class="flex size-(--size-cap-button) flex-none items-center justify-end opacity-0 transition-opacity duration-[0.35s] ease-out group-data-active:opacity-100"
+                class="flex size-(--size-cap-button) flex-none items-center justify-center rounded-[50%] bg-grey-100 text-ink opacity-0 transition-opacity duration-[0.35s] ease-out group-data-active:opacity-100"
               >
-                <Icon name="arrow-up-right" class="size-[85%] translate-x-[20%]" />
+                <Icon name="arrow-up-right" class="size-(--size-cap-icon)" />
               </span>
             </a>
           </li>
