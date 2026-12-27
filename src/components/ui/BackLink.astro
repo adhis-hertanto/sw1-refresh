@@ -1,0 +1,68 @@
+---
+/**
+ * BackLink: the link back to a page's parent (an article to Insights, a role to Join us): a left arrow, then the
+ * label. On hover or focus a line draws out under the label and the arrow flies out to the left as a second one
+ * follows it in, like the names of the cards (CardName).
+ *
+ * Props
+ *   href   Where it goes
+ *   label  Its text
+ */
+import Icon from '@/components/ui/Icon.astro';
+import { withBase } from '@/lib/paths';
+
+interface Props {
+  href: string;
+  label: string;
+  class?: string;
+}
+
+const { href, label, class: className } = Astro.props;
+---
+
+<a
+  href={withBase(href)}
+  data-back-link
+  data-appear-words
+  class:list={[
+    'inline-flex items-center gap-2xs self-start text-grid-caption text-ink no-underline',
+    className,
+  ]}
+>
+  <span data-back-arrow aria-hidden="true" class="relative size-[1.15em] shrink-0 overflow-hidden">
+    <Icon name="arrow-left" class="size-full" />
+    <Icon name="arrow-left" class="absolute top-0 left-full size-full" />
+  </span>
+  <span data-back-label>{label}</span>
+</a>
+
+<style>
+  [data-back-label] {
+    padding-bottom: 0.1em;
+    background: linear-gradient(currentcolor, currentcolor) no-repeat 100% 100% / 0 1px;
+    transition: background-size var(--duration-slow) var(--ease-out-expo);
+  }
+  [data-back-arrow] > :global(svg) {
+    transition: translate var(--duration-slow) var(--ease-out-expo);
+  }
+  [data-back-link]:focus-visible {
+    [data-back-label] {
+      background-position: 0 100%;
+      background-size: 100% 1px;
+    }
+    [data-back-arrow] > :global(svg) {
+      translate: -100%;
+    }
+  }
+  @media (hover: hover) {
+    [data-back-link]:hover {
+      [data-back-label] {
+        background-position: 0 100%;
+        background-size: 100% 1px;
+      }
+      [data-back-arrow] > :global(svg) {
+        translate: -100%;
+      }
+    }
+  }
+</style>

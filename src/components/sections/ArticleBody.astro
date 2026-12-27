@@ -8,10 +8,9 @@
  *   post       The article (body blocks)
  *   backLabel  Label of the back link
  */
+import BackLink from '@/components/ui/BackLink.astro';
 import Container from '@/components/layout/Container.astro';
-import Icon from '@/components/ui/Icon.astro';
 import Image from '@/components/ui/Image.astro';
-import Link from '@/components/ui/Link.astro';
 import Text from '@/components/ui/Text.astro';
 import type { Post } from '@/lib/types';
 
@@ -24,13 +23,11 @@ const { post, backLabel } = Astro.props;
 ---
 
 <Container class="page-grid gap-y-(--size-article-gap) pt-(--size-article-body-top) pb-(--size-grid-bottom)">
-  <Link
+  <BackLink
     href="/insights"
-    class="col-span-4 flex items-center gap-[0.625rem] self-start text-article-card-text sm:col-span-2 lg:col-span-3 lg:gap-[0.75rem]"
-  >
-    <Icon name="arrow-left" size={20} />
-    {backLabel}
-  </Link>
+    label={backLabel}
+    class="col-span-4 justify-self-start sm:col-span-2 lg:col-span-3"
+  />
   <div class="col-span-4 flex flex-col gap-(--size-article-gap) sm:col-span-6 lg:col-span-7 lg:col-start-5">
     {post.body.map((block) =>
       block.type === 'text' ? (
