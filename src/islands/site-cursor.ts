@@ -9,7 +9,7 @@
  *                                    while dragging, nor over links, buttons, fields and
  *                                    [data-cursor-ignore].
  * - Becomes a chip holding the text of the [data-cursor-chip="text"] element under the pointer, kept
- *   inside the window's side edges.
+ *   inside the window's side edges. With data-cursor-chip-plain it has no arrow ("Drag").
  *   setCursorChip(text | null) does the same for islands that track their own hover (Explore canvas).
  * - Grows slightly over links and anything else to click that has no arrow or chip of its own (data-link).
  * - Shrinks away over [data-cursor-hide] elements (buttons, whose icon or label it would cover: their own hover fill shows where the pointer is).
@@ -102,8 +102,12 @@ function setUp(root: HTMLElement): void {
   };
 
   refresh = (): void => {
-    const name = ownChip ?? target?.closest<HTMLElement>('[data-cursor-chip]')?.dataset.cursorChip;
+    const holder = ownChip === null ? target?.closest<HTMLElement>('[data-cursor-chip]') : null;
+    const name = ownChip ?? holder?.dataset.cursorChip;
     root.toggleAttribute('data-chip', Boolean(name));
+    // The arrow stays or stays away while the chip shrinks.
+    if (name)
+      root.toggleAttribute('data-chip-plain', holder?.hasAttribute('data-cursor-chip-plain') ?? false);
     if (name && name !== chipText.textContent) {
       chipText.textContent = name;
       chipReach = pill.offsetWidth / 2 + CHIP_MARGIN;

@@ -7,8 +7,8 @@
  * - The row drifts slowly to the left by itself while it is on screen, on every device. It waits while it is
  *   held and while it has the keyboard's focus. Not under reduced motion.
  * - A step or a drag lands on an item already moving at the drift's speed, so the row never stops.
- * - Let go after a drag, it glides on a little, then locks the nearest item to the track's start edge
- *   (at once under reduced motion).
+ * - Let go after a drag, it glides on a little, then locks the next item in that direction to the track's start
+ *   edge (at once under reduced motion); a drag that hardly moved the row goes back to where it was.
  * - Inside a CircleCursor, a click on its left or right half locks the next item on that side
  *   (`cursor:prev` / `cursor:next`). So do [data-carousel-prev="<id>"] / [data-carousel-next="<id>"] buttons.
  * - [data-loop-counter="<id>"] shows the number of the item at the start edge ("01"), and the thumb in
@@ -119,6 +119,14 @@ function setUp(track: HTMLElement): void {
   };
   const lockNearest = (speed = 0): void => lock(Math.round(-(state.x + speed * GLIDE) / pitch));
 
+  /** After a drag: the next item the way the row was dragged, further on after a flick. */
+  const lockAfterDrag = (from: number, speed: number): void => {
+    const position = -(state.x + speed * GLIDE) / pitch;
+    const moved = position + from / pitch;
+    if (Math.abs(moved) < NEAR / 2) lockNearest();
+    else lock(moved > 0 ? Math.ceil(position - NEAR / 2) : Math.floor(position + NEAR / 2));
+  };
+
   const step = (direction: 1 | -1): void => {
     const position = -state.x / pitch;
     if (!free) lock(slot + direction);
@@ -193,10 +201,10 @@ function setUp(track: HTMLElement): void {
   });
   const release = (event: PointerEvent): void => {
     if (!drag || event.pointerId !== drag.id) return;
-    const { moved } = drag;
+    const { moved, from } = drag;
     drag = null;
     track.removeAttribute('data-dragging');
-    if (moved) lockNearest(event.timeStamp - last.time < REST ? last.speed : 0);
+    if (moved) lockAfterDrag(from, event.timeStamp - last.time < REST ? last.speed : 0);
     // A press without a drag may have stopped the row on its way to an item.
     else if (!free) lock(slot);
     dragged = moved;
