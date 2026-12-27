@@ -13,7 +13,12 @@ const [studio, team] = await Promise.all([getPage('studio'), getTeam()]);
 ---
 
 <BaseLayout title="Studio" description={studio.intro}>
-  <PageHero title={studio.title} subtitle={studio.tagline} image={studio.hero} />
-  <Overview lead={studio.intro} />
+  <PageHero
+    title={studio.title}
+    subtitle={studio.tagline}
+    image={studio.hero}
+    detail={{ label: 'Who we are', next: 'studio-overview' }}
+  />
+  <Overview lead={studio.intro} sectionId="studio-overview" />
   <TeamGrid members={team} />
 </BaseLayout>

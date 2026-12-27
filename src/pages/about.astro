@@ -14,12 +14,18 @@ const about = await getPage('about');
 ---
 
 <BaseLayout title={about.title} description={about.intro}>
-  <PageHero title={about.title} subtitle={about.tagline} image={about.hero} />
+  <PageHero
+    title={about.title}
+    subtitle={about.tagline}
+    image={about.hero}
+    detail={{ label: 'Who we are', next: 'our-story' }}
+  />
   <AboutStory
     eyebrow={about.storyEyebrow}
     lead={about.intro}
     paragraphs={about.story}
     founder={about.founder}
+    sectionId="our-story"
   />
   <ValuesRow heading={about.valuesHeading} values={about.values} />
   <CertificationAccordion

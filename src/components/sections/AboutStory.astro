@@ -10,6 +10,7 @@
  *   lead        the large statement
  *   paragraphs  HTML strings (inline markup only)
  *   founder     { image, name, role }
+ *   sectionId   id of the section, for links that scroll to it
  */
 import Section from '@/components/layout/Section.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
@@ -22,12 +23,14 @@ interface Props {
   lead: string;
   paragraphs: string[];
   founder: AboutPage['founder'];
+  sectionId?: string;
 }
 
-const { eyebrow, lead, paragraphs, founder } = Astro.props;
+const { eyebrow, lead, paragraphs, founder, sectionId } = Astro.props;
 ---
 
 <Section
+  id={sectionId}
   top="md"
   bottom="lg"
   labelledby={eyebrow ? 'about-story-title' : undefined}

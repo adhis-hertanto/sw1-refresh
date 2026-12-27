@@ -11,9 +11,9 @@
  *   title     H1 text
  *   image     Media | null
  *   subtitle  optional one-liner
- *   detail    layout for a page below a parent page (Capability pages): the large H1 sits lower, on a
- *             hairline across the full width; under it the parent page's name with a white square
- *             (links there), the subtitle on two lines, lined up with the nav's links, and a round outlined
+ *   detail    layout for a page below a parent (Capability pages, About, Studio): the large H1 sits lower, on a
+ *             hairline across the full width; under it the parent's name with a white square
+ *             (a link when it has a page, `href`), the subtitle on two lines, lined up with the nav's links, and a round outlined
  *             button with a falling arrow that scrolls to the section with the id `next`. All of it
  *             rests on the bottom edge, as far from it as from the sides
  */
@@ -29,12 +29,19 @@ interface Props {
   title: string;
   image: Media | null;
   subtitle?: string | null;
-  detail?: { label: string; href: string; next: string };
+  detail?: { label: string; href?: string; next: string };
 }
 
 const { title, image, subtitle, detail } = Astro.props;
-/** Just over half the subtitle's length on one line, so short and long ones all take two lines. */
-const subtitleWidth = `${((subtitle?.length ?? 0) * 0.3).toFixed(1)}em`;
+const words = (subtitle ?? '').split(' ');
+/** Characters in the longer line when the subtitle is split over two lines as evenly as possible. */
+const lineLength = Math.min(
+  ...words.map((_, i) => Math.max(words.slice(0, i).join(' ').length, words.slice(i).join(' ').length)),
+);
+/** Room for just that line, so short and long subtitles all take two lines. */
+const subtitleWidth = `${(lineLength * 0.55).toFixed(1)}em`;
+const parentClass =
+  'inline-flex items-center gap-2xs justify-self-start self-start text-label font-regular lg:col-span-3';
 ---
 
 <section data-tone="dark" class="relative h-(--size-hero-height) bg-placeholder-dark text-white">
@@ -73,19 +80,26 @@ const subtitleWidth = `${((subtitle?.length ?? 0) * 0.3).toFixed(1)}em`;
         </Heading>
         <span aria-hidden="true" class="h-px bg-white/28"></span>
         <div class="grid grid-cols-[1fr_auto] content-start gap-x-sm gap-y-md px-(--size-margin-page) pt-sm pb-(--size-margin-page) lg:grid-cols-12">
-          <Link
-            href={detail.href}
-            class="inline-flex items-center gap-2xs justify-self-start self-start text-label font-regular lg:col-span-3"
-          >
-            <span aria-hidden="true" class="size-[0.5rem] bg-white"></span>
-            {detail.label}
-          </Link>
+          {detail.href ? (
+            <Link href={detail.href} class={parentClass}>
+              <span aria-hidden="true" class="size-[0.5rem] bg-white"></span>
+              {detail.label}
+            </Link>
+          ) : (
+            <p class:list={['m-0', parentClass]}>
+              <span aria-hidden="true" class="size-[0.5rem] bg-white"></span>
+              {detail.label}
+            </p>
+          )}
           {subtitle && (
             <p
               style={`max-width: ${subtitleWidth}`}
               class="m-0 text-heading-xs [text-wrap:balance] max-lg:col-span-2 max-lg:row-start-2 lg:col-span-5"
             >
-              {subtitle}
+              {/* Hyphenated words stay in one piece. */}
+              {words.map((word) => (
+                <>{word.includes('-') ? <span class="whitespace-nowrap">{word}</span> : word} </>
+              ))}
             </p>
           )}
           <a
@@ -129,7 +143,7 @@ const subtitleWidth = `${((subtitle?.length ?? 0) * 0.3).toFixed(1)}em`;
   /* The arrow drops out of its own box and comes back in from the top, then rests. */
   @media (prefers-reduced-motion: no-preference) {
     [data-scroll-next] :global(svg) {
-      animation: scroll-next 2.4s infinite;
+      animation: scroll-next 1.8s infinite;
     }
   }
   @keyframes scroll-next {

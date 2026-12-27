@@ -11,7 +11,7 @@
  *   eyebrow     'stacked' only: string | null
  *   paragraphs  'stacked' only: HTML strings (inline markup only); rendered in body size
  *   id          'statement' only: id of the heading, so a page can name the section
- *   sectionId   'stacked' only: id of the section, for links that scroll to it
+ *   sectionId   id of the section, for links that scroll to it
  */
 import Section from '@/components/layout/Section.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
@@ -67,7 +67,7 @@ const {
     )}
   </Section>
 ) : (
-  <Section top="section" bottom="grid" labelledby={id}>
+  <Section id={sectionId} top="section" bottom="grid" labelledby={id}>
     <Heading level={2} size="statement" id={id} class="lg:[text-wrap:pretty] lg:max-w-[73.75rem]">
       {lead}
     </Heading>
