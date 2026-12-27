@@ -7,6 +7,8 @@
  *   words  A text block (heading, paragraph, list item, label, caption ...). Its lines are wiped in from
  *          left to right, one after another, with a CSS mask. The element itself is never moved, faded
  *          or split up, so scripted or scroll-driven motion on it keeps working.
+ *          Text set in columns is one block, wiped in column by column: browsers do not mask a paragraph
+ *          that runs on in the next column.
  *   reveal Image cards and photos: uncovered by a mask that slides from the bottom edge to the top.
  *          They wait until a good part of them is on screen, or the mask would run below the fold.
  *   block  Logos, buttons, form fields and text holding an icon: they rise one step and fade
@@ -114,6 +116,14 @@ const isIconHolder = (el: Element): boolean =>
   !hasOwnText(el) &&
   Array.from(el.children).every((child) => child.localName === 'svg');
 
+/** Paragraphs set in more than one column. */
+const isColumns = (el: Element): boolean =>
+  Number(getComputedStyle(el).columnCount) > 1 &&
+  el.children.length > 0 &&
+  Array.from(el.children).every(
+    (child) => TEXT_TAGS.has(child.tagName) && classify(child as Target) === 'words',
+  );
+
 /** Classifies one element: how it appears, or null when it is a container to look inside. */
 function classify(el: Target): Mode | null {
   if (el.matches(REVEAL)) return 'reveal';
@@ -122,7 +132,7 @@ function classify(el: Target): Mode | null {
     return kind === 'fill' ? 'fade' : kind === 'flow' ? 'reveal' : 'block';
   }
   if (el.matches(PIECE)) return 'block';
-  if (el.matches(WORDS)) return 'words';
+  if (el.matches(WORDS) || isColumns(el)) return 'words';
   if (el.matches('hr')) return 'line';
   // Media and icons (alone, or the shape around them) only fade, so nothing travels over its neighbours.
   if (el.matches(`${RAW_MEDIA}, svg`) || isIconHolder(el)) return 'fade';
@@ -178,16 +188,23 @@ function readLines(el: Target, bleed: number): Line[] {
   if (rects.length === 0) return whole;
   rects.push(...Array.from(el.querySelectorAll('svg'), (icon) => icon.getBoundingClientRect()));
 
-  const rows: { left: number; right: number; top: number; bottom: number }[] = [];
-  for (const rect of rects.sort((a, b) => a.top - b.top)) {
+  const style = getComputedStyle(el);
+  const columns = Number(style.columnCount) || 1;
+  const pitch = (box.width + (parseFloat(style.columnGap) || 0)) / columns;
+  const columnOf = (rect: DOMRect): number =>
+    columns > 1 ? Math.floor((rect.left - box.left + 1) / pitch) : 0;
+
+  const rows: { column: number; left: number; right: number; top: number; bottom: number }[] = [];
+  for (const rect of rects.sort((a, b) => columnOf(a) - columnOf(b) || a.top - b.top)) {
+    const column = columnOf(rect);
     const middle = (rect.top + rect.bottom) / 2;
-    const row = rows.find((item) => middle > item.top && middle < item.bottom);
+    const row = rows.find((item) => item.column === column && middle > item.top && middle < item.bottom);
     if (row) {
       row.left = Math.min(row.left, rect.left);
       row.right = Math.max(row.right, rect.right);
       row.bottom = Math.max(row.bottom, rect.bottom);
     } else {
-      rows.push({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom });
+      rows.push({ column, left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom });
     }
   }
   // The dot of a bullet-list item stands before its first line: that line's wipe starts at the dot.
@@ -195,8 +212,8 @@ function readLines(el: Target, bleed: number): Line[] {
   // Lines meet halfway, so none shows a sliver of the next one early. Undo any scaling the element is under. The outer lines reach the edges of the box (underlines, borders).
   const scale = el.offsetWidth > 0 ? box.width / el.offsetWidth || 1 : 1;
   return rows.map((row, index) => {
-    const above = rows[index - 1];
-    const below = rows[index + 1];
+    const above = rows[index - 1]?.column === row.column ? rows[index - 1] : undefined;
+    const below = rows[index + 1]?.column === row.column ? rows[index + 1] : undefined;
     const top = above ? (above.bottom + row.top) / 2 : Math.min(row.top, box.top) - bleed;
     const bottom = below ? (row.bottom + below.top) / 2 : Math.max(row.bottom, box.bottom) + bleed;
     return {
