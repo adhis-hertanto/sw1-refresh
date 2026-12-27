@@ -1,5 +1,39 @@
 [
   {
+    "id": 604,
+    "slug": "work-life-balance",
+    "type": "post",
+    "date": "",
+    "title": {
+      "rendered": "Work Life Balance"
+    },
+    "excerpt": {
+      "rendered": "<p>High staff morale is now shifting towards the quality of workplace experiences, which are directly influenced by wellness.</p>"
+    },
+    "content": {
+      "rendered": "<p>High staff morale is now shifting towards the quality of workplace experiences, which are directly influenced by wellness. As food is an integral part of Asian culture, it is an important aspect in the planning process. Variety is key – whether they are food choices or where you like to eat, people enjoy having options. And of course, after that delicious plate of Nasi Lemak, employees can choose to burn those calories in the office gym before heading back to their work tasks. SW1 calls this scenario an Adaptive Worklife Experience. “A variety of spaces for people to collaborate, socialise, focus and energise creates a thriving workplace”</p>"
+    },
+    "categories": [],
+    "featured_media": 704,
+    "acf": {
+      "date_label": "",
+      "related_posts": [
+        "an-adaptive-worklife-experience",
+        "flexible-social-future-proof-solutions",
+        "workspace-for-the-future"
+      ]
+    },
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "/images/insights/work-life-balance.webp",
+          "alt_text": ""
+        }
+      ],
+      "wp:term": [[]]
+    }
+  },
+  {
     "id": 601,
     "slug": "an-adaptive-worklife-experience",
     "type": "post",
@@ -8,51 +42,25 @@
       "rendered": "An Adaptive Worklife Experience"
     },
     "excerpt": {
-      "rendered": ""
+      "rendered": "<p>Adaptive workplaces are fully equipped to deal with the everyday ebbs and flows of every individual’s work tasks while providing a future-proof real estate solution for the companies that occupy them.</p>"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Adaptive workplaces are fully equipped to deal with the everyday ebbs and flows of every individual’s work tasks while providing a future-proof real estate solution for the companies that occupy them. We call it an “Adaptive Worklife Experience”. This is how we define it:</p>\n<p>“ADAPTIVE because we design agile, flexible and collaborative spaces which can cater for multiple tasks &amp; headcounts changes that provide a resilient and future-proof real estate solution.</p>\n<p>WORKLIFE because we cater for the multiple generations of people who all have different expectations of the workplace. As we spend so much time at work, our workplace must also enhance our quality of life as needed.</p>\n<p>EXPERIENCE because it is all about communicating Brand Values, Vision and Mission. Everyone that comes to the workplace must have a visceral experience of this.”</p>\n<p>An ADAPTIVE WORKLIFE EXPERIENCE is truly ‘social’ having multiple spaces for people to collaborate, socialise, focus and energies. It represents how we will be working in the future. It will be a true enabler for the workforce and technology is one of the keys to achieving this.</p>\n<p>SW1 strengthens their team to meet expectations for the next decade, employing talented individuals to increase their service offer.</p>"
     },
     "categories": [],
     "featured_media": 701,
     "acf": {
       "date_label": "",
-      "related_posts": []
+      "related_posts": [
+        "flexible-social-future-proof-solutions",
+        "workspace-for-the-future",
+        "what-does-the-future-look-like"
+      ]
     },
     "_embedded": {
       "wp:featuredmedia": [
         {
           "source_url": "/images/insights/an-adaptive-worklife-experience.webp",
-          "alt_text": ""
-        }
-      ],
-      "wp:term": [[]]
-    }
-  },
-  {
-    "id": 602,
-    "slug": "workspace-for-the-future",
-    "type": "post",
-    "date": "",
-    "title": {
-      "rendered": "Workspace for the Future"
-    },
-    "excerpt": {
-      "rendered": ""
-    },
-    "content": {
-      "rendered": ""
-    },
-    "categories": [],
-    "featured_media": 702,
-    "acf": {
-      "date_label": "",
-      "related_posts": []
-    },
-    "_embedded": {
-      "wp:featuredmedia": [
-        {
-          "source_url": "/images/insights/workspace-for-the-future.webp",
           "alt_text": ""
         }
       ],
@@ -68,16 +76,16 @@
       "rendered": "Flexible & Social: Future Proof Solutions"
     },
     "excerpt": {
-      "rendered": ""
+      "rendered": "<p>A truly ‘flexible & social’ workplace has different spaces for people to collaborate, socialise, focus and energise, representing ABW working in the future.</p>"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>A truly ‘flexible &amp; social’ workplace has different spaces for people to collaborate, socialise, focus and energise, representing ABW working in the future. Transition in and out of different work settings (ranging from quiet rooms to meeting tables to social areas with soft seating) throughout the day not only helps to motivate ideation and break down social barriers and power distances but also reduces tension and stress, inducing better work quality by letting people unwind in a safe and comfortable space. Throughout the design process, thinking ahead is vital to protect a client’s real estate investment.</p>"
     },
     "categories": [],
     "featured_media": 703,
     "acf": {
       "date_label": "",
-      "related_posts": []
+      "related_posts": ["workspace-for-the-future", "what-does-the-future-look-like", "a-digital-workplace"]
     },
     "_embedded": {
       "wp:featuredmedia": [
@@ -90,29 +98,29 @@
     }
   },
   {
-    "id": 604,
-    "slug": "work-life-balance",
+    "id": 602,
+    "slug": "workspace-for-the-future",
     "type": "post",
     "date": "",
     "title": {
-      "rendered": "Work Life Balance"
+      "rendered": "Workspace for the Future"
     },
     "excerpt": {
-      "rendered": ""
+      "rendered": "<p>We are living in a unique time where companies are needing to continually offer more complicated, tailored and higher quality solutions to their customers.</p>"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>We are living in a unique time where companies are needing to continually offer more complicated, tailored and higher quality solutions to their customers. This means innovation is a key factor – greater emphasis is placed on generating new ways of thinking about the same problem as well as completely out of the box generation of ideas (ideation). The current workforce is also unique in its diversity as well as demographic. The demands of the workplace have never been higher and design needs to support the function in a simple and direct manner. Flexibility is of course the key and thus new approaches and real estate products are becoming popular.</p>\n<p>Co-work is developing into an essential plug in for companies to augment their real estate needs and address multidisciplinary collaboration. This approach dictates that companies look at their own real estate differently and thus a new type of adaptive workplace is coming to prominence. SW1 is working in conjunction with a Global Tech Giant and Global Co-work Service Provider to augment and provide flexibility for their workplace needs.</p>\n<p>With their unique take on generational demographics, real estate and the workplace, SW1 researches and designs education spaces with the understanding that the seeds of the workplace of the future are planted in the schools, colleges and universities of the present. There is a trend emerging which blurs the lines between education and workplace design of which SW1 are at the forefront. “We’re creating a new type of workplace that improves wellbeing and increases productivity. People determine and inhabit space without boundaries”</p>"
     },
     "categories": [],
-    "featured_media": 704,
+    "featured_media": 702,
     "acf": {
       "date_label": "",
-      "related_posts": []
+      "related_posts": ["what-does-the-future-look-like", "a-digital-workplace", "work-life-balance"]
     },
     "_embedded": {
       "wp:featuredmedia": [
         {
-          "source_url": "/images/insights/work-life-balance.webp",
+          "source_url": "/images/insights/workspace-for-the-future.webp",
           "alt_text": ""
         }
       ],
@@ -128,16 +136,16 @@
       "rendered": "What Does the Future Look Like?"
     },
     "excerpt": {
-      "rendered": ""
+      "rendered": "<p>Despite all the talk about AI (artificial intelligence) and machine learning, when it comes to anticipating the future of the workplace, it is still very much “the primate” that creates and innovates.</p>"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Despite all the talk about AI (artificial intelligence) and machine learning, when it comes to anticipating the future of the workplace, it is still very much “the primate” that creates and innovates.</p>\n<p>Indeed, with AI and machine learning still emerging as usable technologies, we can expect offices to be run by humans for the foreseeable future. What changes is companies’ expectation of their workforce and the workforce’s expectations of their companies. If day-to-day tasks are handled by machines then this places an emphasis on ideas, creativity and thinking. The question for the immediate future is how can designers create workforce environments that stimulate and encourage this.</p>\n<p>What society understands right now is we are all still ‘human’ and we function and operate so much better with natural light, healthy diets, natural surroundings and peace-of-mind. Companies embracing nature, offering childcare, somewhere to keep fit, a variety of food choices and technology to make their working day more focused and efficient are considered as workspaces of the future. “We are creating a new type of workplace that improves wellbeing and increases productivity. People determine and inhabit space without boundaries or inhibition”</p>"
     },
     "categories": [],
     "featured_media": 705,
     "acf": {
       "date_label": "",
-      "related_posts": []
+      "related_posts": ["a-digital-workplace", "work-life-balance", "an-adaptive-worklife-experience"]
     },
     "_embedded": {
       "wp:featuredmedia": [
@@ -158,16 +166,20 @@
       "rendered": "A Digital Workplace"
     },
     "excerpt": {
-      "rendered": ""
+      "rendered": "<p>Adopting a digital workplace helps companies become more efficient by streamlining operations and helping teams operate at peak capacity.</p>"
     },
     "content": {
-      "rendered": ""
+      "rendered": "<p>Adopting a digital workplace helps companies become more efficient by streamlining operations and helping teams operate at peak capacity. SW1 breaks down digital workplaces into three main categories focusing on operations, space and collaboration.</p>\n<p>Digital Operation makes simple day-to-day tasks like gaining access to your office, booking meeting rooms, ordering lunch, locating fellow employees, even your car etc. This makes collaboration and workflows much more efficient. Biometrics (eg. facial recognition), cloud-based services and technology are changing the landscape in this area.</p>\n<p>Digital Space focuses on using digital methods to enhance the space, deliver brand messages, corporate communications and build knowledge and sharing. This aligns company values and training as well as keeps employees informed and focused. Spaces are made more interesting and interactive with touch screens, digital art and interactive content which can blend seamlessly with the interior design.</p>\n<p>Digital Collaboration is a more traditional use of digital technology and if deployed properly will enhance collaboration and idea sharing via presentation, displaying of ideas or data and video conferencing.</p>\n<p>SW1 looks at all three aspects to see how best a company can leverage from technology as a whole. Integration is the key and SW1 works closely with international consultants, content creators as well as creates its own content to deploy and integrate technology into their design solutions.</p>\n<p>“Things are changing fast, with new technology, light, sound and a focus on communal spaces that keep workers happy and engaged”</p>"
     },
     "categories": [],
     "featured_media": 706,
     "acf": {
       "date_label": "",
-      "related_posts": []
+      "related_posts": [
+        "work-life-balance",
+        "an-adaptive-worklife-experience",
+        "flexible-social-future-proof-solutions"
+      ]
     },
     "_embedded": {
       "wp:featuredmedia": [

@@ -28,7 +28,11 @@ const image = post.featuredImage;
     <Heading level={1} size="article-title" class="mt-(--size-article-gap) max-w-[68.75rem]">
       {post.title}
     </Heading>
-    <Text size="insight-date" tone="faint" class="mt-(--size-article-date-gap)">{post.dateLabel}</Text>
+    {post.dateLabel && (
+      <Text size="insight-date" tone="faint" class="mt-(--size-article-date-gap)">
+        {post.dateLabel}
+      </Text>
+    )}
   </Container>
   <div class="relative mt-(--size-article-image-top) h-(--size-article-image-height) overflow-hidden bg-placeholder-light">
     <Image
