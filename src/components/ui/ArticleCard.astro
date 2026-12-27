@@ -1,11 +1,11 @@
 ---
 /**
- * ArticleCard: an article as a 3:2 image, headline, summary and "Read article" arrow link.
+ * ArticleCard: an article as a 3:2 image, published date, headline and "Read article" arrow link.
  * With an article (`href`) the whole card is a link and the headline underlines on hover. Without
  * one it is a plain card: no link, no "Read article" line.
  *
  * Props
- *   post       Post to show (title, excerpt, featured image)
+ *   post       Post to show (title, dateLabel, featured image)
  *   href       Destination, or null/omitted for a card with no article yet
  *   readLabel  Label of the link line ("Read article")
  *   sizes      `sizes` for the image
@@ -45,6 +45,7 @@ const image = post.featuredImage;
       sizes={sizes}
     />
   </span>
+  <Text as="span" size="insight-date" tone="faint" class="-mb-2xs">{post.dateLabel}</Text>
   <Heading
     level={3}
     size="article-card-title"
@@ -52,7 +53,6 @@ const image = post.featuredImage;
   >
     {post.title}
   </Heading>
-  <Text as="span" size="article-card-text" tone="body">{post.excerpt}</Text>
   {href && (
     <span class="flex items-center gap-[0.75rem] text-article-card-text">
       {readLabel}
