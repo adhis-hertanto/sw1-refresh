@@ -60,6 +60,7 @@ export const typeScale = {
   'splash-counter': { size: [110, 200], lineHeight: [110, 200], tracking: [-4.4, -8], weight: 400 },
   'stage-title': { size: [52, 120], lineHeight: [52, 120], tracking: [-1.5, -4], weight: 400 },
   'stage-count': { size: [18, 40], lineHeight: [18, 40], weight: 400 },
+  'hero-headline': { size: [52, 172], lineHeight: [52, 164], tracking: [-2, -7], weight: 400 },
   'grid-title': { size: [80, 200], lineHeight: [72, 180], tracking: [-3, -8], weight: 400 },
   'grid-caption': { size: [15, 17], lineHeight: [20, 22], weight: 400 },
   'capability-name': { size: [26, 36], lineHeight: [32, 42], tracking: [-0.25, -0.5], weight: 400 },

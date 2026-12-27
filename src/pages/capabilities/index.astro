@@ -1,18 +1,18 @@
 ---
 /**
- * Capabilities: the ten capabilities as tabs that change by themselves (with the page H1), then
+ * Capabilities: a large headline over an endless row of the ten capabilities, then
  * Our Approach and Methodology on a dark pinned stage. Content from the "capabilities" page and
  * the services; the footer comes from BaseLayout.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CapabilitiesApproach from '@/components/sections/CapabilitiesApproach.astro';
-import CapabilityTabs from '@/components/sections/CapabilityTabs.astro';
+import CapabilityCarousel from '@/components/sections/CapabilityCarousel.astro';
 import { getPage, getServices } from '@/lib/content';
 
 const [page, services] = await Promise.all([getPage('capabilities'), getServices()]);
 ---
 
 <BaseLayout headerTone="dark" title={page.title} description={page.approach.body}>
-  <CapabilityTabs label="Capabilities" services={services} />
+  <CapabilityCarousel label="Capabilities" services={services} />
   <CapabilitiesApproach approach={page.approach} methodology={page.methodology} />
 </BaseLayout>

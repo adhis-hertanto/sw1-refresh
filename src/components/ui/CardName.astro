@@ -1,0 +1,66 @@
+---
+/**
+ * CardName: the name under a card's picture (ProjectCard, the capability cards). While the link around it is
+ * hovered or focused a line draws out under it and a northeast arrow slides in after it.
+ */
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const lastWord = name.lastIndexOf(' ') + 1;
+---
+
+<span data-card-name>
+  {name.slice(0, lastWord)}
+  {/* The arrow hangs off the last word and takes no room, so nothing moves when it appears. */}
+  <span class="whitespace-nowrap">
+    {name.slice(lastWord)}
+    <span data-card-arrow aria-hidden="true" class="relative inline-block w-0">
+      &#8203;
+      <Icon name="arrow-up-right" class="absolute bottom-[0.18em] left-[0.25em] size-[0.95em]" />
+    </span>
+  </span>
+</span>
+
+<style>
+  /* A background, so the line runs through every line of a long name. */
+  [data-card-name] {
+    padding-bottom: 0.1em;
+    background: linear-gradient(currentcolor, currentcolor) no-repeat 100% 100% / 0 1px;
+    transition: background-size var(--duration-slow) var(--ease-out-expo);
+  }
+  [data-card-arrow] {
+    opacity: 0;
+    translate: -0.35em 0.35em;
+    transition:
+      translate var(--duration-slow) var(--ease-out-expo),
+      opacity var(--duration-base) var(--ease-out);
+  }
+  :global(a:focus-visible) {
+    [data-card-name] {
+      background-position: 0 100%;
+      background-size: 100% 1px;
+    }
+    [data-card-arrow] {
+      opacity: 1;
+      translate: none;
+      transition-delay: 0.15s;
+    }
+  }
+  @media (hover: hover) {
+    :global(a:hover) {
+      [data-card-name] {
+        background-position: 0 100%;
+        background-size: 100% 1px;
+      }
+      [data-card-arrow] {
+        opacity: 1;
+        translate: none;
+        transition-delay: 0.15s;
+      }
+    }
+  }
+</style>

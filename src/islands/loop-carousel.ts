@@ -10,7 +10,11 @@
  * - Let go after a drag, it glides on a little, then locks the nearest item to the track's start edge
  *   (at once under reduced motion).
  * - Inside a CircleCursor, a click on its left or right half locks the next item on that side
- *   (`cursor:prev` / `cursor:next`).
+ *   (`cursor:prev` / `cursor:next`). So do [data-carousel-prev="<id>"] / [data-carousel-next="<id>"] buttons.
+ * - [data-loop-counter="<id>"] shows the number of the item at the start edge ("01"), and the thumb in
+ *   [data-loop-progress="<id>"], one item's share wide, follows the row: what leaves the rail on the right comes
+ *   back on the left (it holds two spans).
+ * - Items may be links: one that gets the keyboard's focus moves to the start edge, and a drag is not a click.
  * - Vertical swipes still scroll the page. Without JavaScript the track is a plain scrolling row.
  */
 import { gsap } from 'gsap';
@@ -58,6 +62,23 @@ function setUp(track: HTMLElement): void {
   /** The last press was a drag, so the click that ends it is not a step. */
   let dragged = false;
 
+  const hooks = (name: string): HTMLElement[] =>
+    track.id ? Array.from(document.querySelectorAll<HTMLElement>(`[${name}="${CSS.escape(track.id)}"]`)) : [];
+  const counters = hooks('data-loop-counter');
+  const thumbs = hooks('data-loop-progress').flatMap((rail) => Array.from(rail.querySelectorAll('span')));
+  const report = (): void => {
+    const count = originals.length;
+    const position = mod(-state.x / pitch, count);
+    const label = String((Math.round(position) % count) + 1).padStart(2, '0');
+    counters.forEach((counter) => {
+      if (counter.textContent !== label) counter.textContent = label;
+    });
+    thumbs.forEach((thumb, index) => {
+      thumb.style.width = `${100 / count}%`;
+      thumb.style.transform = `translate3d(${((position - (index % 2) * count) * 100).toFixed(2)}%, 0, 0)`;
+    });
+  };
+
   const render = (): void => {
     const total = pitch * items.length;
     items.forEach((item, index) => {
@@ -65,10 +86,11 @@ function setUp(track: HTMLElement): void {
       const shown = mod(place + state.x + lead, total) - lead;
       item.style.transform = `translate3d(${(shown - place).toFixed(2)}px, 0, 0)`;
     });
+    report();
   };
 
   /** The drift stands still. */
-  const waits = (): boolean => reduced.matches || track.matches(':focus-visible');
+  const waits = (): boolean => reduced.matches || track.matches(':focus-visible, :has(:focus-visible)');
 
   const lock = (target: number): void => {
     slot = target;
@@ -127,6 +149,7 @@ function setUp(track: HTMLElement): void {
       const copies = originals.map((item) => {
         const copy = item.cloneNode(true) as HTMLElement;
         copy.setAttribute('aria-hidden', 'true');
+        for (const link of [copy, ...copy.querySelectorAll('a')]) if (link.matches('a')) link.tabIndex = -1;
         // Made after the page has started revealing, a copy must not inherit a hidden state: it is just there.
         for (const part of [copy, ...copy.querySelectorAll('[data-appear]')]) {
           part.removeAttribute('data-appear');
@@ -180,9 +203,31 @@ function setUp(track: HTMLElement): void {
   };
   track.addEventListener('pointerup', release);
   track.addEventListener('pointercancel', release);
-  track.addEventListener('click', (event) => {
-    if (dragged) event.stopPropagation();
+  track.addEventListener(
+    'click',
+    (event) => {
+      // A click without a pointer (detail 0) comes from the keyboard.
+      if (!dragged || event.detail === 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    { capture: true },
+  );
+  track.addEventListener('focusin', (event) => {
+    if (
+      !(event.target instanceof Element) ||
+      event.target === track ||
+      !event.target.matches(':focus-visible')
+    )
+      return;
+    const { target } = event;
+    const index = items.findIndex((item) => item.contains(target));
+    if (index < 0) return;
+    // The nearest turn of the row on which this item is at the start edge.
+    lock(index + Math.round((-state.x / pitch - index) / items.length) * items.length);
   });
+  hooks('data-carousel-prev').forEach((button) => button.addEventListener('click', () => step(-1)));
+  hooks('data-carousel-next').forEach((button) => button.addEventListener('click', () => step(1)));
   const region = track.closest('[data-circle-cursor]');
   region?.addEventListener('cursor:prev', () => step(-1));
   region?.addEventListener('cursor:next', () => step(1));

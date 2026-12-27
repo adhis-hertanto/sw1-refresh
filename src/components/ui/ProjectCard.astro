@@ -11,7 +11,7 @@
  *            'grid'    4:3 image with a larger name, sized by the Projects grid around it
  *   sizes    Optional `sizes` for the image (the grid variant varies in width)
  */
-import Icon from '@/components/ui/Icon.astro';
+import CardName from '@/components/ui/CardName.astro';
 import Image from '@/components/ui/Image.astro';
 import { withBase } from '@/lib/paths';
 import type { ProjectSummary } from '@/lib/types';
@@ -24,7 +24,6 @@ interface Props {
 
 const { project, variant = 'related', sizes } = Astro.props;
 const { thumbnail } = project;
-const lastWord = project.title.lastIndexOf(' ') + 1;
 
 const frames = {
   related: 'aspect-16/10',
@@ -57,59 +56,9 @@ const frames = {
       variant === 'grid' ? 'mt-(--size-grid-caption-gap)' : 'mt-xs',
     ]}
   >
-    <span data-card-name>
-      {project.title.slice(0, lastWord)}
-      {/* The arrow hangs off the last word and takes no room, so nothing moves when it appears. */}
-      <span class="whitespace-nowrap">
-        {project.title.slice(lastWord)}
-        <span data-card-arrow aria-hidden="true" class="relative inline-block w-0">
-          &#8203;
-          <Icon name="arrow-up-right" class="absolute bottom-[0.18em] left-[0.25em] size-[0.95em]" />
-        </span>
-      </span>
-    </span>
+    <CardName name={project.title} />
   </span>
 </a>
-
-<style>
-  /* A background, so the line runs through every line of a long name. */
-  [data-card-name] {
-    padding-bottom: 0.1em;
-    background: linear-gradient(currentcolor, currentcolor) no-repeat 100% 100% / 0 1px;
-    transition: background-size var(--duration-slow) var(--ease-out-expo);
-  }
-  [data-card-arrow] {
-    opacity: 0;
-    translate: -0.35em 0.35em;
-    transition:
-      translate var(--duration-slow) var(--ease-out-expo),
-      opacity var(--duration-base) var(--ease-out);
-  }
-  a:focus-visible {
-    [data-card-name] {
-      background-position: 0 100%;
-      background-size: 100% 1px;
-    }
-    [data-card-arrow] {
-      opacity: 1;
-      translate: none;
-      transition-delay: 0.15s;
-    }
-  }
-  @media (hover: hover) {
-    a:hover {
-      [data-card-name] {
-        background-position: 0 100%;
-        background-size: 100% 1px;
-      }
-      [data-card-arrow] {
-        opacity: 1;
-        translate: none;
-        transition-delay: 0.15s;
-      }
-    }
-  }
-</style>
 
 <script>
   import { initCardExpand } from '@/islands/card-expand';

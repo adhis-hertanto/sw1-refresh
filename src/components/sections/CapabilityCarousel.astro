@@ -1,0 +1,117 @@
+---
+/**
+ * CapabilityCarousel: the opening of the Capabilities page, one screen tall. The page's name as a headline
+ * across the page with the number of capabilities at its right end, then a progress rail with "< 01 / 10 >"
+ * beside it, then all capabilities as an endless row of photos with their names, each a link to its page.
+ * The row drifts slowly by itself and can be dragged, swiped or stepped (islands/loop-carousel.ts).
+ *
+ * The photos take the height that is left, up to a set shape; on taller screens the room goes above the rail.
+ * Very low screens have a floor, so the section may then be taller. Without JavaScript the row scrolls sideways.
+ *
+ * Props
+ *   label     The page's name (its H1)
+ *   services  Capabilities in display order (title, slug, hero)
+ */
+import CardName from '@/components/ui/CardName.astro';
+import Carousel from '@/components/ui/Carousel.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Image from '@/components/ui/Image.astro';
+import { withBase } from '@/lib/paths';
+import type { Service } from '@/lib/types';
+
+interface Props {
+  label: string;
+  services: Service[];
+}
+
+const { label, services } = Astro.props;
+const TRACK = 'capabilities-track';
+const total = String(services.length).padStart(2, '0');
+const step =
+  'group/step flex size-(--size-cap-button) cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-ink transition-colors duration-(--duration-fast) hover:bg-red hover:text-white';
+---
+
+<section
+  aria-labelledby="capabilities-title"
+  class="flex h-svh min-h-[34rem] flex-col overflow-hidden bg-white px-(--size-margin-page) pt-[calc(var(--size-header-logo)+var(--size-header-inset)*2+var(--spacing-sm))] pb-sm text-ink lg:min-h-[max(38rem,42vw)]"
+>
+  <div class="flex shrink-0 items-start justify-between whitespace-nowrap">
+    <Heading
+      level={1}
+      size="hero-headline"
+      id="capabilities-title"
+      class="-ml-[0.05em] max-[24.375rem]:text-[13.3vw]"
+    >
+      {label}
+    </Heading>
+    <p data-appear-lead class="m-0 text-hero-headline text-ink-faint max-[24.375rem]:text-[13.3vw]">
+      <span aria-hidden="true">/{total}</span>
+      <span class="sr-only">{services.length} capabilities</span>
+    </p>
+  </div>
+  <div class="mt-auto flex shrink-0 items-center gap-sm pt-sm pb-xs lg:gap-lg">
+    <div
+      data-loop-progress={TRACK}
+      data-appear-skip
+      aria-hidden="true"
+      class="relative h-[2px] min-w-0 flex-1 overflow-hidden bg-rule"
+    >
+      <span class="absolute inset-y-0 left-0 w-[10%] bg-ink"></span>
+      <span class="absolute inset-y-0 left-0 w-[10%] -translate-x-full bg-ink"></span>
+    </div>
+    <div
+      data-appear-block
+      data-cursor-hide
+      class="flex shrink-0 items-center rounded-full bg-grey-100 p-[0.25rem] text-label"
+    >
+      <button type="button" data-carousel-prev={TRACK} aria-label="Previous capability" class={step}>
+        <Icon name="arrow-left" size={18} />
+      </button>
+      <span aria-hidden="true" class="min-w-[4.5rem] text-center tabular-nums">
+        <span data-loop-counter={TRACK}>01</span>
+        <span class="text-ink-faint">{`\u00a0/ ${total}`}</span>
+      </span>
+      <button type="button" data-carousel-next={TRACK} aria-label="Next capability" class={step}>
+        <Icon name="arrow-right" size={18} />
+      </button>
+    </div>
+  </div>
+  <Carousel
+    id={TRACK}
+    label="Capabilities"
+    gap="md"
+    bleed="both"
+    loop
+    class="min-h-0 [&>*]:w-[75%] sm:[&>*]:w-[calc(62.5%-var(--spacing-sm)*0.375)] lg:[&>*]:w-[calc((100%-var(--spacing-sm)*2)/3)]"
+  >
+    {services.map((service, index) => (
+      <a
+        href={withBase(`/capabilities/${service.slug}`)}
+        draggable="false"
+        class="group flex min-h-0 flex-col text-ink"
+      >
+        <span
+          data-appear-reveal
+          data-expand-to={service.hero ? withBase(service.hero.src) : undefined}
+          class="relative block aspect-2/3 min-h-0 shrink overflow-hidden bg-placeholder-light sm:aspect-4/5 lg:aspect-square"
+        >
+          <Image
+            src={service.hero?.src}
+            width={service.hero?.width}
+            height={service.hero?.height}
+            alt=""
+            fill
+            priority={index === 0}
+            placeholderLabel=""
+            sizes="(min-width: 1024px) 45vw, (min-width: 640px) 90vw, 130vw"
+            imgClass="transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-103"
+          />
+        </span>
+        <span data-appear-words class="mt-xs block shrink-0 pr-[1.4em] text-title whitespace-nowrap">
+          <CardName name={service.title} />
+        </span>
+      </a>
+    ))}
+  </Carousel>
+</section>
