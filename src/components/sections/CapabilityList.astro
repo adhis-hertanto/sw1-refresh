@@ -10,7 +10,8 @@
  *
  * Desktop: the photo sits in a narrow left column, pinned near the bottom of the screen while the
  * list scrolls past on the right. Phones: the list is full width and the photo is pinned to the
- * bottom-right corner of the screen over it.
+ * bottom-right corner of the screen over it; the list ends with room for the photo, which comes to rest there
+ * clear of the last names.
  *
  * The first row is active in the markup, so the section reads correctly without JavaScript; the
  * active row and photo are switched by src/islands/capability-list.ts through `data-active`.
@@ -68,7 +69,7 @@ const { heading, services } = Astro.props;
       </ul>
       <div
         aria-hidden="true"
-        class="pointer-events-none sticky bottom-(--size-cap-image-bottom) z-2 h-0 lg:static lg:order-1 lg:col-span-3 lg:flex lg:h-auto lg:flex-col lg:justify-end"
+        class="pointer-events-none sticky bottom-(--size-cap-image-bottom) z-2 mt-[calc((50%-var(--spacing-sm)*0.5)/0.9+var(--spacing-xl))] h-0 sm:mt-[calc((37.5%-var(--spacing-sm)*0.625)/0.9+var(--spacing-xl))] lg:static lg:mt-0 lg:order-1 lg:col-span-3 lg:flex lg:h-auto lg:flex-col lg:justify-end"
       >
         {/* As wide as 2 of 4 columns (3 of 8 on tablets), without a grid: Safari misplaces an absolute child when
             a grid holds nothing else, which made the page wider than the phone. */}
