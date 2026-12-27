@@ -55,6 +55,46 @@
     "width": 1920,
     "height": 933
   },
+  "/images/futurescape/3d-visuals-on-screens.webp": {
+    "width": 1600,
+    "height": 902
+  },
+  "/images/futurescape/cad-plan-on-monitor.webp": {
+    "width": 720,
+    "height": 900
+  },
+  "/images/futurescape/ceiling-hexagon-lights.webp": {
+    "width": 576,
+    "height": 720
+  },
+  "/images/futurescape/designer-at-imac.webp": {
+    "width": 864,
+    "height": 1080
+  },
+  "/images/futurescape/desk-by-city-window.webp": {
+    "width": 720,
+    "height": 900
+  },
+  "/images/futurescape/lounge-media-wall.webp": {
+    "width": 576,
+    "height": 720
+  },
+  "/images/futurescape/pair-with-laptop.webp": {
+    "width": 720,
+    "height": 900
+  },
+  "/images/futurescape/pendant-lights-dark.webp": {
+    "width": 576,
+    "height": 720
+  },
+  "/images/futurescape/presenting-at-screen.webp": {
+    "width": 720,
+    "height": 900
+  },
+  "/images/futurescape/two-colleagues-tablet.webp": {
+    "width": 720,
+    "height": 900
+  },
   "/images/home/hero.webp": {
     "width": 1920,
     "height": 1080
@@ -150,6 +190,62 @@
   "/images/join/intro.webp": {
     "width": 1920,
     "height": 1009
+  },
+  "/images/join/people/choosing-a-book.webp": {
+    "width": 1000,
+    "height": 1000
+  },
+  "/images/join/people/laughing-colleague.webp": {
+    "width": 720,
+    "height": 900
+  },
+  "/images/join/people/listening-in-meeting.webp": {
+    "width": 1000,
+    "height": 563
+  },
+  "/images/join/people/man-at-library-shelves.webp": {
+    "width": 800,
+    "height": 1000
+  },
+  "/images/join/people/pointing-in-meeting.webp": {
+    "width": 1000,
+    "height": 750
+  },
+  "/images/join/people/team-presentation-wide.webp": {
+    "width": 1000,
+    "height": 563
+  },
+  "/images/join/people/team-reviewing-plans.webp": {
+    "width": 1000,
+    "height": 563
+  },
+  "/images/join/people/three-laughing-lounge.webp": {
+    "width": 1000,
+    "height": 563
+  },
+  "/images/join/people/three-walking-corridor.webp": {
+    "width": 960,
+    "height": 720
+  },
+  "/images/join/people/two-men-material-swatches.webp": {
+    "width": 1000,
+    "height": 750
+  },
+  "/images/join/people/whiteboard-session-curtain.webp": {
+    "width": 1000,
+    "height": 563
+  },
+  "/images/join/people/woman-at-bookshelf.webp": {
+    "width": 800,
+    "height": 1000
+  },
+  "/images/join/people/woman-at-lockers.webp": {
+    "width": 540,
+    "height": 720
+  },
+  "/images/join/people/woman-at-pinboard.webp": {
+    "width": 1000,
+    "height": 1000
   },
   "/images/projects/arup/01.webp": {
     "width": 1920,
@@ -1371,16 +1467,36 @@
     "width": 1088,
     "height": 700
   },
-  "/images/sustainability/3.webp": {
-    "width": 1088,
-    "height": 700
+  "/images/sustainability/atrium-greenery-walk.webp": {
+    "width": 576,
+    "height": 720
   },
-  "/images/sustainability/4.webp": {
-    "width": 1088,
-    "height": 700
+  "/images/sustainability/carpet-swatches.webp": {
+    "width": 864,
+    "height": 1080
+  },
+  "/images/sustainability/choosing-fabric.webp": {
+    "width": 576,
+    "height": 720
+  },
+  "/images/sustainability/colour-swatches-and-plan.webp": {
+    "width": 864,
+    "height": 1080
   },
   "/images/sustainability/hero.webp": {
     "width": 1920,
     "height": 933
+  },
+  "/images/sustainability/lobby-man-walking.webp": {
+    "width": 720,
+    "height": 900
+  },
+  "/images/sustainability/material-samples-book.webp": {
+    "width": 576,
+    "height": 720
+  },
+  "/images/sustainability/reviewing-carpet-sample.webp": {
+    "width": 576,
+    "height": 720
   }
 }

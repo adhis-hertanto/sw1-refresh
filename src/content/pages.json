@@ -310,14 +310,20 @@
         "We believe the best outcomes come from trust, respect, and shared ambition. We celebrate wins, learn from challenges, and make space for ideas — with open communication, mutual support, and a genuine commitment to each other’s success."
       ],
       "intro_gallery": [
-        { "url": "/images/join/culture-4.webp", "alt": "" },
-        { "url": "/images/join/hero.webp", "alt": "" },
-        { "url": "/images/join/culture-2.webp", "alt": "" },
-        { "url": "/images/home/whoweare-2.webp", "alt": "" },
-        { "url": "/images/join/culture-3.webp", "alt": "" },
-        { "url": "/images/join/culture-6.webp", "alt": "" },
-        { "url": "/images/join/culture-1.webp", "alt": "" },
-        { "url": "/images/home/whoweare-3.webp", "alt": "" }
+        { "url": "/images/join/people/three-laughing-lounge.webp", "alt": "" },
+        { "url": "/images/join/people/laughing-colleague.webp", "alt": "" },
+        { "url": "/images/join/people/team-reviewing-plans.webp", "alt": "" },
+        { "url": "/images/join/people/woman-at-lockers.webp", "alt": "" },
+        { "url": "/images/join/people/two-men-material-swatches.webp", "alt": "" },
+        { "url": "/images/join/people/pointing-in-meeting.webp", "alt": "" },
+        { "url": "/images/join/people/man-at-library-shelves.webp", "alt": "" },
+        { "url": "/images/join/people/whiteboard-session-curtain.webp", "alt": "" },
+        { "url": "/images/join/people/woman-at-pinboard.webp", "alt": "" },
+        { "url": "/images/join/people/three-walking-corridor.webp", "alt": "" },
+        { "url": "/images/join/people/woman-at-bookshelf.webp", "alt": "" },
+        { "url": "/images/join/people/team-presentation-wide.webp", "alt": "" },
+        { "url": "/images/join/people/choosing-a-book.webp", "alt": "" },
+        { "url": "/images/join/people/listening-in-meeting.webp", "alt": "" }
       ],
       "find_heading": "What you’ll find here:",
       "find": [
@@ -408,22 +414,13 @@
       "hero_tagline": "Design with intention. Build with impact.",
       "intro": "We believe great workplaces shouldn’t cost the planet. At SW1, sustainability isn’t a layer we add — it’s built into how we think, plan, and deliver. From early strategy to final fit-out, we help clients make better choices: for people, for business, and for the environment.",
       "gallery": [
-        {
-          "url": "/images/sustainability/1.webp",
-          "alt": ""
-        },
-        {
-          "url": "/images/sustainability/2.webp",
-          "alt": ""
-        },
-        {
-          "url": "/images/sustainability/3.webp",
-          "alt": ""
-        },
-        {
-          "url": "/images/sustainability/4.webp",
-          "alt": ""
-        }
+        { "url": "/images/sustainability/choosing-fabric.webp", "alt": "" },
+        { "url": "/images/sustainability/1.webp", "alt": "" },
+        { "url": "/images/sustainability/reviewing-carpet-sample.webp", "alt": "" },
+        { "url": "/images/sustainability/2.webp", "alt": "" },
+        { "url": "/images/sustainability/colour-swatches-and-plan.webp", "alt": "" },
+        { "url": "/images/sustainability/atrium-greenery-walk.webp", "alt": "" },
+        { "url": "/images/sustainability/material-samples-book.webp", "alt": "" }
       ],
       "features": [
         {
@@ -438,7 +435,7 @@
             "Collaborating with clients, vendors, and teams to raise the bar"
           ],
           "closing": "Our approach is practical, transparent, and always evolving. We don’t claim perfection — but we’re serious about progress.",
-          "image": null
+          "image": { "url": "/images/sustainability/lobby-man-walking.webp", "alt": "" }
         },
         {
           "heading": "Materials & Methods",
@@ -452,7 +449,7 @@
             "Waste reduction through smart planning and procurement"
           ],
           "closing": "We work closely with suppliers, consultants, and contractors to ensure environmental goals are realistic, measurable, and met.",
-          "image": null
+          "image": { "url": "/images/sustainability/carpet-swatches.webp", "alt": "" }
         }
       ],
       "impact": {
@@ -496,10 +493,18 @@
     },
     "acf": {
       "hero_title": "Futurescape",
-      "hero_image": null,
+      "hero_image": { "url": "/images/futurescape/3d-visuals-on-screens.webp", "alt": "" },
       "hero_tagline": "AI, LLMs and the future of the built environment",
       "intro": "Artificial intelligence is reshaping how we design, plan, and deliver the spaces we live and work in. From early-stage research to sustainability analysis and client communication, new AI tools — particularly Large Language Models (LLMs) — are accelerating the creative and strategic process across the built environment.",
-      "gallery": [null, null, null, null, null, null, null],
+      "gallery": [
+        { "url": "/images/futurescape/presenting-at-screen.webp", "alt": "" },
+        { "url": "/images/futurescape/lounge-media-wall.webp", "alt": "" },
+        { "url": "/images/futurescape/cad-plan-on-monitor.webp", "alt": "" },
+        { "url": "/images/futurescape/ceiling-hexagon-lights.webp", "alt": "" },
+        { "url": "/images/futurescape/two-colleagues-tablet.webp", "alt": "" },
+        { "url": "/images/futurescape/pendant-lights-dark.webp", "alt": "" },
+        { "url": "/images/futurescape/desk-by-city-window.webp", "alt": "" }
+      ],
       "features": [
         {
           "heading": "Intelligence that amplifies human expertise",
@@ -509,7 +514,7 @@
           ],
           "list": [],
           "closing": null,
-          "image": null
+          "image": { "url": "/images/futurescape/designer-at-imac.webp", "alt": "" }
         },
         {
           "heading": "Sustainability through intelligent guidance",
@@ -520,7 +525,7 @@
           ],
           "list": [],
           "closing": null,
-          "image": null
+          "image": { "url": "/images/futurescape/pair-with-laptop.webp", "alt": "" }
         }
       ],
       "impact": null,

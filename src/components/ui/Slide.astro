@@ -3,7 +3,8 @@
  * Slide: one item of a slideshow (the root carries `data-slideshow`; see islands/slideshow.ts).
  * Only the active slide is visible; the island moves `data-active` and aria-hidden. Slides share
  * one grid cell, so the parent (which must be `grid`) is as tall as the tallest slide and the
- * layout never jumps between short and long content. The swap is instant.
+ * layout never jumps between short and long content. The old slide goes at once; the new one
+ * is revealed (islands/appear.ts).
  */
 interface Props {
   active?: boolean;

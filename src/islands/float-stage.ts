@@ -7,7 +7,8 @@
  * place with CSS `position: sticky`; this script only reads the scroll position and writes styles.
  * With H the panel height and `scrolled` how far the page has moved into the stage (0 at its top):
  *   y = H + 40 + (e x H - scrolled - 0.45 H) x s        card top, px below the panel's top edge
- * The 0.45 H head start puts the first cards in view before the panel pins, so it never arrives empty.
+ * The 0.45 H head start puts cards with e under 0.45 in view before the panel pins (Home, so it never
+ * arrives empty); from 0.45 up they all rise in from below the screen (Join Us).
  * `scrolled` stops where the panel unpins, so the last cards leave with it instead of racing ahead.
  * e (entry) and s (speed) come from each card's data-e / data-s (1024px and up) or data-me /
  * data-ms (phones; a card without them is not shown there). A card gets `data-revealed` once its

@@ -1,8 +1,8 @@
 ---
 /**
- * TestimonialSlider: team quotes on a grey band, centred. One quote at a time (instant swap, all
- * quotes share one grid cell so the height never jumps), with a "01 / 04" counter between square
- * previous/next buttons that wrap around. Swipe on touch. The counter is a live region.
+ * TestimonialSlider: team quotes on a grey band, centred. One quote at a time (all quotes share
+ * one grid cell so the height never jumps); each one's lines, photo and name are revealed when it comes up,
+ * as on arrival. A "01 / 04" counter sits between round outlined previous/next buttons that wrap around. Swipe on touch. The counter is a live region.
  *
  * Props
  *   eyebrow  string | null
@@ -50,7 +50,7 @@ const stepping = items.length > 1;
               &ldquo;{item.quote}&rdquo;
             </Text>
             <figcaption class="mt-lg flex flex-col items-center gap-xs">
-              <div class="relative size-(--size-gallery-thumb) overflow-hidden">
+              <div data-appear-reveal class="relative size-(--size-gallery-thumb) overflow-hidden">
                 <Image
                   src={item.photo?.src}
                   width={item.photo?.width}
@@ -76,14 +76,20 @@ const stepping = items.length > 1;
     {stepping && (
       <div class="mt-lg flex items-center justify-center gap-sm">
         <Button
-          variant="square"
-          borderless
+          variant="circle"
           icon="arrow-left"
           label="Previous testimonial"
           data-slideshow-prev
+          data-cursor-hide
         />
         <Counter total={items.length} class="min-w-2xl" />
-        <Button variant="square" borderless icon="arrow-right" label="Next testimonial" data-slideshow-next />
+        <Button
+          variant="circle"
+          icon="arrow-right"
+          label="Next testimonial"
+          data-slideshow-next
+          data-cursor-hide
+        />
       </div>
     )}
   </div>

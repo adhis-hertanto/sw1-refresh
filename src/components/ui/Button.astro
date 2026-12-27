@@ -7,7 +7,7 @@
  *   soft       Light grey block (#F1F1F1, darker on hover), label + icon (document downloads).
  *   outline    Bordered, label + optional icon. Hover inverts. size="sm" for compact controls (Close).
  *   square     Square icon-only control (carousel prev/next). Hover inverts. Needs `label`.
- *              `borderless` makes it a white block with no outline.
+ *   circle     Round outlined icon-only control, like the heroes' scroll button. Hover fills it. Needs `label`.
  *   underline  Text button with a bottom rule and trailing icon (e.g. View Gallery +).
  *
  * Renders <a> when `href` is set, otherwise <button>. With `inert`, renders a
@@ -17,7 +17,7 @@ import type { HTMLAttributes } from 'astro/types';
 import Icon, { type IconName } from './Icon.astro';
 import { withBase } from '@/lib/paths';
 
-type Variant = 'block' | 'soft' | 'outline' | 'square' | 'underline';
+type Variant = 'block' | 'soft' | 'outline' | 'square' | 'circle' | 'underline';
 
 interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
   variant?: Variant;
@@ -25,12 +25,10 @@ interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
   tone?: 'light' | 'dark';
   href?: string | undefined;
   icon?: IconName | false;
-  /** Accessible label; required for square buttons. */
+  /** Accessible label; required for square and circle buttons. */
   label?: string;
   /** Stretch to the container width (block and underline). */
   stretch?: boolean;
-  /** Square only: a white block with no outline (light tone). */
-  borderless?: boolean;
   inert?: boolean;
   class?: string;
 }
@@ -43,7 +41,6 @@ const {
   icon,
   label,
   stretch = false,
-  borderless = false,
   inert = false,
   type = 'button',
   class: className,
@@ -56,6 +53,7 @@ const defaultIcon: Record<Variant, IconName | false> = {
   soft: false,
   outline: false,
   square: 'arrow-right',
+  circle: 'arrow-right',
   underline: 'plus',
 };
 const iconName = icon === undefined ? defaultIcon[variant] : icon;
@@ -82,11 +80,15 @@ const variants: Record<Variant, string> = {
   ].join(' '),
   square: [
     'size-(--size-icon-button) items-center justify-center transition-colors duration-(--duration-fast)',
-    borderless
-      ? 'border-0 bg-white text-ink hover:bg-ink hover:text-white'
-      : dark
-        ? 'border border-white bg-transparent text-white hover:bg-white hover:text-ink'
-        : 'border border-ink bg-white text-ink hover:bg-ink hover:text-white',
+    dark
+      ? 'border border-white bg-transparent text-white hover:bg-white hover:text-ink'
+      : 'border border-ink bg-white text-ink hover:bg-ink hover:text-white',
+  ].join(' '),
+  circle: [
+    'size-(--size-hero-next) items-center justify-center rounded-full border bg-transparent transition-colors duration-(--duration-fast)',
+    dark
+      ? 'border-white text-white hover:bg-white hover:text-ink'
+      : 'border-ink text-ink hover:bg-ink hover:text-white',
   ].join(' '),
   underline: [
     'text-control items-center justify-between gap-[12px] border-b bg-transparent pb-[10px] max-lg:h-(--size-button-height) max-lg:pb-0',
@@ -102,34 +104,36 @@ const iconSize =
     : variant === 'underline' || variant === 'outline' || variant === 'soft'
       ? 16
       : 24;
-const ariaLabel = variant === 'square' ? label : undefined;
+const iconClass = variant === 'circle' ? 'size-[45%]' : undefined;
+const iconOnly = variant === 'square' || variant === 'circle';
+const ariaLabel = iconOnly ? label : undefined;
 ---
 
 {inert ? (
   <span data-appear-block class:list={classes} aria-label={ariaLabel}>
-    {variant !== 'square' && (
+    {!iconOnly && (
       <span>
         <slot />
       </span>
     )}
-    {iconName && <Icon name={iconName} size={iconSize} />}
+    {iconName && <Icon name={iconName} size={iconSize} class={iconClass} />}
   </span>
 ) : href ? (
   <a href={withBase(href)} data-appear-block class:list={classes} aria-label={ariaLabel}>
-    {variant !== 'square' && (
+    {!iconOnly && (
       <span>
         <slot />
       </span>
     )}
-    {iconName && <Icon name={iconName} size={iconSize} />}
+    {iconName && <Icon name={iconName} size={iconSize} class={iconClass} />}
   </a>
 ) : (
   <button type={type} data-appear-block class:list={classes} aria-label={ariaLabel} {...rest}>
-    {variant !== 'square' && (
+    {!iconOnly && (
       <span>
         <slot />
       </span>
     )}
-    {iconName && <Icon name={iconName} size={iconSize} />}
+    {iconName && <Icon name={iconName} size={iconSize} class={iconClass} />}
   </button>
 )}

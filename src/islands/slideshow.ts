@@ -7,8 +7,11 @@
  *   [data-counter-current]          shows the active position, zero-padded ("01"); the total is static markup
  *   [data-slideshow-swipe]          optional: a horizontal swipe (touch or pen) steps next/previous
  *
+ * A new slide's content is revealed like content that scrolls into view (islands/appear.ts).
  * Idempotent.
  */
+
+import { replayAppear } from './appear';
 
 const SWIPE_DISTANCE = 40;
 
@@ -32,6 +35,8 @@ function setUpSlideshow(root: HTMLElement): void {
       slide.setAttribute('aria-hidden', String(i !== index));
     });
     if (counter) counter.textContent = pad(index + 1);
+    const shown = slides[index];
+    if (shown) replayAppear([shown]);
   };
 
   root

@@ -1,8 +1,8 @@
 ---
 /**
  * JoinIntro: the intro of Join Us, told like Home's All Projects stage but about the people. The text
- * scrolls up to the middle of the screen and holds there while photos of the team rise past in front of
- * it; then the section after it slides up over the held screen while
+ * scrolls up to the middle of the screen and holds there while photos of people at work rise from
+ * below the screen, past it and out at the top; then the section after it slides up over the held screen while
  * the text sinks back a little and fades.
  * Hovering a photo fades the other photos and the text.
  *
@@ -17,88 +17,79 @@
  *   id          Id of the section, for the hero's arrow.
  *   paragraphs  The intro.
  *   photo       The photo of the static layout.
- *   photos      Photos of life at the company, floated in this order.
- *   team        The whole team; the portraits shown are picked by slug below.
+ *   photos      Photos of people at work, floated in this order.
  */
 import Image from '@/components/ui/Image.astro';
 import StageCard from '@/components/ui/StageCard.astro';
 import type { CardSpots } from '@/lib/stage-cards';
-import type { Media, TeamMember } from '@/lib/types';
+import type { Media } from '@/lib/types';
 
 interface Props {
   id: string;
   paragraphs: string[];
   photo: Media | null;
   photos: Media[];
-  team: TeamMember[];
 }
 
-const { id, paragraphs, photo, photos, team } = Astro.props;
+const { id, paragraphs, photo, photos } = Astro.props;
 
-/** Each card holds a portrait (the slug of a team member) or, without one, the next photo. */
-const board: (CardSpots & { member?: string })[] = [
+/** Where each photo floats, in the photos' order. No entry is under 0.45, so every one rises in from below. */
+const board: CardSpots[] = [
   {
-    desktop: { x: 4, w: 230, z: 4, s: 1.15, e: -0.2 },
-    phone: { x: 4, w: 130, z: 4, s: 1.15, e: -0.2 },
+    desktop: { x: 4, w: 230, z: 4, s: 1.15, e: 0.45 },
+    phone: { x: 4, w: 130, z: 4, s: 1.15, e: 0.45 },
   },
   {
-    member: 'christine',
-    desktop: { x: 78, w: 200, z: 4, s: 0.85, e: -0.02 },
-    phone: { x: 62, w: 110, z: 4, s: 0.85, e: 0.06 },
+    desktop: { x: 78, w: 200, z: 4, s: 0.85, e: 0.6 },
+    phone: { x: 62, w: 110, z: 4, s: 0.85, e: 0.67 },
   },
   {
-    desktop: { x: 10, w: 220, z: 4, s: 0.85, e: 0.24 },
-    phone: { x: 26, w: 140, z: 4, s: 1.15, e: 0.34 },
+    desktop: { x: 10, w: 220, z: 4, s: 0.85, e: 0.83 },
+    phone: { x: 26, w: 140, z: 4, s: 1.15, e: 0.91 },
   },
   {
-    desktop: { x: 71, w: 240, z: 4, s: 1.15, e: 0.46 },
-    phone: { x: 52, w: 125, z: 4, s: 0.85, e: 0.6 },
+    desktop: { x: 71, w: 240, z: 4, s: 1.15, e: 1.02 },
+    phone: { x: 52, w: 125, z: 4, s: 0.85, e: 1.14 },
   },
   {
-    member: 'hans',
-    desktop: { x: 6, w: 200, z: 4, s: 1.15, e: 0.7 },
-    phone: { x: 6, w: 110, z: 4, s: 1.15, e: 0.88 },
+    desktop: { x: 6, w: 200, z: 4, s: 1.15, e: 1.22 },
+    phone: { x: 6, w: 110, z: 4, s: 1.15, e: 1.38 },
   },
   {
-    desktop: { x: 66, w: 230, z: 4, s: 0.85, e: 0.9 },
-    phone: { x: 48, w: 130, z: 4, s: 1.15, e: 1.14 },
+    desktop: { x: 66, w: 230, z: 4, s: 0.85, e: 1.4 },
+    phone: { x: 48, w: 130, z: 4, s: 1.15, e: 1.6 },
   },
   {
-    member: 'isabelle',
-    desktop: { x: 17, w: 190, z: 4, s: 1.15, e: 1.14 },
-    phone: { x: 10, w: 105, z: 4, s: 0.85, e: 1.38 },
+    desktop: { x: 17, w: 190, z: 4, s: 1.15, e: 1.6 },
+    phone: { x: 10, w: 105, z: 4, s: 0.85, e: 1.81 },
   },
   {
-    desktop: { x: 1, w: 230, z: 4, s: 0.85, e: 1.32 },
-    phone: { x: 40, w: 135, z: 4, s: 0.85, e: 1.66 },
+    desktop: { x: 1, w: 230, z: 4, s: 0.85, e: 1.76 },
+    phone: { x: 40, w: 135, z: 4, s: 0.85, e: 2.05 },
   },
   {
-    member: 'david',
-    desktop: { x: 82, w: 200, z: 4, s: 1.15, e: 1.56 },
-    phone: { x: 64, w: 110, z: 4, s: 1.15, e: 1.92 },
+    desktop: { x: 82, w: 200, z: 4, s: 1.15, e: 1.96 },
+    phone: { x: 64, w: 110, z: 4, s: 1.15, e: 2.27 },
   },
   {
-    desktop: { x: 62, w: 220, z: 4, s: 1.15, e: 1.8 },
-    phone: { x: 4, w: 130, z: 4, s: 1.15, e: 2.18 },
+    desktop: { x: 62, w: 220, z: 4, s: 1.15, e: 2.17 },
+    phone: { x: 4, w: 130, z: 4, s: 1.15, e: 2.5 },
   },
-  { member: 'emily', desktop: { x: 16, w: 200, z: 4, s: 0.85, e: 1.96 } },
+  { desktop: { x: 16, w: 200, z: 4, s: 0.85, e: 2.31 } },
   {
-    desktop: { x: 74, w: 220, z: 4, s: 0.85, e: 2.22 },
-    phone: { x: 46, w: 130, z: 4, s: 0.85, e: 2.42 },
+    desktop: { x: 74, w: 220, z: 4, s: 0.85, e: 2.53 },
+    phone: { x: 46, w: 130, z: 4, s: 0.85, e: 2.7 },
   },
   {
-    member: 'nazneen',
-    desktop: { x: 5, w: 200, z: 4, s: 1.15, e: 2.44 },
-    phone: { x: 14, w: 110, z: 4, s: 1.15, e: 2.68 },
+    desktop: { x: 5, w: 200, z: 4, s: 1.15, e: 2.72 },
+    phone: { x: 14, w: 110, z: 4, s: 1.15, e: 2.93 },
   },
-  { member: 'peter', desktop: { x: 62, w: 190, z: 4, s: 1.15, e: 2.68 } },
+  { desktop: { x: 62, w: 190, z: 4, s: 1.15, e: 2.93 } },
 ];
 
-const queue = [...photos];
-const cards = board.flatMap(({ member, ...spots }) => {
-  const person = member ? team.find(({ slug }) => slug === member) : undefined;
-  const media = member ? person?.photo : queue.shift();
-  return media ? [{ spots, photo: media }] : [];
+const cards = board.flatMap((spots, index) => {
+  const photo = photos[index];
+  return photo ? [{ spots, photo }] : [];
 });
 ---
 
@@ -109,7 +100,7 @@ const cards = board.flatMap(({ member, ...spots }) => {
 <div
   id={id}
   data-stage
-  class="relative isolate bg-white stage:-mb-[100svh] stage:h-[455svh] lg:stage:h-[480svh]"
+  class="relative isolate bg-white stage:-mb-[100svh] stage:h-[475svh] lg:stage:h-[500svh]"
 >
   <section
     data-stage-pin
