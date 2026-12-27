@@ -151,6 +151,26 @@
 }
 
 /*
+ * Hover look of the buttons: a round mask centred on the mouse (islands/hover-fill.ts) that grows over the
+ * whole button. Only its radius eases, so the centre can follow the mouse without lag. 142% reaches the far
+ * corner from any point.
+ */
+@property --fill-r {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+[data-hover-fill] {
+  clip-path: circle(var(--fill-r) at var(--fill-x, 50%) var(--fill-y, 100%));
+  transition: --fill-r 0.45s var(--ease-open);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-hover-fill] {
+    transition: none;
+  }
+}
+
+/*
  * Appear on scroll: islands/appear.ts finds the content blocks and tags them with data-appear,
  * so nothing is hidden without JavaScript or under reduced motion (the rules sit in the media
  * query and only match tagged elements).

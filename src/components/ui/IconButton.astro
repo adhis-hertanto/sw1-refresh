@@ -4,7 +4,7 @@
  *   primary    On dark grounds. No fill, white outline and icon; white fill, black icon on hover.
  *   secondary  At the end of a row or link. Very light grey fill, black icon; red fill, white icon on hover.
  *   tertiary   On light grounds, on its own. No fill, grey outline, black icon; red fill, white icon on hover.
- * The hover look slides up from the bottom edge through a mask, and back down.
+ * The hover look opens through a round mask that follows the mouse (islands/hover-fill).
  *
  * Renders <a> with `href`, else <button>. With `decorative` it is a <span> inside a larger link: it then
  * changes with the hover or keyboard focus of the closest `group` around it and is hidden from assistive tech.
@@ -43,8 +43,8 @@ const hoverLooks = {
   tertiary: '-inset-px p-px bg-red text-white',
 };
 const open = decorative
-  ? 'group-hover:[clip-path:inset(0)] group-focus-visible:[clip-path:inset(0)] group-has-focus-visible:[clip-path:inset(0)]'
-  : 'group-hover/icon:[clip-path:inset(0)]';
+  ? 'group-hover:[--fill-r:142%] group-focus-visible:[--fill-r:142%] group-has-focus-visible:[--fill-r:142%]'
+  : 'group-hover/icon:[--fill-r:142%]';
 const iconClass = level === 'secondary' ? 'size-(--size-cap-icon)' : 'size-[45%]';
 const classes = [
   'relative flex shrink-0 items-center justify-center rounded-full transition-opacity duration-(--duration-fast)',
@@ -70,8 +70,9 @@ const attributes = decorative
   <span
     aria-hidden="true"
     data-appear-skip
+    data-hover-fill={decorative ? 'group' : ''}
     class:list={[
-      'pointer-events-none absolute flex items-center justify-center rounded-full [clip-path:inset(100%_0_0_0)] transition-[clip-path] duration-[0.35s] ease-(--ease-open)',
+      'pointer-events-none absolute flex items-center justify-center rounded-full [--fill-r:0%]',
       hoverLooks[level],
       open,
     ]}
@@ -81,3 +82,8 @@ const attributes = decorative
     </slot>
   </span>
 </Tag>
+
+<script>
+  import { initHoverFills } from '@/islands/hover-fill';
+  initHoverFills();
+</script>

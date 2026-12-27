@@ -1,7 +1,7 @@
 ---
 /**
  * Button: every button and button-styled link with a text label. Icon-only ones are IconButton, and both
- * behave alike: the hover look slides up from the bottom edge through a mask, and back down. Here
+ * behave alike: the hover look opens through a round mask that follows the mouse (islands/hover-fill). Here
  * the button also grows a little to let a north-east arrow in after the label.
  * Fully rounded, as wide as its label, with the same space on all sides.
  *
@@ -45,7 +45,7 @@ const hoverLooks: Record<Level, string> = {
   tertiary: 'bg-red text-white',
 };
 const arrow =
-  'flex w-0 shrink-0 justify-end overflow-hidden transition-[width] duration-[0.35s] ease-(--ease-open) group-hover/button:w-[1.625rem] group-focus-visible/button:w-[1.625rem] motion-reduce:transition-none';
+  'flex w-0 shrink-0 justify-end overflow-hidden transition-[width] duration-[0.45s] ease-(--ease-open) group-hover/button:w-[1.625rem] group-focus-visible/button:w-[1.625rem] motion-reduce:transition-none';
 
 const classes = [
   'group/button relative inline-flex shrink-0 cursor-pointer items-center rounded-full border p-[1rem] text-label whitespace-nowrap no-underline select-none disabled:pointer-events-none disabled:opacity-30',
@@ -69,8 +69,9 @@ const attributes = inert
   </span>
   <span
     aria-hidden="true"
+    data-hover-fill
     class:list={[
-      'pointer-events-none absolute -inset-px flex items-center rounded-full p-[calc(1rem+1px)] [clip-path:inset(100%_0_0_0)] transition-[clip-path] duration-[0.35s] ease-(--ease-open) group-hover/button:[clip-path:inset(0)] group-focus-visible/button:[clip-path:inset(0)] motion-reduce:transition-none',
+      'pointer-events-none absolute -inset-px flex items-center rounded-full p-[calc(1rem+1px)] [--fill-r:0%] group-hover/button:[--fill-r:142%] group-focus-visible/button:[--fill-r:142%]',
       hoverLooks[level],
     ]}
   >
@@ -80,3 +81,8 @@ const attributes = inert
     </span>
   </span>
 </Tag>
+
+<script>
+  import { initHoverFills } from '@/islands/hover-fill';
+  initHoverFills();
+</script>
