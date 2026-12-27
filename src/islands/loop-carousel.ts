@@ -71,7 +71,11 @@ function setUp(track: HTMLElement): void {
       const copies = originals.map((item) => {
         const copy = item.cloneNode(true) as HTMLElement;
         copy.setAttribute('aria-hidden', 'true');
-        copy.setAttribute('data-appear-skip', '');
+        // Made after the page has started revealing, a copy must not inherit a hidden state: it is just there.
+        for (const part of [copy, ...copy.querySelectorAll('[data-appear]')]) {
+          part.removeAttribute('data-appear');
+          part.classList.remove('is-appearing');
+        }
         return copy;
       });
       track.append(...copies);

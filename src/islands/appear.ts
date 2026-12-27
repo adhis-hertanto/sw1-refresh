@@ -250,15 +250,21 @@ function unmask(el: Target): void {
   for (const property of MASK_PROPERTIES) el.style.removeProperty(property);
 }
 
+const before = (a: Element, b: Element): number =>
+  a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+
+/** Page order; pictures of one carousel go from left to right, as an endless one shows its last picture first. */
+const inOrder = (a: Element, b: Element): number => {
+  const track = a.closest('[data-carousel]');
+  return track?.contains(b) ? a.getBoundingClientRect().left - b.getBoundingClientRect().left : before(a, b);
+};
+
 let replay: ((areas: Element[]) => void) | null = null;
 
 /** Hides everything in these areas again and reveals it as on arrival (Projects' view switch). */
 export function replayAppear(areas: Element[]): void {
   replay?.(areas);
 }
-
-const before = (a: Element, b: Element): number =>
-  a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 
 function setUp(): void {
   const root = document.documentElement;
@@ -333,7 +339,7 @@ function setUp(): void {
     const now = performance.now();
     batch
       .sort((a, b) =>
-        a.group !== b.group ? before(a.group, b.group) : a.rank - b.rank || before(a.el, b.el),
+        a.group !== b.group ? before(a.group, b.group) : a.rank - b.rank || inOrder(a.el, b.el),
       )
       .forEach((item) => play(item, now));
     showRest(batch);
