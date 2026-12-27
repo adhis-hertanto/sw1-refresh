@@ -188,6 +188,8 @@ function readLines(el: Target, bleed: number): Line[] {
       rows.push({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom });
     }
   }
+  // The dot of a bullet-list item stands before its first line: that line's wipe starts at the dot.
+  if (rows[0] && el.parentElement?.classList.contains('bullet-list')) rows[0].left = box.left;
   // Lines meet halfway, so none shows a sliver of the next one early. Undo any scaling the element is under. The outer lines reach the edges of the box (underlines, borders).
   const scale = el.offsetWidth > 0 ? box.width / el.offsetWidth || 1 : 1;
   return rows.map((row, index) => {

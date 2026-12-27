@@ -43,8 +43,9 @@ const { heading, paragraphs, list, closing, image } = feature;
         )}
         {list.length > 0 && (
           <ul
+            role="list"
             class:list={[
-              'm-0 flex list-disc flex-col gap-(--size-feature-list-gap) pl-sm',
+              'bullet-list m-0 flex flex-col gap-(--size-feature-list-gap)',
               paragraphs.length > 0 && 'mt-[1rem]',
             ]}
           >

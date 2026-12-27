@@ -45,6 +45,30 @@
   }
 }
 
+/*
+ * A bulleted list. The dots are drawn inside the items (native markers hang outside them, where the text
+ * reveal's mask cuts them off), so each is wiped in with its line (islands/appear.ts). Set the indent with
+ * [--indent:...]. Give the list role="list": Safari drops the semantics of lists without native markers.
+ */
+@utility bullet-list {
+  list-style: none;
+  padding: 0;
+  & > li {
+    position: relative;
+    padding-left: var(--indent, var(--spacing-sm));
+  }
+  & > li::before {
+    content: '';
+    position: absolute;
+    top: calc(0.5lh - 0.15em);
+    left: calc(var(--indent, var(--spacing-sm)) - 0.85em);
+    width: 0.3em;
+    height: 0.3em;
+    border-radius: 50%;
+    background: currentcolor;
+  }
+}
+
 @font-face {
   font-family: 'HK Grotesk';
   src: url('/fonts/HKGrotesk-Light.woff2') format('woff2');

@@ -71,7 +71,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
             class="col-span-4 w-full sm:col-span-3 sm:col-start-6 sm:row-start-1 lg:col-span-4 lg:col-start-9"
           />
           <div class="col-span-4 flex flex-col gap-sm sm:col-start-2 sm:row-start-1 lg:col-span-6 lg:col-start-2 lg:gap-[1.75rem]">
-            <ul class="m-0 flex list-disc flex-col gap-[0.625rem] pl-[1.125rem] lg:gap-[0.875rem] lg:pl-5">
+            <ul
+              role="list"
+              class="bullet-list m-0 flex flex-col gap-[0.625rem] [--indent:1.125rem] lg:gap-[0.875rem] lg:[--indent:1.25rem]"
+            >
               {cert.points.map((point) => (
                 <Text as="li" size="cert-point" tone="body">
                   {point}
