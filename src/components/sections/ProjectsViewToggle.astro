@@ -2,7 +2,7 @@
 /**
  * ProjectsViewToggle: the Explore | Grid switch for /projects, floating at the bottom of the
  * viewport until the views end. Both options are real links (/projects and /projects?view=grid); the
- * projects-view island switches views client-side and keeps the browser history in step.
+ * view-switch island switches views client-side and keeps the browser history in step.
  */
 import ViewToggle from '@/components/ui/ViewToggle.astro';
 
@@ -13,8 +13,3 @@ const items = [
 ---
 
 <ViewToggle label="Project views" items={[...items]} current="explore" />
-
-<script>
-  import { initProjectsView } from '@/islands/projects-view';
-  initProjectsView();
-</script>

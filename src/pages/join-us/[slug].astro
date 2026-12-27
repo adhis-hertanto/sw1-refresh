@@ -1,0 +1,44 @@
+---
+/**
+ * Job: one page per open role, no photos. Two views of it, switched at the top: what the role is about,
+ * and the application form at ?view=application (island view-switch). Without JavaScript both show, one
+ * below the other.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import JobApplicationForm from '@/components/sections/JobApplicationForm.astro';
+import JobHeader from '@/components/sections/JobHeader.astro';
+import JobOverview from '@/components/sections/JobOverview.astro';
+import { getJobs, getPage } from '@/lib/content';
+
+export async function getStaticPaths() {
+  return (await getJobs()).map((job) => ({ params: { slug: job.slug } }));
+}
+
+const { slug } = Astro.params;
+const [jobs, copy] = await Promise.all([getJobs(), getPage('job-application')]);
+const job = jobs.find((item) => item.slug === slug);
+if (!job) throw new Error(`Unknown job: ${slug}`);
+---
+
+<BaseLayout
+  headerTone="dark"
+  title={`${job.title}, ${copy.title}`}
+  description={job.sections[0]?.text ?? undefined}
+>
+  <script is:inline slot="head">
+    if (new URLSearchParams(location.search).get('view') === 'application') {
+      document.documentElement.setAttribute('data-view-application', '');
+    }
+  </script>
+  <JobHeader job={job} copy={copy} />
+  <div data-view-panel="overview" tabindex="-1" class="outline-none in-data-view-application:hidden">
+    <JobOverview job={job} copy={copy} />
+  </div>
+  <div
+    data-view-panel="application"
+    tabindex="-1"
+    class="outline-none in-[[data-js]:not([data-view-application])]:hidden"
+  >
+    <JobApplicationForm job={job} copy={copy} />
+  </div>
+</BaseLayout>

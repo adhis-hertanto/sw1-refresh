@@ -1,0 +1,86 @@
+---
+/**
+ * FormShell: what every form shares: the <form>, the error line, the submit button and the success
+ * state that replaces it. The fields go in the slot. Works without JavaScript as a normal POST form with
+ * native validation; the form island takes over (custom validation messages, sending state, success panel).
+ *
+ * Props
+ *   kind         Which form this is, for its endpoint and field names in lib/forms.ts.
+ *   labelledby   Id of the heading that names the form.
+ *   submitLabel  Label of the submit button.
+ *   messages     Validation, error and success copy; travels to the island as data attributes.
+ *   upload       The form has a file field.
+ *   aligned      The slot holds full-width TwoColumn rows (5/6): the button and the success state then keep to
+ *                the right column, and the rows bring their own spacing.
+ */
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+import Text from './Text.astro';
+import type { FormKind } from '@/lib/forms';
+import type { FormMessages } from '@/lib/types';
+
+interface Props {
+  kind: FormKind;
+  labelledby: string;
+  submitLabel: string;
+  messages: FormMessages;
+  upload?: boolean;
+  aligned?: boolean;
+  class?: string;
+}
+
+const {
+  kind,
+  labelledby,
+  submitLabel,
+  messages,
+  upload = false,
+  aligned = false,
+  class: className,
+} = Astro.props;
+const column = 'col-span-full sm:col-span-5 sm:col-start-4 lg:col-span-6 lg:col-start-7';
+---
+
+<div data-form={kind}>
+  <form
+    method="post"
+    enctype={upload ? 'multipart/form-data' : undefined}
+    aria-labelledby={labelledby}
+    data-message-required={messages.required}
+    data-message-email={messages.email}
+    data-message-file={messages.file}
+    data-message-consent={messages.consent}
+    data-message-error={messages.error}
+    class:list={[aligned ? 'block' : 'flex flex-col gap-sm', className]}
+  >
+    <slot />
+    <div class:list={[aligned ? 'page-grid pt-md' : 'contents']}>
+      <div class:list={['flex flex-col gap-sm', aligned && column]}>
+        <p data-form-error role="alert" class="text-small m-0 text-red empty:hidden"></p>
+        <Button type="submit" stretch class="mt-2xs" data-form-submit>
+          {submitLabel}
+        </Button>
+      </div>
+    </div>
+  </form>
+
+  <div
+    data-form-success
+    tabindex="-1"
+    aria-live="polite"
+    hidden
+    class:list={['outline-none', aligned && 'pt-lg']}
+  >
+    <Heading level={2} size="heading-xs">
+      {messages.success.heading}
+    </Heading>
+    <Text size="body-xl" class="mt-xs">
+      {messages.success.body}
+    </Text>
+  </div>
+</div>
+
+<script>
+  import { initForms } from '@/islands/form';
+  initForms();
+</script>

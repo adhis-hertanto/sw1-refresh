@@ -114,7 +114,16 @@ export interface Job {
   id: number;
   slug: string;
   title: string;
-  href: string | null;
+  /** The role's own page. */
+  href: string;
+  /** The parts of the job description, in order: a text, a bullet list or both. */
+  sections: JobSection[];
+}
+
+export interface JobSection {
+  heading: string;
+  text: string | null;
+  list: string[];
 }
 
 /* ---------------------------------------------------------------------------
@@ -192,6 +201,23 @@ export interface StudioPage {
   intro: string;
 }
 
+export interface FormFieldCopy {
+  name: string;
+  label: string;
+  optional: boolean;
+}
+
+export interface FormMessages {
+  required: string;
+  email: string;
+  /** Wrong type of file. */
+  file?: string;
+  /** Consent was refused. */
+  consent?: string;
+  success: { heading: string; body: string };
+  error: string;
+}
+
 export interface ContactPage {
   title: string;
   intro: string;
@@ -199,14 +225,24 @@ export interface ContactPage {
   addressHeading: string;
   formHeading: string;
   form: {
-    fields: { name: string; label: string; optional: boolean }[];
+    fields: FormFieldCopy[];
     submitLabel: string;
-    messages: {
-      required: string;
-      email: string;
-      success: { heading: string; body: string };
-      error: string;
-    };
+    messages: FormMessages;
+  };
+}
+
+/** Copy the job pages share: the switch, the application form and its messages. */
+export interface JobApplicationPage {
+  title: string;
+  overviewLabel: string;
+  applicationLabel: string;
+  applyLabel: string;
+  backLabel: string;
+  form: {
+    groups: { heading: string; fields: FormFieldCopy[] }[];
+    consent: { heading: string; text: string; yes: string; no: string };
+    submitLabel: string;
+    messages: FormMessages;
   };
 }
 
@@ -282,6 +318,7 @@ export interface PageMap {
   futurescape: TopicPage;
   capabilities: CapabilitiesPage;
   insights: InsightsPage;
+  'job-application': JobApplicationPage;
   'service-template': ServiceTemplateCopy;
 }
 
@@ -380,7 +417,7 @@ export interface WPTeamMemberAcf {
 export type WPTeamMember = WPDatedEntity<WPTeamMemberAcf>;
 
 export interface WPJobAcf {
-  link_url: string | null;
+  sections: JobSection[];
 }
 /** Custom post type "job". */
 export type WPJob = WPDatedEntity<WPJobAcf>;
@@ -496,6 +533,27 @@ export interface WPContactAcf {
   message_error: string;
 }
 
+export interface WPJobApplicationAcf {
+  heading: string;
+  overview_label: string;
+  application_label: string;
+  apply_label: string;
+  back_label: string;
+  form_groups: { heading: string; fields: FormFieldCopy[] }[];
+  consent_heading: string;
+  consent_text: string;
+  consent_yes: string;
+  consent_no: string;
+  submit_label: string;
+  message_required: string;
+  message_email: string;
+  message_file: string;
+  message_consent: string;
+  message_success_heading: string;
+  message_success_body: string;
+  message_error: string;
+}
+
 export interface WPJoinUsAcf {
   hero_title: string;
   hero_image: WPMediaRef | null;
@@ -566,6 +624,7 @@ export interface WPPageAcfMap {
   futurescape: WPTopicAcf;
   capabilities: WPCapabilitiesAcf;
   insights: WPInsightsAcf;
+  'job-application': WPJobApplicationAcf;
   'service-template': WPServiceTemplateAcf;
 }
 

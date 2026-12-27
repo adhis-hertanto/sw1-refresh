@@ -556,5 +556,94 @@
       "methodology_heading": "Methodology",
       "related_heading": "Related projects"
     }
+  },
+  {
+    "id": 510,
+    "slug": "job-application",
+    "type": "page",
+    "title": {
+      "rendered": "Job Application"
+    },
+    "acf": {
+      "heading": "Job Application",
+      "overview_label": "Overview",
+      "application_label": "Application",
+      "apply_label": "Apply for this role",
+      "back_label": "Back to Join us",
+      "form_groups": [
+        {
+          "heading": "Resume / Portfolio",
+          "fields": [
+            {
+              "name": "resume",
+              "label": "PDF or Word document",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "heading": "Personal Information",
+          "fields": [
+            {
+              "name": "first_name",
+              "label": "First name",
+              "optional": false
+            },
+            {
+              "name": "last_name",
+              "label": "Last name",
+              "optional": false
+            },
+            {
+              "name": "email",
+              "label": "Email",
+              "optional": false
+            },
+            {
+              "name": "phone",
+              "label": "Phone",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "heading": "Details",
+          "fields": [
+            {
+              "name": "portfolio_url",
+              "label": "Portfolio URL",
+              "optional": true
+            },
+            {
+              "name": "linkedin_url",
+              "label": "LinkedIn profile URL",
+              "optional": true
+            },
+            {
+              "name": "notice_period",
+              "label": "Notice period",
+              "optional": true
+            },
+            {
+              "name": "expected_salary",
+              "label": "Expected salary",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "consent_heading": "Consent",
+      "consent_text": "I hereby agree and consent to the collection, processing, and use of my personal data in accordance with the Personal Data Protection Act 2010 and SW1 Solutions’s data protection policy.",
+      "consent_yes": "Yes",
+      "consent_no": "No",
+      "submit_label": "Submit application",
+      "message_required": "Please fill in this field.",
+      "message_email": "Please enter a valid email address.",
+      "message_file": "Please choose a PDF or Word document.",
+      "message_consent": "We need your consent to process your application.",
+      "message_success_heading": "Thank you.",
+      "message_success_body": "Your application has been sent. We’ll be in touch soon.",
+      "message_error": "Something went wrong. Please try again or email us at hello@sw1solutions.com."
+    }
   }
 ]

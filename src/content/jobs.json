@@ -1,18 +1,109 @@
 [
   {
     "id": 401,
-    "slug": "interior-designer",
+    "slug": "business-development-executive",
     "type": "job",
     "date": "2026-01-01T00:00:00",
     "title": {
-      "rendered": "Interior Designer"
+      "rendered": "Business Development Executive"
     },
     "acf": {
-      "link_url": null
+      "sections": [
+        {
+          "heading": "Job Description",
+          "text": "As a key player in our team, you will assist in acquiring market insights, driving business development, and generating sales. Reporting directly to the Managing Director, you’ll assist to formulate and implement the annual marketing plan and budget, collaborating with key staff to ensure its success.",
+          "list": []
+        },
+        {
+          "heading": "Key Responsibilities",
+          "text": null,
+          "list": [
+            "To support BD Team to develop and implement the annual marketing plan and budget, working closely with the Managing Director and key staff.",
+            "Create and update marketing materials, databases, and company collateral to keep things fresh and aligned with our brand.",
+            "To assist during the lead preparation and strategy for bid submissions, ensuring we’re always ahead of the competition.",
+            "Maintain the company’s brand values, ensuring all marketing materials reflect our identity and standards.",
+            "Attend industry events to represent the company and build recognition within the industry.",
+            "Build and nurture relationships with clients and suppliers, helping us meet sales targets and securing new business.",
+            "Conduct thorough research to stay informed on market trends and competitor activities, continuously improving our approach."
+          ]
+        },
+        {
+          "heading": "Requirements",
+          "text": null,
+          "list": [
+            "Diploma or Degree in Business Administration/Management/Marketing or related field.",
+            "A background in the design and construction industry is essential.",
+            "Minimum 1-2 years of working experience in related field.",
+            "Strong skills in networking, marketing, and business development.",
+            "Excellent communication skills, able to represent the company confidently and professionally.",
+            "A proactive and strategic thinker, with the ability to craft marketing solutions that fit clients’ needs and budgets.",
+            "A team player who can collaborate with others while also taking the lead on key projects.",
+            "Ability to manage multiple tasks, meet deadlines, and maintain a high standard of work.",
+            "A genuine interest in the industry, staying up to date with trends and best practices."
+          ]
+        }
+      ]
     }
   },
   {
     "id": 402,
+    "slug": "graphic-designer",
+    "type": "job",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Graphic Designer"
+    },
+    "acf": {
+      "sections": [
+        {
+          "heading": "Job Description",
+          "text": "The person responsible for the creation of visual concepts to communicate ideas that inspire, inform and captivate the consumer. Reporting directly to the Director, you’ll be required to interpret Client’s needs and to design solutions with high visual impact. To develop layout and production design for all relevant materials.",
+          "list": []
+        },
+        {
+          "heading": "Duties",
+          "text": "To take responsibility for the creation and development of graphic design concepts centered around a core brand theme and aligned with interior design language and office environments. To interface with the project team and client’s management to ensure that the project requirements are reflected in the design deliverables.",
+          "list": []
+        },
+        {
+          "heading": "Key Responsibilities",
+          "text": null,
+          "list": [
+            "To work on a variety of products, including websites, books, magazines, product packaging, corporate identity, etc.",
+            "Responsible for developing applicable design solutions which meet the strategic, design, functional and budgetary criteria as established by the project team.",
+            "To conceive and develop core visual identity themes, graphic applications such as symbols, logotypes, printed materials, signage, packaging, environmental graphics, etc.",
+            "To interpret the overall conceptual direction given and respond to ongoing direction from the design team and project management associates.",
+            "Proactively contribute ideas, observations and design insights to all projects.",
+            "Explore alternative materials, paper selection, printing techniques, production options, etc.",
+            "Assist the design team with research and information gathering.",
+            "Help develop a monthly ‘design workshop’ for SW1.",
+            "Help create dynamic presentation materials and grow the SW1 brand including social media content and internal materials.",
+            "Utilise multi-media skills where required for web projects and visual presentations.",
+            "Stay current on market trends and research as it relates to graphic design and communicate it to members within his/her discipline.",
+            "Provide a positive contribution to the working atmosphere and culture of SW1.",
+            "Other responsibilities as may be assigned from time to time by the Company."
+          ]
+        },
+        {
+          "heading": "Requirements",
+          "text": null,
+          "list": [
+            "Diploma or Degree in Graphic Design/Multimedia Design/Interior Design or related field.",
+            "A background in the design and construction industry is essential.",
+            "Minimum 2-4 years of working experience in related field.",
+            "Honing and developing specialist skills to apply creativity to real-world problems.",
+            "Understanding of materials and production processes.",
+            "Professional competence, skills and capability in Branded Environments.",
+            "Industry knowledge and awareness of trends, technology and materials relating to corporate Branded Environments.",
+            "Be a strong team player and work collaboratively with and through others.",
+            "To include the link to the Design Portfolio in the resume."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 403,
     "slug": "project-manager",
     "type": "job",
     "date": "2026-01-01T00:00:00",
@@ -20,19 +111,48 @@
       "rendered": "Project Manager"
     },
     "acf": {
-      "link_url": null
-    }
-  },
-  {
-    "id": 403,
-    "slug": "workplace-strategist",
-    "type": "job",
-    "date": "2026-01-01T00:00:00",
-    "title": {
-      "rendered": "Workplace Strategist"
-    },
-    "acf": {
-      "link_url": null
+      "sections": [
+        {
+          "heading": "Job Description",
+          "text": "To take responsibility within and outside the office for the management of a construction project including the staff and resources involved in that project.",
+          "list": []
+        },
+        {
+          "heading": "Key Responsibilities",
+          "text": null,
+          "list": [
+            "To coordinate and manage all contractual requirements, design drawings, and project specifications that include but are not limited to project coordination, project controls, construction progress, cost tracking for VOs and additional works, project schedule adherence, health and safety adherence, weekly meetings, meeting minutes, reports and documentation, project monthly report generation, change tracking for generation of relevant forms for Client’s sign off, application of building management work permit and all regulatory permits up to CCC, defects and snag list management.",
+            "To take charge of Project Management in a Design & Build environment.",
+            "To ensure integrity of the design during construction, quality control, and timely progress to completion.",
+            "Site management. Contractor & General worker management.",
+            "Strong administrative and documentation abilities to comply with ISO system. Must be able to generate project documents, reports, minutes, letters, etc.",
+            "Excellent coordination and leadership skills.",
+            "Client management.",
+            "Local authority compliance and submissions.",
+            "Strong team player.",
+            "Excellent communication skills (especially English).",
+            "Dynamic personality, well groomed.",
+            "Adept at project planning and scheduling (MS Projects, etc.) with great diplomacy skills.",
+            "To learn how to generate and prepare an effective Construction/Strategic work program using Microsoft Projects.",
+            "Knowledge of the standards, procedures and regulations of the building & construction industry.",
+            "Lead & coordinate with our Safety Manager.",
+            "Ensuring that projects are conducted in a way which impresses people both outside and within the Company with your professionalism and skill, and which is consistent with the Company’s objectives and Business Plan."
+          ]
+        },
+        {
+          "heading": "Requirements",
+          "text": null,
+          "list": [
+            "SPM, STPM, Diploma or Degree in Construction Management/Engineering/Interior Design or related field.",
+            "Minimum 6-8 years of working experience in related field.",
+            "Candidate must be reliable and committed with a strong sense of integrity and confidentiality.",
+            "Excellent written and spoken English & Bahasa Malaysia is required.",
+            "Working experience in the field of Interior Design / Construction is highly preferred for this position.",
+            "Candidates must be willing to travel outstation as projects could be based in other states within Malaysia.",
+            "Willing to work flexible hours, including weekends and public holidays, when required."
+          ]
+        }
+      ]
     }
   }
 ]

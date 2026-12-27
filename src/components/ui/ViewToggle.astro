@@ -1,18 +1,19 @@
 ---
 /**
- * ViewToggle: floating bottom-centre segmented control, on frosted glass, that switches between views of the
- * same content (Projects: Explore | Grid). Each option is a real link, so every view has
+ * ViewToggle: segmented control that switches between views of the same content (Projects: Explore | Grid,
+ * a job: Overview | Application). It floats at the bottom centre on frosted glass, or sits in the layout. Each option is a real link, so every view has
  * its own URL. The current one is marked with aria-current="page": soft grey fill, black text.
  * The others have grey text and no fill; on hover they turn black with a paler grey fill.
  *
- * It is sticky: place it last inside the box it should stay in, and it leaves with that box's end. It takes
+ * Floating, it is sticky: place it last inside the box it should stay in, and it leaves with that box's end. It takes
  * up no height.
  *
  * Props
  *   label    Accessible name of the <nav>.
  *   items    Options in order: { key, label, href, icon }. `key` is exposed as data-view-option
- *            so an island can switch views client-side and keep aria-current in step.
+ *            for the view-switch island. The first one is the default view.
  *   current  Key of the active option.
+ *   floating Sticky at the bottom of the screen (default), or false: in place.
  * Hook: `data-view-toggle` on the <nav>.
  */
 import Icon, { type IconName } from './Icon.astro';
@@ -29,17 +30,27 @@ interface Props {
   label: string;
   items: Item[];
   current: string;
+  floating?: boolean;
 }
 
-const { label, items, current } = Astro.props;
+const { label, items, current, floating = true } = Astro.props;
 ---
 
 <nav
   aria-label={label}
-  data-view-toggle
-  class="pointer-events-none sticky bottom-(--size-toggle-bottom) z-1 flex h-0 items-end justify-center"
+  data-view-toggle={floating ? 'floating' : 'inline'}
+  class:list={[
+    'flex',
+    floating && 'pointer-events-none sticky bottom-(--size-toggle-bottom) z-1 h-0 items-end justify-center',
+  ]}
 >
-  <div class="pointer-events-auto flex gap-3xs bg-white/70 p-3xs shadow-glass backdrop-blur-glass backdrop-saturate-180">
+  <div
+    class:list={[
+      'flex gap-3xs',
+      floating &&
+        'pointer-events-auto bg-white/70 p-3xs shadow-glass backdrop-blur-glass backdrop-saturate-180',
+    ]}
+  >
     {items.map((item) => (
       <a
         href={withBase(item.href)}
@@ -53,3 +64,8 @@ const { label, items, current } = Astro.props;
     ))}
   </div>
 </nav>
+
+<script>
+  import { initViewSwitch } from '@/islands/view-switch';
+  initViewSwitch();
+</script>

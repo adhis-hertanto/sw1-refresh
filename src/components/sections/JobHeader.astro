@@ -1,0 +1,42 @@
+---
+/**
+ * JobHeader: the opening of a job page, on white with no photo: eyebrow, the job title and, at the right,
+ * the switch between the page's two views (Overview | Application). A rule closes it.
+ *
+ * Props
+ *   job   The role
+ *   copy  Labels from the "job-application" page
+ */
+import Container from '@/components/layout/Container.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Rule from '@/components/ui/Rule.astro';
+import ViewToggle from '@/components/ui/ViewToggle.astro';
+import type { Job, JobApplicationPage } from '@/lib/types';
+
+interface Props {
+  job: Job;
+  copy: JobApplicationPage;
+}
+
+const { job, copy } = Astro.props;
+const items = [
+  { key: 'overview', label: copy.overviewLabel, href: job.href },
+  { key: 'application', label: copy.applicationLabel, href: `${job.href}?view=application` },
+];
+---
+
+<header>
+  <Container class="pt-6xl">
+    <Eyebrow class="mb-xs">{copy.title}</Eyebrow>
+    <div class="page-grid items-end gap-y-md">
+      <Heading level={1} size="display" class="col-span-full lg:col-span-8">
+        {job.title}
+      </Heading>
+      <div class="col-span-full lg:col-span-4 lg:flex lg:justify-end">
+        <ViewToggle label={copy.title} items={items} current="overview" floating={false} />
+      </div>
+    </div>
+    <Rule class="mt-lg" />
+  </Container>
+</header>

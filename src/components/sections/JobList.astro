@@ -1,8 +1,8 @@
 ---
 /**
  * JobList: "Join us." heading with the intro beside it (stacked on phones), then the open roles as
- * ruled rows in the style of Home's capabilities (CapabilityList): title and a round grey northeast arrow. A role with a link is one whole-row link (title
- * underlines, arrow inverts on hover); without one the row looks the same but is not interactive.
+ * ruled rows in the style of Home's capabilities (CapabilityList): title and a round grey northeast arrow. Each row links to the
+ * role's page (title underlines, arrow inverts on hover).
  *
  * Props
  *   jobs  Job[] (title, href)
@@ -31,33 +31,30 @@ const { jobs, copy } = Astro.props;
     <Text class="col-span-4 lg:col-start-9">{copy.intro}</Text>
   </div>
   <ul class="m-0 mt-md list-none p-0 lg:mt-[2.5rem]">
-    {jobs.map((job) => {
-      const Row = job.href ? 'a' : 'div';
-      return (
-        <li class="border-b border-rule">
-          <Row
-            href={job.href ? withBase(job.href) : undefined}
-            class="group flex items-center justify-between gap-sm py-(--size-cap-row-pad)"
+    {jobs.map((job) => (
+      <li class="border-b border-rule">
+        <a
+          href={withBase(job.href)}
+          class="group flex items-center justify-between gap-sm py-(--size-cap-row-pad)"
+        >
+          <Heading
+            level={3}
+            size="capability-name"
+            class="underline-offset-[0.375rem] decoration-1 group-hover:underline"
           >
-            <Heading
-              level={3}
-              size="capability-name"
-              class:list={[job.href && 'underline-offset-[0.375rem] decoration-1 group-hover:underline']}
-            >
-              {job.title}
-            </Heading>
-            <span
-              aria-hidden="true"
-              class:list={[
-                'flex size-(--size-cap-button) flex-none items-center justify-center rounded-[50%] bg-grey-100 text-ink transition-colors duration-(--duration-fast)',
-                job.href && 'group-hover:bg-ink group-hover:text-white',
-              ]}
-            >
-              <Icon name="arrow-up-right" class="size-(--size-cap-icon)" />
-            </span>
-          </Row>
-        </li>
-      );
-    })}
+            {job.title}
+          </Heading>
+          <span
+            aria-hidden="true"
+            class:list={[
+              'flex size-(--size-cap-button) flex-none items-center justify-center rounded-[50%] bg-grey-100 text-ink transition-colors duration-(--duration-fast)',
+              'group-hover:bg-ink group-hover:text-white',
+            ]}
+          >
+            <Icon name="arrow-up-right" class="size-(--size-cap-icon)" />
+          </span>
+        </a>
+      </li>
+    ))}
   </ul>
 </Section>

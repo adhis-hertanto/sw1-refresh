@@ -290,7 +290,8 @@ export async function getJobs(): Promise<Job[]> {
     id: post.id,
     slug: post.slug,
     title: post.title.rendered,
-    href: post.acf.link_url,
+    href: `/join-us/${post.slug}`,
+    sections: post.acf.sections,
   }));
 }
 
@@ -447,6 +448,32 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
     backLabel: acf.back_label,
     relatedHeading: acf.related_heading,
     readLabel: acf.read_label,
+  }),
+
+  'job-application': (acf) => ({
+    title: acf.heading,
+    overviewLabel: acf.overview_label,
+    applicationLabel: acf.application_label,
+    applyLabel: acf.apply_label,
+    backLabel: acf.back_label,
+    form: {
+      groups: acf.form_groups,
+      consent: {
+        heading: acf.consent_heading,
+        text: acf.consent_text,
+        yes: acf.consent_yes,
+        no: acf.consent_no,
+      },
+      submitLabel: acf.submit_label,
+      messages: {
+        required: acf.message_required,
+        email: acf.message_email,
+        file: acf.message_file,
+        consent: acf.message_consent,
+        success: { heading: acf.message_success_heading, body: acf.message_success_body },
+        error: acf.message_error,
+      },
+    },
   }),
 
   'service-template': (acf) => ({

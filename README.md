@@ -23,12 +23,13 @@ npm run media      # regenerate src/content/media.json (image dimensions) after 
 
 Copy `.env.example` to `.env` when needed. All are optional.
 
-| Variable                  | Purpose                                                                                   |
-| ------------------------- | ----------------------------------------------------------------------------------------- |
-| `BASE_PATH`               | Sub-path the site is served from, e.g. `/sw1-refresh/` for GitHub Pages. Defaults to `/`. |
-| `SITE_URL`                | Absolute site URL (Astro `site`).                                                         |
-| `PUBLIC_CONTACT_ENDPOINT` | Contact Form 7 REST endpoint. Unset: the contact form simulates a successful send.        |
-| `PUBLIC_CONTACT_FORM_ID`  | Contact Form 7 form id.                                                                   |
+| Variable                                                    | Purpose                                                                                   |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `BASE_PATH`                                                 | Sub-path the site is served from, e.g. `/sw1-refresh/` for GitHub Pages. Defaults to `/`. |
+| `SITE_URL`                                                  | Absolute site URL (Astro `site`).                                                         |
+| `PUBLIC_CONTACT_ENDPOINT`                                   | Contact Form 7 REST endpoint. Unset: the contact form simulates a successful send.        |
+| `PUBLIC_CONTACT_FORM_ID`                                    | Contact Form 7 form id.                                                                   |
+| `PUBLIC_APPLICATION_ENDPOINT`, `PUBLIC_APPLICATION_FORM_ID` | The same for the job application form.                                                    |
 
 Every internal link and asset path goes through `withBase()` (`src/lib/paths.ts`), so a build with `BASE_PATH` set works from a sub-path. Font URLs in CSS are prefixed by Vite automatically.
 
@@ -100,13 +101,13 @@ The JSON in `src/content/` mirrors the WordPress REST API, and `src/lib/content.
 
 After adding real images, run `npm run media` so their dimensions are known at build time. Images are served as they are, so resize them first (about 1920px on the long edge). A video is added with a `video` field next to an image's `url`; the image is its poster and fallback. Keep file names and alt text free of the names of clients the copy leaves anonymous.
 
-## Contact form hook
+## Form hook
 
-`src/lib/forms.ts` exports `submitContact(payload)`, the only place the form talks to a backend.
+`src/lib/forms.ts` exports `submitForm(kind, values)`, the only place the contact form and the job application form talk to a backend.
 
-- With `PUBLIC_CONTACT_ENDPOINT` unset it waits 600ms and succeeds (demo).
-- With it set, it posts to Contact Form 7's REST endpoint
+- With a form's endpoint unset it waits 600ms and succeeds (demo): **nothing is sent**. Set both endpoints before launch.
+- With `PUBLIC_CONTACT_ENDPOINT` / `PUBLIC_APPLICATION_ENDPOINT` set, it posts to Contact Form 7's REST endpoint
   (`/wp-json/contact-form-7/v1/contact-forms/<id>/feedback`) and maps CF7's `invalid_fields` back onto the form.
-  Make sure `CF7_FIELDS` matches the CF7 form's field names (`your-name`, `your-email`, `your-company`, `your-message`).
+  Make sure `FORMS[kind].fields` matches the CF7 form's field names, and that the CF7 file field allows the resume's types and size.
 
-Validation, error messages, the sending state and the success state are handled by `src/islands/contact-form.ts`; without JavaScript the form still works as a plain HTML form.
+Validation, error messages, the sending state and the success state are handled by `src/islands/form.ts`; the shared markup is `components/ui/FormShell.astro`. Without JavaScript a form still works as a plain HTML form.
