@@ -109,13 +109,13 @@ const cards = board.flatMap((spots, index) => {
   <section
     data-stage-pin
     aria-label="Life at SW1"
-    class="relative isolate overflow-hidden [--u:calc(min(100vw,40rem)/390)] lg:[--u:calc(min(100vw,120rem)/1440)] stage:sticky stage:top-0 stage:h-svh"
+    class="relative isolate overflow-hidden [--u:calc(min(100vw,40rem)/390)] lg:[--u:calc(100vw/1440)] stage:sticky stage:top-0 stage:h-svh"
   >
     <div class="relative z-2 flex h-full flex-col justify-center px-(--size-margin-page) py-(--size-section-top) stage:py-0">
       <div
         data-stage-leave
         data-join-text
-        class="mx-auto flex max-w-[34rem] flex-col gap-lg text-center text-heading-xs text-ink will-change-[transform,opacity] lg:max-w-[min(44vw,52.8rem)] lg:text-heading-sm"
+        class="mx-auto flex max-w-[34rem] flex-col gap-lg text-center text-heading-xs text-ink will-change-[transform,opacity] lg:max-w-[44vw] lg:text-heading-sm"
       >
         {paragraphs.map((paragraph) => (
           <p class="m-0 [text-wrap:balance]">{paragraph}</p>

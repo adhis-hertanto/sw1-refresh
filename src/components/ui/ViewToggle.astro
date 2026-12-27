@@ -45,7 +45,7 @@ const { label, items, current } = Astro.props;
         href={withBase(item.href)}
         data-view-option={item.key}
         aria-current={item.key === current ? 'page' : undefined}
-        class="text-label flex h-(--size-button-height) min-w-[8rem] items-center justify-center px-xs gap-2xs tracking-[1px] text-ink-soft uppercase transition-colors duration-(--duration-fast) hover:bg-ink/5 hover:text-ink aria-[current=page]:bg-ink/10 aria-[current=page]:text-ink"
+        class="text-label flex h-(--size-button-height) min-w-[8rem] items-center justify-center px-xs gap-2xs tracking-[0.0625rem] text-ink-soft uppercase transition-colors duration-(--duration-fast) hover:bg-ink/5 hover:text-ink aria-[current=page]:bg-ink/10 aria-[current=page]:text-ink"
       >
         {item.icon && <Icon name={item.icon} size={16} weight={400} />}
         <span>{item.label}</span>

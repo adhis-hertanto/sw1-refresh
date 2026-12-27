@@ -19,6 +19,8 @@
  * scrolls the page to where that card is in view.
  */
 
+import { designPx } from '@/lib/design-px';
+
 /** Room kept clear above and below when the heading is held too: the site header (px). */
 const CLEAR = 88;
 /** Extra gap so the letters hanging below the heading's last line are off screen too (px). */
@@ -87,10 +89,10 @@ function setUp(outer: HTMLElement): void {
     const screen = document.documentElement.clientHeight;
     const row = track.offsetHeight;
     const centred = Math.max(0, (screen - row) / 2);
-    if (frame.offsetHeight + CLEAR * 2 <= screen) {
+    if (frame.offsetHeight + designPx(CLEAR) * 2 <= screen) {
       pinTop = (screen - frame.offsetHeight) / 2;
     } else {
-      frame.style.setProperty('--gap', `max(var(--size-who-gap), ${centred + DESCENDERS}px)`);
+      frame.style.setProperty('--gap', `max(var(--size-who-gap), ${centred + designPx(DESCENDERS)}px)`);
       pinTop = centred - (frame.offsetHeight - row);
     }
     travel = Math.max(0, track.offsetWidth - frame.clientWidth);

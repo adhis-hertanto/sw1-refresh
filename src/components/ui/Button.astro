@@ -64,17 +64,17 @@ const base =
 const variants: Record<Variant, string> = {
   block: [
     'text-button items-end justify-between bg-ink text-white transition-colors duration-(--duration-fast) hover:bg-ink-hover',
-    'h-(--size-button-block-height) p-[18px_18px_16px_20px]',
+    'h-(--size-button-block-height) p-[1.125rem_1.125rem_1rem_1.25rem]',
     stretch ? 'w-full' : 'w-(--size-button-block-width)',
   ].join(' '),
   soft: [
-    'text-label h-[2.75rem] items-center gap-[10px] bg-grey-75 px-[16px] text-ink transition-colors duration-(--duration-fast) hover:bg-grey-150 lg:gap-[12px] lg:px-[18px]',
+    'text-label h-[2.75rem] items-center gap-[0.625rem] bg-grey-75 px-[1rem] text-ink transition-colors duration-(--duration-fast) hover:bg-grey-150 lg:gap-[0.75rem] lg:px-[1.125rem]',
   ].join(' '),
   outline: [
-    'items-center gap-[12px] border transition-colors duration-(--duration-fast)',
+    'items-center gap-[0.75rem] border transition-colors duration-(--duration-fast)',
     size === 'sm'
-      ? 'text-control h-(--size-button-height) px-[20px]'
-      : 'text-label h-(--size-button-height) px-[20px]',
+      ? 'text-control h-(--size-button-height) px-[1.25rem]'
+      : 'text-label h-(--size-button-height) px-[1.25rem]',
     dark
       ? 'border-white bg-transparent text-white hover:bg-white hover:text-ink'
       : 'border-ink bg-white text-ink hover:bg-ink hover:text-white',
@@ -92,7 +92,7 @@ const variants: Record<Variant, string> = {
       : 'border-ink/30 text-ink hover:border-red hover:bg-red hover:text-white',
   ].join(' '),
   underline: [
-    'text-control items-center justify-between gap-[12px] border-b bg-transparent pb-[10px] max-lg:h-(--size-button-height) max-lg:pb-0',
+    'text-control items-center justify-between gap-[0.75rem] border-b bg-transparent pb-[0.625rem] max-lg:h-(--size-button-height) max-lg:pb-0',
     dark ? 'border-white text-white' : 'border-ink text-ink',
     stretch ? 'w-full' : '',
   ].join(' '),

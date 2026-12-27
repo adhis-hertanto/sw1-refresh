@@ -7,7 +7,7 @@
  *
  * Props
  *   name     IconName (the Material Symbol used is listed in `symbols` below)
- *   size     px, default 24
+ *   size     px in the 1440px design, default 24
  *   weight   Material Symbols weight: 300 (default, matches the light type) or 400
  *   label    accessible name; omit for decorative icons
  */
@@ -109,8 +109,8 @@ const paths = isBrand
 
 <svg
   class:list={['shrink-0', className]}
-  width={size}
-  height={size}
+  width={`${size / 16}rem`}
+  height={`${size / 16}rem`}
   viewBox={viewBox}
   fill="currentColor"
   role={label ? 'img' : undefined}

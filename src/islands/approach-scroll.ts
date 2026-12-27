@@ -17,7 +17,7 @@
  * is dropped and every inline style is cleared, leaving the static layout. Idempotent.
  */
 
-const LIVE = '(min-height: 40rem) and (prefers-reduced-motion: no-preference)';
+const LIVE = '(min-height: 40rem) and (max-aspect-ratio: 9/4) and (prefers-reduced-motion: no-preference)';
 const RADIUS = 380;
 const MAX_GAP = 13;
 const RISE = 16;

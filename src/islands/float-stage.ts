@@ -25,6 +25,7 @@
  * Idempotent; follows resizes and breakpoint changes in both directions.
  */
 
+import { designPx } from '@/lib/design-px';
 import { createCursorDrift, DRIFT_BACK, DRIFT_FRONT } from './cursor-drift';
 
 const STAGE_QUERY = '(prefers-reduced-motion: no-preference)';
@@ -75,11 +76,12 @@ function setUpStage(outer: HTMLElement): void {
       leaving.style.scale = (1 - gone * LEAVE_SHRINK).toFixed(4);
       leaving.style.opacity = (1 - gone * LEAVE_FADE).toFixed(3);
     }
+    const entryGap = designPx(ENTRY_GAP);
     const travel = scrolled + HEAD_START * height;
     for (const card of cards) {
       const motion = desktop.matches ? card.desktop : card.phone;
       if (!motion) continue;
-      const y = height + ENTRY_GAP + (motion.e * height - travel) * motion.s;
+      const y = height + entryGap + (motion.e * height - travel) * motion.s;
       const centre = box.top + scrolled + y + card.height / 2;
       const style = card.el.style;
       style.top = '0px';

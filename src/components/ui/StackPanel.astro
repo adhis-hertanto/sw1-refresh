@@ -109,7 +109,7 @@ const { order, labelledby, image, priority = false, fade = false } = Astro.props
    * fully open for a moment. Lengths only (no layout reads). Needs the stack to start at the top of
    * the page. Keep in step with islands/sticky-stack.ts.
    */
-  @media (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  @media (min-height: 40rem) and (max-aspect-ratio: 9/4) and (prefers-reduced-motion: no-preference) {
     [data-stack-panel] {
       --stack-h: 100svh;
     }

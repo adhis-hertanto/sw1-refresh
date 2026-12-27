@@ -102,15 +102,15 @@ const { heading, cards } = Astro.props;
 <style>
   [data-who-frame] {
     --gap: var(--size-who-gap);
-    /* Lines the first card up with the heading, also where the page is wider than its 120rem cap. */
-    --edge: calc(var(--size-margin-page) + max(0px, (100vw - 120rem) / 2));
+    /* Lines the first card up with the heading. */
+    --edge: var(--size-margin-page);
     /* The full width on narrow screens, seven columns on wide ones, never taller than the screen. */
     --card: min(100vw - 2 * var(--size-margin-page), (100svh - 8rem) * 1310 / 1107);
   }
   @media (min-width: 64rem) {
     [data-who-frame] {
       --card: min(
-        (min(100vw, 120rem) - 2 * var(--size-margin-page) + var(--spacing-sm)) * 7 / 12 - var(--spacing-sm),
+        (100vw - 2 * var(--size-margin-page) + var(--spacing-sm)) * 7 / 12 - var(--spacing-sm),
         (100svh - 8rem) * 1310 / 1107
       );
     }

@@ -1,10 +1,12 @@
 /**
  * Cursor drift: the eased "cards move slightly with the mouse" motion shared by Home's projects
- * stage and the Projects Explore canvas. Holds a position from -1 to 1 on each axis and calls `apply`
+ * stage and the Projects Explore canvas. Holds a position from -1 to 1 on each axis (times the window's
+ * design scale) and calls `apply`
  * every frame while it eases towards its target.
  */
+import { designPx } from '@/lib/design-px';
 
-/** Furthest a card drifts from its place (px): near cards further than far ones, for depth. */
+/** Furthest a card drifts from its place (px in the 1440px design; what `apply` gets is scaled to match): near cards further than far ones, for depth. */
 export const DRIFT_FRONT = 36;
 export const DRIFT_BACK = 16;
 /** Share of the remaining distance covered per 60Hz frame. */
@@ -35,7 +37,8 @@ export function createCursorDrift(apply: (x: number, y: number) => void): Cursor
     at.y += (target.y - at.y) * share;
     const settled = Math.hypot(target.x - at.x, target.y - at.y) < 0.002;
     if (settled) Object.assign(at, target);
-    apply(at.x, at.y);
+    const scale = designPx(1);
+    apply(at.x * scale, at.y * scale);
     frame = settled ? 0 : requestAnimationFrame(step);
   };
   const to = (x: number, y: number): void => {

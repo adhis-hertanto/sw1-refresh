@@ -16,7 +16,7 @@
  * Idempotent.
  */
 
-const LIVE = '(min-height: 40rem) and (prefers-reduced-motion: no-preference)';
+const LIVE = '(min-height: 40rem) and (max-aspect-ratio: 9/4) and (prefers-reduced-motion: no-preference)';
 const WAIT = 0.2;
 const NATIVE = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()');
 

@@ -79,14 +79,7 @@ const block =
         />
       ))}
       {dots.map((dot) => (
-        <circle
-          data-ap-dot
-          cx={dot.x}
-          cy={dot.y}
-          r="7"
-          opacity="0"
-          class="fill-white/75 lg:[r:5px]"
-        />
+        <circle data-ap-dot cx={dot.x} cy={dot.y} r="7" opacity="0" class="fill-white/75 lg:[r:5px]" />
       ))}
     </svg>
     {steps.map((step, index) => (
@@ -98,7 +91,7 @@ const block =
           labelPlace[index],
         ]}
       >
-        <span class="mr-[10px] text-white/50">{String(index + 1).padStart(2, '0')}</span>
+        <span class="mr-[0.625rem] text-white/50">{String(index + 1).padStart(2, '0')}</span>
         {step}
       </p>
     ))}
@@ -109,7 +102,9 @@ const block =
             {approach.eyebrow}
           </Eyebrow>
         )}
-        <h2 id="capabilities-approach" class="sr-only">{approach.heading}</h2>
+        <h2 id="capabilities-approach" class="sr-only">
+          {approach.heading}
+        </h2>
         <p class={paragraph}>{approach.body}</p>
       </div>
       <div data-ap-method class:list={[block, 'group-data-live/ap:opacity-0']}>

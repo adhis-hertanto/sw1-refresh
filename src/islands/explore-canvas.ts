@@ -19,6 +19,7 @@
  */
 import { createCursorDrift, DRIFT_BACK, DRIFT_FRONT } from './cursor-drift';
 import { setCursorChip } from './site-cursor';
+import { designPx } from '@/lib/design-px';
 import { whenPageReady } from '@/lib/page-ready';
 import { exploreLayout, type ExploreItem, type ExploreLayoutName } from '@/lib/explore-layout';
 
@@ -26,13 +27,12 @@ const DRAG_THRESHOLD = 6;
 const MOBILE_MAX_WIDTH = 640;
 const DESKTOP_REFERENCE_WIDTH = 1440;
 const MIN_SCALE = 0.6;
-const MAX_SCALE = 4 / 3;
 const KEY_STEP = 120;
 const REVEAL_SHARE = 0.3;
 /** Cards revealed together start this far apart, up to a cap (ms). */
 const REVEAL_STAGGER = 45;
 const REVEAL_STAGGER_MAX = 450;
-const FOCUS_INSET = { x: 48, top: 96, bottom: 96 };
+const FOCUS_INSET = { x: 48, y: 96 };
 
 const ARROWS: Record<string, readonly [number, number]> = {
   ArrowLeft: [1, 0],
@@ -94,8 +94,7 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
 
   function measure(): Geometry {
     const name: ExploreLayoutName = width < MOBILE_MAX_WIDTH ? 'mobile' : 'desktop';
-    const scale =
-      name === 'mobile' ? 1 : Math.min(Math.max(width / DESKTOP_REFERENCE_WIDTH, MIN_SCALE), MAX_SCALE);
+    const scale = name === 'mobile' ? 1 : Math.max(width / DESKTOP_REFERENCE_WIDTH, MIN_SCALE);
     const layout = exploreLayout(name, cards.length);
     const tileWidth = layout.tileWidth * scale;
     const tileHeight = layout.tileHeight * scale;
@@ -204,6 +203,7 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     if (!canReveal) return;
 
     let batch = 0;
+    const driftReach = designPx(DRIFT_FRONT);
     for (const { x, y, cell, cards: tileCards } of entries) {
       tileCards.forEach((card, index) => {
         const item = g.items[index];
@@ -214,7 +214,7 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
         const shownX = Math.min(left + item.width, width) - Math.max(left, 0);
         const shownY = Math.min(top + item.height, height) - Math.max(top, 0);
         if (revealed.has(key)) {
-          if (shownX > -DRIFT_FRONT && shownY > -DRIFT_FRONT) return;
+          if (shownX > -driftReach && shownY > -driftReach) return;
           revealed.delete(key);
           card.removeAttribute('data-revealed');
         } else if (shownX > item.width * REVEAL_SHARE && shownY > item.height * REVEAL_SHARE) {
@@ -307,13 +307,14 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     const ky = Math.round((height / 2 - (oy + item.y + item.height / 2)) / g.tileHeight);
     const left = ox + item.x + kx * g.tileWidth;
     const top = oy + item.y + ky * g.tileHeight;
+    const insetX = designPx(FOCUS_INSET.x);
+    const insetY = designPx(FOCUS_INSET.y);
     let dx = 0;
     let dy = 0;
-    if (left < FOCUS_INSET.x) dx = FOCUS_INSET.x - left;
-    else if (left + item.width > width - FOCUS_INSET.x) dx = width - FOCUS_INSET.x - (left + item.width);
-    if (top < FOCUS_INSET.top) dy = FOCUS_INSET.top - top;
-    else if (top + item.height > height - FOCUS_INSET.bottom)
-      dy = height - FOCUS_INSET.bottom - (top + item.height);
+    if (left < insetX) dx = insetX - left;
+    else if (left + item.width > width - insetX) dx = width - insetX - (left + item.width);
+    if (top < insetY) dy = insetY - top;
+    else if (top + item.height > height - insetY) dy = height - insetY - (top + item.height);
     if (dx || dy) panBy(dx, dy);
   }
 
@@ -401,7 +402,7 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     const direction = ARROWS[event.key];
     if (!direction || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
-    const step = event.shiftKey ? KEY_STEP * 3 : KEY_STEP;
+    const step = designPx(event.shiftKey ? KEY_STEP * 3 : KEY_STEP);
     panBy(direction[0] * step, direction[1] * step);
   });
 

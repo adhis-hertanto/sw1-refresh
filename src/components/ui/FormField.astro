@@ -41,13 +41,13 @@ const {
 const errorId = `${id}-error`;
 const control = [
   'block w-full rounded-none border border-field bg-white text-ink',
-  'px-[16px] py-[14px] text-[16px] leading-[24px]',
+  'px-[1rem] py-[0.875rem] text-[1rem] leading-[1.5rem]',
   'focus:border-ink focus:outline-2 focus:-outline-offset-2 focus:outline-ink',
   'group-data-invalid:[&:not(:focus)]:border-red',
 ].join(' ');
 ---
 
-<div data-field={name} data-appear-block class:list={['group flex flex-col gap-[10px]', className]}>
+<div data-field={name} data-appear-block class:list={['group flex flex-col gap-[0.625rem]', className]}>
   <label for={id} class="text-label text-ink">
     {label}
     {optional && <span class="font-normal text-ink-soft"> (optional)</span>}
@@ -60,7 +60,7 @@ const control = [
       required={required}
       autocomplete={autocomplete}
       aria-describedby={errorId}
-      class:list={[control, 'min-h-[180px] resize-y']}
+      class:list={[control, 'min-h-[11.25rem] resize-y']}
     />
   ) : (
     <input
@@ -70,7 +70,7 @@ const control = [
       required={required}
       autocomplete={autocomplete}
       aria-describedby={errorId}
-      class:list={[control, 'h-[56px]']}
+      class:list={[control, 'h-[3.5rem]']}
     />
   )}
   <p id={errorId} data-field-error aria-live="polite" class="text-small m-0 text-red empty:hidden"></p>

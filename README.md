@@ -66,8 +66,7 @@ src/
 All type, spacing and component sizes are fluid. Each token is a `[mobile, desktop]` pair in pixels in `src/lib/fluid.ts` (`typeScale`, `spaceScale`, `sizeScale`):
 
 - 390px wide → the mobile value, 1440px → the desktop value, linear in between (`clamp()`).
-- Above 1440 the value keeps growing in proportion to the viewport, up to 1920, then stops.
-- Negative values (letter-spacing) are handled the same way with min/max flipped.
+- Above 1440 the whole design scales up with the window, with no upper limit: the root font size becomes 1/90 of the window's width (`styles/global.css`), so every rem grows and the page looks as it does at 1440. Write sizes as tokens, rem or vw, never fixed px (hairlines excepted); scripts use `designPx()` from `src/lib/design-px.ts`.
 
 To change a size, edit its pair in `fluid.ts` and run `npm run tokens`; this rewrites the block between `GENERATED:START` and `GENERATED:END` in `tokens.css`. Use them as ordinary Tailwind utilities (`text-heading-lg`, `gap-md`, `w-(--size-icon-button)`).
 

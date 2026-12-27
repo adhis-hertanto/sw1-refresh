@@ -6,8 +6,8 @@
  * expression that:
  *   - holds the mobile value at and below 390px,
  *   - interpolates linearly between 390px and 1440px,
- *   - keeps growing proportionally above 1440px,
- *   - stops growing at 1920px.
+ *   - keeps growing in proportion above 1440px, with no upper limit: there the root font size is
+ *     1/90 of the viewport width (styles/global.css), so every rem grows with the window.
  *
  * Results are written into src/styles/tokens.css by `npm run tokens`.
  * Components never call this at runtime; they read the generated custom properties.
@@ -15,7 +15,6 @@
 
 export const VIEWPORT_MIN = 390;
 export const VIEWPORT_MAX = 1440;
-export const VIEWPORT_CAP = 1920;
 
 const ROOT_PX = 16;
 
@@ -24,22 +23,12 @@ const rem = (px: number): string => `${round(px / ROOT_PX)}rem`;
 
 /** One fluid length from a mobile and a desktop pixel value. */
 export function fluid(mobilePx: number, desktopPx: number): string {
-  // Negative values (letter-spacing) grow downwards, so the outer comparisons flip.
-  const negative = desktopPx < 0;
-  const [outer, inner] = negative ? ['min', 'max'] : ['max', 'min'];
-  const capPx = (desktopPx * VIEWPORT_CAP) / VIEWPORT_MAX;
-  const growAbove = `${inner}(${round((desktopPx / VIEWPORT_MAX) * 100)}vw, ${rem(capPx)})`;
-
-  if (mobilePx === desktopPx) {
-    return `${outer}(${rem(desktopPx)}, ${growAbove})`;
-  }
+  if (mobilePx === desktopPx) return rem(desktopPx);
 
   const slope = (desktopPx - mobilePx) / (VIEWPORT_MAX - VIEWPORT_MIN);
   const intercept = mobilePx - slope * VIEWPORT_MIN;
   const [lo, hi] = mobilePx < desktopPx ? [mobilePx, desktopPx] : [desktopPx, mobilePx];
-  const between = `clamp(${rem(lo)}, calc(${rem(intercept)} + ${round(slope * 100)}vw), ${rem(hi)})`;
-
-  return `${outer}(${between}, ${growAbove})`;
+  return `clamp(${rem(lo)}, calc(${rem(intercept)} + ${round(slope * 100)}vw), ${rem(hi)})`;
 }
 
 /* ---------------------------------------------------------------------------
@@ -236,12 +225,6 @@ export const sizeScale = {
  * CSS output
  * ------------------------------------------------------------------------- */
 
-const px = (n: number): string => `${n}px`;
-
-function trackingValue([m, d]: Pair): string {
-  return m === d ? px(d) : fluid(m, d);
-}
-
 export function renderTokenBlock(): string {
   const lines: string[] = [];
 
@@ -250,7 +233,7 @@ export function renderTokenBlock(): string {
     const step = raw as TypeStep;
     lines.push(`  --text-${name}: ${fluid(...step.size)};`);
     lines.push(`  --text-${name}--line-height: ${fluid(...step.lineHeight)};`);
-    lines.push(`  --text-${name}--letter-spacing: ${step.tracking ? trackingValue(step.tracking) : '0px'};`);
+    lines.push(`  --text-${name}--letter-spacing: ${step.tracking ? fluid(...step.tracking) : '0px'};`);
     lines.push(`  --text-${name}--font-weight: ${step.weight};`);
   }
 
