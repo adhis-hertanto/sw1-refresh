@@ -13,8 +13,7 @@
  *   href   makes the label a link to the parent page
  *   next   id of the section the arrow scrolls to
  *   arrow  the arrow's row on phones: 'label' (default) or 'content', at the bottom right beside the slot,
- *          which then has to leave the last of the four columns free, or 'content-left', at the bottom left,
- *          where the slot has to leave room for it
+ *          which then has to leave room for it
  */
 import Heading from '@/components/ui/Heading.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -26,7 +25,7 @@ interface Props {
   label: string;
   href?: string | undefined;
   next: string;
-  arrow?: 'label' | 'content' | 'content-left';
+  arrow?: 'label' | 'content';
 }
 
 const { title, label, href, next, arrow = 'label' } = Astro.props;
@@ -54,9 +53,8 @@ const labelClass = 'justify-self-start self-start col-span-3 text-label font-reg
       label="Scroll to the next section"
       data-scroll-next
       class:list={[
-        'row-start-1 justify-self-end sm:col-start-8 lg:col-start-12',
-        arrow === 'content-left' ? 'max-sm:col-start-1 max-sm:justify-self-start' : 'max-sm:col-start-4',
-        arrow !== 'label' && 'max-sm:row-start-2 max-sm:self-end',
+        'col-start-4 row-start-1 justify-self-end sm:col-start-8 lg:col-start-12',
+        arrow === 'content' && 'max-sm:row-start-2 max-sm:self-end',
       ]}
     >
       <span class="block size-[45%] overflow-hidden">

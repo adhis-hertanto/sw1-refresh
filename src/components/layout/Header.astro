@@ -188,15 +188,18 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
     background-color: var(--color-white);
     pointer-events: auto;
   }
-  /* Glass over the page, like the Projects view toggle; solid while a menu hangs from it, and
-     where the browser cannot blur. */
+  /* The same glass as the Projects view toggle (ui/ViewToggle.astro); solid white while a menu hangs from it,
+     where the browser cannot blur and for visitors who ask for less transparency. That last rule has to be an
+     override: Safari does not know the query and would skip a `not (...)` one. */
   [data-header][data-solid]:not([data-open]) [data-header-bar] {
-    box-shadow: 0 1px 0 rgb(0 0 0 / 0.1);
+    box-shadow: var(--shadow-glass);
     @supports (backdrop-filter: blur(1px)) {
-      @media not (prefers-reduced-transparency: reduce) {
-        background-color: rgb(255 255 255 / 0.7);
-        backdrop-filter: blur(var(--blur-glass)) saturate(1.8);
-      }
+      background-color: rgb(255 255 255 / 0.7);
+      backdrop-filter: blur(var(--blur-glass)) saturate(1.8);
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      background-color: var(--color-white);
+      backdrop-filter: none;
     }
   }
   :global(html[data-js]) [data-header] {

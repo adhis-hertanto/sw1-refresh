@@ -97,7 +97,7 @@ const Region = stepping ? CircleCursor : 'div';
         label="Projects"
         href="/projects"
         next={next}
-        arrow={gallery.length > 0 ? 'content-left' : 'label'}
+        arrow={gallery.length > 0 ? 'content' : 'label'}
       >
         <div
           data-cursor-ignore
@@ -107,7 +107,7 @@ const Region = stepping ? CircleCursor : 'div';
             {subtitle}
           </Text>
           {gallery.length > 0 && (
-            <div class="max-sm:pl-[calc(var(--size-hero-next)+var(--spacing-sm))]">
+            <div class="max-sm:pr-[calc(var(--size-hero-next)+var(--spacing-sm))]">
               <Button level="line" data-gallery-open={project.slug}>
                 View Gallery
               </Button>
