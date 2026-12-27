@@ -261,7 +261,7 @@ export interface JoinUsPage {
   photos: Media[];
   culture: {
     eyebrow: string;
-    /** The first is the heading, the others the text below it. */
+    /** The first is the heading, the others the body text. */
     paragraphs: string[];
     image: Media | null;
     findHeading: string;
