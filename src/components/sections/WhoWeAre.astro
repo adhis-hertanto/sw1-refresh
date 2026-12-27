@@ -1,9 +1,9 @@
 ---
 /**
  * WhoWeAre: a large heading, then a row of big image cards that slides sideways as the page scrolls:
- * the section is held in place, the cards come in from the right one after another, tilted, and straighten as they lock into
- * place, and once the last
- * one is in view the page moves on (islands/who-track.ts). The ground fades from the light grey of the
+ * the section is held in place and the cards travel along an invisible line that comes up through a big
+ * rounded corner on the right and runs straight on to the left, each one turned to follow it. Once the
+ * last one is in view the page moves on (islands/who-track.ts). The ground fades from the light grey of the
  * projects stage above to the white of Capabilities below.
  *
  * All cards are the same size (1310:1107, never taller than the screen). On hover or keyboard focus
@@ -52,7 +52,7 @@ const { heading, cards } = Astro.props;
           {cards.map((card) => {
             const Tag = card.href ? 'a' : 'div';
             return (
-              <li class="w-(--card) flex-none origin-bottom-left">
+              <li class="w-(--card) flex-none origin-bottom">
                 <Tag
                   href={card.href ? withBase(card.href) : undefined}
                   data-appear-reveal

@@ -5,8 +5,12 @@
  * Active when motion is allowed; otherwise the track stays a normal sideways-scrolling row. The frame
  * is held in place with CSS `position: sticky`; this script gives the outer box the height that takes
  * the scroll, then moves the track 1:1 with it until the last card is in view, holds a moment, and
- * lets the page go on. On the way in the row slides over from the right. Each card enters the screen
- * tilted and straightens as it moves in (data-tilt holds the current angle, for islands/card-expand.ts).
+ * lets the page go on. On the way in the row slides over from the right.
+ *
+ * The cards stand on an invisible line: straight across the screen up to where the last card comes to
+ * rest, then bending down through a big rounded corner. Each card keeps its distance along that line and
+ * is turned to follow it, so it swings up around the corner and is straight from there on (data-tilt
+ * holds the current angle, for islands/card-expand.ts).
  *
  * Where it is held: heading and cards centred together if both fit on screen (phones, tall windows);
  * otherwise the cards alone are centred, and the gap (--gap) grows so the heading has just left.
@@ -21,10 +25,9 @@ const CLEAR = 88;
 const DESCENDERS = 16;
 /** Scroll spent on the last card before the page moves on, and how far off the row starts (shares). */
 const HOLD = 0.2;
-const LEAD = 0.3;
-/** Angle a card enters at (deg), and the share of the screen it crosses before it is straight. */
-const TILT = 9;
-const TILT_RUN = 0.55;
+const LEAD = 0.55;
+/** Radius of the line's rounded corner, in card widths: smaller bends harder. */
+const CORNER = 1.6;
 
 const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
 
@@ -49,16 +52,21 @@ function setUp(outer: HTMLElement): void {
     const x = past < 0 ? clamp(-past / approach, 0, 1) * LEAD * frame.clientWidth : -clamp(past, 0, travel);
     track.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
 
-    const width = frame.clientWidth;
-    const inset = cards[0]?.offsetLeft ?? 0;
-    // While the section is still arriving, no card is further along than the section itself.
-    const arrived = past < 0 ? 1 - clamp(-past / approach, 0, 1) : 1;
+    const first = cards[0];
+    if (!first) return;
+    const radius = first.offsetWidth * CORNER;
+    /** Where the corner starts: the middle of the last card once the row has stopped. */
+    const corner = frame.clientWidth - first.offsetLeft - first.offsetWidth / 2;
     for (const card of cards) {
-      // Never longer than the way the last card has, so that one is straight when the row stops.
-      const run = Math.min(width * TILT_RUN, inset + card.offsetWidth);
-      const progress = Math.min(arrived, clamp((width - card.offsetLeft - x) / run, 0, 1));
-      const angle = TILT * (1 - progress) ** 2;
-      card.style.transform = angle > 0.01 ? `rotate(${angle.toFixed(2)}deg)` : '';
+      // How far along the line the card's middle is past the start of the corner, and the turn there.
+      const along = Math.max(0, card.offsetLeft + card.offsetWidth / 2 + x - corner);
+      const turn = Math.min(along / radius, Math.PI / 2);
+      const beyond = along - turn * radius;
+      const dx = radius * Math.sin(turn) - along;
+      const dy = radius * (1 - Math.cos(turn)) + beyond;
+      const angle = (turn * 180) / Math.PI;
+      card.style.transform =
+        along > 0.1 ? `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) rotate(${angle.toFixed(2)}deg)` : '';
       card.dataset.tilt = angle.toFixed(2);
     }
   };
