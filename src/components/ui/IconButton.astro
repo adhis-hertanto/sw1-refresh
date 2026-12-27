@@ -4,6 +4,7 @@
  *   primary    On dark grounds. No fill, white outline and icon; white fill, black icon on hover.
  *   secondary  At the end of a row or link. Very light grey fill, black icon; red fill, white icon on hover.
  *   tertiary   On light grounds, on its own. No fill, grey outline, black icon; red fill, white icon on hover.
+ * The hover look opens from the centre through a round mask, and closes the same way.
  *
  * Renders <a> with `href`, else <button>. With `decorative` it is a <span> inside a larger link: it then
  * changes with the hover or keyboard focus of the closest `group` around it and is hidden from assistive tech.
@@ -35,26 +36,20 @@ const looks = {
   secondary: 'size-(--size-cap-button) border-0 bg-grey-100 text-ink',
   tertiary: 'size-(--size-hero-next) border border-ink/30 bg-transparent text-ink',
 };
-const hovers = {
-  primary: 'hover:bg-white hover:text-ink',
-  secondary: 'hover:bg-red hover:text-white',
-  tertiary: 'hover:border-red hover:bg-red hover:text-white',
+/** The hover look: a layer over the button with the fill and the icon in its hover colour, uncovered by a round mask. */
+const hoverLooks = {
+  primary: '-inset-px p-px bg-white text-ink',
+  secondary: 'inset-0 bg-red text-white',
+  tertiary: '-inset-px p-px bg-red text-white',
 };
-const groupHovers = {
-  primary:
-    'group-hover:bg-white group-hover:text-ink group-focus-visible:bg-white group-focus-visible:text-ink',
-  secondary:
-    'group-hover:bg-red group-hover:text-white group-focus-visible:bg-red group-focus-visible:text-white',
-  tertiary:
-    'group-hover:border-red group-hover:bg-red group-hover:text-white group-focus-visible:border-red group-focus-visible:bg-red group-focus-visible:text-white',
-};
+const open = decorative
+  ? 'group-hover:[clip-path:circle(50.5%)] group-focus-visible:[clip-path:circle(50.5%)] group-has-focus-visible:[clip-path:circle(50.5%)]'
+  : 'group-hover/icon:[clip-path:circle(50.5%)]';
 const iconClass = level === 'secondary' ? 'size-(--size-cap-icon)' : 'size-[45%]';
 const classes = [
-  'flex shrink-0 items-center justify-center rounded-full transition-[background-color,border-color,color,opacity] duration-(--duration-fast)',
+  'relative flex shrink-0 items-center justify-center rounded-full transition-opacity duration-(--duration-fast)',
   looks[level],
-  decorative
-    ? groupHovers[level]
-    : [hovers[level], 'cursor-pointer p-0 disabled:pointer-events-none disabled:opacity-30'],
+  !decorative && 'group/icon cursor-pointer p-0 disabled:pointer-events-none disabled:opacity-30',
   className,
 ];
 const Tag = decorative ? 'span' : href ? 'a' : 'button';
@@ -72,4 +67,17 @@ const attributes = decorative
   <slot>
     <Icon name={icon} class={iconClass} />
   </slot>
+  <span
+    aria-hidden="true"
+    data-appear-skip
+    class:list={[
+      'pointer-events-none absolute flex items-center justify-center rounded-full [clip-path:circle(0%)] transition-[clip-path] duration-[0.6s] ease-(--ease-open)',
+      hoverLooks[level],
+      open,
+    ]}
+  >
+    <slot>
+      <Icon name={icon} class={iconClass} />
+    </slot>
+  </span>
 </Tag>

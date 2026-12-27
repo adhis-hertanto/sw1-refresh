@@ -11,13 +11,14 @@
  *          They wait until a good part of them is on screen, or the mask would run below the fold.
  *   block  Logos, buttons, form fields and text holding an icon: they rise one step and fade
  *          in as one piece.
- *   fade   Full-bleed media (the Image `fill` frames), rules and icons: they only fade, so no gap
+ *   line   Dividers (hr): drawn from left to right right after the heading they belong to.
+ *   fade   Full-bleed media (the Image `fill` frames) and icons: they only fade, so no gap
  *          opens at an edge and nothing travels over its neighbours.
  * Containers (cards, rows, sections, stage panels) are never tagged themselves, only their parts,
  * so a transform or opacity driven by an island or a scroll-driven animation on a container always
  * composes with the entrance of what is inside it.
  *
- * Blocks that enter together are ordered by section, then headings and eyebrows, then body text,
+ * Blocks that enter together are ordered by section, then headings, eyebrows and dividers, then body text,
  * then everything else, and queued with a gap between them (start at least 150ms after entering,
  * wait capped at 900ms). When an entrance is over the markers and masks are removed.
  *
@@ -39,14 +40,14 @@
  */
 import { whenPageReady } from '@/lib/page-ready';
 
-type Mode = 'words' | 'reveal' | 'block' | 'fade';
+type Mode = 'words' | 'reveal' | 'block' | 'line' | 'fade';
 
 type Target = HTMLElement | SVGElement;
 
 interface Item {
   el: Target;
   mode: Mode;
-  /** 0 headings and eyebrows, 1 body text, 2 everything else. */
+  /** 0 headings, eyebrows and dividers, 1 body text, 2 everything else. */
   rank: number;
   /** The section (or parent) the element belongs to; items entering together are grouped by it. */
   group: Element;
@@ -122,8 +123,9 @@ function classify(el: Target): Mode | null {
   }
   if (el.matches(PIECE)) return 'block';
   if (el.matches(WORDS)) return 'words';
-  // Media, rules and icons (alone, or the shape around them) only fade, so nothing travels over its neighbours.
-  if (el.matches(`${RAW_MEDIA}, hr, svg`) || isIconHolder(el)) return 'fade';
+  if (el.matches('hr')) return 'line';
+  // Media and icons (alone, or the shape around them) only fade, so nothing travels over its neighbours.
+  if (el.matches(`${RAW_MEDIA}, svg`) || isIconHolder(el)) return 'fade';
   const text = hasOwnText(el) || (TEXT_TAGS.has(el.tagName) && /\S/.test(el.textContent ?? ''));
   if (!text || el.querySelector(`${BLOCKISH}, ${WORDS}`)) return null;
   // An icon sitting loose in the text (Learn more, arrow) goes with it as one piece. Icons inside their
@@ -145,7 +147,7 @@ function collect(root: Element, items: Item[]): void {
     items.push({
       el: child,
       mode,
-      rank: lead ? 0 : mode === 'words' ? 1 : 2,
+      rank: lead || mode === 'line' ? 0 : mode === 'words' ? 1 : 2,
       group: child.closest('section') ?? child.parentElement ?? child,
     });
   }
@@ -313,7 +315,7 @@ function setUp(): void {
     pending.delete(item);
     observerFor(item).unobserve(el);
     const delay = Math.round(Math.min(Math.max(nextSlot - now, START_DELAY), MAX_WAIT));
-    let end = delay + (mode === 'reveal' ? REVEAL_DURATION : DURATION);
+    let end = delay + (mode === 'reveal' || mode === 'line' ? REVEAL_DURATION : DURATION);
     let gap = BLOCK_GAP;
     if (mode === 'words') {
       const spread = wipe(el, delay);

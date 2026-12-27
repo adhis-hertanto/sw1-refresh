@@ -14,6 +14,7 @@
 import Section from '@/components/layout/Section.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
 import Text from '@/components/ui/Text.astro';
+import Rule from '@/components/ui/Rule.astro';
 
 interface Props {
   lead: string;
@@ -38,7 +39,7 @@ const { lead, eyebrow = null, paragraphs = [], narrow = false, sectionId } = Ast
       <span id="overview-title">{eyebrow}</span>
     </Eyebrow>
   )}
-  <div class="mt-sm mb-(--size-block-gap) h-px bg-rule"></div>
+  <Rule class="mt-sm mb-(--size-block-gap)" />
   <div class="page-grid">
     <Text size="story-lead" pretty class={narrow ? 'col-span-full lg:col-span-8' : 'col-span-full'}>
       {lead}

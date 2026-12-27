@@ -160,13 +160,14 @@
  *   reveal image cards and photos: a mask slides from the bottom edge to the top.
  *   block  anything else (logos, buttons, form fields, text holding an icon): rises one
  *          step and fades in.
+ *   line   dividers: drawn from left to right.
  *   fade   full-bleed media: fades in only, so no gap opens at the edge of its frame.
  * `.is-appearing` swaps the hidden state for the animation (backwards fill holds the first frame
  * through the delay); when it ends the island removes the markers.
  */
 @media (prefers-reduced-motion: no-preference) {
-  /* The page's h1 stays hidden until the island has split it (no flash of the full title first). */
-  html[data-js]:not([data-appear-ready]) main h1 {
+  /* The h1 and the dividers stay hidden until the island has tagged them (no flash of them first). */
+  html[data-js]:not([data-appear-ready]) main :is(h1, hr) {
     opacity: 0;
   }
   [data-appear='block']:not(.is-appearing) {
@@ -174,11 +175,15 @@
     transform: translateY(var(--spacing-md));
   }
   [data-appear='fade']:not(.is-appearing),
+  [data-appear='line']:not(.is-appearing),
   [data-appear='reveal']:not(.is-appearing) {
     opacity: 0;
   }
   [data-appear='reveal'].is-appearing {
     animation: appear-reveal 1200ms var(--ease-open) var(--appear-delay, 0ms) backwards;
+  }
+  [data-appear='line'].is-appearing {
+    animation: appear-line 1200ms var(--ease-open) var(--appear-delay, 0ms) backwards;
   }
   [data-appear='block'].is-appearing {
     animation:
@@ -197,6 +202,14 @@
     position: sticky;
     bottom: 0;
     z-index: -1;
+  }
+}
+@keyframes appear-line {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 @keyframes appear-reveal {

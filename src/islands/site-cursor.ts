@@ -1,6 +1,7 @@
 /**
  * Site cursor island: moves the red circle of components/ui/SiteCursor.astro.
  *
+ * - Replaces the native pointer (html[data-own-cursor] hides it).
  * - Follows mouse and pen on hover devices only, easing towards the pointer so it trails slightly
  *   behind (it follows exactly under reduced motion). Hidden for touch and outside the window.
  * - Scales up with an arrow while something under the pointer asks for one:
@@ -10,13 +11,13 @@
  * - Becomes a chip holding the text of the [data-cursor-chip="text"] element under the pointer, kept
  *   inside the window's side edges.
  *   setCursorChip(text | null) does the same for islands that track their own hover (Explore canvas).
- * - Shrinks away over [data-cursor-hide] elements (small icon buttons it would cover).
+ * - Shrinks away over [data-cursor-hide] elements (small icon buttons it would cover: their own hover fill shows where the pointer is).
  * - Scrolling re-checks what is under a still pointer.
  * - Dialogs open in the top layer, so the circle is moved back above each one as it opens.
  */
 
 /** Share of the remaining distance covered per 60Hz frame: lower trails further behind. */
-const TRAIL_EASE = 0.2;
+const TRAIL_EASE = 0.35;
 const DRAG_THRESHOLD = 5;
 /** Closest the chip gets to the sides of the window (px). */
 const CHIP_MARGIN = 8;
@@ -52,6 +53,7 @@ function setUp(root: HTMLElement): void {
   const pill = chip?.firstElementChild;
   if (!chip || !chipText || !(pill instanceof HTMLElement)) return;
   root.dataset.siteCursorReady = 'true';
+  document.documentElement.setAttribute('data-own-cursor', '');
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pointer = { x: 0, y: 0 };

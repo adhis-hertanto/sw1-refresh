@@ -15,6 +15,7 @@
 import Section from '@/components/layout/Section.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
 import Text from '@/components/ui/Text.astro';
+import Rule from '@/components/ui/Rule.astro';
 import FounderImage from './FounderImage.astro';
 import type { AboutPage } from '@/lib/types';
 
@@ -41,7 +42,7 @@ const { eyebrow, lead, paragraphs, founder, sectionId } = Astro.props;
       <span id="about-story-title">{eyebrow}</span>
     </Eyebrow>
   )}
-  <div class="mt-sm mb-(--size-block-gap) h-px bg-rule"></div>
+  <Rule class="mt-sm mb-(--size-block-gap)" />
   <Text size="story-lead" pretty>
     {lead}
   </Text>

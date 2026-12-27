@@ -1,8 +1,8 @@
 ---
 /**
  * SiteCursor: the site-wide red circle that trails slightly behind the mouse (rendered once, by
- * BaseLayout). At rest it is a small dot beside the native pointer; over a CircleCursor region,
- * where the native pointer is hidden, it scales up and shows a white arrow pointing left
+ * BaseLayout). It replaces the native pointer everywhere. At rest it is a small dot; over a
+ * CircleCursor region it scales up and shows a white arrow pointing left
  * (previous) or right (next). Mouse devices only; behaviour in islands/site-cursor.ts.
  *
  * Over project cards (any [data-cursor-chip="text"] element on Home, and the Explore canvas) it
@@ -38,8 +38,11 @@ import Icon from '@/components/ui/Icon.astro';
 
 <style is:global>
   @media (hover: hover) and (pointer: fine) {
-    [data-cursor-chip] {
-      cursor: none;
+    /* Set by the island once it runs: without it the native pointer stays. */
+    html[data-own-cursor],
+    html[data-own-cursor] *,
+    html[data-own-cursor] ::backdrop {
+      cursor: none !important;
     }
   }
 </style>

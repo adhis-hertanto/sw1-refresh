@@ -11,6 +11,7 @@ import Section from '@/components/layout/Section.astro';
 import Heading from '@/components/ui/Heading.astro';
 import Image from '@/components/ui/Image.astro';
 import Text from '@/components/ui/Text.astro';
+import Rule from '@/components/ui/Rule.astro';
 import type { TeamMember } from '@/lib/types';
 
 interface Props {
@@ -27,7 +28,7 @@ const { members } = Astro.props;
     </Heading>
     <p class="text-team-title m-0 text-ink">({members.length})</p>
   </div>
-  <div class="mt-sm mb-(--size-team-rule-bottom) h-px bg-rule"></div>
+  <Rule class="mt-sm mb-(--size-team-rule-bottom)" />
   <ul class="m-0 page-grid list-none gap-y-(--size-team-row-gap) p-0">
     {members.map((member) => (
       <li class="col-span-2 min-w-0">
