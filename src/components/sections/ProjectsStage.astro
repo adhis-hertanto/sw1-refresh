@@ -10,8 +10,7 @@
  * On hover the site cursor becomes a chip with the project name and the card steps through the case
  * study's other photos (islands/project-photos.ts).
  *
- * Phones show the first 12 thumbnails at their own (smaller) sizes and positions; 1024px and up
- * show all 15. Both sets scale with the viewport: the board values are px at 390px wide (phones)
+ * Phones show the first 12 thumbnails in two lanes, left and right in turn; 1024px and up show all 15. Both sets scale with the viewport: the board values are px at 390px wide (phones)
  * or 1440px wide (desktop), turned into a unit --u below.
  *
  * Live (JavaScript on, motion allowed): the outer box is 4 viewport heights tall (3.55 on phones) and the panel
@@ -35,7 +34,7 @@ import Icon from '@/components/ui/Icon.astro';
 import Image from '@/components/ui/Image.astro';
 import StageCard from '@/components/ui/StageCard.astro';
 import { withBase } from '@/lib/paths';
-import type { CardSpots } from '@/lib/stage-cards';
+import type { CardSpots, Spot } from '@/lib/stage-cards';
 import type { ProjectSummary } from '@/lib/types';
 
 interface Props {
@@ -46,66 +45,74 @@ interface Props {
 
 const { projects, title, href } = Astro.props;
 
+/**
+ * Phones: two lanes of equally wide cards, one along each side, taking turns at an even pace like the photos on
+ * Join Us. One speed per lane, so the cards in it never close up; behind the title, which stays readable.
+ * x 0 and 100 stand for the left and right page margins (StageCard keeps every card between them).
+ */
+const left = { x: 0, w: 112, z: 1, s: 1.1 } satisfies Partial<Spot>;
+const right = { x: 100, w: 112, z: 1, s: 0.9 } satisfies Partial<Spot>;
+
 const cards: (CardSpots & { slug: string })[] = [
   {
     slug: 'celcom',
     desktop: { x: 6, w: 240, z: 4, s: 1.15, e: -0.2 },
-    phone: { x: 4, w: 130, z: 4, s: 1.15, e: -0.2 },
+    phone: { ...left, e: -0.2 },
   },
   {
     slug: 'arup',
     desktop: { x: 62, w: 200, z: 1, s: 0.85, e: 0.02 },
-    phone: { x: 58, w: 120, z: 1, s: 0.85, e: 0.06 },
+    phone: { ...right, e: 0.06 },
   },
   {
     slug: 'execujet',
     desktop: { x: 30, w: 280, z: 4, s: 1.15, e: 0.24 },
-    phone: { x: 26, w: 150, z: 4, s: 1.15, e: 0.32 },
+    phone: { ...left, e: 0.32 },
   },
   {
     slug: 'cbre-gws',
     desktop: { x: 80, w: 220, z: 1, s: 0.85, e: 0.46 },
-    phone: { x: 66, w: 110, z: 1, s: 0.85, e: 0.58 },
+    phone: { ...right, e: 0.58 },
   },
   {
     slug: 'kimberly-clark',
     desktop: { x: 14, w: 180, z: 1, s: 0.85, e: 0.68 },
-    phone: { x: 8, w: 140, z: 1, s: 0.85, e: 0.84 },
+    phone: { ...left, e: 0.84 },
   },
   {
     slug: 'unilever',
     desktop: { x: 48, w: 260, z: 4, s: 1.15, e: 0.9 },
-    phone: { x: 52, w: 120, z: 4, s: 1.15, e: 1.1 },
+    phone: { ...right, e: 1.1 },
   },
   {
     slug: 'tenaga-nasional-berhad',
     desktop: { x: 70, w: 200, z: 1, s: 0.85, e: 1.12 },
-    phone: { x: 30, w: 130, z: 1, s: 0.85, e: 1.36 },
+    phone: { ...left, e: 1.36 },
   },
   {
     slug: 'modec-execution-centre-malaysia',
     desktop: { x: 2, w: 300, z: 4, s: 1.15, e: 1.34 },
-    phone: { x: 62, w: 110, z: 4, s: 1.15, e: 1.62 },
+    phone: { ...right, e: 1.62 },
   },
   {
     slug: 'prudential-hq',
     desktop: { x: 38, w: 220, z: 1, s: 0.85, e: 1.56 },
-    phone: { x: 6, w: 150, z: 4, s: 1.15, e: 1.88 },
+    phone: { ...left, e: 1.88 },
   },
   {
     slug: 'islamic-bank-office',
     desktop: { x: 84, w: 190, z: 4, s: 1.15, e: 1.78 },
-    phone: { x: 48, w: 120, z: 1, s: 0.85, e: 2.14 },
+    phone: { ...right, e: 2.14 },
   },
   {
     slug: 'collins-aerospace',
     desktop: { x: 22, w: 260, z: 4, s: 1.15, e: 2.0 },
-    phone: { x: 24, w: 140, z: 4, s: 1.15, e: 2.4 },
+    phone: { ...left, e: 2.4 },
   },
   {
     slug: 'etiqa-twins',
     desktop: { x: 56, w: 200, z: 1, s: 0.85, e: 2.22 },
-    phone: { x: 60, w: 130, z: 1, s: 0.85, e: 2.66 },
+    phone: { ...right, e: 2.66 },
   },
   { slug: 'foreign-embassy', desktop: { x: 74, w: 240, z: 1, s: 0.85, e: 2.44 } },
   { slug: 'kenvue', desktop: { x: 10, w: 220, z: 4, s: 1.15, e: 2.66 } },

@@ -31,7 +31,7 @@ const { style, hideOnPhone, hideOnDesktop } = layOutCard(spots, photo);
   data-me={spots.phone?.e}
   style={style}
   class:list={[
-    'absolute left-[min(var(--x),calc(100%-var(--w)*var(--u)-1rem))] z-(--z) w-[calc(var(--w)*var(--u))] aspect-(--ratio) top-(--st) opacity-(--so) will-change-transform stage:opacity-100',
+    'absolute left-[clamp(var(--size-margin-page),var(--x),calc(100%-var(--w)*var(--u)-var(--size-margin-page)))] z-(--z) w-[calc(var(--w)*var(--u))] aspect-(--ratio) top-(--st) opacity-(--so) will-change-transform stage:opacity-100',
     'lg:left-[min(var(--lx),calc(100%-var(--lw)*var(--u)-1.5rem))] lg:z-(--lz) lg:w-[calc(var(--lw)*var(--u))] lg:top-(--lst) lg:opacity-(--lso) lg:stage:opacity-100',
     !spots.phone && 'max-lg:hidden',
     hideOnPhone && ['max-lg:hidden', spots.phone && 'max-lg:stage:block'],
