@@ -38,7 +38,9 @@ const image = post.featuredImage;
       href && 'transition-colors duration-(--duration-fast) hover:bg-grey-50',
     ]}
   >
-    <Text as="span" size="insight-date" tone="faint" class="lg:col-span-2">{post.dateLabel}</Text>
+    <Text as="span" size="insight-date" tone="faint" class="max-lg:empty:hidden lg:col-span-2">
+      {post.dateLabel}
+    </Text>
     <span
       aria-hidden="true"
       class="relative hidden aspect-video self-start overflow-hidden opacity-0 transition-opacity duration-(--duration-fast) group-focus-visible:opacity-100 group-hover:opacity-100 lg:col-span-2 lg:block"
@@ -60,9 +62,13 @@ const image = post.featuredImage;
     >
       {post.title}
     </Heading>
-    <span class="flex flex-col-reverse gap-[0.75rem] lg:col-span-5 lg:flex-col lg:items-start lg:justify-between lg:gap-[1.5rem]">
+    <span class="max-lg:empty:hidden flex flex-col-reverse gap-[0.75rem] lg:col-span-5 lg:flex-col lg:items-start lg:justify-between lg:gap-[1.5rem]">
       {category && <Chip class="self-start">{category}</Chip>}
-      <Text as="span" size="insight-summary" tone="body" class="lg:text-ink">{post.excerpt}</Text>
+      {post.excerpt && (
+        <Text as="span" size="insight-summary" tone="body" class="lg:text-ink">
+          {post.excerpt}
+        </Text>
+      )}
     </span>
   </Tag>
 </li>

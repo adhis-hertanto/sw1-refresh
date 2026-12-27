@@ -248,7 +248,9 @@ function toPost(post: WPBlogPost): Post {
     date: post.date,
     dateLabel:
       post.acf.date_label ||
-      published.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
+      (post.date
+        ? published.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+        : ''),
     excerpt: post.excerpt.rendered.replace(/<[^>]+>/g, '').trim(),
     content: post.content.rendered,
     body: articleBlocks(post.content.rendered),

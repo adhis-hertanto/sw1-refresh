@@ -97,7 +97,7 @@ export interface Post {
   slug: string;
   title: string;
   date: string;
-  /** Date as shown on cards and the article ("Month 2026"). */
+  /** Date as shown on cards and the article ("Month 2026"), empty when the post has none. */
   dateLabel: string;
   excerpt: string;
   /** Full body as HTML. Empty for a post that is only a card (no article page). */

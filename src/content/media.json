@@ -87,9 +87,33 @@
     "width": 1600,
     "height": 990
   },
+  "/images/insights/a-digital-workplace.webp": {
+    "width": 960,
+    "height": 600
+  },
+  "/images/insights/an-adaptive-worklife-experience.webp": {
+    "width": 960,
+    "height": 720
+  },
+  "/images/insights/flexible-social-future-proof-solutions.webp": {
+    "width": 960,
+    "height": 720
+  },
   "/images/insights/hero.webp": {
-    "width": 1600,
-    "height": 900
+    "width": 1920,
+    "height": 1080
+  },
+  "/images/insights/what-does-the-future-look-like.webp": {
+    "width": 960,
+    "height": 720
+  },
+  "/images/insights/work-life-balance.webp": {
+    "width": 960,
+    "height": 720
+  },
+  "/images/insights/workspace-for-the-future.webp": {
+    "width": 960,
+    "height": 720
   },
   "/images/join/culture-1.webp": {
     "width": 1088,

@@ -1,234 +1,182 @@
 [
   {
     "id": 601,
-    "slug": "article-headline-goes-here",
+    "slug": "an-adaptive-worklife-experience",
     "type": "post",
-    "date": "2026-01-01T09:00:00",
+    "date": "",
     "title": {
-      "rendered": "Article headline goes here"
+      "rendered": "An Adaptive Worklife Experience"
     },
     "excerpt": {
-      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+      "rendered": ""
     },
     "content": {
-      "rendered": "<p>Article body copy goes here. This is placeholder text for the body of the article, set at a comfortable reading width within the grid.</p>\n<p>Additional placeholder paragraph. Replace with the final article copy once it is available.</p>\n<figure class=\"wp-block-image\"><img src=\"/images/home/projects-2.webp\" alt=\"\"></figure>\n<p>Additional placeholder paragraph. Replace with the final article copy once it is available.</p>"
+      "rendered": ""
     },
-    "categories": [11],
+    "categories": [],
     "featured_media": 701,
     "acf": {
-      "date_label": "Month 2026",
-      "related_posts": [
-        "article-headline-goes-here-4",
-        "article-headline-goes-here-5",
-        "article-headline-goes-here-6"
-      ]
+      "date_label": "",
+      "related_posts": []
     },
     "_embedded": {
       "wp:featuredmedia": [
         {
-          "source_url": "/images/home/projects-1.webp",
+          "source_url": "/images/insights/an-adaptive-worklife-experience.webp",
           "alt_text": ""
         }
       ],
-      "wp:term": [
-        [
-          {
-            "id": 11,
-            "name": "Category",
-            "slug": "category"
-          }
-        ]
-      ]
+      "wp:term": [[]]
     }
   },
   {
     "id": 602,
-    "slug": "article-headline-goes-here-2",
+    "slug": "workspace-for-the-future",
     "type": "post",
-    "date": "2026-01-01T09:00:00",
+    "date": "",
     "title": {
-      "rendered": "Article headline goes here"
+      "rendered": "Workspace for the Future"
     },
     "excerpt": {
-      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+      "rendered": ""
     },
     "content": {
       "rendered": ""
     },
-    "categories": [11],
+    "categories": [],
     "featured_media": 702,
     "acf": {
-      "date_label": "Month 2026",
+      "date_label": "",
       "related_posts": []
     },
     "_embedded": {
       "wp:featuredmedia": [
         {
-          "source_url": "/images/home/projects-2.webp",
+          "source_url": "/images/insights/workspace-for-the-future.webp",
           "alt_text": ""
         }
       ],
-      "wp:term": [
-        [
-          {
-            "id": 11,
-            "name": "Category",
-            "slug": "category"
-          }
-        ]
-      ]
+      "wp:term": [[]]
     }
   },
   {
     "id": 603,
-    "slug": "article-headline-goes-here-3",
+    "slug": "flexible-social-future-proof-solutions",
     "type": "post",
-    "date": "2026-01-01T09:00:00",
+    "date": "",
     "title": {
-      "rendered": "Article headline goes here"
+      "rendered": "Flexible & Social: Future Proof Solutions"
     },
     "excerpt": {
-      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+      "rendered": ""
     },
     "content": {
       "rendered": ""
     },
-    "categories": [11],
+    "categories": [],
     "featured_media": 703,
     "acf": {
-      "date_label": "Month 2026",
+      "date_label": "",
       "related_posts": []
     },
     "_embedded": {
       "wp:featuredmedia": [
         {
-          "source_url": "/images/home/projects-3.webp",
+          "source_url": "/images/insights/flexible-social-future-proof-solutions.webp",
           "alt_text": ""
         }
       ],
-      "wp:term": [
-        [
-          {
-            "id": 11,
-            "name": "Category",
-            "slug": "category"
-          }
-        ]
-      ]
+      "wp:term": [[]]
     }
   },
   {
     "id": 604,
-    "slug": "article-headline-goes-here-4",
+    "slug": "work-life-balance",
     "type": "post",
-    "date": "2026-01-01T09:00:00",
+    "date": "",
     "title": {
-      "rendered": "Article headline goes here"
+      "rendered": "Work Life Balance"
     },
     "excerpt": {
-      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+      "rendered": ""
     },
     "content": {
       "rendered": ""
     },
-    "categories": [11],
+    "categories": [],
     "featured_media": 704,
     "acf": {
-      "date_label": "Month 2026",
+      "date_label": "",
       "related_posts": []
     },
     "_embedded": {
       "wp:featuredmedia": [
         {
-          "source_url": "/images/capabilities/build.webp",
+          "source_url": "/images/insights/work-life-balance.webp",
           "alt_text": ""
         }
       ],
-      "wp:term": [
-        [
-          {
-            "id": 11,
-            "name": "Category",
-            "slug": "category"
-          }
-        ]
-      ]
+      "wp:term": [[]]
     }
   },
   {
     "id": 605,
-    "slug": "article-headline-goes-here-5",
+    "slug": "what-does-the-future-look-like",
     "type": "post",
-    "date": "2026-01-01T09:00:00",
+    "date": "",
     "title": {
-      "rendered": "Article headline goes here"
+      "rendered": "What Does the Future Look Like?"
     },
     "excerpt": {
-      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+      "rendered": ""
     },
     "content": {
       "rendered": ""
     },
-    "categories": [11],
+    "categories": [],
     "featured_media": 705,
     "acf": {
-      "date_label": "Month 2026",
+      "date_label": "",
       "related_posts": []
     },
     "_embedded": {
       "wp:featuredmedia": [
         {
-          "source_url": "/images/capabilities/interior-design.webp",
+          "source_url": "/images/insights/what-does-the-future-look-like.webp",
           "alt_text": ""
         }
       ],
-      "wp:term": [
-        [
-          {
-            "id": 11,
-            "name": "Category",
-            "slug": "category"
-          }
-        ]
-      ]
+      "wp:term": [[]]
     }
   },
   {
     "id": 606,
-    "slug": "article-headline-goes-here-6",
+    "slug": "a-digital-workplace",
     "type": "post",
-    "date": "2026-01-01T09:00:00",
+    "date": "",
     "title": {
-      "rendered": "Article headline goes here"
+      "rendered": "A Digital Workplace"
     },
     "excerpt": {
-      "rendered": "<p>Short placeholder summary of the article goes here.</p>"
+      "rendered": ""
     },
     "content": {
       "rendered": ""
     },
-    "categories": [11],
+    "categories": [],
     "featured_media": 706,
     "acf": {
-      "date_label": "Month 2026",
+      "date_label": "",
       "related_posts": []
     },
     "_embedded": {
       "wp:featuredmedia": [
         {
-          "source_url": "/images/capabilities/pcm.webp",
+          "source_url": "/images/insights/a-digital-workplace.webp",
           "alt_text": ""
         }
       ],
-      "wp:term": [
-        [
-          {
-            "id": 11,
-            "name": "Category",
-            "slug": "category"
-          }
-        ]
-      ]
+      "wp:term": [[]]
     }
   }
 ]

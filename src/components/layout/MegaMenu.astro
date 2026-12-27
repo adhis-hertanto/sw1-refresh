@@ -73,6 +73,7 @@ const { id, label, eyebrow, all, links } = Astro.props;
           <span data-mega-photo class:list={['absolute inset-0', index === 0 && 'z-1']}>
             <Image
               src={link.image?.src}
+              video={link.image?.video}
               width={link.image?.width}
               height={link.image?.height}
               alt=""
