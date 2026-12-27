@@ -2,7 +2,7 @@
 /**
  * Culture: "Our Culture" on Join Us: eyebrow and a hairline, then two columns. On the left the first culture
  * paragraph as the heading, and a photo at the bottom left of the screen; from 1024px both stay on screen
- * beside the longer right side (the photo gets smaller on low screens). On the right the rest of the text (4 of the 6 columns),
+ * beside the longer right side (the photo gets smaller on low screens). On the right the rest of the text (5 of the 6 columns),
  * then, under an eyebrow, what people find here: a list of ruled rows with a small number in front of each
  * point. On phones everything stacks. The numbers are decorative (hidden from assistive tech, which reads an
  * ordered list).
@@ -53,7 +53,7 @@ const [statement, ...body] = culture.paragraphs;
       </div>
     </div>
     <div class="col-span-full min-w-0 sm:col-span-4 lg:col-span-6 lg:col-start-7">
-      <div class="mb-xl flex flex-col gap-(--size-info-para-gap) lg:w-[calc((100%-var(--spacing-sm)*5)/6*4+var(--spacing-sm)*3)]">
+      <div class="mb-xl flex flex-col gap-(--size-info-para-gap) lg:w-[calc((100%-var(--spacing-sm)*5)/6*5+var(--spacing-sm)*4)]">
         {body.map((paragraph) => (
           <Text size="project-body" pretty>
             {paragraph}
