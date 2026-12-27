@@ -77,7 +77,7 @@ const menuEntries = [
   ...(whatWeDo?.items ?? []).flatMap((item) =>
     item.href === '/capabilities'
       ? [
-          { ...item, links: [{ label: 'View all', href: item.href }, ...menus.capabilities.links] },
+          { ...item, links: [...menus.capabilities.links, { label: 'View all', href: item.href }] },
           ...(whoWeAre ? [{ label: menus.who.label, href: null, links: menus.who.links }] : []),
         ]
       : [item],

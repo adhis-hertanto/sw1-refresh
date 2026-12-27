@@ -40,7 +40,7 @@ const currentLink = entries
   .filter((link) => link.href && `${currentPath}/`.startsWith(`${link.href}/`))
   .sort((a, b) => (b.href ?? '').length - (a.href ?? '').length)[0];
 
-const row = 'block py-3xs text-heading-lg';
+const row = 'block py-2xs text-heading-lg';
 const networkNames = { linkedin: 'LinkedIn', instagram: 'Instagram' };
 ---
 
