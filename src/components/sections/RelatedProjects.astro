@@ -1,9 +1,9 @@
 ---
 /**
- * RelatedProjects: "Related projects" heading with a "View all projects" link (round grey arrow
- * button), a hairline rule, then up to three project cards. From 1024px the cards sit in one row
- * in a 2:1:1 grid and the link shares the heading row; below that the first card spans the full
- * width, the other two sit side by side and the link comes last, centred. Cards are the shared ProjectCard
+ * RelatedProjects: "Related projects" heading with a "View all projects" button (the standard
+ * light grey one), a hairline rule, then up to three project cards. From 1024px the cards sit in one row
+ * in a 2:1:1 grid and the button shares the heading row; below that the first card spans the full
+ * width, the other two sit side by side and the button comes last. Cards are the shared ProjectCard
  * (the project's main image); they link to /projects/<slug>. Renders nothing without projects.
  *
  * Props
@@ -14,10 +14,9 @@
  *             'tight' (Sustainability, Futurescape): 8→24 above, 64→120 below
  */
 import Container from '@/components/layout/Container.astro';
+import Button from '@/components/ui/Button.astro';
 import Heading from '@/components/ui/Heading.astro';
-import IconButton from '@/components/ui/IconButton.astro';
 import ProjectCard from '@/components/ui/ProjectCard.astro';
-import { withBase } from '@/lib/paths';
 import type { ProjectSummary } from '@/lib/types';
 
 interface Props {
@@ -42,13 +41,12 @@ const shown = projects.slice(0, 3);
         <Heading id={`${id}-title`} size="heading-lg">
           {heading}
         </Heading>
-        <a
-          href={withBase('/projects')}
-          class="group flex items-center gap-(--size-related-link-gap) text-related-link text-ink max-sm:order-last max-sm:mt-2xl max-sm:justify-self-start sm:col-start-2 sm:row-start-1"
+        <Button
+          href="/projects"
+          class="max-sm:order-last max-sm:mt-2xl max-sm:justify-self-start sm:col-start-2 sm:row-start-1"
         >
           View all projects
-          <IconButton level="secondary" icon="arrow-right" decorative />
-        </a>
+        </Button>
         <hr class="m-0 mt-(--size-related-rule-top) mb-lg h-px border-0 bg-rule sm:col-span-2" />
         <div class="page-grid items-start gap-y-[1.75rem] sm:col-span-2">
           {shown.map((project, index) => (
