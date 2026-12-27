@@ -1,9 +1,11 @@
 ---
 /**
  * MegaMenu: one of the header's drop-down panels, white and as wide as the page. On the header's twelve
- * columns: a red dot and the menu's name (3), a small line over the links (6, lined up with the nav),
- * in columns of five, and a photo (3) as tall as them that follows the pointed-at or focused link, each
- * opening over the last from its centre. Every menu keeps room for five rows, so all are equally tall. islands/site-header.ts opens it and moves the photos.
+ * columns: a red dot and the menu's name (3), then (9) a small line over the links, lined up with the
+ * nav and in columns of five, and a photo as tall as them. The photo takes the width the links leave, so
+ * a short menu gets a wide one. It follows the pointed-at or focused link, each photo opening over the
+ * last from its centre. Every menu keeps room for five rows, so all are equally tall.
+ * islands/site-header.ts opens it and moves the photos.
  *
  * Props
  *   id       Unique id (the toggle's aria-controls)
@@ -39,46 +41,48 @@ const { id, label, eyebrow, all, links } = Astro.props;
       <span aria-hidden="true" class="size-[0.5rem] rounded-full bg-red"></span>
       {label}
     </p>
-    <div class="col-span-6">
-      {all ? (
-        <Link href={all} variant="underlined" class="block w-fit text-label font-regular">
-          {eyebrow}
-          <span class="sr-only">{label}</span>
-        </Link>
-      ) : (
-        <p class="m-0 text-label font-regular">{eyebrow}</p>
-      )}
-      <ul class="m-0 mt-xs grid list-none grid-flow-col grid-rows-[repeat(5,calc(var(--text-body-sm--line-height)+0.25rem))] justify-start gap-x-md p-0">
-        {links.map((link) => (
-          <li>
-            <a
-              href={link.href ? withBase(link.href) : undefined}
-              data-mega-row
-              class="block py-[0.125rem] text-body-sm whitespace-nowrap text-ink"
-            >
-              {link.label}
-            </a>
-          </li>
+    <div class="col-span-9 flex justify-between gap-x-lg">
+      <div class="shrink-0">
+        {all ? (
+          <Link href={all} variant="underlined" class="block w-fit text-label font-regular">
+            {eyebrow}
+            <span class="sr-only">{label}</span>
+          </Link>
+        ) : (
+          <p class="m-0 text-label font-regular">{eyebrow}</p>
+        )}
+        <ul class="m-0 mt-xs grid list-none grid-flow-col grid-rows-[repeat(5,1lh)] text-mega-link justify-start gap-x-md p-0">
+          {links.map((link) => (
+            <li>
+              <a
+                href={link.href ? withBase(link.href) : undefined}
+                data-mega-row
+                class="block whitespace-nowrap text-ink"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div
+        aria-hidden="true"
+        class="relative isolate max-w-[56%] flex-1 overflow-hidden bg-placeholder-light"
+      >
+        {links.map((link, index) => (
+          <span data-mega-photo class:list={['absolute inset-0', index === 0 && 'z-1']}>
+            <Image
+              src={link.image?.src}
+              width={link.image?.width}
+              height={link.image?.height}
+              alt=""
+              fill
+              placeholderLabel=""
+              sizes="40vw"
+            />
+          </span>
         ))}
-      </ul>
-    </div>
-    <div
-      aria-hidden="true"
-      class="relative isolate col-span-3 self-stretch overflow-hidden bg-placeholder-light"
-    >
-      {links.map((link, index) => (
-        <span data-mega-photo class:list={['absolute inset-0', index === 0 && 'z-1']}>
-          <Image
-            src={link.image?.src}
-            width={link.image?.width}
-            height={link.image?.height}
-            alt=""
-            fill
-            placeholderLabel=""
-            sizes="25vw"
-          />
-        </span>
-      ))}
+      </div>
     </div>
   </div>
 </div>
