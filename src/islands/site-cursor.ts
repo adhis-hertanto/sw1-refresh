@@ -1,5 +1,5 @@
 /**
- * Site cursor island: moves the red square of components/ui/SiteCursor.astro.
+ * Site cursor island: moves the red circle of components/ui/SiteCursor.astro.
  *
  * - Replaces the native pointer (html[data-own-cursor] hides it).
  * - Follows mouse and pen on hover devices only, easing towards the pointer so it trails slightly

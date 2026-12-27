@@ -18,7 +18,7 @@ const { logo, class: className } = Astro.props;
 ---
 
 <span
-  class:list={['relative block overflow-hidden rounded-card border border-ink/15 bg-white', className]}
+  class:list={['relative block overflow-hidden border border-ink/15 bg-white', className]}
   style={{ aspectRatio: logo ? `${logo.width} / ${logo.height}` : '1408 / 1136' }}
 >
   <Image

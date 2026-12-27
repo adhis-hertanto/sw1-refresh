@@ -62,7 +62,7 @@ const { id, label, eyebrow, all, links } = Astro.props;
           ))}
         </ul>
       </div>
-      <div aria-hidden="true" class="relative isolate col-span-3 overflow-hidden rounded-card bg-placeholder-light">
+      <div aria-hidden="true" class="relative isolate col-span-3 overflow-hidden bg-placeholder-light">
         {links.map((link, index) => (
           <span data-mega-photo class:list={['absolute inset-0', index === 0 && 'z-1']}>
             <Image

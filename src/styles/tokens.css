@@ -78,10 +78,6 @@
   --border-hairline: 1px;
   --border-strong: 2px;
   --radius-none: 0;
-  /* Cards, photos, buttons and form fields; full-bleed pictures and bands stay square. */
-  --radius-card: 0.5rem;
-  /* Small pieces: chips, thumbnails. */
-  --radius-tag: 0.25rem;
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);

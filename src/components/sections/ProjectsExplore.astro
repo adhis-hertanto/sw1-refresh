@@ -78,7 +78,7 @@ const layout = exploreLayout('desktop', projects.length);
               data-explore-frame
               data-project-photos={JSON.stringify(project.photos.map(withBase))}
               data-expand-to={project.hero ? withBase(project.hero) : undefined}
-              class="absolute inset-0 overflow-hidden rounded-card"
+              class="absolute inset-0 overflow-hidden"
             >
               <div class="absolute inset-0 transition-transform duration-(--duration-base) ease-(--ease-out) group-data-active/card:scale-105">
                 <Image

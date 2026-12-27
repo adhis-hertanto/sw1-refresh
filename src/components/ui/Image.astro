@@ -18,7 +18,7 @@ interface Props {
   height?: number | undefined;
   /** CSS aspect-ratio, e.g. "4 / 5". Omit to use the image's own ratio. */
   ratio?: string;
-  /** Fill the positioned parent (which rounds the corners, if any) instead of sizing by ratio. */
+  /** Fill the positioned parent instead of sizing by ratio. */
   fill?: boolean;
   sizes?: string;
   /** Above-the-fold images: eager, high fetch priority. */
@@ -61,7 +61,7 @@ const aspect = ratio ?? (width && height ? `${width} / ${height}` : undefined);
     data-appear-media={fill ? 'fill' : fit === 'contain' ? 'logo' : 'flow'}
     class:list={[
       'overflow-hidden',
-      fill ? 'absolute inset-0 h-full w-full' : 'relative rounded-card',
+      fill ? 'absolute inset-0 h-full w-full' : 'relative',
       className,
     ]}
     style={aspect && !fill ? { aspectRatio: aspect } : undefined}

@@ -28,7 +28,7 @@ const {
   class:list={[
     'relative overflow-hidden',
     tone === 'dark' ? 'bg-placeholder-dark text-white-muted' : 'bg-placeholder-light text-ink-muted',
-    fill ? 'absolute inset-0 h-full w-full' : 'rounded-card',
+    fill && 'absolute inset-0 h-full w-full',
     className,
   ]}
   style={ratio && !fill ? { aspectRatio: ratio } : undefined}

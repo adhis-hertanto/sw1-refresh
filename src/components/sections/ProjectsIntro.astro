@@ -36,7 +36,7 @@ const modalId = 'home-video';
         data-appear-reveal
         data-appear-lead
         aria-label="Play video"
-        class="group relative mb-sm block sm:float-left sm:mt-[0.125rem] sm:mr-sm sm:mb-(--size-video-thumb-gap-y) max-sm:aspect-video sm:h-(--size-video-thumb-height) w-[calc(50%-var(--spacing-sm)/2)] sm:w-[calc(25%-var(--spacing-sm)*0.75)] lg:w-[calc((100%-var(--spacing-sm)*5)/6)] cursor-pointer overflow-hidden rounded-card border-0 bg-placeholder-dark p-0 text-white"
+        class="group relative mb-sm block sm:float-left sm:mt-[0.125rem] sm:mr-sm sm:mb-(--size-video-thumb-gap-y) max-sm:aspect-video sm:h-(--size-video-thumb-height) w-[calc(50%-var(--spacing-sm)/2)] sm:w-[calc(25%-var(--spacing-sm)*0.75)] lg:w-[calc((100%-var(--spacing-sm)*5)/6)] cursor-pointer overflow-hidden border-0 bg-placeholder-dark p-0 text-white"
       >
         <Image
           src={video.src}
@@ -53,7 +53,7 @@ const modalId = 'home-video';
           aria-hidden="true"
           class="absolute inset-0 flex items-center justify-center gap-(--size-play-gap)"
         >
-          <span class="flex size-(--size-play-square) flex-none items-center justify-center rounded-tag bg-white text-ink">
+          <span class="flex size-(--size-play-square) flex-none items-center justify-center bg-white text-ink">
             <svg viewBox="0 0 24 24" fill="currentColor" class="size-(--size-play-icon)">
               <path d="M7 4.5v15l13-7.5z"></path>
             </svg>
@@ -76,7 +76,7 @@ const modalId = 'home-video';
         preload="none"
         poster={withBase(video.src)}
         src={withBase(video.video)}
-        class="max-h-full max-w-full rounded-card"
+        class="max-h-full max-w-full"
       ></video>
     </div>
   </Modal>

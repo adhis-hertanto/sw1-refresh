@@ -1,6 +1,6 @@
 ---
 /**
- * SiteCursor: the site-wide red square with rounded corners that trails slightly behind the mouse (rendered once, by
+ * SiteCursor: the site-wide red circle that trails slightly behind the mouse (rendered once, by
  * BaseLayout). It replaces the native pointer everywhere. At rest it is a small dot, slightly larger over links; over a
  * CircleCursor region it scales up and shows a white arrow pointing left
  * (previous) or right (next). Mouse devices only; behaviour in islands/site-cursor.ts.
@@ -21,7 +21,7 @@ import Icon from '@/components/ui/Icon.astro';
 >
   <div
     data-site-cursor-circle
-    class="absolute top-[calc(var(--size-cursor-circle)/-2)] left-[calc(var(--size-cursor-circle)/-2)] flex size-(--size-cursor-circle) items-center justify-center bg-red p-3xs text-center text-white"
+    class="absolute top-[calc(var(--size-cursor-circle)/-2)] left-[calc(var(--size-cursor-circle)/-2)] flex size-(--size-cursor-circle) items-center justify-center rounded-full bg-red p-3xs text-center text-white"
   >
     <span data-site-cursor-arrow class="grid size-[1.5rem] [&>*]:col-start-1 [&>*]:row-start-1">
       <Icon name="arrow-left" class="size-full" />
@@ -29,7 +29,7 @@ import Icon from '@/components/ui/Icon.astro';
     </span>
   </div>
   <div data-site-cursor-chip class="absolute top-0 left-0">
-    <div class="flex -translate-1/2 items-center gap-3xs rounded-card bg-red py-3xs pr-3xs pl-2xs text-label font-regular whitespace-nowrap text-white">
+    <div class="flex -translate-1/2 items-center gap-3xs rounded-full bg-red py-3xs pr-3xs pl-2xs text-label font-regular whitespace-nowrap text-white">
       <span></span>
       <Icon name="arrow-up-right" weight={400} class="size-[1.25em]" />
     </div>
@@ -55,13 +55,9 @@ import Icon from '@/components/ui/Icon.astro';
       scale 0.5s var(--ease-out-expo),
       opacity var(--duration-fast) var(--ease-out);
   }
-  /* The dot is the same square scaled down, so its corners are drawn larger to still look round. */
   [data-site-cursor-circle] {
     scale: 0;
-    border-radius: calc(var(--radius-tag) / 0.23);
-    transition:
-      scale 0.5s var(--ease-out-expo),
-      border-radius 0.5s var(--ease-out-expo);
+    transition: scale 0.5s var(--ease-out-expo);
   }
   [data-site-cursor-arrow] {
     opacity: 0;
@@ -72,12 +68,10 @@ import Icon from '@/components/ui/Icon.astro';
   }
   [data-site-cursor][data-visible][data-link] [data-site-cursor-circle] {
     scale: 0.34;
-    border-radius: calc(var(--radius-tag) / 0.28);
   }
   [data-site-cursor][data-visible][data-expanded] {
     [data-site-cursor-circle] {
       scale: 1;
-      border-radius: var(--radius-card);
     }
     [data-site-cursor-arrow] {
       opacity: 1;
