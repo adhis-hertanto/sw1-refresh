@@ -5,7 +5,8 @@
  *   the track focused. There is no first or last item: items that leave on one side come back on the
  *   other. The set is repeated (aria-hidden copies) until it is wider than the screen.
  * - The row drifts slowly to the left by itself while it is on screen, on every device. It waits while it is
- *   held, while it has the keyboard's focus and for a moment after each step. Not under reduced motion.
+ *   held and while it has the keyboard's focus. Not under reduced motion.
+ * - A step or a drag lands on an item already moving at the drift's speed, so the row never stops.
  * - Let go after a drag, it glides on a little, then locks the nearest item to the track's start edge
  *   (at once under reduced motion).
  * - Inside a CircleCursor, a click on its left or right half locks the next item on that side
@@ -20,8 +21,9 @@ const GLIDE = 200;
 /** A pointer that has rested this long before release has no speed left (ms). */
 const REST = 80;
 const LOCK_DURATION = 0.8;
+const LOCK_EASE = gsap.parseEase('power3.out');
 const WHEEL_IDLE = 140;
-/** Drift: time for one item to pass (ms), rest before it starts and after each step, and time to reach full speed. */
+/** Drift: time for one item to pass (ms), rest before it starts, and time to reach full speed. */
 const DRIFT_PER_ITEM = 12000;
 const DRIFT_REST = 2000;
 const DRIFT_START = 1200;
@@ -39,7 +41,7 @@ function setUp(track: HTMLElement): void {
   track.scrollLeft = 0;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const state = { x: 0 };
+  const state = { x: 0, progress: 0 };
   let items = [...originals];
   let pitch = 1;
   /** How far left of its start edge (the page margin) an item goes before it comes back on the right. */
@@ -65,16 +67,32 @@ function setUp(track: HTMLElement): void {
     });
   };
 
+  /** The drift stands still. */
+  const waits = (): boolean => reduced.matches || track.matches(':focus-visible');
+
   const lock = (target: number): void => {
     slot = target;
     free = false;
-    driftFrom = performance.now() + LOCK_DURATION * 1000 + DRIFT_REST;
+    driftFrom = Infinity;
     gsap.killTweensOf(state);
+    const from = state.x;
+    const to = -slot * pitch;
+    const duration = reduced.matches ? 0 : LOCK_DURATION;
+    // The drift goes on underneath, so the row reaches the item at the drift's speed.
+    const drifted = waits() ? 0 : (pitch / DRIFT_PER_ITEM) * duration * 1000;
+    state.progress = 0;
     gsap.to(state, {
-      x: -slot * pitch,
-      duration: reduced.matches ? 0 : LOCK_DURATION,
-      ease: 'power3.out',
-      onUpdate: render,
+      progress: 1,
+      duration,
+      ease: 'none',
+      onUpdate: () => {
+        const { progress } = state;
+        state.x = from + (to - from + drifted) * LOCK_EASE(progress) - drifted * progress;
+        render();
+      },
+      onComplete: () => {
+        driftFrom = performance.now() - DRIFT_START;
+      },
     });
   };
   const lockNearest = (speed = 0): void => lock(Math.round(-(state.x + speed * GLIDE) / pitch));
@@ -87,7 +105,7 @@ function setUp(track: HTMLElement): void {
 
   const drift = (_time: number, delta: number): void => {
     const now = performance.now();
-    if (drag || reduced.matches || track.matches(':focus-visible')) {
+    if (drag || waits()) {
       driftFrom = Math.max(driftFrom, now);
       return;
     }
@@ -121,6 +139,7 @@ function setUp(track: HTMLElement): void {
     }
     if (drag?.moved) return;
     gsap.killTweensOf(state);
+    if (!free) driftFrom = performance.now();
     state.x = -position * pitch;
     render();
   };
@@ -157,8 +176,6 @@ function setUp(track: HTMLElement): void {
     if (moved) lockNearest(event.timeStamp - last.time < REST ? last.speed : 0);
     // A press without a drag may have stopped the row on its way to an item.
     else if (!free) lock(slot);
-    // A tap holds a drifting row; a mouse click steps it (below), and a swipe up or down leaves it be.
-    else if (event.type === 'pointerup' && event.pointerType !== 'mouse') lockNearest();
     dragged = moved;
   };
   track.addEventListener('pointerup', release);
