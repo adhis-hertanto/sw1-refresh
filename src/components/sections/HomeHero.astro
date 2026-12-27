@@ -2,8 +2,8 @@
 /**
  * HomeHero: the full-bleed hero image with the white H1 (the page's only H1). A flat 16% dark
  * layer, a gradient rising from the bottom edge and a gradient falling from the top edge (under
- * the header text) keep the white text legible on any photo. The H1 sits at the vertical centre
- * on desktop and just above it on phones. The hero is one viewport tall, 640px to 900px.
+ * the header text) keep the white text legible on any photo. The H1 sits at the
+ * bottom left, twice the side margin above the bottom edge. The hero is one viewport tall, 640px to 900px.
  * Scroll parallax: HeroParallax.
  *
  * Props
@@ -47,7 +47,7 @@ const { title, image } = Astro.props;
       ></span>
       <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
     </Fragment>
-    <div class="absolute right-(--size-margin-page) bottom-1/2 left-(--size-margin-page) pb-sm lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 lg:pb-0">
+    <div class="absolute inset-x-(--size-margin-page) bottom-[calc(var(--size-margin-page)*2)]">
       <Heading level={1} size="display" tone="dark" class="lg:max-w-[51.25rem]">
         {title}
       </Heading>
