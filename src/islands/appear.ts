@@ -30,6 +30,7 @@
  *   data-appear-reveal             A card or picture frame revealed as one piece, with all it holds.
  *   data-appear-block              Treat the element as one piece (Button, FormField, Chip).
  *   data-appear-lead               Text that leads its group like a heading (Eyebrow).
+ *   data-appear-mark               A shape in a text block, wiped in with its line (an eyebrow's square).
  *   data-appear-skip               Leave the element and everything in it alone (text that a script
  *                                  rewrites, decorative overlays, cursors).
  * Dialogs, [hidden] elements, the menu and form controls are never touched.
@@ -78,6 +79,8 @@ const PIECE = '[data-appear-block]';
 const REVEAL = '[data-appear-reveal]';
 /** Text whose inline icon is wiped in with its line. */
 const WORDS = '[data-appear-words]';
+/** A shape inside a text block (an eyebrow's square) that is wiped in with its line. */
+const MARK = '[data-appear-mark]';
 const MEDIA = '[data-appear-media]';
 const RAW_MEDIA = 'img, picture, video, canvas, iframe';
 /** Descendants that make an element a container rather than a run of text. */
@@ -174,7 +177,7 @@ function readLines(el: Target, bleed: number): Line[] {
     rects.push(...Array.from(range.getClientRects()).filter((rect) => rect.width > 0.5 && rect.height > 0.5));
   }
   if (rects.length === 0) return whole;
-  rects.push(...Array.from(el.querySelectorAll('svg'), (icon) => icon.getBoundingClientRect()));
+  rects.push(...Array.from(el.querySelectorAll(`svg, ${MARK}`), (mark) => mark.getBoundingClientRect()));
 
   const rows: { left: number; right: number; top: number; bottom: number }[] = [];
   for (const rect of rects.sort((a, b) => a.top - b.top)) {
