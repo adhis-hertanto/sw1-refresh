@@ -79,11 +79,11 @@ const hasRight = body.length > 0 || testimonial !== null;
         )}
         {testimonial && (
           <figure class:list={['m-0 border-l-2 border-red py-3xs pl-sm', body.length > 0 && 'mt-md']}>
-            <Text as="blockquote" size="body-lg">
+            <Text as="blockquote" size="body-lg" weight="regular" tone="faint">
               {testimonial.quote}
             </Text>
             {testimonial.attribution && (
-              <Text as="figcaption" size="small" weight="medium" tone="muted" class="mt-xs">
+              <Text as="figcaption" size="small" weight="regular" tone="faint" class="mt-xs">
                 {testimonial.attribution}
               </Text>
             )}
