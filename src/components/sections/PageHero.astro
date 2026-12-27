@@ -2,7 +2,7 @@
 /**
  * PageHero: the full-bleed image (or video, first frame as poster) hero of the Capability pages, the
  * Who we are pages, Sustainability and Futurescape. Text layout: ui/HeroDetail, with the subtitle on
- * two lines in the middle. Legibility layers: a bottom gradient, a top fade behind the header and a
+ * two lines in the middle (on phones at the bottom, beside the arrow). Legibility layers: a bottom gradient, a top fade behind the header and a
  * light veil. Falls back to a dark placeholder when the image isn't supplied yet.
  * Scroll parallax: HeroParallax.
  *
@@ -58,11 +58,11 @@ const subtitleWidth = `${(lineLength * 0.55).toFixed(1)}em`;
       ></span>
       <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/16"></span>
     </Fragment>
-    <HeroDetail title={title} {...detail}>
+    <HeroDetail title={title} {...detail} arrow={subtitle ? 'content' : 'label'}>
       {subtitle && (
         <p
           style={`max-width: ${subtitleWidth}`}
-          class="m-0 text-heading-xs font-light [text-wrap:balance] col-span-4 max-sm:row-start-2 sm:col-start-4 lg:col-span-5 lg:col-start-4"
+          class="m-0 text-heading-xs font-light [text-wrap:balance] col-span-3 max-sm:row-start-2 sm:col-span-4 sm:col-start-4 lg:col-span-5 lg:col-start-4"
         >
           {/* Hyphenated words stay in one piece. */}
           {words.map((word) => (
