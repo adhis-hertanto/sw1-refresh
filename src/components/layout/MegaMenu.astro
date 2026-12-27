@@ -34,11 +34,11 @@ const { id, label, eyebrow, all, links } = Astro.props;
   id={id}
   data-mega-panel
   hidden
-  class="absolute inset-x-0 top-full max-h-[calc(100svh-100%)] overflow-y-auto border-t border-ink/10 bg-white text-ink"
+  class="absolute inset-x-0 top-full max-h-[calc(100svh-100%)] overflow-y-auto border-t border-rule bg-white text-ink"
 >
   <div class="grid grid-cols-12 items-start gap-x-sm px-(--size-margin-page) pt-sm pb-md">
     <p class="col-span-3 m-0 flex items-center gap-2xs text-label font-regular">
-      <span aria-hidden="true" class="size-[0.5rem] bg-rule"></span>
+      <span aria-hidden="true" class="size-[0.5rem] bg-ink/20"></span>
       {label}
     </p>
     <div class="col-span-9 flex justify-between gap-x-lg">

@@ -33,7 +33,10 @@ const shown = projects.slice(0, 3);
 ---
 
 {shown.length > 0 && (
-  <section aria-labelledby={`${id}-title`} class:list={['bg-white', tight ? 'pb-(--size-grid-bottom)' : 'pb-4xl']}>
+  <section
+    aria-labelledby={`${id}-title`}
+    class:list={['bg-white', tight ? 'pb-(--size-grid-bottom)' : 'pb-4xl']}
+  >
     <Container class={tight ? 'pt-(--size-related-top-tight)' : 'pt-(--size-related-top)'}>
       <div class="grid grid-cols-1 gap-x-sm lg:grid-cols-[1fr_auto] lg:items-center">
         <Heading id={`${id}-title`} size="heading-lg">
@@ -51,10 +54,8 @@ const shown = projects.slice(0, 3);
             <Icon name="arrow-right" size={20} />
           </span>
         </a>
-        <hr class="m-0 mt-(--size-related-rule-top) mb-lg h-px border-0 bg-ink/16 lg:col-span-2" />
-        <div
-          class="grid grid-cols-2 gap-x-(--size-related-gap) gap-y-[28px] lg:col-span-2 lg:grid-cols-[2fr_1fr_1fr] lg:items-start"
-        >
+        <hr class="m-0 mt-(--size-related-rule-top) mb-lg h-px border-0 bg-rule lg:col-span-2" />
+        <div class="grid grid-cols-2 gap-x-(--size-related-gap) gap-y-[28px] lg:col-span-2 lg:grid-cols-[2fr_1fr_1fr] lg:items-start">
           {shown.map((project, index) => (
             <div class:list={['min-w-0', index === 0 && 'max-lg:col-span-2']}>
               <ProjectCard

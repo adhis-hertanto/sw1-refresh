@@ -30,11 +30,11 @@ const { jobs, copy } = Astro.props;
     </Heading>
     <Text class="lg:max-w-[26.25rem]">{copy.intro}</Text>
   </div>
-  <ul class="m-0 mt-md list-none border-b border-rule/80 p-0 lg:mt-[2.5rem]">
+  <ul class="m-0 mt-md list-none border-b border-rule p-0 lg:mt-[2.5rem]">
     {jobs.map((job) => {
       const Row = job.href ? 'a' : 'div';
       return (
-        <li class="border-t border-rule/80">
+        <li class="border-t border-rule">
           <Row
             href={job.href ? withBase(job.href) : undefined}
             class="group flex items-center justify-between gap-sm py-(--size-job-row-pad)"
