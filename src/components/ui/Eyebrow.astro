@@ -1,6 +1,6 @@
 ---
 /**
- * Eyebrow: short label above a heading or section, after a small square (light grey, white on dark), as in
+ * Eyebrow: short label above a heading or section, after a small square (red, white on dark), as in
  * the heroes and menus. SemiBold sentence case (no capitals, no
  * tracking), 64% ink (72% white on dark; `dark-quiet` is 64% white). `size="sm"` steps the phone size
  * down from 14px to 13px (Capabilities approach). The text sits in its own span so a parent can centre
@@ -29,7 +29,7 @@ const tones = { light: 'text-ink-muted', dark: 'text-white-muted', 'dark-quiet':
 >
   <span
     aria-hidden="true"
-    class:list={['size-[0.5rem] shrink-0', tone === 'light' ? 'bg-ink/20' : 'bg-white']}
+    class:list={['size-[0.5rem] shrink-0', tone === 'light' ? 'bg-red' : 'bg-white']}
   ></span>
   <span>
     <slot />
