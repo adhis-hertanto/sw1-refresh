@@ -32,8 +32,6 @@ export type TextSize =
   | 'cert-point'
   | 'founder-caption'
   | 'insight-date'
-  | 'insight-summary'
-  | 'article-body'
   | 'article-card-text';
 
 export type TextTone = 'ink' | 'body' | 'muted' | 'soft' | 'faint' | 'white' | 'white-body' | 'white-muted';
@@ -78,8 +76,6 @@ const sizes: Record<TextSize, string> = {
   'cert-point': 'text-cert-point',
   'founder-caption': 'text-founder-caption',
   'insight-date': 'text-insight-date',
-  'insight-summary': 'text-insight-summary',
-  'article-body': 'text-article-body',
   'article-card-text': 'text-article-card-text',
 };
 const tones: Record<TextTone, string> = {
