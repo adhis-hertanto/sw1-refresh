@@ -77,7 +77,7 @@ export const typeScale = {
   'heading-lg': { size: [32, 56], lineHeight: [36, 60], tracking: [-0.5, -1], weight: 400 },
   lead: { size: [26, 42], lineHeight: [34, 52], tracking: [-0.25, -0.75], weight: 300 },
   intro: { size: [26, 40], lineHeight: [32, 48], tracking: [-0.25, -0.5], weight: 400 },
-  'story-lead': { size: [24, 36], lineHeight: [31, 42], tracking: [-0.25, -0.5], weight: 300 },
+  'story-lead': { size: [24, 36], lineHeight: [31, 42], tracking: [-0.25, -0.5], weight: 400 },
   'culture-title': { size: [34, 64], lineHeight: [38, 68], tracking: [-0.75, -1.25], weight: 400 },
   'stage-heading': { size: [44, 64], lineHeight: [46, 68], tracking: [-1, -1.25], weight: 400 },
   'values-title': { size: [30, 44], lineHeight: [36, 48], tracking: [-0.5, -1], weight: 400 },

@@ -173,7 +173,7 @@
   --text-story-lead: max(clamp(1.5rem, calc(1.2214rem + 1.1429vw), 2.25rem), min(2.5vw, 3rem));
   --text-story-lead--line-height: max(clamp(1.9375rem, calc(1.6821rem + 1.0476vw), 2.625rem), min(2.9167vw, 3.5rem));
   --text-story-lead--letter-spacing: min(clamp(-0.0313rem, calc(-0.0098rem + -0.0238vw), -0.0156rem), max(-0.0347vw, -0.0417rem));
-  --text-story-lead--font-weight: 300;
+  --text-story-lead--font-weight: 400;
   --text-culture-title: max(clamp(2.125rem, calc(1.4286rem + 2.8571vw), 4rem), min(4.4444vw, 5.3333rem));
   --text-culture-title--line-height: max(clamp(2.375rem, calc(1.6786rem + 2.8571vw), 4.25rem), min(4.7222vw, 5.6667rem));
   --text-culture-title--letter-spacing: min(clamp(-0.0781rem, calc(-0.0353rem + -0.0476vw), -0.0469rem), max(-0.0868vw, -0.1042rem));
