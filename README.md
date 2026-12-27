@@ -36,7 +36,7 @@ Every internal link and asset path goes through `withBase()` (`src/lib/paths.ts`
 
 ```
 design/                  Reference only (boards, assets, content, design system). Nothing in src/ imports from it.
-public/fonts/            HK Grotesk 300/400/500/600 (woff2)
+public/fonts/            HK Grotesk 300/400/500/600/700 (woff2)
 public/images/           Site images (projects, services, team, pages), already resized to WebP
 public/videos/           Looping background videos (muted H.264, no audio track)
 scripts/                 build-tokens.ts, build-media.ts
