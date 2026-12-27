@@ -30,7 +30,7 @@ const words = (subtitle ?? '').split(' ');
 const lineLength = Math.min(
   ...words.map((_, i) => Math.max(words.slice(0, i).join(' ').length, words.slice(i).join(' ').length)),
 );
-/** Room for just that line, so short and long subtitles all take two lines. */
+/** Room for just that line, so short and long subtitles all take two lines. On phones they run up to the arrow. */
 const subtitleWidth = `${(lineLength * 0.55).toFixed(1)}em`;
 ---
 
@@ -61,8 +61,8 @@ const subtitleWidth = `${(lineLength * 0.55).toFixed(1)}em`;
     <HeroDetail title={title} {...detail} arrow={subtitle ? 'content' : 'label'}>
       {subtitle && (
         <p
-          style={`max-width: ${subtitleWidth}`}
-          class="m-0 text-heading-xs font-light [text-wrap:balance] col-span-3 max-sm:row-start-2 sm:col-span-4 sm:col-start-4 lg:col-span-5 lg:col-start-4"
+          style={`--text-width: ${subtitleWidth}`}
+          class="m-0 text-heading-xs font-light max-sm:row-start-2 max-sm:col-span-full max-sm:pr-[calc(var(--size-hero-next)+var(--spacing-sm))] max-sm:[text-wrap:pretty] sm:max-w-(--text-width) sm:[text-wrap:balance] sm:col-span-4 sm:col-start-4 lg:col-span-5 lg:col-start-4"
         >
           {/* Hyphenated words stay in one piece. */}
           {words.map((word) => (

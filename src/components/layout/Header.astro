@@ -72,8 +72,9 @@ const menus = {
   },
 };
 
-/** The same links for the menu below 1024px, in the bar's order. */
+/** The same links for the menu below 1024px, in the bar's order after Home. */
 const menuEntries = [
+  { label: 'Home', href: '/' },
   ...(whatWeDo?.items ?? []).flatMap((item) =>
     item.href === '/capabilities'
       ? [
