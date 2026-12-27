@@ -1,6 +1,6 @@
 ---
 /**
- * InsightCard: an article in the Insights grid: a picture (4:3, or square) with the date (grey) and the title under it.
+ * InsightCard: an article in the Insights grid: a 4:3 picture with the date (grey) and the title under it.
  * In a small card the title stands below the date; in a large one the date is at the left edge and the title
  * starts at the middle (from 1024px).
  * With an article (`href`) the card is a link: on hover or focus the picture zooms slowly, and a line and a
@@ -10,7 +10,6 @@
  *   post   Post to show (title, dateLabel, featured image)
  *   href   Destination, or null/omitted for a card with no article yet
  *   large  Large card, half the page wide
- *   ratio  Shape of the picture from 640px; 4:3 on phones
  */
 import CardName from '@/components/ui/CardName.astro';
 import Heading from '@/components/ui/Heading.astro';
@@ -23,10 +22,9 @@ interface Props {
   post: Post;
   href?: string | null;
   large?: boolean;
-  ratio?: '4/3' | 'square';
 }
 
-const { post, href = null, large = false, ratio = '4/3' } = Astro.props;
+const { post, href = null, large = false } = Astro.props;
 const Tag = href ? 'a' : 'div';
 const image = post.featuredImage;
 ---
@@ -36,14 +34,7 @@ const image = post.featuredImage;
   draggable={href ? 'false' : undefined}
   class="group block text-ink"
 >
-  <span
-    data-appear-reveal
-    class:list={[
-      'relative block overflow-hidden bg-placeholder-light',
-      'aspect-4/3',
-      ratio === 'square' && 'sm:aspect-square',
-    ]}
-  >
+  <span data-appear-reveal class="relative block aspect-4/3 overflow-hidden bg-placeholder-light">
     <Image
       src={image?.src}
       width={image?.width}

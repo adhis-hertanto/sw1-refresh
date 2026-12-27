@@ -1,8 +1,8 @@
 ---
 /**
  * InsightsList: all articles as cards, below the Insights hero. Two kinds of row take turns:
- *   1  two small cards and a large one, with 4:3 pictures, so the row fits on the screen
- *   2  four small cards, with square pictures
+ *   1  two small cards and a large one
+ *   2  four small cards
  * A small card is a quarter of the page wide, a large one half. On phones all cards are alike and stacked,
  * as wide as the page.
  * Articles with a body link to their page; the others are plain cards. Renders nothing without posts.
@@ -25,7 +25,6 @@ interface Props {
 const { id, label, posts } = Astro.props;
 /** The two rows, one card after another: true is a large one. */
 const SEQUENCE = [false, false, true, false, false, false, false];
-const FIRST_OF_ROW_2 = 3;
 const isLarge = (index: number) => SEQUENCE[index % SEQUENCE.length] ?? false;
 ---
 
@@ -38,7 +37,6 @@ const isLarge = (index: number) => SEQUENCE[index % SEQUENCE.length] ?? false;
             post={post}
             href={post.body.length > 0 ? `/insights/${post.slug}` : null}
             large={isLarge(index)}
-            ratio={index % SEQUENCE.length < FIRST_OF_ROW_2 ? '4/3' : 'square'}
           />
         </li>
       ))}
