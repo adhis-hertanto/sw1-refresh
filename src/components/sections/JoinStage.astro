@@ -1,6 +1,6 @@
 ---
 /**
- * JoinStage: the opening of Join Us. A white screen with "Join us", the intro and a hero photo;
+ * JoinStage: the scroll story below the Join Us hero. A white screen with the intro and a photo;
  * scrolling lifts them away while the culture photos (each used once) rise through the screen at two
  * speeds, and the last one grows to fill it (blurred and dimmed) under the "Our Culture, Values &
  * Benefits" heading. Phones and desktop run the same scroll story, like the Home projects stage;
@@ -30,7 +30,8 @@
  * data-join-culture (the culture card, read on phones to size the photo as one).
  *
  * Props
- *   page  { title, intro, hero, image (the last card and the culture card's photo), culture }
+ *   id    Id of the stage, for links that scroll to it
+ *   page  { intro, photo, image (the last card and the culture card's photo), culture }
  */
 import Heading from '@/components/ui/Heading.astro';
 import Image from '@/components/ui/Image.astro';
@@ -39,10 +40,11 @@ import Text from '@/components/ui/Text.astro';
 import type { JoinUsPage } from '@/lib/types';
 
 interface Props {
+  id: string;
   page: JoinUsPage;
 }
 
-const { page } = Astro.props;
+const { id, page } = Astro.props;
 const { culture } = page;
 
 /**
@@ -77,38 +79,42 @@ const pad = (n: number) => String(n).padStart(2, '0');
   document.documentElement.setAttribute('data-js', '');
 </script>
 
-<div data-join-stage class="relative stage:h-[520svh] lg:stage:h-[565svh]">
+<div id={id} data-join-stage class="relative stage:h-[520svh] lg:stage:h-[565svh]">
   <section
     data-join-pin
-    aria-labelledby="join-hero"
+    aria-labelledby="join-intro-title"
     class="relative isolate h-[clamp(40rem,100svh,56.25rem)] overflow-hidden bg-white [--u:calc(min(100vw,40rem)/390)] lg:[--u:calc(min(100vw,120rem)/1440)] stage:sticky stage:top-0 stage:z-10 stage:h-svh"
   >
-    <div
-      data-join-hero
-      class="absolute inset-x-(--size-margin-page) top-(--size-join-hero-top) z-2 flex flex-col items-center text-center will-change-[transform,opacity]"
-    >
-      <Heading level={1} size="grid-title" id="join-hero">
-        {page.title}
-      </Heading>
-      <Text size="hero-copy" tone="body" pretty class="mt-(--size-join-hero-gap) max-w-[42.5rem]">
-        {page.intro}
-      </Text>
-    </div>
-    <div
-      data-join-photo
-      class="absolute top-[max(calc(100%-var(--size-join-photo-inset)),var(--size-join-photo-min))] left-[14%] z-3 aspect-4/3 w-[72%] overflow-hidden bg-placeholder-dark will-change-[transform,opacity] lg:left-[29%] lg:w-[42%]"
-    >
-      <Image
-        src={page.hero?.src}
-        width={page.hero?.width}
-        height={page.hero?.height}
-        alt={page.hero?.alt ?? ''}
-        fill
-        priority
-        tone="dark"
-        placeholderLabel=""
-        sizes="(min-width: 1024px) 42vw, 72vw"
-      />
+    {/* The photo peeks in at the bottom, or starts right below the text when that is long. No z-index on this
+        wrapper: text, photo and rising cards are layered against each other. */}
+    <div class="flex h-full flex-col justify-between gap-md px-(--size-margin-page) pt-(--size-section-top)">
+      <div data-join-hero class="relative z-2 will-change-[transform,opacity]">
+        <Heading
+          level={2}
+          size="statement"
+          id="join-intro-title"
+          class="max-[22rem]:text-heading-xs lg:[text-wrap:pretty] lg:max-w-[82vw]"
+        >
+          {page.intro}
+        </Heading>
+      </div>
+      <div class="h-(--size-join-photo-inset) flex-none">
+        <div
+          data-join-photo
+          class="relative z-3 mx-auto aspect-4/3 w-[72vw] overflow-hidden bg-placeholder-dark will-change-[transform,opacity] lg:w-[42vw]"
+        >
+          <Image
+            src={page.photo?.src}
+            width={page.photo?.width}
+            height={page.photo?.height}
+            alt={page.photo?.alt ?? ''}
+            fill
+            tone="dark"
+            placeholderLabel=""
+            sizes="(min-width: 1024px) 42vw, 72vw"
+          />
+        </div>
+      </div>
     </div>
 
     <div aria-hidden="true" class="pointer-events-none hidden stage:invisible stage:block">
@@ -202,7 +208,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
       data-tone="dark"
       class="relative h-full overflow-hidden bg-grey-900 text-white max-lg:stage:min-h-[calc(100svh-var(--size-margin-page))]"
     >
-      <span aria-hidden="true" class="absolute inset-0 block scale-105 blur-[4px] max-lg:stage:blur-[5px] lg:blur-[5px]">
+      <span
+        aria-hidden="true"
+        class="absolute inset-0 block scale-105 blur-[4px] max-lg:stage:blur-[5px] lg:blur-[5px]"
+      >
         <Image
           src={page.image?.src}
           width={page.image?.width}

@@ -287,9 +287,13 @@
     "acf": {
       "hero_title": "Join us",
       "hero_image": {
-        "url": "/images/join/hero.webp",
+        "url": "/images/join/hero-wide.webp",
         "alt": "",
-        "video": "/videos/join-hero.mp4"
+        "video": "/videos/join-us-hero.mp4"
+      },
+      "stage_image": {
+        "url": "/images/join/hero.webp",
+        "alt": ""
       },
       "intro": "At SW1, we don’t just design better workplaces — we build one from within. We’re creating a space where people feel trusted, supported, and proud of the work they do. A place where clarity, care, and creativity come together — and where good people do great work.",
       "intro_image": {

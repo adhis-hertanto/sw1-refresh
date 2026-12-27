@@ -212,6 +212,8 @@ export interface ContactPage {
 export interface JoinUsPage {
   title: string;
   hero: Media | null;
+  /** The photo under the intro, where the scroll story starts. */
+  photo: Media | null;
   intro: string;
   image: Media | null;
   culture: {
@@ -489,6 +491,7 @@ export interface WPContactAcf {
 export interface WPJoinUsAcf {
   hero_title: string;
   hero_image: WPMediaRef | null;
+  stage_image: WPMediaRef | null;
   intro: string;
   intro_image: WPMediaRef | null;
   culture_heading: string;

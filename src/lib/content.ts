@@ -325,7 +325,7 @@ async function toTopicPage(acf: WPTopicAcf): Promise<TopicPage> {
 }
 
 /** Pages that open on a full-bleed PageHero, among those Home's Who we are cards can link to. */
-const FULL_BLEED = ['about', 'studio', 'sustainability', 'insights'];
+const FULL_BLEED = ['about', 'studio', 'sustainability', 'insights', 'join-us'];
 
 function heroImageOf(url: string | null): string | null {
   const slug = url?.replace(/^\/|\/$/g, '') ?? '';
@@ -404,6 +404,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
   'join-us': (acf) => ({
     title: acf.hero_title,
     hero: toMedia(acf.hero_image),
+    photo: toMedia(acf.stage_image),
     intro: acf.intro,
     image: toMedia(acf.intro_image),
     culture: {

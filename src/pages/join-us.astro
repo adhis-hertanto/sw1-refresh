@@ -1,12 +1,13 @@
 ---
 /**
- * Join Us: the scroll opening (hero text and photo lifting away, culture photos rising, the last
+ * Join Us: hero, then a scroll story (intro and photo lifting away, culture photos rising, the last
  * one growing under the culture heading), team testimonials, Instagram grid and open roles.
  * Content from the "join-us" page and the jobs; the footer comes from BaseLayout.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import JobList from '@/components/sections/JobList.astro';
 import JoinStage from '@/components/sections/JoinStage.astro';
+import PageHero from '@/components/sections/PageHero.astro';
 import SocialGrid from '@/components/sections/SocialGrid.astro';
 import TestimonialSlider from '@/components/sections/TestimonialSlider.astro';
 import { getJobs, getPage } from '@/lib/content';
@@ -14,8 +15,9 @@ import { getJobs, getPage } from '@/lib/content';
 const [page, jobs] = await Promise.all([getPage('join-us'), getJobs()]);
 ---
 
-<BaseLayout headerTone="dark" title={page.title} description={page.intro}>
-  <JoinStage page={page} />
+<BaseLayout title={page.title} description={page.intro}>
+  <PageHero title={page.title} image={page.hero} detail={{ label: 'Who we are', next: 'join-intro' }} />
+  <JoinStage id="join-intro" page={page} />
   <TestimonialSlider eyebrow={page.testimonials.eyebrow} items={page.testimonials.items} />
   <SocialGrid social={page.social} />
   <JobList jobs={jobs} copy={page.jobs} />
