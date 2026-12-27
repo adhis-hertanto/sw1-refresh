@@ -59,7 +59,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     {certifications.map((cert, index) => (
       <details name="certifications" class="group/cert relative border-b border-rule">
         <summary class="group page-grid cursor-pointer list-none items-center py-(--size-cert-row-pad) [&::-webkit-details-marker]:hidden">
-          <Text as="span" size="cert-number" tone="faint" class="lg:text-ink">
+          <Text as="span" size="project-body" tone="faint">
             {pad(index + 1)}
           </Text>
           <Heading

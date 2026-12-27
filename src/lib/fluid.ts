@@ -84,7 +84,6 @@ export const typeScale = {
   'team-name': { size: [15, 17], lineHeight: [20, 22], weight: 400 },
   'team-role': { size: [12, 14], lineHeight: [17, 20], weight: 300 },
   'hero-copy': { size: [16, 20], lineHeight: [24, 28], weight: 300 },
-  'cert-number': { size: [14, 24], lineHeight: [26, 34], weight: 300 },
   'cert-point': { size: [15, 18], lineHeight: [23, 27], weight: 300 },
   'founder-caption': { size: [17, 15], lineHeight: [23, 21], weight: 300 },
   nav: { size: [17, 19], lineHeight: [24, 26], weight: 400 },
