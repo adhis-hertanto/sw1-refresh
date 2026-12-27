@@ -25,7 +25,7 @@ const { job } = Astro.props;
       </Heading>
       {section.text && <Text size="project-body">{section.text}</Text>}
       {section.list.length > 0 && (
-        <ul role="list" class="bullet-list m-0 flex flex-col gap-xs">
+        <ul role="list" class="bullet-list m-0 flex flex-col gap-xs wrap-break-word">
           {section.list.map((item) => (
             <Text as="li" size="project-body">
               {item}

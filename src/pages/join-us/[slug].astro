@@ -1,6 +1,6 @@
 ---
 /**
- * Job: one page per open role, no photos. A link back to Join us, the title, then a card (not on phones) with the role, location and "Apply now"
+ * Job: one page per open role, no photos. A link back to Join us, the title (on phones with the location), then a card (not on phones) with the role, location and "Apply now"
  * that stays beside the job description and, below a divider, the application form.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -12,6 +12,7 @@ import Heading from '@/components/ui/Heading.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Link from '@/components/ui/Link.astro';
 import Rule from '@/components/ui/Rule.astro';
+import Text from '@/components/ui/Text.astro';
 import { getJobs, getPage } from '@/lib/content';
 
 export async function getStaticPaths() {
@@ -33,6 +34,9 @@ if (!job) throw new Error(`Unknown job: ${slug}`);
     <Heading level={1} size="display" id="job-title">
       {job.title}
     </Heading>
+    <Text size="project-body" tone="faint" class="mt-xs sm:hidden">
+      {job.location}
+    </Text>
     <Rule class="my-lg" />
     <div class="page-grid gap-y-lg">
       <JobCard job={job} copy={copy} apply="apply" />
