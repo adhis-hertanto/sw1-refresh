@@ -34,6 +34,7 @@ const frames = {
 
 <a href={withBase(`/projects/${project.slug}`)} draggable="false" class="group block text-ink">
   <div
+    data-appear-reveal
     data-project-photos={JSON.stringify(project.photos.map(withBase))}
     data-expand-to={project.hero ? withBase(project.hero) : undefined}
     class:list={['relative overflow-hidden bg-placeholder-light', frames[variant]]}

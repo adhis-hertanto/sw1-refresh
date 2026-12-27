@@ -55,6 +55,7 @@ const { heading, cards } = Astro.props;
               <li class="w-(--card) flex-none origin-bottom-left">
                 <Tag
                   href={card.href ? withBase(card.href) : undefined}
+                  data-appear-reveal
                   class="group relative block aspect-1310/1107 overflow-hidden bg-placeholder-dark text-white -outline-offset-4"
                 >
                   <span

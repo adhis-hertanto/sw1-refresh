@@ -7,7 +7,9 @@
  *   words  A text block (heading, paragraph, list item, label, caption ...). Its lines are wiped in from
  *          left to right, one after another, with a CSS mask. The element itself is never moved, faded
  *          or split up, so scripted or scroll-driven motion on it keeps working.
- *   block  Media frames, buttons, form fields and text holding an icon: they rise one step and fade
+ *   reveal Image cards and photos: uncovered by a mask that slides from the bottom edge to the top.
+ *          They wait until a good part of them is on screen, or the mask would run below the fold.
+ *   block  Logos, buttons, form fields and text holding an icon: they rise one step and fade
  *          in as one piece.
  *   fade   Full-bleed media (the Image `fill` frames), rules and icons: they only fade, so no gap
  *          opens at an edge and nothing travels over its neighbours.
@@ -23,7 +25,9 @@
  * start when they are uncovered, not when they are inside the viewport.
  *
  * Hooks in the markup (all optional):
- *   data-appear-media="fill|flow"  The Image/Placeholder frame (fill: absolute cover frame, fades only).
+ *   data-appear-media="fill|flow|logo"  The Image/Placeholder frame (fill: absolute cover frame, fades only;
+ *                                  flow: revealed; logo: rises as one piece).
+ *   data-appear-reveal             A card or picture frame revealed as one piece, with all it holds.
  *   data-appear-block              Treat the element as one piece (Button, FormField, Chip).
  *   data-appear-lead               Text that leads its group like a heading (Eyebrow).
  *   data-appear-skip               Leave the element and everything in it alone (text that a script
@@ -35,7 +39,7 @@
  */
 import { whenPageReady } from '@/lib/page-ready';
 
-type Mode = 'words' | 'block' | 'fade';
+type Mode = 'words' | 'reveal' | 'block' | 'fade';
 
 type Target = HTMLElement | SVGElement;
 
@@ -49,6 +53,8 @@ interface Item {
 }
 
 const DURATION = 1000;
+/** Matches the reveal animation in styles/global.css. */
+const REVEAL_DURATION = 1200;
 /** One line's wipe, the start of the next one after it, and the most all starts may spread over (ms). */
 const LINE_DURATION = 900;
 const LINE_STEP = 130;
@@ -61,6 +67,7 @@ const START_DELAY = 100;
 const MAX_WAIT = 700;
 const CLEAN_UP_AFTER = 150;
 const ROOT_MARGIN = '0px 0px -8% 0px';
+const REVEAL_MARGIN = '0px 0px -25% 0px';
 
 /** Arriving from an expanded card, the hero image is already on screen (islands/card-expand.ts). */
 const ARRIVED = '[data-hero-media]';
@@ -68,6 +75,7 @@ const ARRIVED = '[data-hero-media]';
 const SKIP =
   '[data-appear-skip], [hidden], dialog, [role="dialog"], [data-menu], script, style, template, noscript, input, select, textarea, option';
 const PIECE = '[data-appear-block]';
+const REVEAL = '[data-appear-reveal]';
 /** Text whose inline icon is wiped in with its line. */
 const WORDS = '[data-appear-words]';
 const MEDIA = '[data-appear-media]';
@@ -75,7 +83,7 @@ const RAW_MEDIA = 'img, picture, video, canvas, iframe';
 /** Descendants that make an element a container rather than a run of text. */
 const BLOCKISH =
   'div, section, article, aside, nav, header, footer, ul, ol, li, p, h1, h2, h3, h4, h5, h6, figure, form, table, dl, dt, dd, blockquote, address, details, summary, hr, button, ' +
-  `${RAW_MEDIA}, ${MEDIA}, ${PIECE}`;
+  `${RAW_MEDIA}, ${MEDIA}, ${PIECE}, ${REVEAL}`;
 const TEXT_TAGS = new Set([
   'H1',
   'H2',
@@ -107,7 +115,11 @@ const isIconHolder = (el: Element): boolean =>
 
 /** Classifies one element: how it appears, or null when it is a container to look inside. */
 function classify(el: Target): Mode | null {
-  if (el.matches(MEDIA)) return (el as HTMLElement).dataset.appearMedia === 'fill' ? 'fade' : 'block';
+  if (el.matches(REVEAL)) return 'reveal';
+  if (el.matches(MEDIA)) {
+    const kind = (el as HTMLElement).dataset.appearMedia;
+    return kind === 'fill' ? 'fade' : kind === 'flow' ? 'reveal' : 'block';
+  }
   if (el.matches(PIECE)) return 'block';
   if (el.matches(WORDS)) return 'words';
   // Media, rules and icons (alone, or the shape around them) only fade, so nothing travels over its neighbours.
@@ -291,9 +303,9 @@ function setUp(): void {
   const play = (item: Item, now: number): void => {
     const { el, mode } = item;
     pending.delete(item);
-    observer.unobserve(el);
+    observerFor(item).unobserve(el);
     const delay = Math.round(Math.min(Math.max(nextSlot - now, START_DELAY), MAX_WAIT));
-    let end = delay + DURATION;
+    let end = delay + (mode === 'reveal' ? REVEAL_DURATION : DURATION);
     let gap = BLOCK_GAP;
     if (mode === 'words') {
       const spread = wipe(el, delay);
@@ -322,19 +334,35 @@ function setUp(): void {
         a.group !== b.group ? before(a.group, b.group) : a.rank - b.rank || before(a.el, b.el),
       )
       .forEach((item) => play(item, now));
+    showRest(batch);
   };
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const batch: Item[] = [];
-      for (const entry of entries) {
-        const item = byElement.get(entry.target);
-        if (entry.isIntersecting && item && pending.has(item)) batch.push(item);
-      }
-      if (batch.length) playAll(batch);
-    },
-    { rootMargin: ROOT_MARGIN },
-  );
+  const onEnter = (entries: IntersectionObserverEntry[]): void => {
+    const batch: Item[] = [];
+    for (const entry of entries) {
+      const item = byElement.get(entry.target);
+      if (entry.isIntersecting && item && pending.has(item)) batch.push(item);
+    }
+    if (batch.length) playAll(batch);
+  };
+  const observer = new IntersectionObserver(onEnter, { rootMargin: ROOT_MARGIN });
+  const revealObserver = new IntersectionObserver(onEnter, { rootMargin: REVEAL_MARGIN });
+  const observerFor = (item: Item): IntersectionObserver =>
+    item.mode === 'reveal' ? revealObserver : observer;
+
+  /** Pictures of a carousel that are off to the side are simply there once the row has been revealed. */
+  const showRest = (batch: Item[]): void => {
+    const tracks = new Set(
+      batch.filter((item) => item.mode === 'reveal').map((item) => item.el.closest('[data-carousel]')),
+    );
+    for (const item of Array.from(pending)) {
+      const track = item.mode === 'reveal' ? item.el.closest('[data-carousel]') : null;
+      if (!track || !tracks.has(track)) continue;
+      pending.delete(item);
+      revealObserver.unobserve(item.el);
+      item.el.removeAttribute('data-appear');
+    }
+  };
 
   /**
    * The observer's margin keeps blocks from starting at the very bottom edge, so a block that sits
@@ -384,7 +412,7 @@ function setUp(): void {
   const start = (): void => {
     playFirstScreen();
     byElement.forEach((item, el) => {
-      if (pending.has(item) && !el.closest('[data-curtain]')) observer.observe(el);
+      if (pending.has(item) && !el.closest('[data-curtain]')) observerFor(item).observe(el);
     });
     window.addEventListener('scroll', queueFlush, { passive: true });
     window.addEventListener('resize', queueFlush);
@@ -401,8 +429,8 @@ function setUp(): void {
         item.el.style.removeProperty('--appear-delay');
         item.el.setAttribute('data-appear', item.mode);
         pending.add(item);
-        observer.unobserve(el);
-        if (!el.closest('[data-curtain]')) observer.observe(el);
+        observerFor(item).unobserve(el);
+        if (!el.closest('[data-curtain]')) observerFor(item).observe(el);
       }
       playFirstScreen();
     };

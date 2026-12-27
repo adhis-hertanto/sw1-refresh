@@ -115,7 +115,8 @@
  *   words  text: each line is wiped in from left to right, one line after another, with a CSS mask.
  *          The element itself is never moved, faded or split, so a transform or opacity that a
  *          script or a scroll-driven animation gives it still works.
- *   block  anything else (media frames, buttons, form fields, text holding an icon): rises one
+ *   reveal image cards and photos: a mask slides from the bottom edge to the top.
+ *   block  anything else (logos, buttons, form fields, text holding an icon): rises one
  *          step and fades in.
  *   fade   full-bleed media: fades in only, so no gap opens at the edge of its frame.
  * `.is-appearing` swaps the hidden state for the animation (backwards fill holds the first frame
@@ -130,8 +131,12 @@
     opacity: 0;
     transform: translateY(var(--spacing-md));
   }
-  [data-appear='fade']:not(.is-appearing) {
+  [data-appear='fade']:not(.is-appearing),
+  [data-appear='reveal']:not(.is-appearing) {
     opacity: 0;
+  }
+  [data-appear='reveal'].is-appearing {
+    animation: appear-reveal 1200ms var(--ease-open) var(--appear-delay, 0ms) backwards;
   }
   [data-appear='block'].is-appearing {
     animation:
@@ -150,6 +155,14 @@
     position: sticky;
     bottom: 0;
     z-index: -1;
+  }
+}
+@keyframes appear-reveal {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 @keyframes appear-rise {
