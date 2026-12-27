@@ -39,18 +39,18 @@ const facts = [
           <Text as="dt" size="spec-row" tone="faint">
             {fact.label}
           </Text>
-          <Text as="dd" size="title" class="mt-3xs">
+          <Text as="dd" size="spec-row">
             {fact.value}
           </Text>
         </div>
       ))}
     </dl>
-    <Button href={`#${apply}`} icon="arrow-down" stretch class="mt-md" data-scroll-next>
+    <Button href={`#${apply}`} class="mt-md" data-scroll-next>
       {copy.applyLabel}
     </Button>
   </div>
-  <Link href="/join-us" class="mt-sm inline-flex items-center gap-2xs text-article-card-text max-sm:hidden">
-    <Icon name="arrow-left" size={20} />
+  <Link href="/join-us" class="mt-sm inline-flex items-center gap-2xs text-spec-row max-sm:hidden">
+    <Icon name="arrow-left" size={16} />
     {copy.backLabel}
   </Link>
 </aside>

@@ -1,108 +1,82 @@
 ---
 /**
- * Button: every button and button-styled link with a text label. Icon-only ones are IconButton.
+ * Button: every button and button-styled link with a text label. Icon-only ones are IconButton, and both
+ * behave alike: the hover look opens from the centre through a round mask, and closes the same way. Here
+ * the button also grows a little to let a north-east arrow in after the label.
+ * Fully rounded, as wide as its label, with the same space on all sides.
  *
- * variant
- *   block      Solid black block, label bottom-left, arrow bottom-right. Hover #333.
- *   soft       Light grey block (#F1F1F1, darker on hover), label + icon (document downloads).
- *   outline    Bordered, label + optional icon. Hover inverts. size="sm" for compact controls (Close).
- *   underline  Text button with a bottom rule and trailing icon (e.g. View Gallery +).
+ * Levels
+ *   solid      The main action on a page. Black fill, white label; red fill on hover.
+ *   primary    On dark grounds. No fill, white outline and label; white fill, black label on hover.
+ *   secondary  Very light grey fill, black label; red fill, white label on hover.
+ *   tertiary   On light grounds. No fill, grey outline, black label; red fill, white label on hover.
  *
  * Renders <a> when `href` is set, otherwise <button>. With `inert`, renders a
  * non-interactive <span> that looks identical (for links not wired up yet).
+ * The red cursor dot steps aside over it, so it never covers the label.
  */
 import type { HTMLAttributes } from 'astro/types';
-import Icon, { type IconName } from './Icon.astro';
+import Icon from './Icon.astro';
 import { withBase } from '@/lib/paths';
 
-type Variant = 'block' | 'soft' | 'outline' | 'underline';
+type Level = 'solid' | 'primary' | 'secondary' | 'tertiary';
 
 interface Props extends Omit<HTMLAttributes<'button'>, 'class'> {
-  variant?: Variant;
-  size?: 'md' | 'sm';
-  tone?: 'light' | 'dark';
+  level?: Level;
   href?: string | undefined;
-  icon?: IconName | false;
-  /** Stretch to the container width (block and underline). */
-  stretch?: boolean;
   inert?: boolean;
   class?: string;
   [data: `data-${string}`]: unknown;
 }
 
-const {
-  variant = 'block',
-  size = 'md',
-  tone = 'light',
-  href,
-  icon,
-  stretch = false,
-  inert = false,
-  type = 'button',
-  class: className,
-  ...rest
-} = Astro.props;
+const { level = 'solid', href, inert = false, type = 'button', class: className, ...rest } = Astro.props;
 const data = Object.fromEntries(Object.entries(rest).filter(([name]) => name.startsWith('data-')));
 
-const dark = tone === 'dark';
-const defaultIcon: Record<Variant, IconName | false> = {
-  block: 'arrow-right',
-  soft: false,
-  outline: false,
-  underline: 'plus',
+const looks: Record<Level, string> = {
+  solid: 'border-ink bg-ink text-white',
+  primary: 'border-white bg-transparent text-white',
+  secondary: 'border-grey-100 bg-grey-100 text-ink',
+  tertiary: 'border-ink/30 bg-transparent text-ink',
 };
-const iconName = icon === undefined ? defaultIcon[variant] : icon;
-
-const base =
-  'inline-flex shrink-0 cursor-pointer select-none font-sans no-underline disabled:pointer-events-none disabled:opacity-30';
-const variants: Record<Variant, string> = {
-  block: [
-    'text-button items-end justify-between bg-ink text-white transition-colors duration-(--duration-fast) hover:bg-ink-hover',
-    'h-(--size-button-block-height) p-[1.125rem_1.125rem_1rem_1.25rem]',
-    stretch ? 'w-full' : 'w-(--size-button-block-width)',
-  ].join(' '),
-  soft: [
-    'text-label h-[2.75rem] items-center gap-[0.625rem] bg-grey-75 px-[1rem] text-ink transition-colors duration-(--duration-fast) hover:bg-grey-150 lg:gap-[0.75rem] lg:px-[1.125rem]',
-  ].join(' '),
-  outline: [
-    'items-center gap-[0.75rem] border transition-colors duration-(--duration-fast)',
-    size === 'sm'
-      ? 'text-control h-(--size-button-height) px-[1.25rem]'
-      : 'text-label h-(--size-button-height) px-[1.25rem]',
-    dark
-      ? 'border-white bg-transparent text-white hover:bg-white hover:text-ink'
-      : 'border-ink bg-white text-ink hover:bg-ink hover:text-white',
-  ].join(' '),
-  underline: [
-    'text-control items-center justify-between gap-[0.75rem] border-b bg-transparent pb-[0.625rem] max-lg:h-(--size-button-height) max-lg:pb-0',
-    dark ? 'border-white text-white' : 'border-ink text-ink',
-    stretch ? 'w-full' : '',
-  ].join(' '),
+const hoverLooks: Record<Level, string> = {
+  solid: 'bg-red text-white',
+  primary: 'bg-white text-ink',
+  secondary: 'bg-red text-white',
+  tertiary: 'bg-red text-white',
 };
+const arrow =
+  'flex w-0 shrink-0 justify-end overflow-hidden transition-[width] duration-[0.6s] ease-(--ease-open) group-hover/button:w-[1.625rem] group-focus-visible/button:w-[1.625rem] motion-reduce:transition-none';
 
-const classes = [base, variants[variant], inert && 'pointer-events-none cursor-default', className];
-const iconSize = variant === 'block' ? 24 : 16;
+const classes = [
+  'group/button relative inline-flex shrink-0 cursor-pointer items-center rounded-full border p-[1rem] text-label whitespace-nowrap no-underline select-none disabled:pointer-events-none disabled:opacity-30',
+  looks[level],
+  inert && 'pointer-events-none cursor-default',
+  className,
+];
+const Tag = inert ? 'span' : href ? 'a' : 'button';
+const attributes = inert
+  ? {}
+  : {
+      'data-cursor-hide': '',
+      ...(href ? { href: href.startsWith('#') ? href : withBase(href), ...data } : { type, ...rest }),
+    };
 ---
 
-{inert ? (
-  <span data-appear-block class:list={classes}>
-    <span>
-      <slot />
-    </span>
-    {iconName && <Icon name={iconName} size={iconSize} />}
+<Tag data-appear-block {...attributes} class:list={classes}>
+  <slot />
+  <span class={arrow} aria-hidden="true">
+    <Icon name="arrow-up-right" size={20} class="shrink-0" />
   </span>
-) : href ? (
-  <a href={href.startsWith('#') ? href : withBase(href)} data-appear-block class:list={classes} {...data}>
-    <span>
-      <slot />
+  <span
+    aria-hidden="true"
+    class:list={[
+      'pointer-events-none absolute -inset-px flex items-center rounded-full p-[calc(1rem+1px)] [clip-path:circle(0%)] transition-[clip-path] duration-[0.6s] ease-(--ease-open) group-hover/button:[clip-path:circle(72%)] group-focus-visible/button:[clip-path:circle(72%)] motion-reduce:transition-none',
+      hoverLooks[level],
+    ]}
+  >
+    <slot />
+    <span class={arrow}>
+      <Icon name="arrow-up-right" size={20} class="shrink-0" />
     </span>
-    {iconName && <Icon name={iconName} size={iconSize} />}
-  </a>
-) : (
-  <button type={type} data-appear-block class:list={classes} {...rest}>
-    <span>
-      <slot />
-    </span>
-    {iconName && <Icon name={iconName} size={iconSize} />}
-  </button>
-)}
+  </span>
+</Tag>

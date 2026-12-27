@@ -389,8 +389,6 @@
   --size-header-logo: 2.5rem;
   --size-header-inset: 0.75rem;
   --size-menu-width: clamp(22.375rem, calc(20.4714rem + 7.8095vw), 27.5rem);
-  --size-button-block-width: clamp(15rem, calc(14.0714rem + 3.8095vw), 17.5rem);
-  --size-button-block-height: clamp(6rem, calc(5.6286rem + 1.5238vw), 7rem);
   --size-button-height: clamp(2.75rem, calc(2.6571rem + 0.381vw), 3rem);
   --size-social-tile: clamp(2.75rem, calc(2.6107rem + 0.5714vw), 3.125rem);
   --size-cursor-circle: 6.5rem;

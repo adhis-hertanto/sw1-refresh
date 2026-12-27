@@ -11,7 +11,8 @@
  * - Becomes a chip holding the text of the [data-cursor-chip="text"] element under the pointer, kept
  *   inside the window's side edges.
  *   setCursorChip(text | null) does the same for islands that track their own hover (Explore canvas).
- * - Shrinks away over [data-cursor-hide] elements (small icon buttons it would cover: their own hover fill shows where the pointer is).
+ * - Grows slightly over links and anything else to click that has no arrow or chip of its own (data-link).
+ * - Shrinks away over [data-cursor-hide] elements (buttons, whose icon or label it would cover: their own hover fill shows where the pointer is).
  * - Scrolling re-checks what is under a still pointer.
  * - Dialogs open in the top layer, so the circle is moved back above each one as it opens.
  */
@@ -21,6 +22,8 @@ const TRAIL_EASE = 0.35;
 const DRAG_THRESHOLD = 5;
 /** Closest the chip gets to the sides of the window (px). */
 const CHIP_MARGIN = 8;
+/** Things to click: the dot grows slightly over them. */
+const CLICKABLE = 'a[href], button, summary, label, input:is([type="radio"], [type="file"])';
 const INTERACTIVE = 'a[href], button, input, textarea, select, label, [data-cursor-ignore]';
 
 export type CursorSide = 'prev' | 'next';
@@ -109,6 +112,7 @@ function setUp(root: HTMLElement): void {
     const side = sideHere();
     root.toggleAttribute('data-visible', visible && !target?.closest('[data-cursor-hide]'));
     root.toggleAttribute('data-expanded', side !== null);
+    root.toggleAttribute('data-link', Boolean(target?.closest(CLICKABLE)));
     // The old arrow stays while the circle shrinks.
     if (side) root.dataset.side = side;
   };

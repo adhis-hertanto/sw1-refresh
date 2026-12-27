@@ -84,7 +84,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             {cert.documents.length > 0 && (
               <div class="flex flex-wrap gap-[0.625rem] lg:gap-[0.75rem]">
                 {cert.documents.map((doc) => (
-                  <Button variant="soft" icon="download" href={doc.href ?? undefined} inert={!doc.href}>
+                  <Button level="secondary" href={doc.href ?? undefined} inert={!doc.href}>
                     {doc.label}
                   </Button>
                 ))}

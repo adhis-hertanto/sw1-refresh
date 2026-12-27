@@ -68,12 +68,12 @@ const hasHeader = Astro.slots.has('header');
   >
     <div class:list={[full && 'flex shrink-0 items-center justify-between gap-sm px-lg py-sm']}>
       {hasHeader && (
-        <div class:list={['min-w-0', full ? 'flex-1' : 'mb-md pr-[5rem]']}>
+        <div class:list={['min-w-0', full ? 'flex-1' : 'mb-md pr-[7rem]']}>
           <slot name="header" />
         </div>
       )}
       <div class:list={[!full && 'absolute top-xs right-xs']}>
-        <Button variant="outline" size="sm" tone={dark ? 'dark' : 'light'} data-modal-close>
+        <Button level={dark ? 'primary' : 'tertiary'} data-modal-close>
           Close
         </Button>
       </div>

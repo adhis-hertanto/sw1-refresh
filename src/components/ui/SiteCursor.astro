@@ -1,7 +1,7 @@
 ---
 /**
  * SiteCursor: the site-wide red circle that trails slightly behind the mouse (rendered once, by
- * BaseLayout). It replaces the native pointer everywhere. At rest it is a small dot; over a
+ * BaseLayout). It replaces the native pointer everywhere. At rest it is a small dot, slightly larger over links; over a
  * CircleCursor region it scales up and shows a white arrow pointing left
  * (previous) or right (next). Mouse devices only; behaviour in islands/site-cursor.ts.
  *
@@ -65,6 +65,9 @@ import Icon from '@/components/ui/Icon.astro';
   }
   [data-site-cursor][data-visible] [data-site-cursor-circle] {
     scale: 0.14;
+  }
+  [data-site-cursor][data-visible][data-link] [data-site-cursor-circle] {
+    scale: 0.28;
   }
   [data-site-cursor][data-visible][data-expanded] {
     [data-site-cursor-circle] {

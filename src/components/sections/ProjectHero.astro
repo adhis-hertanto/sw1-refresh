@@ -101,13 +101,7 @@ const Region = stepping ? CircleCursor : 'div';
             {subtitle}
           </Text>
           {gallery.length > 0 && (
-            <Button
-              variant="underline"
-              tone="dark"
-              stretch
-              class="max-lg:w-auto max-lg:self-start"
-              data-gallery-open={project.slug}
-            >
+            <Button level="primary" class="self-start" data-gallery-open={project.slug}>
               View Gallery
             </Button>
           )}

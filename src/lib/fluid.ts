@@ -142,8 +142,6 @@ export const sizeScale = {
   'header-logo': [40, 40],
   'header-inset': [12, 12],
   'menu-width': [358, 440],
-  'button-block-width': [240, 280],
-  'button-block-height': [96, 112],
   'button-height': [44, 48],
   'social-tile': [44, 50],
   'cursor-circle': [104, 104],

@@ -272,24 +272,16 @@ const pair = ([m, d]: readonly [number, number]) => `${m} → ${d}px`;
       <Eyebrow slot="start">Button · outline</Eyebrow>
       <div slot="end" class="flex flex-col gap-sm">
         <div class="flex flex-wrap gap-sm">
-          <Button variant="outline">View Accreditation</Button>
-          <Button variant="outline" icon="arrow-up-right">
-            View Role
-          </Button>
-          <Button variant="outline" size="sm">
-            Close
-          </Button>
-          <Button variant="outline" disabled>
+          <Button level="tertiary">View Accreditation</Button>
+          <Button level="tertiary">View Role</Button>
+          <Button level="tertiary">Close</Button>
+          <Button level="tertiary" disabled>
             Disabled
           </Button>
         </div>
         <div class="flex flex-wrap gap-sm bg-ink p-sm" data-tone="dark">
-          <Button variant="outline" tone="dark">
-            On dark
-          </Button>
-          <Button variant="outline" size="sm" tone="dark">
-            Close
-          </Button>
+          <Button level="primary">On dark</Button>
+          <Button level="primary">Close</Button>
         </div>
       </div>
     </TwoColumn>
@@ -306,11 +298,9 @@ const pair = ([m, d]: readonly [number, number]) => `${m} → ${d}px`;
         </div>
         <div class="flex flex-wrap items-end gap-lg bg-ink p-sm" data-tone="dark">
           <IconButton level="primary" icon="arrow-left" label="Previous" />
-          <Button variant="underline" tone="dark">
-            View Gallery
-          </Button>
+          <Button level="primary">View Gallery</Button>
         </div>
-        <Button variant="underline">View Gallery</Button>
+        <Button level="secondary">View Gallery</Button>
       </div>
     </TwoColumn>
     <Rule class="my-lg" />
@@ -480,10 +470,10 @@ const pair = ([m, d]: readonly [number, number]) => `${m} → ${d}px`;
     <TwoColumn>
       <Eyebrow slot="start">Modal</Eyebrow>
       <div slot="end" class="flex flex-wrap gap-sm">
-        <Button variant="outline" data-modal-open="lib-modal">
+        <Button level="tertiary" data-modal-open="lib-modal">
           Open modal (bottom sheet on mobile)
         </Button>
-        <Button variant="outline" data-modal-open="lib-modal-full">
+        <Button level="tertiary" data-modal-open="lib-modal-full">
           Open full-screen modal
         </Button>
       </div>
@@ -538,7 +528,7 @@ const pair = ([m, d]: readonly [number, number]) => `${m} → ${d}px`;
       </li>
     </ul>
     <div class="mt-lg flex flex-wrap gap-xs">
-      <Button variant="outline" inert>
+      <Button level="tertiary" inert>
         View Accreditation
       </Button>
     </div>
