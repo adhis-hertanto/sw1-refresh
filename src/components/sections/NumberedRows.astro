@@ -2,9 +2,9 @@
 /**
  * NumberedRows: a heading, then rows separated by hairlines, each with a large pale-grey figure on
  * the left (a step number) and a sentence on the right (stacked on narrow
- * screens). The sentence is three of the four columns wide on phones and four columns wide from
- * there up. Lines are of even length on phones and fill the width from there up; the last two words
- * stay together. Used for the Service methodology.
+ * screens). The sentence is at most three of the four columns wide on phones, four of eight on
+ * tablets and five of twelve on wide screens, and sets itself in two even lines (`twoLines`). Used for the
+ * Service methodology.
  *
  * The figure is decorative (aria-hidden); a visually hidden copy precedes the sentence so
  * assistive tech reads "1. Early collaboration ...".
@@ -32,6 +32,13 @@ const { eyebrow, heading, rows, id } = Astro.props;
 
 /** Joins the last two words with a no-break space, so a line never holds one word alone. */
 const keepLastTwo = (text: string): string => text.trim().replace(/\s+(\S+)$/, '\u00a0$1');
+
+/**
+ * Limits a sentence to about two thirds of its own length, so it breaks once whatever the screen. Up to
+ * three words stay on one line: broken, they would leave a word alone.
+ */
+const twoLines = (text: string): string | undefined =>
+  text.trim().split(/\s+/).length > 3 ? `max-width: ${(text.trim().length * 0.6).toFixed(1)}ch` : undefined;
 ---
 
 <Section top="none" bottom="md" labelledby={id}>
@@ -48,9 +55,11 @@ const keepLastTwo = (text: string): string => text.trim().replace(/\s+(\S+)$/, '
         >
           {row.figure}
         </p>
-        <Text size="body-xl" class="col-span-3 max-sm:[text-wrap:balance] sm:col-span-4">
+        <Text size="body-xl" class="col-span-3 sm:col-span-4 lg:col-span-5">
           <span class="sr-only">{row.figure} </span>
-          {keepLastTwo(row.text)}
+          <span class="block [text-wrap:balance]" style={twoLines(row.text)}>
+            {keepLastTwo(row.text)}
+          </span>
         </Text>
       </li>
     ))}
