@@ -10,6 +10,7 @@
  * - Becomes a chip holding the text of the [data-cursor-chip="text"] element under the pointer, kept
  *   inside the window's side edges.
  *   setCursorChip(text | null) does the same for islands that track their own hover (Explore canvas).
+ * - Shrinks away over [data-cursor-hide] elements (small icon buttons it would cover).
  * - Scrolling re-checks what is under a still pointer.
  * - Dialogs open in the top layer, so the circle is moved back above each one as it opens.
  */
@@ -106,7 +107,7 @@ function setUp(root: HTMLElement): void {
       follow();
     }
     const text = labelHere();
-    root.toggleAttribute('data-visible', visible);
+    root.toggleAttribute('data-visible', visible && !target?.closest('[data-cursor-hide]'));
     root.toggleAttribute('data-expanded', text !== null);
     // The old text stays while the circle shrinks.
     if (text === null || text === label.textContent) return;

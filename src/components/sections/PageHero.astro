@@ -13,8 +13,9 @@
  *   subtitle  optional one-liner
  *   detail    layout for a page below a parent page (Capability pages): the large H1 sits lower, on a
  *             hairline across the full width; under it the parent page's name with a white square
- *             (links there), the subtitle lined up with the nav's links, and a round button with a
- *             falling arrow that scrolls to the section with the id `next`
+ *             (links there), the subtitle on two lines, lined up with the nav's links, and a round outlined
+ *             button with a falling arrow that scrolls to the section with the id `next`. All of it
+ *             rests on the bottom edge, as far from it as from the sides
  */
 import Heading from '@/components/ui/Heading.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -32,6 +33,8 @@ interface Props {
 }
 
 const { title, image, subtitle, detail } = Astro.props;
+/** Just over half the subtitle's length on one line, so short and long ones all take two lines. */
+const subtitleWidth = `${((subtitle?.length ?? 0) * 0.3).toFixed(1)}em`;
 ---
 
 <section data-tone="dark" class="relative h-(--size-hero-height) bg-placeholder-dark text-white">
@@ -69,7 +72,7 @@ const { title, image, subtitle, detail } = Astro.props;
           {title}
         </Heading>
         <span aria-hidden="true" class="h-px bg-white/28"></span>
-        <div class="grid min-h-[32%] grid-cols-[1fr_auto] content-start gap-x-sm gap-y-md px-(--size-margin-page) pt-sm pb-(--size-margin-page) lg:grid-cols-12">
+        <div class="grid grid-cols-[1fr_auto] content-start gap-x-sm gap-y-md px-(--size-margin-page) pt-sm pb-(--size-margin-page) lg:grid-cols-12">
           <Link
             href={detail.href}
             class="inline-flex items-center gap-2xs justify-self-start self-start text-label font-regular lg:col-span-3"
@@ -78,18 +81,24 @@ const { title, image, subtitle, detail } = Astro.props;
             {detail.label}
           </Link>
           {subtitle && (
-            <p class="m-0 text-heading-xs [text-wrap:pretty] max-lg:col-span-2 max-lg:row-start-2 lg:col-span-5">
+            <p
+              style={`max-width: ${subtitleWidth}`}
+              class="m-0 text-heading-xs [text-wrap:balance] max-lg:col-span-2 max-lg:row-start-2 lg:col-span-5"
+            >
               {subtitle}
             </p>
           )}
           <a
             href={`#${detail.next}`}
             data-scroll-next
+            data-cursor-hide
             data-appear-block
             aria-label="Scroll to the next section"
-            class="flex size-(--size-hero-next) items-center justify-center overflow-hidden rounded-full bg-white text-ink transition-colors duration-(--duration-fast) hover:bg-grey-125 max-lg:col-start-2 max-lg:row-start-1 lg:col-span-2 lg:col-start-11 lg:justify-self-end"
+            class="flex size-(--size-hero-next) items-center justify-center rounded-full border border-white text-white transition-colors duration-(--duration-fast) hover:bg-white hover:text-ink max-lg:col-start-2 max-lg:row-start-1 lg:col-span-2 lg:col-start-11 lg:justify-self-end"
           >
-            <Icon name="arrow-down" class="size-[45%]" />
+            <span class="block size-[45%] overflow-hidden">
+              <Icon name="arrow-down" class="block size-full" />
+            </span>
           </a>
         </div>
       </div>
@@ -117,7 +126,7 @@ const { title, image, subtitle, detail } = Astro.props;
 </section>
 
 <style>
-  /* The arrow drops out of the button and comes back in from the top, then rests. */
+  /* The arrow drops out of its own box and comes back in from the top, then rests. */
   @media (prefers-reduced-motion: no-preference) {
     [data-scroll-next] :global(svg) {
       animation: scroll-next 2.4s infinite;
@@ -130,11 +139,11 @@ const { title, image, subtitle, detail } = Astro.props;
       animation-timing-function: ease-in;
     }
     65% {
-      translate: 0 220%;
+      translate: 0 100%;
       animation-timing-function: step-end;
     }
     65.01% {
-      translate: 0 -220%;
+      translate: 0 -100%;
       animation-timing-function: ease-out;
     }
     90%,
