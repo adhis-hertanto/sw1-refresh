@@ -201,7 +201,7 @@
     opacity: 0;
   }
   [data-appear='reveal'].is-appearing {
-    animation: appear-reveal 1000ms var(--ease-open) var(--appear-delay, 0ms) backwards;
+    animation: appear-reveal var(--duration-mask) var(--ease-open) var(--appear-delay, 0ms) backwards;
   }
   /* The photos a card steps through on hover (islands/project-photos.ts) lie on top and stay still. */
   [data-appear='reveal'].is-appearing :is(img:not([data-photo-layer]), video) {

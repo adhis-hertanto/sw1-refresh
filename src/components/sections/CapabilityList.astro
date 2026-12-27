@@ -76,7 +76,7 @@ const { heading, services } = Astro.props;
         <div
           data-cap-frame
           data-active
-          class="absolute right-0 bottom-0 isolate aspect-9/10 w-[calc(50%-var(--spacing-sm)*0.5)] overflow-hidden sm:w-[calc(37.5%-var(--spacing-sm)*0.625)] bg-placeholder-light [clip-path:inset(50%)] transition-[clip-path] duration-[0.9s] ease-(--ease-open) data-active:[clip-path:inset(0)] lg:sticky lg:right-auto lg:w-auto lg:bottom-(--size-cap-image-bottom)"
+          class="absolute right-0 bottom-0 isolate aspect-9/10 w-[calc(50%-var(--spacing-sm)*0.5)] overflow-hidden sm:w-[calc(37.5%-var(--spacing-sm)*0.625)] bg-placeholder-light [clip-path:inset(50%)] transition-[clip-path] duration-(--duration-mask) ease-(--ease-open) data-active:[clip-path:inset(0)] lg:sticky lg:right-auto lg:w-auto lg:bottom-(--size-cap-image-bottom)"
         >
           {services.map((service, index) => (
             <span
@@ -104,7 +104,7 @@ const { heading, services } = Astro.props;
 <style>
   /* Set by the island on the photo that is opening from its centre, like the project cards; the one before it stays whole underneath. */
   [data-cap-reveal] {
-    animation: cap-reveal 0.9s var(--ease-open);
+    animation: cap-reveal var(--duration-mask) var(--ease-open);
   }
   @keyframes cap-reveal {
     from {

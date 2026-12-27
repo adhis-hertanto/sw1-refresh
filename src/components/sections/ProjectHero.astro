@@ -120,7 +120,7 @@ const Region = stepping ? CircleCursor : 'div';
 <style>
   /* Set by the island on the photo that is opening; the one before it stays whole underneath. */
   [data-hero-reveal] {
-    animation: hero-reveal 1s var(--ease-open);
+    animation: hero-reveal var(--duration-mask) var(--ease-open);
   }
   @keyframes hero-reveal {
     from {

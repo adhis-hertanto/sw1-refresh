@@ -120,10 +120,10 @@ const arrow = 'max-sm:hidden';
   /* Set by the island on the image that is opening; the one before it stays underneath
      and fades at the end, as photos of another shape do not cover it. */
   [data-gallery-reveal] {
-    animation: gallery-reveal 1s var(--ease-open);
+    animation: gallery-reveal var(--duration-mask) var(--ease-open);
   }
   [data-leaving] {
-    animation: gallery-leave 1s linear forwards;
+    animation: gallery-leave var(--duration-mask) linear forwards;
   }
   @keyframes gallery-leave {
     55% {

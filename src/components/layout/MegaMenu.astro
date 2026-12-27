@@ -115,7 +115,7 @@ const { id, label, eyebrow, all, links } = Astro.props;
     }
   }
   [data-mega-reveal] {
-    animation: mega-reveal 0.7s var(--ease-open);
+    animation: mega-reveal var(--duration-mask) var(--ease-open);
   }
   @keyframes mega-reveal {
     from {

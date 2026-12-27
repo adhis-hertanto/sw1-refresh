@@ -2,8 +2,11 @@
 /**
  * ProjectsIntro: the white statement under the hero. One large paragraph (heading + body copy run
  * together as a single heading) with a small "Play Video" thumbnail floated at its start, the text
- * wrapping around it (on phones it stands centred below the text). The thumbnail (the hero image as poster, darkened, with a white play square and
- * label) is uncovered from bottom to top as one piece, then opens the hero video in a full-screen Modal; it is left out when there is no video.
+ * wrapping around it (on phones it stands centred below the text). The thumbnail plays the hero video without
+ * sound, darkened, with a white play square and label. It is uncovered from bottom to top as one piece and opens the
+ * video in a full-screen Modal; it is left out when there is no video.
+ * On phones it grows from half the text's width to the full width of the screen while the page scrolls on to the
+ * projects (islands/scroll-grow.ts); under reduced motion and without JavaScript it is full width from the start.
  *
  * Props
  *   heading  First part of the statement.
@@ -30,37 +33,42 @@ const modalId = 'home-video';
 <section aria-labelledby="home-projects-title" class="bg-white py-(--size-home-section-top)">
   <Container class="max-sm:flex max-sm:flex-col sm:flow-root">
     {video?.video && (
-      <button
-        type="button"
-        data-modal-open={modalId}
-        data-appear-reveal
-        data-appear-lead
-        aria-label="Play video"
-        class="group relative block max-sm:order-last max-sm:mt-lg max-sm:self-center sm:float-left sm:mt-[0.125rem] sm:mr-sm sm:mb-(--size-video-thumb-gap-y) max-sm:aspect-video sm:h-(--size-video-thumb-height) w-[calc(50%-var(--spacing-sm)/2)] sm:w-[calc(25%-var(--spacing-sm)*0.75)] lg:w-[calc((100%-var(--spacing-sm)*5)/6)] cursor-pointer overflow-hidden border-0 bg-placeholder-dark p-0 text-white"
-      >
-        <Image
-          src={video.src}
-          width={video.width}
-          height={video.height}
-          alt=""
-          fill
-          tone="dark"
-          sizes="(min-width: 1024px) 16vw, (min-width: 640px) 24vw, 46vw"
-          imgClass="transition-transform duration-(--duration-base) ease-(--ease-out) group-hover:scale-105"
-        />
-        <span aria-hidden="true" class="absolute inset-0 bg-ink/30"></span>
-        <span
-          aria-hidden="true"
-          class="absolute inset-0 flex items-center justify-center gap-(--size-play-gap)"
+      <div class="max-sm:order-last max-sm:-mx-(--size-margin-page) max-sm:mt-lg sm:contents">
+        <button
+          type="button"
+          data-modal-open={modalId}
+          data-appear-reveal
+          data-appear-lead
+          data-scroll-grow
+          aria-label="Play video"
+          class="group relative block w-full sm:float-left sm:mt-[0.125rem] sm:mr-sm sm:mb-(--size-video-thumb-gap-y) max-sm:aspect-video sm:h-(--size-video-thumb-height) sm:w-[calc(25%-var(--spacing-sm)*0.75)] lg:w-[calc((100%-var(--spacing-sm)*5)/6)] cursor-pointer overflow-hidden border-0 bg-placeholder-dark p-0 text-white"
         >
-          <span class="flex size-(--size-play-square) flex-none items-center justify-center bg-white text-ink">
-            <svg viewBox="0 0 24 24" fill="currentColor" class="size-(--size-play-icon)">
-              <path d="M7 4.5v15l13-7.5z"></path>
-            </svg>
+          <Image
+            src={video.src}
+            video={video.video}
+            width={video.width}
+            height={video.height}
+            alt=""
+            fill
+            tone="dark"
+            sizes="(min-width: 1024px) 16vw, (min-width: 640px) 24vw, 100vw"
+            imgClass="transition-transform duration-(--duration-base) ease-(--ease-out) group-hover:scale-105"
+          />
+          <span aria-hidden="true" class="absolute inset-0 bg-ink/30"></span>
+          <span
+            data-grow-label
+            aria-hidden="true"
+            class="absolute inset-0 flex items-center justify-center gap-(--size-play-gap)"
+          >
+            <span class="flex size-(--size-play-square) flex-none items-center justify-center bg-white text-ink">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="size-(--size-play-icon)">
+                <path d="M7 4.5v15l13-7.5z"></path>
+              </svg>
+            </span>
+            <span class="text-play-label whitespace-nowrap">Play Video</span>
           </span>
-          <span class="text-play-label whitespace-nowrap">Play Video</span>
-        </span>
-      </button>
+        </button>
+      </div>
     )}
     <Statement id="home-projects-title" text={`${heading} ${body}`} />
   </Container>
@@ -82,7 +90,23 @@ const modalId = 'home-video';
   </Modal>
 )}
 
+<style>
+  @media (width < 40rem) and (prefers-reduced-motion: no-preference) {
+    :global(html[data-js]) [data-scroll-grow] {
+      --grow-scale: calc(0.44 + 0.56 * var(--grow, 0));
+      scale: var(--grow-scale);
+      transform-origin: top;
+    }
+    /* The label keeps its size while the picture grows. */
+    :global(html[data-js]) [data-grow-label] {
+      scale: calc(1 / var(--grow-scale));
+    }
+  }
+</style>
+
 <script>
+  import { initScrollGrow } from '@/islands/scroll-grow';
   import { initVideoModals } from '@/islands/video-modal';
   initVideoModals();
+  initScrollGrow();
 </script>

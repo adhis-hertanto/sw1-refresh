@@ -91,6 +91,8 @@
   --duration-fast: 0.25s;
   --duration-base: 0.55s;
   --duration-slow: 0.8s;
+  /* Every picture mask, sliding up or opening from its centre, with --ease-open. The islands use 1000ms too. */
+  --duration-mask: 1s;
 
   /* Layering */
   --z-header: 50;
