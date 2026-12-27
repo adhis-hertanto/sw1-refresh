@@ -327,8 +327,8 @@ const pair = ([m, d]: readonly [number, number]) => `${m} → ${d}px`;
               <InsightCard post={cardOnly} />
             </div>
             <div class="grid max-w-[40rem] grid-cols-2 gap-sm">
-              <ArticleCard post={article} href={`/insights/${article.slug}`} readLabel="Read article" />
-              <ArticleCard post={cardOnly} readLabel="Read article" />
+              <ArticleCard post={article} href={`/insights/${article.slug}`} />
+              <ArticleCard post={cardOnly} />
             </div>
           </div>
         </TwoColumn>

@@ -22,5 +22,5 @@ const [page, related] = await Promise.all([getPage('insights'), getRelatedPosts(
     <ArticleHero post={post} />
     <ArticleBody post={post} backLabel={page.backLabel} />
   </article>
-  <RelatedArticles id="related-articles" heading={page.relatedHeading} posts={related} readLabel={page.readLabel} />
+  <RelatedArticles id="related-articles" heading={page.relatedHeading} posts={related} />
 </BaseLayout>

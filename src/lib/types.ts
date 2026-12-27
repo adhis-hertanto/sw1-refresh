@@ -296,7 +296,6 @@ export interface InsightsPage {
   hero: Media | null;
   backLabel: string;
   relatedHeading: string;
-  readLabel: string;
 }
 
 export interface CapabilitiesPage {
@@ -608,7 +607,6 @@ export interface WPInsightsAcf {
   hero_image: WPMediaRef | null;
   back_label: string;
   related_heading: string;
-  read_label: string;
 }
 
 export interface WPServiceTemplateAcf {

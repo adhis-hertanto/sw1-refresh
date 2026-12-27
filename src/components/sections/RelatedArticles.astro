@@ -9,7 +9,6 @@
  *   id         Unique id (names the section heading)
  *   heading    Section heading
  *   posts      Related posts in display order (first three shown)
- *   readLabel  Label of each card's link line
  */
 import Container from '@/components/layout/Container.astro';
 import ArticleCard from '@/components/ui/ArticleCard.astro';
@@ -20,10 +19,9 @@ interface Props {
   id: string;
   heading: string;
   posts: Post[];
-  readLabel: string;
 }
 
-const { id, heading, posts, readLabel } = Astro.props;
+const { id, heading, posts } = Astro.props;
 const shown = posts.slice(0, 3);
 ---
 
@@ -38,11 +36,7 @@ const shown = posts.slice(0, 3);
           {shown.map((post) => (
             <li class="col-span-4 flex sm:max-lg:nth-3:hidden">
               <div class="w-full">
-                <ArticleCard
-                  post={post}
-                  href={post.body.length > 0 ? `/insights/${post.slug}` : null}
-                  readLabel={readLabel}
-                />
+                <ArticleCard post={post} href={post.body.length > 0 ? `/insights/${post.slug}` : null} />
               </div>
             </li>
           ))}

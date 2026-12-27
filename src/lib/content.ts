@@ -457,7 +457,6 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
     hero: toMedia(acf.hero_image),
     backLabel: acf.back_label,
     relatedHeading: acf.related_heading,
-    readLabel: acf.read_label,
   }),
 
   'job-application': (acf) => ({

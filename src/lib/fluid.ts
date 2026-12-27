@@ -104,7 +104,6 @@ export const typeScale = {
   'article-title': { size: [40, 72], lineHeight: [44, 76], tracking: [-1, -1.5], weight: 400 },
   'article-related': { size: [24, 24], lineHeight: [30, 30], weight: 400 },
   'article-card-title': { size: [20, 24], lineHeight: [26, 30], weight: 400 },
-  'article-card-text': { size: [15, 16], lineHeight: [22, 24], weight: 300 },
 } as const satisfies Record<string, TypeStep>;
 
 /** Spacing steps (gaps, paddings, margins). */

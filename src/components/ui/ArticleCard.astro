@@ -1,17 +1,17 @@
 ---
 /**
- * ArticleCard: an article as a 3:2 image, published date, headline and "Read article" arrow link.
- * With an article (`href`) the whole card is a link and the headline underlines on hover. Without
- * one it is a plain card: no link, no "Read article" line.
+ * ArticleCard: an article as a 3:2 image, published date and headline.
+ * With an article (`href`) the whole card is a link with a north-east arrow after the headline: on hover or
+ * focus the picture zooms slowly, a line draws out under the headline and the arrow moves (CardName). Without
+ * one it is a plain card: no link, no arrow.
  *
  * Props
  *   post       Post to show (title, dateLabel, featured image)
  *   href       Destination, or null/omitted for a card with no article yet
- *   readLabel  Label of the link line ("Read article")
  *   sizes      `sizes` for the image
  */
+import CardName from '@/components/ui/CardName.astro';
 import Heading from '@/components/ui/Heading.astro';
-import Icon from '@/components/ui/Icon.astro';
 import Image from '@/components/ui/Image.astro';
 import Text from '@/components/ui/Text.astro';
 import { withBase } from '@/lib/paths';
@@ -20,11 +20,10 @@ import type { Post } from '@/lib/types';
 interface Props {
   post: Post;
   href?: string | null;
-  readLabel: string;
   sizes?: string;
 }
 
-const { post, href = null, readLabel, sizes = '(min-width: 1024px) 22vw, 100vw' } = Astro.props;
+const { post, href = null, sizes = '(min-width: 1024px) 22vw, 100vw' } = Astro.props;
 const Tag = href ? 'a' : 'div';
 const image = post.featuredImage;
 ---
@@ -43,20 +42,17 @@ const image = post.featuredImage;
       fill
       placeholderLabel=""
       sizes={sizes}
+      imgClass={
+        href
+          ? 'transition-transform duration-(--duration-slow) ease-(--ease-out) group-hover:scale-103'
+          : undefined
+      }
     />
   </span>
   <Text as="span" size="insight-date" tone="faint" class="-mb-2xs">{post.dateLabel}</Text>
-  <Heading
-    level={3}
-    size="article-card-title"
-    class:list={['underline-offset-4', href && 'group-hover:underline']}
-  >
-    {post.title}
-  </Heading>
-  {href && (
-    <span class="flex items-center gap-[0.75rem] text-article-card-text">
-      {readLabel}
-      <Icon name="arrow-right" size={20} />
+  <Heading level={3} size="article-card-title">
+    <span data-appear-words class="block">
+      <CardName name={post.title} />
     </span>
-  )}
+  </Heading>
 </Tag>
