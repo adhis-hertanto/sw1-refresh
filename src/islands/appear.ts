@@ -29,7 +29,7 @@
  *                                  flow: revealed; logo: rises as one piece).
  *   data-appear-reveal             A card or picture frame revealed as one piece, with all it holds.
  *   data-appear-block              Treat the element as one piece (Button, FormField, Chip).
- *   data-appear-lead               Text that leads its group like a heading (Eyebrow).
+ *   data-appear-lead               Comes first in its group like a heading (Eyebrow, a testimonial's photo).
  *   data-appear-skip               Leave the element and everything in it alone (text that a script
  *                                  rewrites, decorative overlays, cursors).
  * Dialogs, [hidden] elements, the menu and form controls are never touched.

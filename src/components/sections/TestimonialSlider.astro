@@ -3,10 +3,12 @@
  * TestimonialSlider: team quotes on a grey band, centred. One quote at a time (all quotes share
  * one grid cell so the height never jumps); each one's lines, photo and name are revealed when it comes up,
  * as on arrival. A "01 / 04" counter sits between round outlined previous/next buttons that wrap around. Swipe on touch. The counter is a live region.
+ * The photo is round and comes in together with the quote. The band is positioned, so on tall windows it lies
+ * over the end of the held intro (JoinIntro.astro), not under it.
  *
  * Props
  *   eyebrow  string | null
- *   items    { quote, name, role, photo }[] (no photo = grey square)
+ *   items    { quote, name, role, photo }[] (no photo = grey circle)
  */
 import Section from '@/components/layout/Section.astro';
 import Button from '@/components/ui/Button.astro';
@@ -28,6 +30,7 @@ const stepping = items.length > 1;
 
 <Section
   tone="grey"
+  class="relative"
   top="xl"
   bottom="lg"
   labelledby={eyebrow ? 'testimonials-title' : undefined}
@@ -50,7 +53,11 @@ const stepping = items.length > 1;
               &ldquo;{item.quote}&rdquo;
             </Text>
             <figcaption class="mt-lg flex flex-col items-center gap-xs">
-              <div data-appear-reveal class="relative size-(--size-gallery-thumb) overflow-hidden">
+              <div
+                data-appear-block
+                data-appear-lead
+                class="relative size-(--size-gallery-thumb) overflow-hidden rounded-full"
+              >
                 <Image
                   src={item.photo?.src}
                   width={item.photo?.width}

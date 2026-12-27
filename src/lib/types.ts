@@ -188,6 +188,7 @@ export interface StudioPage {
   title: string;
   hero: Media | null;
   tagline: string;
+  introEyebrow: string | null;
   intro: string;
 }
 
@@ -242,6 +243,7 @@ export interface TopicPage {
   title: string;
   hero: Media | null;
   tagline: string;
+  introEyebrow: string | null;
   intro: string;
   gallery: (Media | null)[];
   features: FeatureBlock[];
@@ -475,6 +477,7 @@ export interface WPStudioAcf {
   hero_title: string;
   hero_image: WPMediaRef | null;
   hero_tagline: string;
+  intro_eyebrow: string;
   intro: string;
 }
 
@@ -520,6 +523,7 @@ export interface WPTopicAcf {
   hero_title: string;
   hero_image: WPMediaRef | null;
   hero_tagline: string;
+  intro_eyebrow: string;
   intro: string;
   gallery: (WPMediaRef | null)[];
   features: WPFeatureBlock[];

@@ -313,6 +313,7 @@ async function toTopicPage(acf: WPTopicAcf): Promise<TopicPage> {
     title: acf.hero_title,
     hero: toMedia(acf.hero_image),
     tagline: acf.hero_tagline,
+    introEyebrow: orNull(acf.intro_eyebrow),
     intro: acf.intro,
     gallery: acf.gallery.map((ref) => toMedia(ref)),
     features: acf.features.map(toFeatureBlock),
@@ -378,6 +379,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
     title: acf.hero_title,
     hero: toMedia(acf.hero_image),
     tagline: acf.hero_tagline,
+    introEyebrow: orNull(acf.intro_eyebrow),
     intro: acf.intro,
   }),
 

@@ -202,6 +202,7 @@
         "video": "/videos/studio-hero.mp4"
       },
       "hero_tagline": "We’re a team of thinkers, builders, strategists, and doers — brought together by purpose.",
+      "intro_eyebrow": "Overview",
       "intro": "What we do is complex. Who we are is simple. We care about doing good work, being good people, and creating spaces that make a difference."
     }
   },
@@ -382,6 +383,7 @@
         "alt": ""
       },
       "hero_tagline": "Design with intention. Build with impact.",
+      "intro_eyebrow": "Overview",
       "intro": "We believe great workplaces shouldn’t cost the planet. At SW1, sustainability isn’t a layer we add — it’s built into how we think, plan, and deliver. From early strategy to final fit-out, we help clients make better choices: for people, for business, and for the environment.",
       "gallery": [
         { "url": "/images/sustainability/choosing-fabric.webp", "alt": "" },
@@ -465,6 +467,7 @@
       "hero_title": "Futurescape",
       "hero_image": { "url": "/images/futurescape/3d-visuals-on-screens.webp", "alt": "" },
       "hero_tagline": "AI, LLMs and the future of the built environment",
+      "intro_eyebrow": "Overview",
       "intro": "Artificial intelligence is reshaping how we design, plan, and deliver the spaces we live and work in. From early-stage research to sustainability analysis and client communication, new AI tools — particularly Large Language Models (LLMs) — are accelerating the creative and strategic process across the built environment.",
       "gallery": [
         { "url": "/images/futurescape/presenting-at-screen.webp", "alt": "" },

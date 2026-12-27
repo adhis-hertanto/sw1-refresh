@@ -1,75 +1,54 @@
 ---
 /**
- * Overview: the statement that opens a content page.
+ * Overview: the statement that opens a content page (Studio, Sustainability, Futurescape, the services), in
+ * the style of About's story: eyebrow, a hairline, the full-width lead, then `paragraphs` in two text columns
+ * across the right 8/12 (one column on narrow screens), in full black.
  *
  * Props
- *   lead        the large statement (the whole copy of the section)
- *   layout      'statement' (default): one large heading with no indent, on the
- *               page margins (Studio, Sustainability, Futurescape)
- *               'stacked': eyebrow, a hairline, the full-width lead, then `paragraphs` in two text
- *               columns across the right 8/12 (one column on narrow screens), in full black (Services)
- *   eyebrow     'stacked' only: string | null
- *   paragraphs  'stacked' only: HTML strings (inline markup only); rendered in body size
- *   id          'statement' only: id of the heading, so a page can name the section
+ *   lead        the large statement
+ *   eyebrow     string | null
+ *   paragraphs  HTML strings (inline markup only); rendered in body size
  *   sectionId   id of the section, for links that scroll to it
  */
 import Section from '@/components/layout/Section.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
-import Heading from '@/components/ui/Heading.astro';
 import Text from '@/components/ui/Text.astro';
 
 interface Props {
   lead: string;
-  layout?: 'statement' | 'stacked';
   eyebrow?: string | null;
   paragraphs?: string[];
-  id?: string;
   sectionId?: string;
 }
 
-const {
-  lead,
-  layout = 'statement',
-  eyebrow = null,
-  paragraphs = [],
-  id = 'overview-title',
-  sectionId,
-} = Astro.props;
+const { lead, eyebrow = null, paragraphs = [], sectionId } = Astro.props;
 ---
 
-{layout === 'stacked' ? (
-  <Section
-    id={sectionId}
-    top="md"
-    bottom="lg"
-    labelledby={eyebrow ? 'overview-title' : undefined}
-    label={eyebrow ? undefined : 'Overview'}
-  >
-    {eyebrow && (
-      <Eyebrow as="h2">
-        <span id="overview-title">{eyebrow}</span>
-      </Eyebrow>
-    )}
-    <div class="mt-sm mb-(--size-block-gap) h-px bg-rule"></div>
-    <Text size="story-lead" pretty>
-      {lead}
-    </Text>
-    {paragraphs.length > 0 && (
-      <div class="mt-(--size-story-row-top) page-grid">
-        <div class="col-span-4 sm:col-span-8 sm:columns-2 sm:gap-x-sm lg:col-start-5">
-          {paragraphs.map((html) => (
-            <Text class="mb-[1rem] max-sm:last:mb-0 lg:mb-[1.125rem]">
-              <Fragment set:html={html} />
-            </Text>
-          ))}
-        </div>
+<Section
+  id={sectionId}
+  top="md"
+  bottom="lg"
+  labelledby={eyebrow ? 'overview-title' : undefined}
+  label={eyebrow ? undefined : 'Overview'}
+>
+  {eyebrow && (
+    <Eyebrow as="h2">
+      <span id="overview-title">{eyebrow}</span>
+    </Eyebrow>
+  )}
+  <div class="mt-sm mb-(--size-block-gap) h-px bg-rule"></div>
+  <Text size="story-lead" pretty>
+    {lead}
+  </Text>
+  {paragraphs.length > 0 && (
+    <div class="mt-(--size-story-row-top) page-grid">
+      <div class="col-span-4 sm:col-span-8 sm:columns-2 sm:gap-x-sm lg:col-start-5">
+        {paragraphs.map((html) => (
+          <Text class="mb-[1rem] max-sm:last:mb-0 lg:mb-[1.125rem]">
+            <Fragment set:html={html} />
+          </Text>
+        ))}
       </div>
-    )}
-  </Section>
-) : (
-  <Section id={sectionId} top="section" bottom="grid" labelledby={id}>
-    <Heading level={2} size="statement" id={id} class="lg:[text-wrap:pretty] lg:max-w-[73.75rem]">
-      {lead}
-    </Heading>
-  </Section>
-)}
+    </div>
+  )}
+</Section>

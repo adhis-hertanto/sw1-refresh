@@ -19,7 +19,7 @@ const { related } = page;
     image={page.hero}
     detail={{ label: 'Info', next: 'futurescape-intro' }}
   />
-  <Overview lead={page.intro} sectionId="futurescape-intro" />
+  <Overview eyebrow={page.introEyebrow} lead={page.intro} sectionId="futurescape-intro" />
   <PortraitGallery id="futurescape-gallery" label="Futurescape images" images={page.gallery} variant="step" />
   {page.features.map((feature, index) => (
     <SplitFeature feature={feature} reverse={index % 2 === 1} />
