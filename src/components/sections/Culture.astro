@@ -4,7 +4,7 @@
  * paragraph as the heading, and a photo at the bottom left of the screen; from 1024px both stay on screen
  * beside the longer right side (the photo is 3 columns wide, 2 on tablets, and gets smaller on low screens). On the right the rest of the text (5 of the 6 columns),
  * then, under an eyebrow, what people find here: a list of ruled rows with a small grey number in front of each
- * point. On phones everything stacks and the numbers stand close by their points, as in the certifications. The numbers are decorative (hidden from assistive tech, which reads an
+ * point. On phones everything stacks. The numbers are decorative (hidden from assistive tech, which reads an
  * ordered list).
  * Every few seconds the photo changes to the next one (islands/photo-cycle.ts).
  * It slides up over the held intro (JoinIntro.astro), so it is positioned and has its own ground: light grey
@@ -69,13 +69,11 @@ const [statement, ...body] = culture.paragraphs;
         {culture.find.map((item, index) => (
           <li>
             <Rule />
-            <div class="grid grid-cols-4 items-baseline gap-x-sm py-lg max-sm:grid-cols-[auto_minmax(0,1fr)] max-sm:gap-x-xs lg:grid-cols-6">
-              <span aria-hidden="true" class="text-project-body text-ink-faint max-sm:min-w-[1.25em]">
+            <div class="grid grid-cols-4 items-baseline gap-x-sm py-lg lg:grid-cols-6">
+              <span aria-hidden="true" class="text-project-body text-ink-faint">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <p class="m-0 text-heading-xs sm:col-span-3 font-light lg:col-span-4 [text-wrap:pretty]">
-                {item}
-              </p>
+              <p class="col-span-3 m-0 text-heading-xs font-light lg:col-span-4 [text-wrap:pretty]">{item}</p>
             </div>
           </li>
         ))}
