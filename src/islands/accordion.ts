@@ -11,8 +11,9 @@
  * Markup contract: [data-accordion] holding <details>, each a <summary> then [data-accordion-panel] with one child.
  */
 const DURATION = 600;
-/** The picture's reveal, like the photos elsewhere (appear-reveal in styles/global.css). */
-const REVEAL_DURATION = 1200;
+/** The site's picture reveal (styles/global.css): the mask, and the picture settling inside it. */
+const REVEAL_DURATION = 1000;
+const SETTLE_DURATION = 1400;
 const REVEAL_DELAY = 150;
 
 const prefersReducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,6 +59,12 @@ function setUp(root: HTMLElement): void {
           { clipPath: ['inset(100% 0 0 0)', 'inset(0)'] },
           { duration: REVEAL_DURATION, delay: REVEAL_DELAY, easing, fill: 'backwards' },
         );
+        picture
+          .querySelector('img')
+          ?.animate(
+            { scale: ['1.12', '1'] },
+            { duration: SETTLE_DURATION, delay: REVEAL_DELAY, easing, fill: 'backwards' },
+          );
       }
     }
     run.onfinish = () => {

@@ -9,8 +9,8 @@
  *          or split up, so scripted or scroll-driven motion on it keeps working.
  *          Text set in columns is one block, wiped in column by column: browsers do not mask a paragraph
  *          that runs on in the next column.
- *   reveal Image cards and photos: uncovered by a mask that slides from the bottom edge to the top.
- *          They wait until a good part of them is on screen, or the mask would run below the fold.
+ *   reveal Image cards and photos: uncovered by a mask that slides from the bottom edge to the top
+ *          while the picture inside settles from slightly larger. Those side by side open together.
  *   block  Logos, buttons, form fields and text holding an icon: they rise one step and fade
  *          in as one piece.
  *   line   Dividers (hr): drawn from left to right right after the heading they belong to.
@@ -20,8 +20,8 @@
  * so a transform or opacity driven by an island or a scroll-driven animation on a container always
  * composes with the entrance of what is inside it.
  *
- * Blocks that enter together are ordered by section, then headings, eyebrows and dividers, then body text,
- * then everything else, and queued with a gap between them (start at least 150ms after entering,
+ * Blocks that enter together are ordered by section, then headings, eyebrows and dividers, then body text
+ * and pictures, then everything else, and queued with a gap between them (start at least 150ms after entering,
  * wait capped at 900ms). When an entrance is over the markers and masks are removed.
  *
  * The footer is covered by the page until the curtain lifts (islands/footer-curtain.ts), so its blocks
@@ -49,15 +49,16 @@ type Target = HTMLElement | SVGElement;
 interface Item {
   el: Target;
   mode: Mode;
-  /** 0 headings, eyebrows and dividers, 1 body text, 2 everything else. */
+  /** 0 headings, eyebrows and dividers, 1 body text and pictures, 2 everything else. */
   rank: number;
   /** The section (or parent) the element belongs to; items entering together are grouped by it. */
   group: Element;
 }
 
 const DURATION = 1000;
-/** Matches the reveal animation in styles/global.css. */
-const REVEAL_DURATION = 1200;
+/** Match the animations in styles/global.css; a reveal ends with its picture's zoom. */
+const REVEAL_DURATION = 1400;
+const LINE_DRAW_DURATION = 1200;
 /** One line's wipe, the start of the next one after it, and the most all starts may spread over (ms). */
 const LINE_DURATION = 900;
 const LINE_STEP = 130;
@@ -66,11 +67,13 @@ const LINE_SPREAD = 700;
 const LINE_BLEED = 0.2;
 const SOFT_EDGE = 0.6;
 const BLOCK_GAP = 90;
+/** Pictures whose tops are this close (px) are side by side. */
+const SAME_ROW = 8;
 const START_DELAY = 100;
 const MAX_WAIT = 700;
 const CLEAN_UP_AFTER = 150;
 const ROOT_MARGIN = '0px 0px -8% 0px';
-const REVEAL_MARGIN = '0px 0px -25% 0px';
+const REVEAL_MARGIN = '0px 0px -12% 0px';
 
 /** Arriving from an expanded card, the hero image is already on screen (islands/card-expand.ts). */
 const ARRIVED = '[data-hero-media]';
@@ -157,7 +160,7 @@ function collect(root: Element, items: Item[]): void {
     items.push({
       el: child,
       mode,
-      rank: lead || mode === 'line' ? 0 : mode === 'words' ? 1 : 2,
+      rank: lead || mode === 'line' ? 0 : mode === 'words' || mode === 'reveal' ? 1 : 2,
       group: child.closest('section') ?? child.parentElement ?? child,
     });
   }
@@ -327,12 +330,17 @@ function setUp(): void {
   const pending = new Set<Item>(byElement.values());
   const timers = new Map<Item, number>();
 
-  const play = (item: Item, now: number): void => {
+  /** `rows` holds the delays given so far to the pictures of this batch, by the position of their top. */
+  const play = (item: Item, now: number, rows: Map<number, number>): void => {
     const { el, mode } = item;
     pending.delete(item);
     observerFor(item).unobserve(el);
-    const delay = Math.round(Math.min(Math.max(nextSlot - now, START_DELAY), MAX_WAIT));
-    let end = delay + (mode === 'reveal' || mode === 'line' ? REVEAL_DURATION : DURATION);
+    const top = mode === 'reveal' ? el.getBoundingClientRect().top : null;
+    const together =
+      top === null ? undefined : Array.from(rows).find(([y]) => Math.abs(y - top) < SAME_ROW)?.[1];
+    const delay = together ?? Math.round(Math.min(Math.max(nextSlot - now, START_DELAY), MAX_WAIT));
+    if (top !== null) rows.set(top, delay);
+    let end = delay + (mode === 'reveal' ? REVEAL_DURATION : mode === 'line' ? LINE_DRAW_DURATION : DURATION);
     let gap = BLOCK_GAP;
     if (mode === 'words') {
       const spread = wipe(el, delay);
@@ -341,7 +349,7 @@ function setUp(): void {
     } else {
       el.style.setProperty('--appear-delay', `${delay}ms`);
     }
-    nextSlot = now + delay + gap;
+    if (together === undefined) nextSlot = now + delay + gap;
     el.classList.add('is-appearing');
     const timer = window.setTimeout(() => {
       timers.delete(item);
@@ -356,11 +364,12 @@ function setUp(): void {
 
   const playAll = (batch: Item[]): void => {
     const now = performance.now();
+    const rows = new Map<number, number>();
     batch
       .sort((a, b) =>
         a.group !== b.group ? before(a.group, b.group) : a.rank - b.rank || inOrder(a.el, b.el),
       )
-      .forEach((item) => play(item, now));
+      .forEach((item) => play(item, now, rows));
     showRest(batch);
   };
 
