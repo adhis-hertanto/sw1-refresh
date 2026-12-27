@@ -56,11 +56,7 @@ const { heading, paragraphs, list, closing, image } = feature;
             ))}
           </ul>
         )}
-        {closing && (
-          <Text tone="body" class="mt-(--size-feature-closing-top)">
-            {closing}
-          </Text>
-        )}
+        {closing && <Text class="mt-(--size-feature-closing-top)">{closing}</Text>}
       </div>
     </div>
     <div slot="end" class="grid h-full grid-cols-1 max-sm:mt-2xs">

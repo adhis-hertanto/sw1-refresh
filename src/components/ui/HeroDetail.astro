@@ -1,7 +1,7 @@
 ---
 /**
  * HeroDetail: the text of a full-bleed hero (page and project heroes), resting on its bottom edge, as far
- * from it as from the sides. The large H1 sits on a hairline across the full width; under it a small label,
+ * from it as from the sides (twice as far on phones). The large H1 sits on a hairline across the full width; under it a small label,
  * the page's own content (default slot) lined up with the nav's links, and a round
  * outlined button with a falling arrow that scrolls to the next section. Goes in HeroParallax's default slot.
  *
@@ -37,7 +37,7 @@ const labelClass = 'justify-self-start self-start col-span-3 text-label font-reg
     {title}
   </Heading>
   <hr aria-hidden="true" class="m-0 h-px border-0 bg-white/28" />
-  <div class="page-grid content-start gap-y-md px-(--size-margin-page) pt-sm pb-(--size-margin-page)">
+  <div class="page-grid content-start gap-y-md px-(--size-margin-page) pt-sm pb-[calc(var(--size-margin-page)*2)] sm:pb-(--size-margin-page)">
     {href ? (
       <Link href={href} class={labelClass}>
         {label}

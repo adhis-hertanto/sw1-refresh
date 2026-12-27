@@ -2,8 +2,8 @@
 /**
  * ProjectHero: full-bleed project hero. The gallery's images are stacked; each new one opens over
  * the last from its centre, like the project cards (instantly under reduced motion); the text is laid out by
- * ui/HeroDetail: the project title, a link to all projects, and in the middle the View Gallery
- * button (on phones beside the arrow).
+ * ui/HeroDetail: the project title, a link to all projects, and in the middle its "Project Title" spec
+ * value (the full title when a project has none; not on phones) over the View Gallery button (on phones beside the arrow).
  *
  * Interaction (islands/project-hero.ts, sharing the index with the gallery modal):
  *   fine pointer  red circle cursor, a left arrow over the left half and a right one over the right; click steps
@@ -17,7 +17,7 @@
  * gallery; 2+ = full behaviour.
  *
  * Props
- *   project   Project (title, gallery). The gallery id is the project slug; the button
+ *   project   Project (title, fullTitle, gallery). The gallery id is the project slug; the button
  *             opens the GalleryModal registered under it.
  *   next      id of the section the arrow scrolls to
  */
@@ -26,6 +26,7 @@ import CircleCursor from '@/components/ui/CircleCursor.astro';
 import HeroDetail from '@/components/ui/HeroDetail.astro';
 import HeroParallax from '@/components/ui/HeroParallax.astro';
 import Image from '@/components/ui/Image.astro';
+import Text from '@/components/ui/Text.astro';
 import type { Project } from '@/lib/types';
 
 interface Props {
@@ -36,6 +37,7 @@ interface Props {
 const { project, next } = Astro.props;
 const { gallery } = project;
 const stepping = gallery.length > 1;
+const subtitle = project.specs.find((spec) => spec.label === 'Project Title')?.value ?? project.fullTitle;
 const Region = stepping ? CircleCursor : 'div';
 ---
 
@@ -97,16 +99,19 @@ const Region = stepping ? CircleCursor : 'div';
         next={next}
         arrow={gallery.length > 0 ? 'content' : 'label'}
       >
-        {gallery.length > 0 && (
-          <div
-            data-cursor-ignore
-            class="col-span-4 self-end max-sm:col-start-1 max-sm:row-start-2 max-sm:pr-[calc(var(--size-hero-next)+var(--spacing-sm))] sm:col-start-4 lg:col-span-3 lg:col-start-4"
-          >
+        <div
+          data-cursor-ignore
+          class="col-span-4 flex flex-col gap-xs max-sm:col-start-1 max-sm:row-start-2 max-sm:pr-[calc(var(--size-hero-next)+var(--spacing-sm))] sm:col-start-4 lg:col-span-3 lg:col-start-4"
+        >
+          <Text size="label" weight="regular" tone="white-body" class="max-sm:hidden">
+            {subtitle}
+          </Text>
+          {gallery.length > 0 && (
             <Button level="line" data-gallery-open={project.slug}>
               View Gallery
             </Button>
-          </div>
-        )}
+          )}
+        </div>
       </HeroDetail>
     </HeroParallax>
   </Region>
