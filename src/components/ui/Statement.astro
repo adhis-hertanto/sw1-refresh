@@ -1,8 +1,9 @@
 ---
 /**
  * Statement: the large sentence that opens a section on Home, as its h2. Ten of the twelve columns wide from
- * 1024px (with `narrow` nine from 1200px), the full width below. No word is left alone on the last line: the last three stay together
- * (the last two on phones, where three may not fit on one line).
+ * 1024px (with `narrow` nine from 1200px), the full width below. No word is left alone on the last line: the last three stay together.
+ * On phones every line takes as many words as fit, and the type grows with the screen, so the lines break in the
+ * same places at every phone width (the size is chosen for Home's three sentences).
  *
  * Props
  *   id    Id of the heading (names the section)
@@ -20,24 +21,20 @@ interface Props {
 const { id, text, narrow = false } = Astro.props;
 const words = text.trim().split(/\s+/);
 const start = `${words.slice(0, -3).join(' ')} `;
-const third = `${words.at(-3)} `;
-const end = words.slice(-2).join(' ');
+const end = words.slice(-3).join(' ');
 ---
 
 <Heading
   level={2}
   size="statement"
   id={id}
-  pretty
-  class={
+  class={[
+    'max-sm:text-[length:min(calc((100vw-var(--size-margin-page)*2)*0.081),2.25rem)] max-sm:leading-[1.2] sm:[text-wrap:pretty]',
     narrow
       ? 'lg:max-w-[calc((100%-var(--spacing-sm)*11)/12*10+var(--spacing-sm)*9)] min-[75rem]:max-w-[calc((100%-var(--spacing-sm)*11)/12*9+var(--spacing-sm)*8)]'
-      : 'lg:max-w-[calc((100%-var(--spacing-sm)*11)/12*10+var(--spacing-sm)*9)]'
-  }
+      : 'lg:max-w-[calc((100%-var(--spacing-sm)*11)/12*10+var(--spacing-sm)*9)]',
+  ].join(' ')}
 >
   {start}
-  <span class="sm:whitespace-nowrap">
-    {third}
-    <span class="whitespace-nowrap">{end}</span>
-  </span>
+  <span class="sm:whitespace-nowrap">{end}</span>
 </Heading>
