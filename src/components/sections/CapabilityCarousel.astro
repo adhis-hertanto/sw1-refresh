@@ -2,7 +2,7 @@
 /**
  * CapabilityCarousel: the opening of the Capabilities page, one screen tall. The page's name as a headline
  * with the number of capabilities beside it (like Projects), then a progress rail with "< 01 / 10 >"
- * beside it, then all capabilities as an endless row of photos with their names, each a link to its page.
+ * beside it (before the rail on phones), then all capabilities as an endless row of photos with their names, each a link to its page.
  * The row drifts slowly by itself and can be dragged (the cursor says so), swiped or stepped (islands/loop-carousel.ts).
  *
  * The photos take the height that is left, up to a set shape; on taller screens the room goes above the rail.
@@ -63,7 +63,7 @@ const step =
     <div
       data-appear-block
       data-cursor-hide
-      class="flex shrink-0 items-center rounded-full bg-grey-100 p-[0.125rem] text-small"
+      class="flex shrink-0 items-center rounded-full bg-grey-100 max-sm:order-first p-[0.125rem] text-small"
     >
       <button type="button" data-carousel-prev={TRACK} aria-label="Previous capability" class={step}>
         <Icon name="arrow-left" size={16} />
