@@ -115,24 +115,42 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
 
     <nav aria-label="Main" class="hidden h-full lg:col-span-8 lg:block">
       <ul class="m-0 flex h-full list-none items-center gap-md p-0">
+        {/* Who we are comes straight after Capabilities, so the two menus sit side by side. */}
         {whatWeDo?.items.map((item) =>
           item.href === '/capabilities' ? (
-            <li data-mega-item class="pointer-events-auto flex h-full items-center">
-              <Link href={item.href} class={link}>
-                {item.label}
-              </Link>
-              <button
-                type="button"
-                data-mega-toggle
-                aria-expanded="false"
-                aria-controls="mega-capabilities"
-                aria-label={`${item.label} menu`}
-                class:list={[button, 'flex h-full items-center pl-3xs']}
-              >
-                <Icon name="chevron-down" weight={400} class="size-[1.25rem]" />
-              </button>
-              <MegaMenu {...menus.capabilities} />
-            </li>
+            <Fragment>
+              <li data-mega-item class="pointer-events-auto flex h-full items-center">
+                <Link href={item.href} class={link}>
+                  {item.label}
+                </Link>
+                <button
+                  type="button"
+                  data-mega-toggle
+                  aria-expanded="false"
+                  aria-controls="mega-capabilities"
+                  aria-label={`${item.label} menu`}
+                  class:list={[button, 'flex h-full items-center pl-3xs']}
+                >
+                  <Icon name="chevron-down" weight={400} class="size-[1.25rem]" />
+                </button>
+                <MegaMenu {...menus.capabilities} />
+              </li>
+              {whoWeAre && (
+                <li data-mega-item class="pointer-events-auto h-full">
+                  <button
+                    type="button"
+                    data-mega-toggle
+                    aria-expanded="false"
+                    aria-controls="mega-who"
+                    class:list={[button, link, 'gap-3xs underline-offset-4 hover:underline']}
+                  >
+                    {whoWeAre.heading}
+                    <Icon name="chevron-down" weight={400} class="size-[1.25rem]" />
+                  </button>
+                  <MegaMenu {...menus.who} />
+                </li>
+              )}
+            </Fragment>
           ) : (
             <li class="pointer-events-auto h-full">
               <Link href={item.href ?? undefined} class={link}>
@@ -140,21 +158,6 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
               </Link>
             </li>
           ),
-        )}
-        {whoWeAre && (
-          <li data-mega-item class="pointer-events-auto h-full">
-            <button
-              type="button"
-              data-mega-toggle
-              aria-expanded="false"
-              aria-controls="mega-who"
-              class:list={[button, link, 'gap-3xs underline-offset-4 hover:underline']}
-            >
-              {whoWeAre.heading}
-              <Icon name="chevron-down" weight={400} class="size-[1.25rem]" />
-            </button>
-            <MegaMenu {...menus.who} />
-          </li>
         )}
       </ul>
     </nav>
