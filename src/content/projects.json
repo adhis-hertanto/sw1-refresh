@@ -44,15 +44,15 @@
       "testimonial": null,
       "gallery": [
         {
-          "url": "/images/projects/modec-offshore-production-systems-singapore/01.webp",
-          "alt": "MODEC Offshore Production Systems (Singapore), image 1"
+          "url": "/images/projects/modec-offshore-production-systems-singapore/03.webp",
+          "alt": "MODEC Offshore Production Systems (Singapore), reception"
         },
         {
           "url": "/images/projects/modec-offshore-production-systems-singapore/02.webp",
           "alt": "MODEC Offshore Production Systems (Singapore), image 2"
         },
         {
-          "url": "/images/projects/modec-offshore-production-systems-singapore/03.webp",
+          "url": "/images/projects/modec-offshore-production-systems-singapore/01.webp",
           "alt": "MODEC Offshore Production Systems (Singapore), image 3"
         },
         {
@@ -77,7 +77,7 @@
         }
       ],
       "thumbnail": {
-        "url": "/images/projects/modec-offshore-production-systems-singapore/main.webp",
+        "url": "/images/projects/modec-offshore-production-systems-singapore/03.webp",
         "alt": "MODEC Offshore Production Systems (Singapore)"
       }
     }
