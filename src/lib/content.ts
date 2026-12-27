@@ -365,8 +365,10 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
     intro: acf.intro,
     story: acf.story,
     founder: { image: toMedia(acf.founder_image), name: acf.founder_name, role: acf.founder_role },
+    valuesEyebrow: acf.values_eyebrow,
     valuesHeading: acf.values_heading,
-    values: acf.values.map((value) => ({ ...value, image: toMedia(value.image) })),
+    values: acf.values,
+    certificationsEyebrow: acf.certifications_eyebrow,
     certificationsHeading: acf.certifications_heading,
     certificationsIntro: acf.certifications_intro,
     certifications: acf.certifications.map((cert): Certification => ({

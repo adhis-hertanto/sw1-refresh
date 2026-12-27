@@ -1,13 +1,13 @@
 ---
 /**
- * About: hero, Our Story with the founder's portrait, Values (dark picker), certifications
+ * About: hero, Our Story with the founder's portrait, the numbered values, certifications
  * accordion. Copy and images from the "about" page content.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AboutStory from '@/components/sections/AboutStory.astro';
 import CertificationAccordion from '@/components/sections/CertificationAccordion.astro';
 import PageHero from '@/components/sections/PageHero.astro';
-import ValuesRow from '@/components/sections/ValuesRow.astro';
+import ValuesGrid from '@/components/sections/ValuesGrid.astro';
 import { getPage } from '@/lib/content';
 
 const about = await getPage('about');
@@ -27,8 +27,9 @@ const about = await getPage('about');
     founder={about.founder}
     sectionId="our-story"
   />
-  <ValuesRow heading={about.valuesHeading} values={about.values} />
+  <ValuesGrid eyebrow={about.valuesEyebrow} heading={about.valuesHeading} values={about.values} />
   <CertificationAccordion
+    eyebrow={about.certificationsEyebrow}
     heading={about.certificationsHeading}
     intro={about.certificationsIntro}
     certifications={about.certifications}

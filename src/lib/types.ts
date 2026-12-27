@@ -187,8 +187,10 @@ export interface AboutPage {
   story: string[];
   founder: { image: Media | null; name: string; role: string };
   /** Headings may hold a "\n" where the desktop board breaks the line. */
+  valuesEyebrow: string;
   valuesHeading: string;
-  values: { title: string; body: string; image: Media | null }[];
+  values: { title: string; body: string }[];
+  certificationsEyebrow: string;
   certificationsHeading: string;
   certificationsIntro: string;
   certifications: Certification[];
@@ -500,8 +502,10 @@ export interface WPAboutAcf {
   founder_image: WPMediaRef | null;
   founder_name: string;
   founder_role: string;
+  values_eyebrow: string;
   values_heading: string;
-  values: { title: string; body: string; image: WPMediaRef | null }[];
+  values: { title: string; body: string }[];
+  certifications_eyebrow: string;
   certifications_heading: string;
   certifications_intro: string;
   certifications: {

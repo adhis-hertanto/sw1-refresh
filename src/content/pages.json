@@ -57,57 +57,35 @@
       },
       "founder_name": "Swami Jayaraman",
       "founder_role": "Founder, Managing Director",
+      "values_eyebrow": "Our Values",
       "values_heading": "What we believe in\n— and how we work",
       "values": [
         {
           "title": "People-first",
-          "body": "We design for people — how they move, how they meet, how they live. Always.",
-          "image": {
-            "url": "/images/join/culture-4.webp",
-            "alt": ""
-          }
+          "body": "We design for people — how they move, how they meet, how they live. Always."
         },
         {
           "title": "Clarity matters",
-          "body": "In design, in communication, and in delivery. We keep things clear — at every stage.",
-          "image": {
-            "url": "/images/join/intro.webp",
-            "alt": ""
-          }
+          "body": "In design, in communication, and in delivery. We keep things clear — at every stage."
         },
         {
           "title": "Quality is the outcome of care",
-          "body": "Precision, pride, and process drive results that last.",
-          "image": {
-            "url": "/images/join/culture-6.webp",
-            "alt": ""
-          }
+          "body": "Precision, pride, and process drive results that last."
         },
         {
           "title": "Progress over ego",
-          "body": "We collaborate, adapt, and stay open to change — because we’re here to build better.",
-          "image": {
-            "url": "/images/join/culture-2.webp",
-            "alt": ""
-          }
+          "body": "We collaborate, adapt, and stay open to change — because we’re here to build better."
         },
         {
           "title": "Purpose-led",
-          "body": "We bring rigour, thought, and meaning to every space we create.",
-          "image": {
-            "url": "/images/join/culture-3.webp",
-            "alt": ""
-          }
+          "body": "We bring rigour, thought, and meaning to every space we create."
         },
         {
           "title": "Stay humble, do the work",
-          "body": "Ten years on, we’re still hungry to learn, grounded in our values, and committed to doing the right thing.",
-          "image": {
-            "url": "/images/join/hero.webp",
-            "alt": ""
-          }
+          "body": "Ten years on, we’re still hungry to learn, grounded in our values, and committed to doing the right thing."
         }
       ],
+      "certifications_eyebrow": "Certifications",
       "certifications_heading": "Our Commitment to Quality\nand Compliance",
       "certifications_intro": "SW1 Solutions Sdn Bhd is dedicated to delivering high-quality, compliant, and reliable consulting, design, and construction solutions. Our commitment is affirmed by the following key accreditations and certifications:",
       "certifications": [

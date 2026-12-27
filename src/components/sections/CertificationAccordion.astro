@@ -1,12 +1,15 @@
 ---
 /**
- * CertificationAccordion: white section with heading, paragraph and the four accreditations as a
- * ruled list. Each row is a native <details> (one open at a time, all collapsed to start): number,
- * title and a plus that turns to a cross. Open, it shows the logo, the bullet points and the
+ * CertificationAccordion: white section opened like Overview (eyebrow, a hairline, the large heading, the
+ * paragraph in the right 8/12), then the four accreditations as a ruled list. Each row is a native <details>
+ * (one open at a time, all collapsed to start; islands/accordion animates it): number, title and a round button
+ * whose plus turns to a cross. On hover or focus a red line draws along the row's divider and the button turns
+ * red, like Home's capabilities and the job vacancies. Open, it shows the logo, the bullet points and the
  * document buttons; the logo sits first on phones and in the right-hand four columns from 1024px.
  * A document with no link yet renders as an inert button.
  *
  * Props
+ *   eyebrow         Label above the hairline.
  *   heading         Section heading. A "\n" is a line break from 1024px up (a space on phones).
  *   intro           Paragraph under the heading.
  *   certifications  Title, logo, bullet points and documents per accreditation.
@@ -14,24 +17,30 @@
 import Section from '@/components/layout/Section.astro';
 import Button from '@/components/ui/Button.astro';
 import Heading from '@/components/ui/Heading.astro';
-import Icon from '@/components/ui/Icon.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import IconButton from '@/components/ui/IconButton.astro';
+import Rule from '@/components/ui/Rule.astro';
 import Text from '@/components/ui/Text.astro';
+import TrimLine from '@/components/ui/TrimLine.astro';
 import CertificationLogo from './CertificationLogo.astro';
 import type { Certification } from '@/lib/types';
 
 interface Props {
+  eyebrow: string;
   heading: string;
   intro: string;
   certifications: Certification[];
 }
 
-const { heading, intro, certifications } = Astro.props;
+const { eyebrow, heading, intro, certifications } = Astro.props;
 const lines = heading.split('\n');
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Section top="lg" bottom="lg" labelledby="about-certs-title">
-  <Heading id="about-certs-title" level={2} size="certs-title" class="lg:max-w-[51.25rem]">
+<Section top="none" bottom="lg" labelledby="about-certs-title">
+  <Eyebrow>{eyebrow}</Eyebrow>
+  <Rule class="mt-sm mb-(--size-block-gap)" />
+  <Heading id="about-certs-title" level={2} size="story-lead">
     {lines.map((line, index) => (
       <Fragment>
         {index > 0 && (
@@ -43,56 +52,66 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </Fragment>
     ))}
   </Heading>
-  <Text size="body-lg" tone="body" class="mt-sm lg:mt-[1.75rem] lg:max-w-[45rem]">
-    {intro}
-  </Text>
-  <div class="mt-(--size-cert-list-top) border-b border-rule">
+  <div class="mt-(--size-story-row-top) page-grid">
+    <Text class="col-span-full lg:col-span-6 lg:col-start-5">{intro}</Text>
+  </div>
+  <div data-accordion class="mt-(--size-cert-list-top)">
     {certifications.map((cert, index) => (
-      <details name="certifications" class="group border-t border-rule">
-        <summary class="group/row page-grid relative cursor-pointer list-none items-start py-(--size-cert-row-pad) [&::-webkit-details-marker]:hidden">
+      <details name="certifications" class="group/cert relative border-b border-rule">
+        <summary class="group page-grid cursor-pointer list-none items-center py-(--size-cert-row-pad) [&::-webkit-details-marker]:hidden">
           <Text as="span" size="cert-number" tone="faint" class="lg:text-ink">
             {pad(index + 1)}
           </Text>
           <Heading
             level={3}
             size="cert-title"
-            class="col-span-3 col-start-2 row-start-1 min-w-0 underline-offset-[0.375rem] decoration-1 group-hover/row:underline max-sm:pr-lg sm:col-span-6 sm:col-start-2 lg:col-span-9 lg:col-start-2"
+            class="col-span-3 col-start-2 row-start-1 min-w-0 max-sm:pr-[calc(var(--size-cap-button)+var(--spacing-xs))] sm:col-span-6 sm:col-start-2 lg:col-span-9 lg:col-start-2"
           >
             {cert.title}
           </Heading>
-          <Icon
-            name="plus"
-            class="col-start-4 row-start-1 mt-px size-(--size-cap-icon) justify-self-end transition-transform duration-(--duration-fast) group-open:rotate-45 sm:col-start-8 lg:col-start-12 lg:mt-0"
+          <IconButton
+            level="secondary"
+            icon="plus"
+            decorative
+            class="col-start-4 row-start-1 justify-self-end sm:col-start-8 lg:col-start-12 [&_svg]:transition-[rotate] [&_svg]:duration-(--duration-base) [&_svg]:ease-(--ease-out) group-[[open]:not([data-closing])]/cert:[&_svg]:rotate-45"
           />
+          <TrimLine />
         </summary>
-        <div class="page-grid items-start gap-y-sm pb-(--size-cert-panel-bottom)">
-          <CertificationLogo
-            logo={cert.logo}
-            class="col-span-4 w-full sm:col-span-3 sm:col-start-6 sm:row-start-1 lg:col-span-4 lg:col-start-9"
-          />
-          <div class="col-span-4 flex flex-col gap-sm sm:col-start-2 sm:row-start-1 lg:col-span-6 lg:col-start-2 lg:gap-[1.75rem]">
-            <ul
-              role="list"
-              class="bullet-list m-0 flex flex-col gap-[0.625rem] [--indent:1.125rem] lg:gap-[0.875rem] lg:[--indent:1.25rem]"
-            >
-              {cert.points.map((point) => (
-                <Text as="li" size="cert-point" tone="body">
-                  {point}
-                </Text>
-              ))}
-            </ul>
-            {cert.documents.length > 0 && (
-              <div class="flex flex-wrap gap-[0.625rem] lg:gap-[0.75rem]">
-                {cert.documents.map((doc) => (
-                  <Button level="secondary" href={doc.href ?? undefined} inert={!doc.href}>
-                    {doc.label}
-                  </Button>
+        <div data-accordion-panel data-appear-skip>
+          <div class="page-grid items-start gap-y-sm pb-(--size-cert-panel-bottom)">
+            <CertificationLogo
+              logo={cert.logo}
+              class="col-span-4 w-full sm:col-span-3 sm:col-start-6 sm:row-start-1 lg:col-span-4 lg:col-start-9"
+            />
+            <div class="col-span-4 flex flex-col gap-sm sm:col-start-2 sm:row-start-1 lg:col-span-6 lg:col-start-2 lg:gap-[1.75rem]">
+              <ul
+                role="list"
+                class="bullet-list m-0 flex flex-col gap-[0.625rem] [--indent:1.125rem] lg:gap-[0.875rem] lg:[--indent:1.25rem]"
+              >
+                {cert.points.map((point) => (
+                  <Text as="li" size="cert-point" tone="body">
+                    {point}
+                  </Text>
                 ))}
-              </div>
-            )}
+              </ul>
+              {cert.documents.length > 0 && (
+                <div class="flex flex-wrap gap-[0.625rem] lg:gap-[0.75rem]">
+                  {cert.documents.map((doc) => (
+                    <Button level="secondary" href={doc.href ?? undefined} inert={!doc.href}>
+                      {doc.label}
+                    </Button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </details>
     ))}
   </div>
 </Section>
+
+<script>
+  import { initAccordions } from '@/islands/accordion';
+  initAccordions();
+</script>
