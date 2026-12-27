@@ -112,7 +112,7 @@ function setUp(root: HTMLElement): void {
     const side = sideHere();
     root.toggleAttribute('data-visible', visible && !target?.closest('[data-cursor-hide]'));
     root.toggleAttribute('data-expanded', side !== null);
-    root.toggleAttribute('data-link', Boolean(target?.closest(CLICKABLE)));
+    root.toggleAttribute('data-link', !name && side === null && Boolean(target?.closest(CLICKABLE)));
     // The old arrow stays while the circle shrinks.
     if (side) root.dataset.side = side;
   };
