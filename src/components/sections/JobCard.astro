@@ -2,7 +2,7 @@
 /**
  * JobCard: the summary beside a vacancy: a light grey card with the role, the location below it and a
  * full-width "Apply now" that glides to the application form. Beside the text it stays on screen while the
- * page scrolls; on phones it comes first and scrolls away.
+ * page scrolls. Not shown on phones.
  *
  * Props
  *   job    The role
@@ -24,7 +24,7 @@ const { job, copy, apply } = Astro.props;
 
 <aside
   aria-label={copy.eyebrow}
-  class="col-span-full sm:sticky sm:top-[calc(var(--size-header-height)+var(--spacing-sm))] sm:col-span-3 sm:self-start lg:col-span-4"
+  class="sticky top-[calc(var(--size-header-height)+var(--spacing-sm))] col-span-3 self-start max-sm:hidden lg:col-span-4"
 >
   <div data-appear-block class="bg-grey-50 p-(--card-pad) [--card-pad:var(--spacing-sm)]">
     <p class="m-0 text-heading-xs text-ink">{job.title}</p>
