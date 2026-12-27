@@ -7,7 +7,8 @@
  * point. On phones everything stacks. The numbers are decorative (hidden from assistive tech, which reads an
  * ordered list).
  * Every few seconds the photo changes to the next one (islands/photo-cycle.ts).
- * It slides up over the held intro (JoinIntro.astro), so it is positioned and has its own ground.
+ * It slides up over the held intro (JoinIntro.astro), so it is positioned and has its own ground: light grey,
+ * coming in from white like About's values (ValuesTrack.astro).
  *
  * Props
  *   culture  { eyebrow, paragraphs, image, photos, findHeading, find }
@@ -29,7 +30,12 @@ const { culture } = Astro.props;
 const [statement, ...body] = culture.paragraphs;
 ---
 
-<Section class="relative" top="lg" bottom="lg" labelledby="join-culture">
+<Section
+  class="relative bg-[linear-gradient(to_bottom,var(--color-white),var(--color-grey-50)_26rem)]"
+  top="lg"
+  bottom="lg"
+  labelledby="join-culture"
+>
   <Eyebrow as="h2">
     <span id="join-culture">{culture.eyebrow}</span>
   </Eyebrow>

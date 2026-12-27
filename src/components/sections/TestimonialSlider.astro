@@ -1,6 +1,6 @@
 ---
 /**
- * TestimonialSlider: team quotes on a grey band, centred. One quote at a time (all quotes share
+ * TestimonialSlider: team quotes on white, centred. One quote at a time (all quotes share
  * one grid cell so the height never jumps); each one's lines, photo and name are revealed when it comes up,
  * as on arrival. A "01 / 04" counter sits between round outlined previous/next buttons that wrap around. Swipe on touch. The counter is a live region.
  * The photo is round and comes in together with the quote. The band is positioned, so on tall windows it lies
@@ -29,10 +29,9 @@ const stepping = items.length > 1;
 ---
 
 <Section
-  tone="grey"
   class="relative"
   top="xl"
-  bottom="lg"
+  bottom="xs"
   labelledby={eyebrow ? 'testimonials-title' : undefined}
   label={eyebrow ? undefined : 'Testimonials'}
 >

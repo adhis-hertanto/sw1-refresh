@@ -16,7 +16,7 @@
  *             first item still starting at the page margin. Assumes the parent is padded with
  *             --size-margin-page (a Container).
  * snap        Scroll-snap items to the start edge (mandatory). Default true.
- * loop        Endless: no first or last item, and the row always locks onto an item when let go
+ * loop        Endless: no first or last item. The row drifts slowly by itself and locks onto an item when let go
  *             (islands/loop-carousel.ts). Then the API below does not apply and `snap` only matters
  *             without JavaScript. Default false.
  *
@@ -80,7 +80,7 @@ const bleeds = {
     widths[itemWidth],
     bleedMode && bleeds[bleedMode],
     snap && 'snap-x snap-mandatory data-dragging:snap-none [&>*]:snap-start',
-    loop && 'data-loop-live:touch-pan-y data-loop-live:overflow-hidden',
+    loop && 'data-loop-live:touch-pan-y data-loop-live:overflow-hidden data-loop-live:snap-none!',
     className,
   ]}
 >

@@ -4,9 +4,12 @@
  * - Drag with mouse, pen or finger, scroll sideways on a trackpad, or use ArrowLeft / ArrowRight with
  *   the track focused. There is no first or last item: items that leave on one side come back on the
  *   other. The set is repeated (aria-hidden copies) until it is wider than the screen.
- * - The row never rests between items: let go anywhere and it glides on a little, then locks the
- *   nearest item to the track's start edge (at once under reduced motion).
- * - Inside a CircleCursor, a click on its left or right half steps one item (`cursor:prev` / `cursor:next`).
+ * - The row drifts slowly to the left by itself while it is on screen, on every device. It waits while it is
+ *   held, while it has the keyboard's focus and for a moment after each step. Not under reduced motion.
+ * - Let go after a drag, it glides on a little, then locks the nearest item to the track's start edge
+ *   (at once under reduced motion).
+ * - Inside a CircleCursor, a click on its left or right half locks the next item on that side
+ *   (`cursor:prev` / `cursor:next`).
  * - Vertical swipes still scroll the page. Without JavaScript the track is a plain scrolling row.
  */
 import { gsap } from 'gsap';
@@ -18,6 +21,12 @@ const GLIDE = 200;
 const REST = 80;
 const LOCK_DURATION = 0.8;
 const WHEEL_IDLE = 140;
+/** Drift: time for one item to pass (ms), rest before it starts and after each step, and time to reach full speed. */
+const DRIFT_PER_ITEM = 12000;
+const DRIFT_REST = 2000;
+const DRIFT_START = 1200;
+/** An item this close (in items) to the edge counts as there: a step goes to the one after it. */
+const NEAR = 0.2;
 
 const mod = (value: number, divisor: number): number => ((value % divisor) + divisor) % divisor;
 
@@ -33,8 +42,14 @@ function setUp(track: HTMLElement): void {
   const state = { x: 0 };
   let items = [...originals];
   let pitch = 1;
+  /** How far left of its start edge (the page margin) an item goes before it comes back on the right. */
+  let lead = 1;
   /** The item position the row is locked to, or on its way to (in items, any whole number). */
   let slot = 0;
+  /** Drifting: the row is between items and `slot` does not apply. */
+  let free = false;
+  /** When the drift may start or go on (ms, performance.now()). */
+  let driftFrom = 0;
   let drag: { id: number; startX: number; from: number; moved: boolean } | null = null;
   let last = { x: 0, time: 0, speed: 0 };
   let wheelTimer = 0;
@@ -45,14 +60,15 @@ function setUp(track: HTMLElement): void {
     const total = pitch * items.length;
     items.forEach((item, index) => {
       const place = index * pitch;
-      // Kept within one item left of the track up to the end of the row.
-      const shown = mod(place + state.x + pitch, total) - pitch;
+      const shown = mod(place + state.x + lead, total) - lead;
       item.style.transform = `translate3d(${(shown - place).toFixed(2)}px, 0, 0)`;
     });
   };
 
   const lock = (target: number): void => {
     slot = target;
+    free = false;
+    driftFrom = performance.now() + LOCK_DURATION * 1000 + DRIFT_REST;
     gsap.killTweensOf(state);
     gsap.to(state, {
       x: -slot * pitch,
@@ -63,11 +79,33 @@ function setUp(track: HTMLElement): void {
   };
   const lockNearest = (speed = 0): void => lock(Math.round(-(state.x + speed * GLIDE) / pitch));
 
+  const step = (direction: 1 | -1): void => {
+    const position = -state.x / pitch;
+    if (!free) lock(slot + direction);
+    else lock(direction > 0 ? Math.ceil(position + NEAR) : Math.floor(position - NEAR));
+  };
+
+  const drift = (_time: number, delta: number): void => {
+    const now = performance.now();
+    if (drag || reduced.matches || track.matches(':focus-visible')) {
+      driftFrom = Math.max(driftFrom, now);
+      return;
+    }
+    if (now < driftFrom) return;
+    free = true;
+    const speed = Math.min(1, (now - driftFrom) / DRIFT_START);
+    state.x -= (pitch / DRIFT_PER_ITEM) * speed * Math.min(delta, 50);
+    render();
+  };
+
   const measure = (): void => {
     const [first] = items;
     if (!first || !track.clientWidth) return;
-    pitch = first.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
-    while (items.length * pitch < track.clientWidth + pitch) {
+    const position = free ? -state.x / pitch : slot;
+    const style = getComputedStyle(track);
+    pitch = first.getBoundingClientRect().width + (parseFloat(style.columnGap) || 0);
+    lead = pitch + (parseFloat(style.paddingLeft) || 0);
+    while (items.length * pitch < track.clientWidth + lead) {
       const copies = originals.map((item) => {
         const copy = item.cloneNode(true) as HTMLElement;
         copy.setAttribute('aria-hidden', 'true');
@@ -83,7 +121,7 @@ function setUp(track: HTMLElement): void {
     }
     if (drag?.moved) return;
     gsap.killTweensOf(state);
-    state.x = -slot * pitch;
+    state.x = -position * pitch;
     render();
   };
 
@@ -116,9 +154,11 @@ function setUp(track: HTMLElement): void {
     const { moved } = drag;
     drag = null;
     track.removeAttribute('data-dragging');
-    // Also after a press without a drag: it may have stopped the row between two items.
     if (moved) lockNearest(event.timeStamp - last.time < REST ? last.speed : 0);
-    else lock(slot);
+    // A press without a drag may have stopped the row on its way to an item.
+    else if (!free) lock(slot);
+    // A tap holds a drifting row; a mouse click steps it (below), and a swipe up or down leaves it be.
+    else if (event.type === 'pointerup' && event.pointerType !== 'mouse') lockNearest();
     dragged = moved;
   };
   track.addEventListener('pointerup', release);
@@ -127,8 +167,8 @@ function setUp(track: HTMLElement): void {
     if (dragged) event.stopPropagation();
   });
   const region = track.closest('[data-circle-cursor]');
-  region?.addEventListener('cursor:prev', () => lock(slot - 1));
-  region?.addEventListener('cursor:next', () => lock(slot + 1));
+  region?.addEventListener('cursor:prev', () => step(-1));
+  region?.addEventListener('cursor:next', () => step(1));
   track.addEventListener('dragstart', (event) => event.preventDefault());
 
   track.addEventListener(
@@ -137,6 +177,8 @@ function setUp(track: HTMLElement): void {
       if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       event.preventDefault();
       gsap.killTweensOf(state);
+      free = false;
+      driftFrom = Infinity;
       state.x -= event.deltaX * (event.deltaMode === 1 ? 16 : 1);
       slot = Math.round(-state.x / pitch);
       render();
@@ -150,14 +192,26 @@ function setUp(track: HTMLElement): void {
 
   track.addEventListener('keydown', (event) => {
     if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'ArrowLeft') lock(slot - 1);
-    else if (event.key === 'ArrowRight') lock(slot + 1);
+    if (event.key === 'ArrowLeft') step(-1);
+    else if (event.key === 'ArrowRight') step(1);
     else return;
     event.preventDefault();
   });
 
+  // The items move by transform: the browser must not scroll the track itself (to a focused or found item).
+  track.addEventListener('scroll', () => {
+    if (track.scrollLeft) track.scrollLeft = 0;
+  });
+
   new ResizeObserver(measure).observe(track);
   measure();
+
+  new IntersectionObserver(([entry]) => {
+    gsap.ticker.remove(drift);
+    if (!entry?.isIntersecting) return;
+    driftFrom = Math.max(driftFrom, performance.now() + DRIFT_REST);
+    gsap.ticker.add(drift);
+  }).observe(track);
 }
 
 export function initLoopCarousels(): void {
