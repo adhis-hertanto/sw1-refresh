@@ -32,6 +32,9 @@
  *   data-appear-reveal             A card or picture frame revealed as one piece, with all it holds.
  *   data-appear-block              Treat the element as one piece (Button, FormField, Chip).
  *   data-appear-lead               Comes first in its group like a heading (Eyebrow, a testimonial's photo).
+ *   data-appear-line               Drawn from left to right like a divider (a progress rail).
+ *   data-appear-hold               On the first screen: hidden with all it holds until its parts are tagged, so
+ *                                  they do not show for a moment before their entrance.
  *   data-appear-skip               Leave the element and everything in it alone (text that a script
  *                                  rewrites, decorative overlays, cursors).
  * Dialogs, [hidden] elements, the menu and form controls are never touched.
@@ -83,6 +86,7 @@ const PIECE = '[data-appear-block]';
 const REVEAL = '[data-appear-reveal]';
 /** Text that is wiped in as one, whatever it holds or stands in. */
 const WORDS = '[data-appear-words]';
+const LINE = 'hr, [data-appear-line]';
 const MEDIA = '[data-appear-media]';
 const RAW_MEDIA = 'img, picture, video, canvas, iframe';
 /** Descendants that make an element a container rather than a run of text. */
@@ -135,7 +139,7 @@ function classify(el: Target): Mode | null {
   }
   if (el.matches(PIECE)) return 'block';
   if (el.matches(WORDS) || isColumns(el)) return 'words';
-  if (el.matches('hr')) return 'line';
+  if (el.matches(LINE)) return 'line';
   // Media and icons (alone, or the shape around them) only fade, so nothing travels over its neighbours.
   if (el.matches(`${RAW_MEDIA}, svg`) || isIconHolder(el)) return 'fade';
   const text = hasOwnText(el) || (TEXT_TAGS.has(el.tagName) && /\S/.test(el.textContent ?? ''));

@@ -186,8 +186,8 @@
  * through the delay); when it ends the island removes the markers.
  */
 @media (prefers-reduced-motion: no-preference) {
-  /* The h1 and the dividers stay hidden until the island has tagged them (no flash of them first). */
-  html[data-js]:not([data-appear-ready]) main :is(h1, hr) {
+  /* The h1, the dividers and [data-appear-hold] stay hidden until the island has tagged them (no flash of them first). */
+  html[data-js]:not([data-appear-ready]) main :is(h1, hr, [data-appear-hold]) {
     opacity: 0;
   }
   [data-appear='block']:not(.is-appearing) {
