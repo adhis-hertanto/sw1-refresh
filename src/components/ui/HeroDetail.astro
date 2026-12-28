@@ -57,7 +57,7 @@ const labelClass = 'justify-self-start self-start col-span-3 text-label font-reg
         arrow === 'content' && 'max-sm:row-start-2 max-sm:self-end',
       ]}
     >
-      <span class="block size-[45%] overflow-hidden">
+      <span data-falling-arrow class="block size-[45%] overflow-hidden">
         <Icon name="arrow-down" class="block size-full" />
       </span>
     </IconButton>
@@ -67,7 +67,7 @@ const labelClass = 'justify-self-start self-start col-span-3 text-label font-reg
 <style>
   /* The arrow drops out of its own box and comes back in from the top, then rests. */
   @media (prefers-reduced-motion: no-preference) {
-    :global([data-scroll-next] svg) {
+    [data-falling-arrow] :global(svg) {
       animation: scroll-next 1.8s infinite;
     }
   }
