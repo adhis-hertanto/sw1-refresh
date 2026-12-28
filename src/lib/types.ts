@@ -177,7 +177,8 @@ export interface Certification {
 
 export interface HomePage {
   hero: { title: string; image: Media | null };
-  projects: { heading: string; body: string; cta: NavLink };
+  /** film: URL of the video with sound that Play Video opens. */
+  projects: { heading: string; body: string; film: string | null; cta: NavLink };
   whoWeAre: {
     heading: string;
     /** image: the hero image or video of the linked page. */
@@ -495,6 +496,7 @@ export interface WPHomeAcf {
   hero_image: WPMediaRef | null;
   projects_heading: string;
   projects_body: string;
+  projects_film: string;
   projects_cta_label: string;
   projects_cta_url: string | null;
   who_heading: string;

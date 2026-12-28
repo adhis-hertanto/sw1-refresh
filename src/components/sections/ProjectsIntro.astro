@@ -4,14 +4,15 @@
  * together as a single heading) with a small "Play Video" thumbnail floated at its start, the text
  * wrapping around it (on phones it stands centred below the text). The thumbnail plays the hero video without
  * sound, darkened, with a white play square and label. It is uncovered from bottom to top as one piece and opens the
- * video in a full-screen Modal; it is left out when there is no video.
+ * film, with sound, in a full-screen Modal; it is left out when there is no video.
  * On phones it grows from half the text's width to its full width, margin to margin, while the page scrolls on to
  * the projects (islands/scroll-grow.ts); under reduced motion and without JavaScript it is full width from the start.
  *
  * Props
  *   heading  First part of the statement.
  *   body     Second part, run on after the heading.
- *   video    The hero image + video to play (null or no video: no thumbnail).
+ *   video    The hero image + video the thumbnail plays (null or no video: no thumbnail).
+ *   film     URL of the video the Modal plays, with sound (null: the thumbnail's own video).
  */
 import Image from '@/components/ui/Image.astro';
 import Modal from '@/components/ui/Modal.astro';
@@ -24,9 +25,10 @@ interface Props {
   heading: string;
   body: string;
   video: Media | null;
+  film: string | null;
 }
 
-const { heading, body, video } = Astro.props;
+const { heading, body, video, film } = Astro.props;
 const modalId = 'home-video';
 ---
 
@@ -76,14 +78,14 @@ const modalId = 'home-video';
 
 {video?.video && (
   <Modal id={modalId} size="full" label="Home video">
-    <div class="flex size-full items-center justify-center">
+    <div class="flex size-full items-center justify-center sm:px-lg sm:pb-lg">
       <video
         data-modal-video
         controls
         playsinline
         preload="none"
         poster={withBase(video.src)}
-        src={withBase(video.video)}
+        src={withBase(film ?? video.video)}
         class="max-h-full max-w-full"
       ></video>
     </div>

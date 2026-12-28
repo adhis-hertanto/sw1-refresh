@@ -355,6 +355,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
     projects: {
       heading: acf.projects_heading,
       body: acf.projects_body,
+      film: orNull(acf.projects_film),
       cta: { label: acf.projects_cta_label, href: acf.projects_cta_url },
     },
     whoWeAre: {
