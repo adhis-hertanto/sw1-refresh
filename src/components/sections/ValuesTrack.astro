@@ -9,6 +9,8 @@
  * Without JavaScript or with reduced motion the cards are a normal row that scrolls sideways.
  * On hover the card turns red with white text through a round mask that follows the mouse, like the buttons
  * (islands/hover-fill); the red cursor dot steps aside.
+ * Touch screens have no hover: there the card in the middle of the screen turns red as the row passes
+ * (islands/scroll-hover.ts).
  * The numbers are decorative (hidden from assistive tech, which reads an ordered list).
  *
  * Props
@@ -59,6 +61,7 @@ const lines = heading.split('\n');
         <ol
           role="list"
           data-who-track
+          data-scroll-hover
           class="relative m-0 flex w-max list-none gap-sm px-(--edge) will-change-transform"
         >
           {values.map((value, index) => (
@@ -66,6 +69,7 @@ const lines = heading.split('\n');
               <div
                 data-appear-reveal
                 data-cursor-hide
+                data-scroll-hover-card
                 class="group relative grid h-full min-h-(--card-height) grid-cols-5 grid-rows-[auto_1fr] items-baseline gap-x-sm gap-y-md bg-white p-md"
               >
                 <p aria-hidden="true" class="m-0 text-project-body text-ink-faint">
@@ -79,7 +83,7 @@ const lines = heading.split('\n');
                   aria-hidden="true"
                   data-appear-skip
                   data-hover-fill="group"
-                  class="pointer-events-none absolute inset-0 grid grid-cols-5 grid-rows-[auto_1fr] items-baseline gap-x-sm gap-y-md bg-red p-md text-white [--fill-r:0%] group-hover:[--fill-r:142%]"
+                  class="pointer-events-none absolute inset-0 grid grid-cols-5 grid-rows-[auto_1fr] items-baseline gap-x-sm gap-y-md bg-red p-md text-white [--fill-r:0%] group-hover:[--fill-r:142%] group-data-active:[--fill-r:142%]"
                 >
                   <p class="m-0 text-project-body">{String(index + 1).padStart(2, '0')}</p>
                   <p class="col-span-4 m-0 text-heading-xs [text-wrap:pretty]">{value.title}</p>
@@ -118,7 +122,9 @@ const lines = heading.split('\n');
 
 <script>
   import { initHoverFills } from '@/islands/hover-fill';
+  import { initScrollHover } from '@/islands/scroll-hover';
   import { initWhoTrack } from '@/islands/who-track';
   initHoverFills();
   initWhoTrack();
+  initScrollHover();
 </script>
