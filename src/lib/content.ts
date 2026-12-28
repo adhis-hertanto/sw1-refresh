@@ -433,6 +433,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
       photos: toMediaList(acf.culture_gallery),
       findHeading: acf.find_heading,
       find: acf.find,
+      commitment: { heading: acf.commitment_heading, lead: acf.commitment_lead, body: acf.commitment_body },
     },
     testimonials: {
       eyebrow: orNull(acf.testimonials_eyebrow),
@@ -452,7 +453,7 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
   capabilities: (acf) => ({
     title: acf.hero_title,
     approachImage: toMedia(acf.approach_image),
-    approach: { heading: acf.approach_heading, body: acf.approach_body },
+    approach: { heading: acf.approach_heading, lead: acf.approach_lead, body: acf.approach_body },
     methodology: { heading: acf.methodology_heading, body: acf.methodology_body },
   }),
 

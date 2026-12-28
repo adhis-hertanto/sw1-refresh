@@ -57,7 +57,7 @@
       },
       "founder_name": "Swami Jayaraman",
       "founder_role": "Founder, Managing Director",
-      "values_eyebrow": "Our Values",
+      "values_eyebrow": "Values & Mission",
       "values_heading": "What we believe in\n— and how we work",
       "values": [
         {
@@ -70,7 +70,7 @@
         },
         {
           "title": "Quality is the outcome of care",
-          "body": "Precision, pride, and process drive results that last."
+          "body": "Precision, pride, and process drive results that last. Every detail is intentional, every outcome crafted with care, upheld by a commitment to do things properly, every time."
         },
         {
           "title": "Progress over ego",
@@ -245,7 +245,7 @@
       "message_email": "Please enter a valid email address.",
       "message_success_heading": "Thank you.",
       "message_success_body": "Your message has been sent. We’ll be in touch soon.",
-      "message_error": "Something went wrong. Please try again or email us at hello@sw1solutions.com."
+      "message_error": "Something went wrong. Please try again or email us at info@sw1.solutions."
     }
   },
   {
@@ -270,7 +270,7 @@
         "At SW1, we don’t just design better workplaces — we build one from within. We’re creating a space where people feel trusted, supported, and proud of the work they do.",
         "A place where clarity, care, and creativity come together — and where good people do great work."
       ],
-      "culture_eyebrow": "Our Culture",
+      "culture_eyebrow": "Our Culture, Values & Benefits",
       "culture_paragraphs": [
         "We’re a cross-disciplinary team united by a shared approach: clear thinking, care in execution, and pride in the details.",
         "We work hard, take ownership, and keep it collaborative — no egos, no micromanaging, no fluff. We believe the best outcomes come from trust, respect, and shared ambition. We celebrate wins, learn from challenges, and make space for ideas — with open communication, mutual support, and a genuine commitment to each other’s success."
@@ -309,6 +309,9 @@
         "Opportunities for learning, growth, and leadership",
         "Flexibility, respect, and a real sense of team"
       ],
+      "commitment_heading": "Our Sustainability Commitment",
+      "commitment_lead": "We care about what we create — and what it impacts.",
+      "commitment_body": "From the materials we specify to the way we work on site, sustainability is a real part of our process. We’re constantly evolving to meet higher standards — for people, places, and the planet.",
       "testimonials_eyebrow": "From the team",
       "testimonials": [
         {
@@ -400,7 +403,8 @@
             "We’re committed to creating spaces that are smart, responsible, and long-lasting. That means:"
           ],
           "list": [
-            "Prioritising environmental performance from day one",
+            "Prioritising environmental performance from day one, including evaluating embodied carbon and material impacts",
+            "Using Life Cycle Assessment (LCA)–informed thinking to guide design decisions where relevant",
             "Choosing materials that are low-impact and ethically sourced",
             "Designing with flexibility, longevity, and wellbeing in mind",
             "Collaborating with clients, vendors, and teams to raise the bar"
@@ -417,9 +421,10 @@
             "Passive design strategies: daylight, airflow, heat control",
             "Energy-efficient lighting and controls",
             "Reuse and repurpose of furniture and fittings where viable",
-            "Waste reduction through smart planning and procurement"
+            "Waste reduction through smart planning and procurement",
+            "Consideration of embodied carbon benchmarks when selecting materials and construction methods"
           ],
-          "closing": "We work closely with suppliers, consultants, and contractors to ensure environmental goals are realistic, measurable, and met.",
+          "closing": "We work closely with suppliers, consultants, and contractors to ensure environmental goals — including Life Cycle Assessment (LCA)–aligned outcomes — are realistic, measurable, and met.",
           "image": { "url": "/images/sustainability/carpet-swatches.webp", "alt": "" }
         }
       ],
@@ -521,6 +526,7 @@
         "alt": "Hands marking up a printed floor plan"
       },
       "approach_heading": "Our Approach",
+      "approach_lead": "Discover. Define. Design. Deliver.",
       "approach_body": "From the first insight to final handover, we work in close partnership with our clients — making sure every decision moves the project forward. It’s how we stay aligned, keep timelines on track, and deliver on time and with confidence.",
       "methodology_heading": "Methodology",
       "methodology_body": "Our methodology is the engine behind our creativity. It’s a disciplined framework designed to turn insights into action without losing momentum. By combining data-driven logic with a flexible mindset, we stay nimble enough to pivot when needed and focused enough to hit every milestone with precision."
@@ -637,7 +643,7 @@
         }
       ],
       "consent_heading": "Consent",
-      "consent_text": "I hereby agree and consent to the collection, processing, and use of my personal data in accordance with the Personal Data Protection Act 2010 and SW1 Solutions’s data protection policy.",
+      "consent_text": "I hereby agree and consent to the collection, processing, and use of my personal data in accordance with the Personal Data Protection Act 2010 and SW1 Solutions Sdn Bhd’s data protection policy.",
       "submit_label": "Submit application",
       "message_required": "Please fill in this field.",
       "message_email": "Please enter a valid email address.",
@@ -645,7 +651,7 @@
       "message_consent": "We need your consent to process your application.",
       "message_success_heading": "Thank you.",
       "message_success_body": "Your application has been sent. We’ll be in touch soon.",
-      "message_error": "Something went wrong. Please try again or email us at hello@sw1solutions.com."
+      "message_error": "Something went wrong. Please try again or email us at info@sw1.solutions."
     }
   }
 ]

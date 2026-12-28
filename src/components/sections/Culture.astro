@@ -1,17 +1,17 @@
 ---
 /**
- * Culture: "Our Culture" on Join Us: eyebrow and a hairline, then two columns. On the left the first culture
+ * Culture: the culture section of Join Us: eyebrow and a hairline, then two columns. On the left the first culture
  * paragraph as the heading, and a photo at the bottom left of the screen; from 1024px both stay on screen
  * beside the longer right side (the photo is 3 columns wide, 2 on tablets, and gets smaller on low screens). On the right the rest of the text (5 of the 6 columns),
  * then, under an eyebrow, what people find here: a list of ruled rows with a small grey number in front of each
- * point. On phones everything stacks. The numbers are decorative (hidden from assistive tech, which reads an
+ * point, and the sustainability commitment below it. On phones everything stacks. The numbers are decorative (hidden from assistive tech, which reads an
  * ordered list).
  * Every few seconds the photo changes to the next one (islands/photo-cycle.ts).
  * It slides up over the held intro (JoinIntro.astro), so it is positioned and has its own ground: light grey
  * all through, so it stands apart from the white sections around it.
  *
  * Props
- *   culture  { eyebrow, paragraphs, image, photos, findHeading, find }
+ *   culture  { eyebrow, paragraphs, image, photos, findHeading, find, commitment }
  */
 import Section from '@/components/layout/Section.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
@@ -79,6 +79,16 @@ const [statement, ...body] = culture.paragraphs;
         ))}
       </ol>
       <Rule />
+      <Eyebrow as="h3" class="mt-xl">
+        {culture.commitment.heading}
+      </Eyebrow>
+      <Rule class="mt-sm mb-lg" />
+      <div class="flex flex-col gap-(--size-info-para-gap) lg:w-[calc((100%-var(--spacing-sm)*5)/6*5+var(--spacing-sm)*4)]">
+        <p class="m-0 text-heading-xs [text-wrap:pretty]">{culture.commitment.lead}</p>
+        <Text size="project-body" pretty>
+          {culture.commitment.body}
+        </Text>
+      </div>
     </div>
   </div>
 </Section>

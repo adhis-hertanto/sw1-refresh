@@ -7,7 +7,7 @@
  *
  * Props
  *   image   Photo on the left
- *   blocks  { heading, body } for each text, in order
+ *   blocks  { heading, lead, body } for each text, in order; the lead, a short line above the body, is optional
  */
 import Section from '@/components/layout/Section.astro';
 import Heading from '@/components/ui/Heading.astro';
@@ -41,12 +41,13 @@ const { image, blocks } = Astro.props;
       />
     </div>
     <div class="col-span-full flex min-w-0 flex-col gap-xl sm:col-span-4 sm:gap-4xl lg:col-span-6 lg:col-start-7">
-      {blocks.map(({ heading, body }) => (
+      {blocks.map(({ heading, lead, body }) => (
         <div>
           <Rule class="mb-md" />
           <Heading level={2} size="heading-lg" class="mb-lg">
             {heading}
           </Heading>
+          {lead && <p class="m-0 mb-md text-heading-xs">{lead}</p>}
           <Text size="body-xl" pretty class="lg:max-w-5/6">
             {body}
           </Text>

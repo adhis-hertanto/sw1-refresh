@@ -275,6 +275,7 @@ export interface JoinUsPage {
     photos: Media[];
     findHeading: string;
     find: string[];
+    commitment: { heading: string; lead: string; body: string };
   };
   testimonials: { eyebrow: string | null; items: Testimonial[] };
   social: {
@@ -308,7 +309,8 @@ export interface InsightsPage {
 export interface CapabilitiesPage {
   title: string;
   approachImage: Media | null;
-  approach: { heading: string; body: string };
+  /** `lead` is a short line in larger type between the heading and the body. */
+  approach: { heading: string; lead?: string; body: string };
   methodology: { heading: string; body: string };
 }
 
@@ -577,6 +579,9 @@ export interface WPJoinUsAcf {
   culture_gallery: WPMediaRef[];
   find_heading: string;
   find: string[];
+  commitment_heading: string;
+  commitment_lead: string;
+  commitment_body: string;
   testimonials_eyebrow: string;
   testimonials: { quote: string; name: string; role: string; photo: WPMediaRef | null }[];
   social_handle: string;
@@ -604,6 +609,7 @@ export interface WPCapabilitiesAcf {
   hero_title: string;
   approach_image: WPMediaRef;
   approach_heading: string;
+  approach_lead: string;
   approach_body: string;
   methodology_heading: string;
   methodology_body: string;
