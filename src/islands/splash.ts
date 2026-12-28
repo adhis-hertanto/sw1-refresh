@@ -7,9 +7,9 @@
  *
  * Timeline (t = 0 at start):
  *   0 - 2600ms   the counter eases 0 -> 100 on the red panel
- *   +250ms       after the counter ends: the panel slides up off the screen (1s, ease-in-out)
- *                and the header fades in 450ms later (500ms)
- *   +1300ms      overlay removed, flags cleared
+ *   +250ms       after the counter ends: the panel slides up off the screen (1s, ease-in-out) while the
+ *                logo moves and shrinks onto the header's logo, and the header fades in 450ms later (500ms)
+ *   then         overlay removed, flags cleared: the header's own logo takes over in the same place
  *
  * When Home is reached through a page transition (first visit this session, arriving from another
  * page), the timeline starts once the transition has finished, so the count is not played behind
@@ -21,7 +21,6 @@ import { whenPageReady } from '@/lib/page-ready';
 const COUNT_MS = 2600;
 const SLIDE_DELAY_MS = 250;
 const SLIDE_MS = 1000;
-const DONE_DELAY_MS = 1300;
 const SLIDE_EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
 const HEADER_FADE = { duration: 500, delay: 450 };
 
@@ -36,6 +35,8 @@ export function initSplash(): void {
 
   const panel = overlay.querySelector<HTMLElement>('[data-splash-panel]');
   const counter = overlay.querySelector<HTMLElement>('[data-splash-counter]');
+  const logo = overlay.querySelector<HTMLElement>('[data-splash-logo]');
+  const target = document.querySelector<HTMLElement>('[data-header-logo]');
   const header = document.querySelector<HTMLElement>('[data-header]');
 
   const finish = (): void => {
@@ -50,11 +51,15 @@ export function initSplash(): void {
   const slide = (): void => {
     overlay.style.pointerEvents = 'none';
     root.dataset.splash = 'slide';
-    panel.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], {
-      duration: SLIDE_MS,
-      easing: SLIDE_EASE,
-      fill: 'forwards',
-    });
+    const timing = { duration: SLIDE_MS, easing: SLIDE_EASE, fill: 'forwards' } as const;
+    const away = panel.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], timing);
+    if (logo && target) {
+      const from = logo.getBoundingClientRect();
+      const to = target.getBoundingClientRect();
+      const move = `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})`;
+      logo.animate([{ transform: 'none' }, { transform: move }], timing);
+    }
+    away.addEventListener('finish', finish);
     header?.animate([{ opacity: 0 }, { opacity: 1 }], { ...HEADER_FADE, easing: 'ease', fill: 'backwards' });
   };
 
@@ -67,7 +72,6 @@ export function initSplash(): void {
       return;
     }
     window.setTimeout(slide, SLIDE_DELAY_MS);
-    window.setTimeout(finish, DONE_DELAY_MS);
   };
   void whenPageReady().then(() => {
     start = performance.now();

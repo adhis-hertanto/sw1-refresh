@@ -1,23 +1,34 @@
 ---
 /**
- * Splash: the Home intro overlay. A full-viewport red panel with a white percentage counter in
- * the bottom-right corner counting up from 0%; at 100% the whole panel slides up off the screen,
- * uncovering the hero, and the header fades in as it clears.
+ * Splash: the Home intro overlay. A full-viewport red panel with the white logo in the centre and a
+ * small percentage counter below it, at the bottom, counting up from 0%. At 100% the whole panel slides up
+ * off the screen, uncovering the hero, while the logo moves to its place in the header, which fades in.
  *
  * The overlay is hidden unless SplashBoot flagged <html data-splash>, so the page renders
  * normally without JavaScript. The count and the slide are driven by src/islands/splash.ts; this
  * file holds the structure and the static styling only. Purely decorative: aria-hidden.
  */
+import Logo from '@/components/ui/Logo.astro';
 ---
 
-<div data-splash-overlay data-appear-skip aria-hidden="true" class="fixed inset-0 z-(--z-splash) hidden splash:block">
+<div
+  data-splash-overlay
+  data-appear-skip
+  aria-hidden="true"
+  class="fixed inset-0 z-(--z-splash) hidden splash:block"
+>
   <div data-splash-panel class="absolute inset-0 bg-red">
     <p
       data-splash-counter
-      class="absolute right-lg bottom-(--size-splash-bottom) m-0 text-splash-counter tabular-nums text-white"
+      class="absolute inset-x-0 bottom-(--size-splash-bottom) m-0 text-center text-body-sm tabular-nums text-white"
     >
       0%
     </p>
+  </div>
+  <div class="absolute inset-0 grid place-items-center">
+    <div data-splash-logo class="origin-top-left will-change-transform">
+      <Logo variant="light" size="var(--size-splash-logo)" />
+    </div>
   </div>
 </div>
 
