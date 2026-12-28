@@ -190,5 +190,39 @@
       ],
       "wp:term": [[]]
     }
+  },
+  {
+    "id": 607,
+    "slug": "were-all-humans",
+    "type": "post",
+    "date": "2020-03-08T08:32:09",
+    "title": {
+      "rendered": "We’re All Humans"
+    },
+    "excerpt": {
+      "rendered": "<p>SW1 prides itself on being a people organisation. Every aspect of what they do has a human-centric motivation at its heart.</p>"
+    },
+    "content": {
+      "rendered": "<p>SW1 prides itself on being a people organisation. Every aspect of what they do has a human-centric motivation at its heart. Any new project means change and any change is an emotional journey. When approaching any project, it is important to understand that a workplace is made up of human beings who can be complex, emotional and are subject to whims, fancies and moods. SW1 understands the roadmap towards change and understands that human beings swing pendulously from one state of emotion to another. The idea is to make these swings smaller and smaller until we reach equilibrium. At that point we have reached the goal of any project.</p>\n<p>SW1 are a bunch of creative, passionate, hard-working individuals that don’t rely on robots or apps to do their business. Initiative, experience and knowledge gained from working with local and global companies deliver compelling environments for people.</p>\n<p>“I’m only human of flesh and blood I’m made Human Born to make mistakes”<br />Philip Oakey, Human League</p>"
+    },
+    "categories": [],
+    "featured_media": 707,
+    "acf": {
+      "date_label": "",
+      "related_posts": [
+        "work-life-balance",
+        "an-adaptive-worklife-experience",
+        "flexible-social-future-proof-solutions"
+      ]
+    },
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "/images/insights/were-all-humans.webp",
+          "alt_text": ""
+        }
+      ],
+      "wp:term": [[]]
+    }
   }
 ]
