@@ -161,11 +161,18 @@ export interface FeatureBlock {
   image: Media | null;
 }
 
+/** A certificate shown in a modal: its pages as images. */
+export interface CertificateDocument {
+  id: string;
+  label: string;
+  pages: Media[];
+}
+
 export interface Certification {
   title: string;
   logo: Media | null;
   points: string[];
-  documents: NavLink[];
+  documents: CertificateDocument[];
 }
 
 export interface HomePage {
@@ -513,7 +520,7 @@ export interface WPAboutAcf {
     title: string;
     logo: WPMediaRef | null;
     points: string[];
-    documents: WPLinkRef[];
+    documents: { id: string; label: string; pages: WPMediaRef[] }[];
   }[];
 }
 

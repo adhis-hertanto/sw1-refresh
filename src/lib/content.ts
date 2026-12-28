@@ -386,7 +386,11 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
       title: cert.title,
       logo: toMedia(cert.logo, cert.title),
       points: cert.points,
-      documents: cert.documents.map((doc) => ({ label: doc.label, href: doc.url })),
+      documents: cert.documents.map((doc) => ({
+        id: doc.id,
+        label: doc.label,
+        pages: doc.pages.map((page) => toMedia(page)).filter((page) => page !== null),
+      })),
     })),
   }),
 

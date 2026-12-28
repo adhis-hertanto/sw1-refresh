@@ -85,7 +85,7 @@
           "body": "Ten years on, we’re still hungry to learn, grounded in our values, and committed to doing the right thing."
         }
       ],
-      "certifications_eyebrow": "Certifications",
+      "certifications_eyebrow": "Accreditations",
       "certifications_heading": "Our Commitment to Quality\nand Compliance",
       "certifications_intro": "SW1 Solutions Sdn Bhd is dedicated to delivering high-quality, compliant, and reliable consulting, design, and construction solutions. Our commitment is affirmed by the following key accreditations and certifications:",
       "certifications": [
@@ -102,7 +102,10 @@
           "documents": [
             {
               "label": "View Accreditation",
-              "url": null
+              "id": "certificate-iso-9001",
+              "pages": [
+                { "url": "/images/about/certificates/iso-9001-1.webp", "alt": "ISO 9001:2015 certificate" }
+              ]
             }
           ]
         },
@@ -120,11 +123,19 @@
           "documents": [
             {
               "label": "View CIDB Accreditation",
-              "url": null
+              "id": "certificate-cidb",
+              "pages": [
+                { "url": "/images/about/certificates/cidb-1.webp", "alt": "CIDB contractor registration certificate, page 1 of 2" },
+                { "url": "/images/about/certificates/cidb-2.webp", "alt": "CIDB contractor registration certificate, page 2 of 2" }
+              ]
             },
             {
               "label": "View SPKK Accreditation",
-              "url": null
+              "id": "certificate-spkk",
+              "pages": [
+                { "url": "/images/about/certificates/spkk-1.webp", "alt": "SPKK government work procurement certificate, page 1 of 2" },
+                { "url": "/images/about/certificates/spkk-2.webp", "alt": "SPKK government work procurement certificate, page 2 of 2" }
+              ]
             }
           ]
         },
@@ -140,7 +151,12 @@
           "documents": [
             {
               "label": "View Accreditation",
-              "url": null
+              "id": "certificate-mof",
+              "pages": [
+                { "url": "/images/about/certificates/mof-1.webp", "alt": "Ministry of Finance registration certificate, page 1 of 3" },
+                { "url": "/images/about/certificates/mof-2.webp", "alt": "Ministry of Finance registration certificate, page 2 of 3" },
+                { "url": "/images/about/certificates/mof-3.webp", "alt": "Ministry of Finance registration certificate, page 3 of 3" }
+              ]
             }
           ]
         },
@@ -158,7 +174,11 @@
           "documents": [
             {
               "label": "View Accreditation",
-              "url": null
+              "id": "certificate-finas",
+              "pages": [
+                { "url": "/images/about/certificates/finas-1.webp", "alt": "FINAS film production licence, page 1 of 2" },
+                { "url": "/images/about/certificates/finas-2.webp", "alt": "FINAS film production licence, page 2 of 2" }
+              ]
             }
           ]
         }

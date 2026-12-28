@@ -5,8 +5,8 @@
  * (one open at a time, all collapsed to start; islands/accordion animates it): number, title and a round button
  * whose plus turns to a cross (on phones the number stands close by the title's first line). On hover or focus a red line draws along the row's divider and the button turns
  * red, like Home's capabilities and the job vacancies. Open, it shows (the logo uncovered from bottom to top) the logo, the bullet points and the
- * document buttons; the logo sits first on phones and in the right-hand four columns from 1024px.
- * A document with no link yet renders as an inert button.
+ * buttons that open its certificates in a modal (a bottom sheet below 1024px; ui/Modal); the logo sits first on phones and in the right-hand four columns from 1024px.
+ * The certificates are images of their pages. Personal ID numbers on them are blacked out: never add the originals.
  *
  * Props
  *   eyebrow         Label above the hairline.
@@ -18,7 +18,9 @@ import Section from '@/components/layout/Section.astro';
 import Button from '@/components/ui/Button.astro';
 import Heading from '@/components/ui/Heading.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Image from '@/components/ui/Image.astro';
 import IconButton from '@/components/ui/IconButton.astro';
+import Modal from '@/components/ui/Modal.astro';
 import Rule from '@/components/ui/Rule.astro';
 import Text from '@/components/ui/Text.astro';
 import TrimLine from '@/components/ui/TrimLine.astro';
@@ -99,7 +101,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               {cert.documents.length > 0 && (
                 <div class="flex flex-wrap gap-[0.625rem] lg:gap-[0.75rem]">
                   {cert.documents.map((doc) => (
-                    <Button icon="download" level="secondary" href={doc.href ?? undefined} inert={!doc.href}>
+                    <Button level="secondary" aria-haspopup="dialog" data-modal-open={doc.id}>
                       {doc.label}
                     </Button>
                   ))}
@@ -111,6 +113,27 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </details>
     ))}
   </div>
+  {certifications.flatMap((cert) =>
+    cert.documents.map((doc) => (
+      <Modal id={doc.id} labelledby={`${doc.id}-title`}>
+        <Heading slot="header" id={`${doc.id}-title`} level={2} size="cert-title">
+          {doc.pages[0]?.alt.split(',')[0]}
+        </Heading>
+        <div class="flex flex-col gap-sm">
+          {doc.pages.map((page) => (
+            <Image
+              src={page.src}
+              width={page.width}
+              height={page.height}
+              alt={page.alt}
+              sizes="(min-width: 1024px) 55rem, 100vw"
+              class="border border-rule"
+            />
+          ))}
+        </div>
+      </Modal>
+    )),
+  )}
 </Section>
 
 <script>
