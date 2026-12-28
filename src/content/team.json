@@ -831,5 +831,22 @@
         "alt": "Donny"
       }
     }
+  },
+  {
+    "id": 350,
+    "slug": "syahmi",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Syahmi"
+    },
+    "acf": {
+      "role": "—",
+      "bio": "",
+      "photo": {
+        "url": "/images/studio/syahmi.webp",
+        "alt": "Syahmi"
+      }
+    }
   }
 ]
