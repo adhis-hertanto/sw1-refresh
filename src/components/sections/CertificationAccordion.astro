@@ -119,7 +119,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <Heading slot="header" id={`${doc.id}-title`} level={2} size="cert-title">
           {doc.pages[0]?.alt.split(',')[0]}
         </Heading>
-        <div class="flex flex-col gap-sm">
+        <div class="flex flex-col gap-sm pr-px">
           {doc.pages.map((page) => (
             <Image
               src={page.src}

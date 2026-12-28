@@ -6,8 +6,12 @@
  *                max 90dvh, slides up). The About certification modal.
  *        'full' The whole screen at every width, straight on the dark, blurred overlay (project gallery modal); a top bar holds
  *                the `header` slot on the left and Close on the right.
+ *        The panel has the same padding on all sides; the title starts level with the top of the Close button.
  * tone   'light' white panel, 'dark' black panel. `full` is always dark.
  * label / labelledby   Accessible name (aria-label, or the id of a heading inside the body).
+ *
+ * The dialog must not be a scroll container (overflow clip, not hidden): on opening, focus goes to Close while the
+ * sheet is still below the screen, and the browser would scroll it into view under the slide.
  *
  * Slots: default = body, `header` = optional title row next to Close.
  *
@@ -44,7 +48,7 @@ const hasHeader = Astro.slots.has('header');
   aria-label={label}
   aria-labelledby={labelledby}
   class:list={[
-    'm-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0',
+    'm-0 h-dvh max-h-none w-full max-w-none overflow-clip border-0 bg-transparent p-0',
     'open:flex',
     full ? 'items-stretch' : 'items-end lg:items-center lg:justify-center lg:p-lg',
     'backdrop:bg-overlay backdrop:opacity-0 backdrop:backdrop-blur-overlay backdrop:transition-opacity backdrop:duration-(--duration-base)',
@@ -61,19 +65,24 @@ const hasHeader = Astro.slots.has('header');
       full
         ? 'h-full opacity-0 data-open:opacity-100'
         : [
-            'max-h-[90dvh] translate-y-full p-lg pt-3xl [--modal-pad:calc((var(--spacing-lg)+var(--spacing-xl))/2)]',
+            'max-h-[90dvh] translate-y-full p-lg',
             'data-open:translate-y-0',
-            'lg:max-h-full lg:max-w-[61.25rem] lg:translate-y-xs lg:p-(--modal-pad) lg:opacity-0 lg:data-open:translate-y-0 lg:data-open:opacity-100',
+            'lg:max-h-full lg:max-w-[61.25rem] lg:translate-y-xs lg:opacity-0 lg:data-open:translate-y-0 lg:data-open:opacity-100',
           ],
     ]}
   >
-    <div class:list={[full && 'flex shrink-0 items-center justify-between gap-sm px-lg py-sm']}>
+    <div
+      class:list={[
+        'flex shrink-0 justify-between gap-sm',
+        full ? 'items-center px-lg py-sm' : 'items-start pb-md',
+      ]}
+    >
       {hasHeader && (
-        <div class:list={['min-w-0', full ? 'flex-1' : 'mb-md pr-[5rem]']}>
+        <div class:list={['min-w-0 flex-1', !full && '[&>*]:[text-box:trim-start_cap_alphabetic]']}>
           <slot name="header" />
         </div>
       )}
-      <div class={full ? 'ml-auto' : 'absolute top-xs right-xs'}>
+      <div class="ml-auto">
         <IconButton level={dark ? 'primary' : 'tertiary'} icon="close" label="Close" data-modal-close />
       </div>
     </div>

@@ -60,6 +60,8 @@ export function openModal(id: string, trigger?: HTMLElement | null): void {
 
   lockScroll();
   dialog.showModal();
+  // Browsers without `overflow: clip` scroll the sheet, still below the screen, to its focused button.
+  dialog.scrollTop = 0;
   // Force a frame with the closed styles so the transition to the open state runs.
   void dialog.offsetHeight;
   dialog.setAttribute('data-open', '');
