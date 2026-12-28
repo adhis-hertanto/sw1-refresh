@@ -4,7 +4,7 @@
  * canvas: light grey ground with a hairline grid, the large ghost "Projects" title and
  * every project card scattered over it, each photo in its own proportions. The explore-canvas island pans it (drag, wheel,
  * touch, arrow keys), repeats the tile so the canvas never ends, dims and shrinks the other cards on
- * hover and shows its title in the red site cursor. Cards scale up from nothing as they come into
+ * hover and shows its title in the red site cursor, which says "Scroll" between the cards. Cards scale up from nothing as they come into
  * view and drift slightly with the mouse, like Home's projects stage. The
  * hovered card steps through the case study's other photos (islands/project-photos.ts).
  *
@@ -38,6 +38,8 @@ const layout = exploreLayout('desktop', ratios);
 <section data-view-panel class="h-dvh in-data-view-grid:hidden" aria-label="Projects, explore view">
   <div
     data-explore-canvas
+    data-cursor-chip="Scroll"
+    data-cursor-chip-plain
     tabindex="0"
     role="group"
     aria-label="Project canvas. Drag or use the arrow keys to pan; tab to move between projects."
