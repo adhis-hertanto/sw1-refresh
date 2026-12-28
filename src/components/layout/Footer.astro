@@ -22,8 +22,8 @@ const items = [
   { label: 'Home', href: '/' },
   ...settings.navGroups.flatMap((group) => group.items),
 ];
-/** Page links in the order the design lists them: first column, then second. */
-const order = ['Home', 'Projects', 'Capabilities', 'Studio', 'About', 'Join us', 'Sustainability', 'Futurescape', 'Insights', 'Contact us'];
+/** Page links in the order of the top nav, with the pages of Who we are in its place: first column, then second. */
+const order = ['Home', 'Projects', 'Capabilities', 'About', 'Studio', 'Join us', 'Insights', 'Sustainability', 'Futurescape', 'Contact us'];
 const links = order.flatMap((label) => items.filter((item) => item.label === label));
 const columns = [links.slice(0, 5), links.slice(5)];
 
