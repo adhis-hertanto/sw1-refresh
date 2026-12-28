@@ -13,7 +13,7 @@
  *
  * Props
  *   eyebrow  string
- *   heading  Section heading. A "\n" is a line break from 1024px up (a space on phones).
+ *   heading  Section heading. A "\n" is a line break on phones and from 1024px up (a space on tablets).
  *   values   Title and body of each value, in order.
  */
 import Container from '@/components/layout/Container.astro';
@@ -47,7 +47,7 @@ const lines = heading.split('\n');
             <Fragment>
               {index > 0 && (
                 <>
-                  <br class="max-lg:hidden" />{' '}
+                  <br class="sm:max-lg:hidden" />{' '}
                 </>
               )}
               {line}
