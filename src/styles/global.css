@@ -9,7 +9,7 @@
  * State variants driven by flags on <html> (set by tiny inline scripts before first paint).
  *   stage         a scroll-driven stage (Home, Join Us) is live: JS ran, motion allowed (any viewport width).
  *   stack         Capabilities' sticky stacking panels are live: viewport at least 640px tall, motion allowed.
- *   splash        The intro splash is playing (any phase); splash-load / splash-slide are its phases (the header reads them).
+ *   splash        The intro splash is playing (any phase); splash-load is its first phase, until the page shows (the header reads it).
  */
 @custom-variant stage {
   @media (prefers-reduced-motion: no-preference) {
@@ -25,7 +25,6 @@
 }
 @custom-variant splash (html[data-splash] &);
 @custom-variant splash-load (html[data-splash='load'] &);
-@custom-variant splash-slide (html[data-splash='slide'] &);
 
 /*
  * The page grid, the only column grid of the site: 4 columns on phones, 8 from 640px, 12 from 1024px, one
@@ -305,11 +304,11 @@
     outline-color: var(--color-white);
   }
 
-  /* Intro splash: page is locked and the root shows red behind any scrollbar gutter */
+  /* Intro splash: page is locked and the root shows the loader's grey behind any scrollbar gutter */
   html[data-splash] {
     overflow: hidden;
     scrollbar-gutter: stable;
-    background: var(--color-red);
+    background: var(--color-grey-50);
   }
 
   ::selection {

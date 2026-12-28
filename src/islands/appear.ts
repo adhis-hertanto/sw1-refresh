@@ -37,7 +37,7 @@
  * Dialogs, [hidden] elements, the menu and form controls are never touched.
  *
  * Waits for the page to be revealed (lib/page-ready.ts: after the view transition) and, on Home,
- * for the splash to start sliding away. Idempotent.
+ * for the splash to start fading out. Idempotent.
  */
 import { whenPageReady } from '@/lib/page-ready';
 
@@ -478,14 +478,14 @@ function setUp(): void {
     };
   };
 
-  // Wait for the view transition that revealed the page, and for the Home splash to be sliding away.
+  // Wait for the view transition that revealed the page, and for the Home splash to be fading out.
   void whenPageReady().then(() => {
-    if (!root.hasAttribute('data-splash') || root.dataset.splash === 'slide') {
+    if (!root.hasAttribute('data-splash') || root.dataset.splash === 'reveal') {
       start();
       return;
     }
     const watch = new MutationObserver(() => {
-      if (root.hasAttribute('data-splash') && root.dataset.splash !== 'slide') return;
+      if (root.hasAttribute('data-splash') && root.dataset.splash !== 'reveal') return;
       watch.disconnect();
       start();
     });

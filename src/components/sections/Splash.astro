@@ -1,14 +1,33 @@
 ---
 /**
- * Splash: the Home intro overlay. A full-viewport red panel with the white logo in the centre and a
- * large percentage counter in the bottom-right corner, counting up from 0%. At 100% the whole panel slides up
- * off the screen, uncovering the hero, while the logo moves to its place in the header, which fades in.
+ * Splash: the Home intro overlay. On a light grey ground, a small landscape frame in the centre with
+ * "Loading" and a counter above it. As the counter runs from 0 to 100, project photos open one over the other
+ * from the centre of the frame; the last one is the hero's image, the first frame of its video. The frame then
+ * grows to the hero's full size and the overlay fades out, so the hero's text and the header come in on top.
  *
  * The overlay is hidden unless SplashBoot flagged <html data-splash>, so the page renders
- * normally without JavaScript. The count and the slide are driven by src/islands/splash.ts; this
- * file holds the structure and the static styling only. Purely decorative: aria-hidden.
+ * normally without JavaScript. src/islands/splash.ts drives it and starts loading the photos, so they are
+ * only downloaded when it plays. This file holds the structure and the static styling only.
+ * Purely decorative: aria-hidden.
+ *
+ * Props
+ *   hero  The hero's image.
  */
-import Logo from '@/components/ui/Logo.astro';
+import Image from '@/components/ui/Image.astro';
+import type { Media } from '@/lib/types';
+
+interface Props {
+  hero: Media | null;
+}
+
+const { hero } = Astro.props;
+/** Small 3:2 copies of six project photos (public/images/loader). */
+const photos = [1, 2, 3, 4, 5, 6].map((number) => ({
+  src: `/images/loader/${number}.webp`,
+  width: 840,
+  height: 560,
+}));
+const layers = hero ? [...photos, hero] : photos;
 ---
 
 <div
@@ -17,17 +36,24 @@ import Logo from '@/components/ui/Logo.astro';
   aria-hidden="true"
   class="fixed inset-0 z-(--z-splash) hidden splash:block"
 >
-  <div data-splash-panel class="absolute inset-0 bg-red">
-    <p
-      data-splash-counter
-      class="absolute right-lg bottom-(--size-splash-bottom) m-0 text-splash-counter tabular-nums text-white"
-    >
-      0%
-    </p>
-  </div>
-  <div class="absolute inset-0 grid place-items-center">
-    <div data-splash-logo class="origin-top-left will-change-transform">
-      <Logo variant="light" size="var(--size-splash-logo)" />
+  <div class="absolute inset-0 grid place-items-center bg-grey-50">
+    <div class="relative aspect-3/2 w-(--size-splash-frame)">
+      <p
+        data-splash-label
+        class="absolute inset-x-0 bottom-full m-0 flex justify-between pb-2xs text-body-sm font-regular text-ink"
+      >
+        <span>Loading</span>
+        <span data-splash-counter class="tabular-nums">
+          0
+        </span>
+      </p>
+      <div data-splash-frame class="absolute inset-0 overflow-hidden">
+        {layers.map(({ src, width, height }) => (
+          <div data-splash-layer class="absolute inset-0 [clip-path:inset(50%)]">
+            <Image src={src} width={width} height={height} alt="" fill sizes="100vw" />
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </div>
