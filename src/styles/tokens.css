@@ -138,6 +138,10 @@
   --text-statement--line-height: clamp(2.25rem, calc(1.6929rem + 2.2857vw), 3.75rem);
   --text-statement--letter-spacing: clamp(-0.0625rem, calc(-0.0196rem + -0.0476vw), -0.0313rem);
   --text-statement--font-weight: 400;
+  --text-splash-counter: clamp(6.875rem, calc(4.7857rem + 8.5714vw), 12.5rem);
+  --text-splash-counter--line-height: clamp(6.875rem, calc(4.7857rem + 8.5714vw), 12.5rem);
+  --text-splash-counter--letter-spacing: clamp(-0.5rem, calc(-0.1914rem + -0.3429vw), -0.275rem);
+  --text-splash-counter--font-weight: 400;
   --text-stage-title: clamp(3.25rem, calc(1.6714rem + 6.4762vw), 7.5rem);
   --text-stage-title--line-height: clamp(3.25rem, calc(1.6714rem + 6.4762vw), 7.5rem);
   --text-stage-title--letter-spacing: clamp(-0.25rem, calc(-0.0357rem + -0.2381vw), -0.0938rem);

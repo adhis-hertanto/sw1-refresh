@@ -1,7 +1,7 @@
 ---
 /**
  * Splash: the Home intro overlay. A full-viewport red panel with the white logo in the centre and a
- * small percentage counter below it, at the bottom, counting up from 0%. At 100% the whole panel slides up
+ * large percentage counter in the bottom-right corner, counting up from 0%. At 100% the whole panel slides up
  * off the screen, uncovering the hero, while the logo moves to its place in the header, which fades in.
  *
  * The overlay is hidden unless SplashBoot flagged <html data-splash>, so the page renders
@@ -20,7 +20,7 @@ import Logo from '@/components/ui/Logo.astro';
   <div data-splash-panel class="absolute inset-0 bg-red">
     <p
       data-splash-counter
-      class="absolute inset-x-0 bottom-(--size-splash-bottom) m-0 text-center text-body-sm font-regular tabular-nums text-white"
+      class="absolute right-lg bottom-(--size-splash-bottom) m-0 text-splash-counter tabular-nums text-white"
     >
       0%
     </p>
