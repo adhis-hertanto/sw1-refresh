@@ -499,13 +499,13 @@
     "type": "service",
     "date": "2026-01-01T00:00:00",
     "title": {
-      "rendered": "Digital"
+      "rendered": "SW1 X+"
     },
     "content": {
       "rendered": ""
     },
     "acf": {
-      "one_liner": "SW1 X+ Experiential Digital Environments",
+      "one_liner": "Experiential Digital Environments",
       "hero": {
         "url": "/images/services/digital/hero.webp",
         "alt": ""
@@ -518,19 +518,19 @@
       "gallery": [
         {
           "url": "/images/services/digital/1.webp",
-          "alt": "Digital, image 1"
+          "alt": "SW1 X+, image 1"
         },
         {
           "url": "/images/services/digital/2.webp",
-          "alt": "Digital, image 2"
+          "alt": "SW1 X+, image 2"
         },
         {
           "url": "/images/services/digital/3.webp",
-          "alt": "Digital, image 3"
+          "alt": "SW1 X+, image 3"
         },
         {
           "url": "/images/services/digital/4.webp",
-          "alt": "Digital, image 4"
+          "alt": "SW1 X+, image 4"
         }
       ],
       "methodology": [

@@ -142,7 +142,10 @@ function toProjectSummary(post: WPProject): ProjectSummary {
 }
 
 /** Names a project gives a capability that differ from the capability's own title. */
-const capabilityAliases: Record<string, string> = { 'digital solutions': 'digital' };
+const capabilityAliases: Record<string, string> = {
+  digital: 'sw1 x+',
+  'digital solutions': 'sw1 x+',
+};
 
 /** The page of the capability with this name (case and hyphens aside), or null. */
 function capabilityHref(label: string): string | null {
