@@ -10,6 +10,7 @@
  *                                    [data-cursor-ignore].
  * - Becomes a chip holding the text of the [data-cursor-chip="text"] element under the pointer, kept
  *   inside the window's side edges. With data-cursor-chip-plain it has no arrow ("Drag").
+ *   From one text to the next it changes width while the texts slide (at once under reduced motion).
  *   setCursorChip(text | null) does the same for islands that track their own hover (Explore canvas).
  * - Grows slightly over links and anything else to click that has no arrow or chip of its own (data-link).
  * - Shrinks away over [data-cursor-hide] elements (buttons, whose icon or label it would cover: their own hover fill shows where the pointer is).
@@ -22,6 +23,8 @@ const TRAIL_EASE = 0.35;
 const DRAG_THRESHOLD = 5;
 /** Closest the chip gets to the sides of the window (px). */
 const CHIP_MARGIN = 8;
+/** Change from one chip text to the next: ms and easing (--ease-out-expo). */
+const CHIP_CHANGE: KeyframeAnimationOptions = { duration: 450, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' };
 /** Things to click: the dot grows slightly over them. */
 const CLICKABLE = 'a[href], button, summary, label, input:is([type="radio"], [type="file"])';
 const INTERACTIVE = 'a[href], button, input, textarea, select, label, [data-cursor-ignore]';
@@ -53,8 +56,9 @@ function setUp(root: HTMLElement): void {
   if (root.dataset.siteCursorReady) return;
   const chip = root.querySelector<HTMLElement>('[data-site-cursor-chip]');
   const chipText = chip?.querySelector<HTMLElement>('span');
+  const label = chip?.querySelector<HTMLElement>('[data-site-cursor-label]');
   const pill = chip?.firstElementChild;
-  if (!chip || !chipText || !(pill instanceof HTMLElement)) return;
+  if (!chip || !chipText || !label || !(pill instanceof HTMLElement)) return;
   root.dataset.siteCursorReady = 'true';
   document.documentElement.setAttribute('data-own-cursor', '');
 
@@ -69,6 +73,7 @@ function setUp(root: HTMLElement): void {
   let lastTime = 0;
   let scrollFrame = 0;
   let chipReach = 0;
+  let oldLabel: HTMLElement | null = null;
 
   const raise = (): void => {
     if (typeof root.showPopover !== 'function') return;
@@ -101,18 +106,47 @@ function setUp(root: HTMLElement): void {
     return sideAt(region, pointer.x);
   };
 
+  /** Takes the text and arrow the chip shows now out of the flow, over the same spot, so they can slide away. */
+  const leaveLabel = (): HTMLElement => {
+    const copy = label.cloneNode(true) as HTMLElement;
+    const arrow = label.querySelector('svg');
+    const copyArrow = copy.querySelector('svg');
+    if (arrow && copyArrow)
+      copyArrow.style.display = getComputedStyle(arrow).display === 'none' ? 'none' : 'block';
+    copy.style.cssText = `position: absolute; left: ${label.offsetLeft}px; top: ${label.offsetTop}px`;
+    return copy;
+  };
+
+  /** Shows `name` in the chip; from one text to the next, animates its width and slides the texts. */
+  const setChip = (name: string, plain: boolean): void => {
+    const animate = root.hasAttribute('data-chip') && visible && !reduced.matches;
+    const width = pill.offsetWidth;
+    const leaving = animate ? leaveLabel() : null;
+    [pill, label].forEach((part) => part.getAnimations().forEach((animation) => animation.cancel()));
+    oldLabel?.remove();
+    oldLabel = leaving;
+    root.toggleAttribute('data-chip-plain', plain);
+    chipText.textContent = name;
+    const newWidth = pill.offsetWidth;
+    chipReach = newWidth / 2 + CHIP_MARGIN;
+    if (!leaving) return;
+    pill.append(leaving);
+    pill.animate({ width: [`${width}px`, `${newWidth}px`] }, CHIP_CHANGE);
+    label.animate({ translate: ['0 100%', '0 0'], opacity: [0, 1] }, CHIP_CHANGE);
+    leaving.animate({ translate: ['0 0', '0 -100%'], opacity: [1, 0] }, CHIP_CHANGE).onfinish = () =>
+      leaving.remove();
+  };
+
   refresh = (): void => {
     const holder = ownChip === null ? target?.closest<HTMLElement>('[data-cursor-chip]') : null;
     const name = ownChip ?? holder?.dataset.cursorChip;
-    root.toggleAttribute('data-chip', Boolean(name));
-    // The arrow stays or stays away while the chip shrinks.
-    if (name)
-      root.toggleAttribute('data-chip-plain', holder?.hasAttribute('data-cursor-chip-plain') ?? false);
-    if (name && name !== chipText.textContent) {
-      chipText.textContent = name;
-      chipReach = pill.offsetWidth / 2 + CHIP_MARGIN;
+    // Without a name the last text stays while the chip shrinks.
+    const plain = holder?.hasAttribute('data-cursor-chip-plain') ?? false;
+    if (name && (name !== chipText.textContent || plain !== root.hasAttribute('data-chip-plain'))) {
+      setChip(name, plain);
       follow();
     }
+    root.toggleAttribute('data-chip', Boolean(name));
     const side = sideHere();
     root.toggleAttribute('data-visible', visible && !target?.closest('[data-cursor-hide]'));
     root.toggleAttribute('data-expanded', side !== null);

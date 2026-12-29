@@ -7,7 +7,8 @@
  *
  * Over project cards (any [data-cursor-chip="text"] element on Home, and the Explore canvas) it
  * becomes a rounded chip with the project name and an arrow pointing up and out; with data-cursor-chip-plain
- * ("Drag" over the capabilities row) it holds the text alone.
+ * ("Drag" over the capabilities row) it holds the text alone. From one text to the next the chip changes width while the old
+ * text slides out and the new one slides in.
  *
  * It is a manual popover so it can sit above open dialogs, which live in the browser's top layer.
  */
@@ -30,9 +31,11 @@ import Icon from '@/components/ui/Icon.astro';
     </span>
   </div>
   <div data-site-cursor-chip class="absolute top-0 left-0">
-    <div class="flex -translate-1/2 items-center gap-3xs rounded-full bg-red py-3xs pr-3xs pl-2xs text-label font-regular whitespace-nowrap text-white">
-      <span></span>
-      <Icon name="arrow-up-right" weight={400} class="size-[1.25em]" />
+    <div class="relative flex -translate-1/2 justify-center overflow-hidden rounded-full bg-red py-3xs pr-3xs pl-2xs text-label font-regular whitespace-nowrap text-white">
+      <div data-site-cursor-label class="flex shrink-0 items-center gap-3xs">
+        <span></span>
+        <Icon name="arrow-up-right" weight={400} class="size-[1.25em]" />
+      </div>
     </div>
   </div>
 </div>
