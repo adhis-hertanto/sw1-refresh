@@ -291,6 +291,18 @@
     "width": 1920,
     "height": 1009
   },
+  "/images/join/people/alif.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/join/people/aliya.webp": {
+    "width": 718,
+    "height": 960
+  },
+  "/images/join/people/assila.webp": {
+    "width": 718,
+    "height": 960
+  },
   "/images/join/people/choosing-a-book.webp": {
     "width": 1600,
     "height": 900
@@ -1396,7 +1408,7 @@
     "height": 700
   },
   "/images/studio/afiey.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/aiden.webp": {
@@ -1404,7 +1416,7 @@
     "height": 960
   },
   "/images/studio/aiman.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/alia-natasha.webp": {
@@ -1412,91 +1424,91 @@
     "height": 960
   },
   "/images/studio/alif.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/aliya.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/allen.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/assila.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/atikah.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/caylen.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/cecilia.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/choon-chiok.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/christine.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/daniel.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/david.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/donny.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/emily.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/fahmi.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/fairus.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/fakhri.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/farah.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/faridah.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/fatin.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/hanis.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/hans.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/heng.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/hero.webp": {
@@ -1504,7 +1516,7 @@
     "height": 1080
   },
   "/images/studio/iqmal.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/isabelle.webp": {
@@ -1512,7 +1524,7 @@
     "height": 960
   },
   "/images/studio/kenny.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/mazrul.webp": {
@@ -1520,7 +1532,7 @@
     "height": 960
   },
   "/images/studio/mishkat.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/nazneen.webp": {
@@ -1528,59 +1540,59 @@
     "height": 960
   },
   "/images/studio/pamelah.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/pek-er.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/peter.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/sathia.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/shahrul.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/shaira.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/shanmugavel.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/shawn.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/shazleen.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/sherron.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/siti.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/steffi.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/suriani.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/swami.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/syahmi.webp": {
@@ -1592,11 +1604,11 @@
     "height": 960
   },
   "/images/studio/william.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/wilson.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/sustainability/1.webp": {

@@ -1,8 +1,8 @@
 ---
 /**
  * TeamGrid: "The Team" heading with the member count, a hairline, then photo, name and role for
- * every team member: 2 across, 3 from 1024px. Photos are 5:4 landscape, as in the approved design deck. Older portrait photos
- * are cropped to fit from near the top until their landscape versions arrive. Cards are static (no links or hover).
+ * every team member: 2 across, 3 from 1024px. Photos are 5:4 landscape, as in the approved design deck. Crop new ones to 5:4
+ * (1200x960) with some room above the head. Cards are static (no links or hover).
  * The order is shuffled on every page load (without JavaScript: as given).
  *
  * Props
@@ -40,7 +40,6 @@ const { members } = Astro.props;
             height={member.photo?.height}
             alt={member.name}
             ratio="5 / 4"
-            position="center 5%"
             sizes="(min-width: 1024px) 31vw, 50vw"
           />
           <figcaption class="flex flex-col">
