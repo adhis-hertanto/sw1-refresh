@@ -2,8 +2,8 @@
 /**
  * StageCard: one floating photo of a scroll stage (Home's All Projects, Join Us' intro), as a list item.
  * It holds a single element, the card itself, which fills it. Live, islands/float-stage.ts moves it up
- * the panel and marks it data-revealed, which scales it up from nothing. While one card (or the stage's
- * [data-stage-title] link) is hovered or focused, the other cards fade back; for a card they also shrink.
+ * the panel and marks it data-revealed, which scales it up from nothing. While one card is
+ * hovered or focused, the other cards fade back; on hover they also shrink.
  *
  * It must sit inside [data-stage] > [data-stage-pin], which sets the unit --u its size is drawn in.
  *
@@ -47,15 +47,13 @@ const { style, hideOnPhone, hideOnDesktop } = layOutCard(spots, photo);
       scale 0.9s var(--ease-out-expo),
       opacity var(--duration-base) var(--ease-out);
   }
-  :global([data-stage-pin]:has([data-stage-title] a:focus-visible, [data-stage-card] > a:focus-visible))
+  :global([data-stage-pin]:has([data-stage-card] > a:focus-visible))
     [data-stage-card]
     > :global(:not(:focus-visible)) {
     opacity: 0.45;
   }
   @media (hover: hover) {
-    :global([data-stage-pin]:has([data-stage-title] a:hover, [data-stage-card] > :hover))
-      [data-stage-card]
-      > :global(:not(:hover)) {
+    :global([data-stage-pin]:has([data-stage-card] > :hover)) [data-stage-card] > :global(:not(:hover)) {
       opacity: 0.45;
     }
   }
