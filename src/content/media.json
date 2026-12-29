@@ -307,6 +307,10 @@
     "width": 1600,
     "height": 900
   },
+  "/images/join/people/mazrul.webp": {
+    "width": 718,
+    "height": 960
+  },
   "/images/join/people/pointing-in-meeting.webp": {
     "width": 1000,
     "height": 750
@@ -1396,7 +1400,7 @@
     "height": 960
   },
   "/images/studio/aiden.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/aiman.webp": {
@@ -1404,7 +1408,7 @@
     "height": 960
   },
   "/images/studio/alia-natasha.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/alif.webp": {
@@ -1504,7 +1508,7 @@
     "height": 960
   },
   "/images/studio/isabelle.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/kenny.webp": {
@@ -1512,7 +1516,7 @@
     "height": 960
   },
   "/images/studio/mazrul.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/mishkat.webp": {
@@ -1520,7 +1524,7 @@
     "height": 960
   },
   "/images/studio/nazneen.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/pamelah.webp": {
@@ -1580,11 +1584,11 @@
     "height": 960
   },
   "/images/studio/syahmi.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/then.webp": {
-    "width": 718,
+    "width": 1200,
     "height": 960
   },
   "/images/studio/william.webp": {
