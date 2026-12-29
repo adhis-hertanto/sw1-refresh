@@ -6,8 +6,8 @@
  * touch, arrow keys), repeats the tile so the canvas never ends, dims and shrinks the other cards on
  * hover and shows its title in the red site cursor, which says "Scroll" between the cards. Cards scale up from nothing as they come into
  * view and drift slightly with the mouse, like Home's projects stage. The
- * "Scroll to explore" sits at the bottom right, level with the view toggle (centred above it on phones), on the canvas'
- * own grey so it stays readable over photos. The hovered card steps through the case study's other photos (islands/project-photos.ts).
+ * "Scroll to explore" sits at the bottom right, level with the view toggle (centred above it on phones), without a fill,
+ * in front of the photos. The hovered card steps through the case study's other photos (islands/project-photos.ts).
  *
  * The markup holds ONE tile (the real, focusable cards, in list order). The island adds
  * aria-hidden copies of it to fill the viewport. The initial inline positions are the
@@ -108,7 +108,7 @@ const layout = exploreLayout('desktop', ratios);
   <p
     aria-hidden="true"
     data-appear-skip
-    class="text-label pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(var(--size-toggle-bottom)+var(--size-button-height)+2*var(--spacing-3xs)+var(--spacing-xs))] m-0 flex items-center gap-3xs rounded-full bg-grey-50 px-2xs py-3xs font-regular whitespace-nowrap text-ink-soft sm:right-[calc(var(--size-margin-page)-var(--spacing-2xs))] sm:left-auto sm:translate-x-0 sm:bottom-[calc(var(--size-toggle-bottom)+var(--spacing-3xs)+var(--size-button-height)/2)] sm:translate-y-1/2"
+    class="text-label pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(var(--size-toggle-bottom)+var(--size-button-height)+2*var(--spacing-3xs)+var(--spacing-xs))] m-0 flex items-center gap-3xs font-regular whitespace-nowrap text-ink-soft sm:right-(--size-margin-page) sm:left-auto sm:translate-x-0 sm:bottom-[calc(var(--size-toggle-bottom)+var(--spacing-3xs)+var(--size-button-height)/2)] sm:translate-y-1/2"
   >
     <Icon name="drag-pan" size={18} />
     Scroll to explore
