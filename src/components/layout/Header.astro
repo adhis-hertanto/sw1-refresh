@@ -251,6 +251,13 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
     --logo-size: var(--size-header-logo-large);
     margin-top: var(--size-header-logo-drop);
   }
+  /* On phones the last line beside the mark stands on the baseline of "Menu". Smaller where that would touch it. */
+  @media (width < 40rem) {
+    [data-header]:not([data-solid], [data-away], [data-open]) [data-header-logo] {
+      --logo-size: min(var(--size-header-logo-phone), 22.5vw);
+      margin-top: 0.25rem;
+    }
+  }
   /* The lines beside the mark: each has a mask that grows from the left, as the text of the page
      (islands/appear.ts). They wait for the page's own entrance (under Home's loader they are there at once), but not when the header holds still between
      two pages. */
