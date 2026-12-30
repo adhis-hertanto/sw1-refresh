@@ -1,7 +1,7 @@
 ---
 /**
- * Splash: the Home loader. The full logo in the middle of a white screen: the mark fades in, the lines beside it
- * are wiped in one after another as in the header (layout/Header.astro), then the screen slides up while the logo
+ * Splash: the Home loader. The full logo in the middle of a white screen: the mark is wiped in from the left, then the lines
+ * beside it one after another, in one movement, as in the header (layout/Header.astro), then the screen slides up while the logo
  * locks into its place in the header. The start is CSS and begins with the first paint; src/islands/splash.ts
  * does the rest.
  *
@@ -30,19 +30,17 @@ import LogoLines from '@/components/ui/LogoLines.astro';
     --logo-size: var(--size-splash-logo);
     --logo-frame: var(--color-logo-red);
     --logo-letters: var(--color-logo-ink);
-    animation: splash-in 0.4s var(--ease-standard) backwards;
   }
-  [data-splash-logo] :global(.logo-lines svg) {
+  [data-splash-logo] :global(svg) {
     mask: linear-gradient(90deg, #000 calc(100% - 0.5rem), transparent) no-repeat 0 0 / calc(100% + 0.5rem)
       100%;
-    animation: splash-line 0.8s var(--ease-in-out) calc(0.3s + var(--line) * 0.13s) backwards;
+    animation: splash-wipe 0.8s var(--ease-in-out) 0.1s backwards;
   }
-  @keyframes splash-in {
-    from {
-      opacity: 0;
-    }
+  /* The first line starts while the mark is finishing, so the wipe runs on without a pause. */
+  [data-splash-logo] :global(.logo-lines svg) {
+    animation-delay: calc(0.55s + var(--line) * 0.13s);
   }
-  @keyframes splash-line {
+  @keyframes splash-wipe {
     from {
       mask-size: 0 100%;
     }
