@@ -248,7 +248,7 @@ html[data-night] main {
   --color-ink-soft: rgb(255 255 255 / 0.64);
   --color-ink-faint: rgb(255 255 255 / 0.58);
   --color-rule: rgb(255 255 255 / 0.2);
-  --color-grid: rgb(255 255 255 / 0.05);
+  --color-grid: rgb(255 255 255 / 0.075);
 }
 html[data-night] main :is(dialog, [role='dialog']) {
   --color-ink: #000000;
