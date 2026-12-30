@@ -18,7 +18,7 @@
  * Without JavaScript the bar scrolls away with the page and the menus stay closed.
  *
  * Hooks for other scripts: `data-header` on the header, `data-header-logo` on the logo link
- * (the Home loader hides the header with the splash-load variant until it fades away).
+ * (the Home loader hides the header with the splash-load variant, then brings the logo in: islands/splash.ts).
  *
  * Props
  *   current  Path of the current page, used for the menu's current-page marker.
@@ -252,7 +252,7 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
     margin-top: var(--size-header-logo-drop);
   }
   /* The lines beside the mark: each has a mask that grows from the left, as the text of the page
-     (islands/appear.ts). They wait for the page's own entrance (on Home for the splash), but not when the header holds still between
+     (islands/appear.ts). They wait for the page's own entrance (under Home's loader they are there at once), but not when the header holds still between
      two pages. */
   [data-header-logo] :global(.logo-lines svg) {
     mask: linear-gradient(90deg, #000 calc(100% - 0.5rem), transparent) no-repeat 0 0 / calc(100% + 0.5rem) 100%;
@@ -314,7 +314,7 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
     [data-header]:is([data-solid], [data-away], [data-open]) :global(.logo-lines svg) {
       transition: mask-size var(--duration-fast) var(--ease-standard);
     }
-    :global(html[data-header-stays]:not([data-appear-ready])) [data-header] :global(.logo-lines svg),
+    :global(html:is([data-header-stays]:not([data-appear-ready]), [data-splash])) [data-header] :global(.logo-lines svg),
     [data-header][data-instant] :is([data-header-logo], :global(.logo-lines svg)) {
       transition: none;
     }
