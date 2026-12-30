@@ -1,11 +1,11 @@
 ---
 /**
- * Header: one short bar held at the top of the screen. From 1024px: logo and "SW1 Solutions" (home) on
+ * Header: one short bar held at the top of the screen. From 1024px: the logo (home) on
  * the left, the links in one row from the fourth of twelve columns, Contact us on the right. Below 1024px it is the logo and
  * a "Menu" button with a two-line icon that opens the Menu.
  *
  * Two looks (islands/site-header.ts):
- *   at the top of the page  no background, in the page's tone
+ *   at the top of the page  no background, in the page's tone, with a much larger logo that hangs below the bar
  *   further down            on white glass with black text; it slides away when scrolling down and comes back
  *                           when scrolling up
  *
@@ -104,18 +104,15 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
     data-header-bar
     class="relative flex items-center justify-between px-(--size-margin-page) py-(--size-header-inset) lg:grid lg:grid-cols-12 lg:gap-x-sm"
   >
-    <div class="flex h-(--size-header-logo) items-center gap-sm lg:col-span-3">
+    <div class="flex h-(--size-header-logo) items-start lg:col-span-3">
       <a
         href={withBase('/')}
         aria-label="SW1 Solutions home"
         data-header-logo
         class="pointer-events-auto block"
       >
-        <Logo variant="header" size="var(--size-header-logo)" />
+        <Logo variant="header" size="100%" />
       </a>
-      <Link href="/" class="pointer-events-auto hidden text-label font-regular lg:block">
-        {settings.name}
-      </Link>
     </div>
 
     <button
@@ -230,6 +227,15 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
       background-color var(--duration-fast) var(--ease-standard),
       box-shadow var(--duration-fast) var(--ease-standard);
   }
+  [data-header-logo] {
+    width: var(--size-header-logo);
+    height: var(--size-header-logo);
+  }
+  [data-header]:not([data-solid], [data-away], [data-open]) [data-header-logo] {
+    width: var(--size-header-logo-large);
+    height: var(--size-header-logo-large);
+    margin-top: var(--size-header-logo-drop);
+  }
   [data-header-logo] :global(:is(path, g)) {
     transition: fill var(--duration-fast) var(--ease-standard);
   }
@@ -266,6 +272,15 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
       transition:
         translate var(--duration-base) var(--ease-out),
         color var(--duration-fast) var(--ease-standard);
+    }
+    [data-header-logo] {
+      transition:
+        width var(--duration-base) var(--ease-out),
+        height var(--duration-base) var(--ease-out),
+        margin-top var(--duration-base) var(--ease-out);
+    }
+    [data-header][data-instant] [data-header-logo] {
+      transition: none;
     }
   }
 </style>

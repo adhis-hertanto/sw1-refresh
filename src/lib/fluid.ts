@@ -128,6 +128,8 @@ export const sizeScale = {
   'header-width': [200, 220],
   'header-height': [56, 56],
   'header-logo': [40, 40],
+  'header-logo-large': [72, 112],
+  'header-logo-drop': [4, 12],
   'header-inset': [12, 12],
   'menu-width': [358, 440],
   'button-height': [44, 48],
