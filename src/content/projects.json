@@ -40,7 +40,7 @@
           "value": "April 2026"
         }
       ],
-      "services": ["Branded Environments", "Interior Design", "SW1 X+", "Post Handover"],
+      "services": ["Branded Environments", "Interior Design", "Digital", "Post Handover"],
       "testimonial": null,
       "gallery": [
         {
@@ -123,7 +123,7 @@
           "value": "September 2025"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -441,7 +441,7 @@
           "value": "December 2024"
         }
       ],
-      "services": ["Branded Environments", "Design + Build", "SW1 X+", "Post Handover"],
+      "services": ["Branded Environments", "Design + Build", "Digital", "Post Handover"],
       "testimonial": null,
       "gallery": [
         {
@@ -775,7 +775,7 @@
           "value": "November 2023"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -859,7 +859,7 @@
           "value": "May 2023"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -943,7 +943,7 @@
           "value": "January 2023"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -1031,7 +1031,7 @@
           "value": "July 2023"
         }
       ],
-      "services": ["Branded Environments", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -1106,7 +1106,7 @@
           "value": "November 2022"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -1190,7 +1190,7 @@
           "value": "March 2022"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -1273,7 +1273,7 @@
           "value": "March 2022"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -1361,7 +1361,7 @@
           "value": "Hassell"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": {
         "quote": "“We love working with the team at SW1. Since day one on the project, we hit it off like old friends. Their team has a strong sensibility and appreciation for good design and knows what it takes to get the most out of our collaboration and partnership.”",
         "attribution": "— Tamagin Blake‑Smith, Principal, HASSELL"
@@ -1447,7 +1447,7 @@
           "value": "September 2020"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -1531,7 +1531,7 @@
           "value": "June 2020"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -1683,7 +1683,7 @@
           "value": "May 2019"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -1837,7 +1837,7 @@
           "value": "April 2019"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -1921,7 +1921,7 @@
           "value": "March 2019"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": null,
       "gallery": [
         {
@@ -2005,7 +2005,7 @@
           "value": "March 2019"
         }
       ],
-      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "SW1 X+"],
+      "services": ["Branded Environments", "Change Management", "Design + Build", "Post Handover", "Digital"],
       "testimonial": {
         "quote": "“What impressed us the most from SW1 were the quality of design and the people.”",
         "attribution": ""

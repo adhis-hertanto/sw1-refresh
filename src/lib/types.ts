@@ -70,7 +70,10 @@ export interface Project extends ProjectSummary {
 export interface Service {
   id: number;
   slug: string;
+  /** Name in menus, lists and links. */
   title: string;
+  /** Name on its own page, where that differs (Digital is "SW1 X+" there). */
+  pageTitle: string;
   oneLiner: string;
   hero: Media | null;
   /** Large lead statement in the overview. */
@@ -409,6 +412,8 @@ export interface WPProjectAcf {
 export type WPProject = WPContentEntity<WPProjectAcf>;
 
 export interface WPServiceAcf {
+  /** Title on the capability's own page; absent = the post title. */
+  page_title?: string;
   one_liner: string;
   hero: WPMediaRef | null;
   intro: string | null;

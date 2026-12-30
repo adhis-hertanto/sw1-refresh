@@ -29,9 +29,9 @@ const steps = service.methodology.map((text, index) => ({
 }));
 ---
 
-<BaseLayout title={service.title} description={service.oneLiner}>
+<BaseLayout title={service.pageTitle} description={service.oneLiner}>
   <PageHero
-    title={service.title}
+    title={service.pageTitle}
     subtitle={service.oneLiner}
     image={service.hero}
     detail={{ label: 'Capabilities', href: '/capabilities', next: 'service-overview' }}

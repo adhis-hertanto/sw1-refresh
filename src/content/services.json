@@ -499,12 +499,13 @@
     "type": "service",
     "date": "2026-01-01T00:00:00",
     "title": {
-      "rendered": "SW1 X+"
+      "rendered": "Digital"
     },
     "content": {
       "rendered": ""
     },
     "acf": {
+      "page_title": "SW1 X+",
       "one_liner": "Experiential Digital Environments",
       "hero": {
         "url": "/images/services/digital/hero.webp",
