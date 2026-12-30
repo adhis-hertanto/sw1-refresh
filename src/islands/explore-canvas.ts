@@ -4,8 +4,9 @@
  * - An infinite canvas: the server renders one tile of cards; this adds aria-hidden copies so
  *   the tile repeats in both directions. Pan state is a raw offset that wraps modulo the tile.
  * - Pan 1:1 by mouse/touch drag (6px threshold; the click that ends a drag is swallowed and the
- *   suppression is reset on every pointerdown), by wheel/trackpad, and by the arrow keys
- *   (Shift = bigger steps). No inertia or animated panning anywhere.
+ *   suppression is reset on every pointerdown) and by the arrow keys (Shift = bigger steps). The wheel
+ *   and trackpad do nothing. Let go mid-drag and the canvas glides on, slowing to a stop (not under
+ *   reduced motion); pressing it stops the glide, and that press opens no card unless it was nearly still.
  * - Mouse hover: the other cards dim, the hovered card zooms and the red site cursor shows its
  *   title (state lives in data-dim on the canvas, data-active on cards).
  * - Reveal: a card gets data-revealed (CSS scales it up from nothing) once REVEAL_SHARE of it is on
@@ -32,6 +33,14 @@ const REVEAL_SHARE = 0.3;
 /** Cards revealed together start this far apart, up to a cap (ms). */
 const REVEAL_STAGGER = 45;
 const REVEAL_STAGGER_MAX = 450;
+/** Speed at release is measured over the last stretch of the drag (ms); older than that, the hand had stopped. */
+const FLICK_WINDOW = 100;
+/** Glide: the speed it loses per second (px/s), which sets how long it takes, within limits (ms). */
+const GLIDE_RESISTANCE = 900;
+const GLIDE_MIN_TIME = 250;
+const GLIDE_MAX_TIME = 3000;
+/** Below this speed (px/s) cards react to the pointer again. */
+const GLIDE_CALM_SPEED = 250;
 const FOCUS_INSET = { x: 48, y: 96 };
 
 const ARROWS: Record<string, readonly [number, number]> = {
@@ -42,6 +51,7 @@ const ARROWS: Record<string, readonly [number, number]> = {
 };
 
 const hoverDevice = window.matchMedia('(hover: hover) and (pointer: fine)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const mod = (value: number, divisor: number) => ((value % divisor) + divisor) % divisor;
 
@@ -69,7 +79,11 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
   let frame = 0;
 
   let drag: { id: number; x: number; y: number; ox: number; oy: number; moved: boolean } | null = null;
+  let trail: Array<{ x: number; y: number; time: number }> = [];
+  let glide: { vx: number; vy: number; start: number; duration: number; travelled: number } | null = null;
   let suppressClick = false;
+  /** The current press stopped a glide. */
+  let caught = false;
   let pointer: { x: number; y: number; inside: boolean; fine: boolean } = {
     x: 0,
     y: 0,
@@ -234,6 +248,7 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     frame = 0;
     const g = geometry;
     if (!g) return;
+    advanceGlide();
     const tx = mod(ox + g.overhangX, g.tileWidth) - g.overhangX;
     const ty = mod(oy + g.overhangY, g.tileHeight) - g.overhangY;
 
@@ -258,7 +273,8 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     syncReveal(g, places);
     ground.style.backgroundPosition = `${ox}px ${oy}px`;
 
-    if (pointer.inside && pointer.fine && !drag?.moved) syncHover();
+    if (pointer.inside && pointer.fine && !drag?.moved && isCalm()) syncHover();
+    if (glide) schedule();
   }
 
   function schedule(): void {
@@ -291,9 +307,43 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     setHover(under && root.contains(under) ? Number(under.dataset.index) : null);
   }
 
+  /* ---- gliding on after a drag ---- */
+
+  /** Slows down smoothly: the speed at `progress` (0 to 1) is (1 - progress) squared of the speed at release. */
+  const isCalm = (): boolean => {
+    if (!glide) return true;
+    const left = 1 - Math.min(1, (performance.now() - glide.start) / glide.duration);
+    return Math.hypot(glide.vx, glide.vy) * left ** 2 < GLIDE_CALM_SPEED;
+  };
+
+  function startGlide(now: number): void {
+    const first = trail[0];
+    const last = trail.at(-1);
+    if (reducedMotion.matches || !first || !last || now - last.time > FLICK_WINDOW) return;
+    const seconds = (now - first.time) / 1000;
+    if (seconds <= 0) return;
+    const vx = (last.x - first.x) / seconds;
+    const vy = (last.y - first.y) / seconds;
+    const time = (Math.hypot(vx, vy) / GLIDE_RESISTANCE) * 1000;
+    const duration = Math.min(GLIDE_MAX_TIME, Math.max(GLIDE_MIN_TIME, time));
+    glide = { vx, vy, start: now, duration, travelled: 0 };
+    schedule();
+  }
+
+  function advanceGlide(): void {
+    if (!glide) return;
+    const { vx, vy, start, duration } = glide;
+    const progress = Math.min(1, Math.max(0, (performance.now() - start) / duration));
+    const travelled = ((1 - (1 - progress) ** 3) * duration) / 3000;
+    ox += vx * (travelled - glide.travelled);
+    oy += vy * (travelled - glide.travelled);
+    glide = progress < 1 ? { ...glide, travelled } : null;
+  }
+
   /* ---- panning ---- */
 
   function panBy(dx: number, dy: number): void {
+    glide = null;
     ox += dx;
     oy += dy;
     schedule();
@@ -324,6 +374,9 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
   root.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     suppressClick = false;
+    caught = !isCalm();
+    glide = null;
+    trail = [{ x: event.clientX, y: event.clientY, time: event.timeStamp }];
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, ox, oy, moved: false };
   });
 
@@ -335,6 +388,9 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
       fine: event.pointerType !== 'touch' && hoverDevice.matches,
     };
     if (drag && event.pointerId === drag.id) {
+      const now = event.timeStamp;
+      trail.push({ x: event.clientX, y: event.clientY, time: now });
+      while (trail.length > 2 && now - (trail[0]?.time ?? now) > FLICK_WINDOW) trail.shift();
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
       if (!drag.moved && Math.abs(dx) + Math.abs(dy) > DRAG_THRESHOLD) {
@@ -352,19 +408,20 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     }
     if (!pointer.fine) return;
     drift.follow(event.clientX, event.clientY, root.getBoundingClientRect());
-    syncHover();
+    if (isCalm()) syncHover();
   });
 
   const endDrag = (event: PointerEvent) => {
     if (!drag || event.pointerId !== drag.id) return;
-    suppressClick = drag.moved;
+    suppressClick = drag.moved || caught;
+    if (drag.moved && event.type === 'pointerup') startGlide(event.timeStamp);
     drag = null;
     root.removeAttribute('data-dragging');
     if (root.hasPointerCapture(event.pointerId)) root.releasePointerCapture(event.pointerId);
     setTimeout(() => {
       suppressClick = false;
     }, 0);
-    if (pointer.fine) syncHover();
+    if (pointer.fine && isCalm()) syncHover();
   };
   root.addEventListener('pointerup', endDrag);
   root.addEventListener('pointercancel', endDrag);
@@ -388,13 +445,11 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
 
   root.addEventListener('dragstart', (event) => event.preventDefault());
 
+  // Scrolling does not pan; swallowed so that a sideways trackpad swipe does not leave the page.
   root.addEventListener(
     'wheel',
     (event) => {
-      if (event.ctrlKey) return;
-      event.preventDefault();
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
-      panBy(-event.deltaX * unit, -event.deltaY * unit);
+      if (!event.ctrlKey) event.preventDefault();
     },
     { passive: false },
   );
@@ -433,6 +488,7 @@ function build(root: HTMLElement, primary: HTMLElement, ground: HTMLElement): vo
     width = root.clientWidth;
     height = root.clientHeight;
     if (!width || !height) {
+      glide = null;
       // Hidden (the Grid view is showing): the cards scale up again when the canvas comes back.
       revealed.clear();
       root

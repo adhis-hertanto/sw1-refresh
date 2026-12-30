@@ -10,6 +10,8 @@
  * ("Drag" over the capabilities row) it holds the text alone. From one text to the next the chip changes width while the old
  * text slides out and the new one slides in.
  *
+ * Over a [data-cursor-hand] surface (the Explore canvas) the native hand shows, with the chip under it.
+ *
  * It is a manual popover so it can sit above open dialogs, which live in the browser's top layer.
  */
 import Icon from '@/components/ui/Icon.astro';
@@ -48,6 +50,16 @@ import Icon from '@/components/ui/Icon.astro';
     html[data-own-cursor] ::backdrop {
       cursor: none !important;
     }
+    /* A surface to drag: the native open hand, closed while pressed; its links keep the site cursor alone. */
+    html[data-own-cursor] [data-cursor-hand],
+    html[data-own-cursor] [data-cursor-hand] :not(a, a *) {
+      cursor: grab !important;
+    }
+    html[data-own-cursor] [data-cursor-hand]:active :not(a, a *),
+    html[data-own-cursor] [data-cursor-hand][data-dragging],
+    html[data-own-cursor] [data-cursor-hand][data-dragging] * {
+      cursor: grabbing !important;
+    }
   }
 </style>
 
@@ -66,6 +78,13 @@ import Icon from '@/components/ui/Icon.astro';
     > div {
       padding-inline: var(--spacing-2xs);
     }
+  }
+  /* Under the native hand instead of centred on the pointer. */
+  [data-site-cursor-chip] > div {
+    transition: translate 0.5s var(--ease-out-expo);
+  }
+  [data-site-cursor][data-chip-below] [data-site-cursor-chip] > div {
+    translate: -50% 1.25rem;
   }
   [data-site-cursor-circle] {
     scale: 0;

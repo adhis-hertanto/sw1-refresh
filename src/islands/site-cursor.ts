@@ -10,6 +10,7 @@
  *                                    [data-cursor-ignore].
  * - Becomes a chip holding the text of the [data-cursor-chip="text"] element under the pointer, kept
  *   inside the window's side edges. With data-cursor-chip-plain it has no arrow ("Drag").
+ *   Where that element also has data-cursor-hand, the native hand shows and the chip sits under it.
  *   From one text to the next it changes width while the texts slide (at once under reduced motion).
  *   setCursorChip(text | null) does the same for islands that track their own hover (Explore canvas).
  * - Grows slightly over links and anything else to click that has no arrow or chip of its own (data-link).
@@ -146,6 +147,7 @@ function setUp(root: HTMLElement): void {
       setChip(name, plain);
       follow();
     }
+    if (name) root.toggleAttribute('data-chip-below', holder?.hasAttribute('data-cursor-hand') ?? false);
     root.toggleAttribute('data-chip', Boolean(name));
     const side = sideHere();
     root.toggleAttribute('data-visible', visible && !target?.closest('[data-cursor-hide]'));
