@@ -331,7 +331,6 @@ async function toTopicPage(acf: WPTopicAcf): Promise<TopicPage> {
     intro: acf.intro,
     gallery: acf.gallery.map((ref) => toMedia(ref)),
     features: acf.features.map(toFeatureBlock),
-    impact: acf.impact,
     related: acf.related
       ? {
           heading: acf.related.heading,

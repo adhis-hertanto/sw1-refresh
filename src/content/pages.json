@@ -427,37 +427,26 @@
           ],
           "closing": "We work closely with suppliers, consultants, and contractors to ensure environmental goals — including Life Cycle Assessment (LCA)–aligned outcomes — are realistic, measurable, and met.",
           "image": { "url": "/images/sustainability/carpet-swatches.webp", "alt": "" }
+        },
+        {
+          "heading": "Your Sustainability Partner",
+          "paragraphs": [
+            "Our sustainability approach is backed by certified project deliveries and long-standing client partnerships.",
+            "<strong>Pioneering Green &amp; Wellness Standards</strong><br>We routinely turn ambitious ESG goals into certified reality. Our landmark deliveries include Maybank (in compliance with Merdeka 118’s Triple Platinum certification: LEED, GBI, GreenRE + WELL), Unilever (LEED Gold + WELL Gold), and multiple Google projects (LEED Silver).",
+            "<strong>Integrated ESG &amp; Commissioning Collaboration</strong><br>Working seamlessly alongside PwC’s Environmental Sustainability Design (ESD) and commissioning agents, as well as the base building and MEP teams, we ensure all sustainability, wellness, and smart building baselines are coordinated from Concept Design through Defects Liability.",
+            "<strong>Partnerships Built on Execution</strong><br>We don’t just design offices; we build enduring relationships. Our uncompromised quality and reliability have made us the repeat Interior Design &amp; Sustainability Consultancy Partner of choice for Google, Maybank, CIMB, alrajhi bank, HSBC, and TNB."
+          ],
+          "list": [],
+          "closing": null,
+          "image": {
+            "url": "/images/sustainability/atrium-skylight.webp",
+            "alt": ""
+          }
         }
       ],
-      "impact": {
-        "eyebrow": "",
-        "heading": "Impact",
-        "rows": [
-          {
-            "figure": "84%",
-            "text": "of recent projects used low-VOC materials"
-          },
-          {
-            "figure": "67%",
-            "text": "reduction in construction waste on [Client Project X]"
-          },
-          {
-            "figure": "35%",
-            "text": "improvement in energy efficiency for [Client Project Y]"
-          },
-          {
-            "figure": "92%",
-            "text": "of furniture reused on [Client Project Z]"
-          },
-          {
-            "figure": "100%",
-            "text": "of timber sourced from certified sustainable forests"
-          }
-        ]
-      },
       "related": {
         "heading": "Related projects",
-        "projects": ["tenaga-nasional-berhad", "kimberly-clark", "islamic-bank-office"]
+        "projects": ["unilever", "tenaga-nasional-berhad", "kimberly-clark"]
       }
     }
   },
@@ -506,7 +495,6 @@
           "image": { "url": "/images/futurescape/pair-with-laptop.webp", "alt": "" }
         }
       ],
-      "impact": null,
       "related": {
         "heading": "Related projects",
         "projects": ["tenaga-nasional-berhad", "kimberly-clark", "islamic-bank-office"]

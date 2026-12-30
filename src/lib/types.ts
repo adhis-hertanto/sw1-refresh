@@ -299,7 +299,6 @@ export interface TopicPage {
   intro: string;
   gallery: (Media | null)[];
   features: FeatureBlock[];
-  impact: { eyebrow: string | null; heading: string; rows: ImpactRow[] } | null;
   related: { heading: string; projects: ProjectSummary[] } | null;
 }
 
@@ -607,7 +606,6 @@ export interface WPTopicAcf {
   intro: string;
   gallery: (WPMediaRef | null)[];
   features: WPFeatureBlock[];
-  impact: { eyebrow: string; heading: string; rows: { figure: string; text: string }[] } | null;
   /** `projects` holds slugs of related "project" posts. */
   related: { heading: string; projects: string[] } | null;
 }

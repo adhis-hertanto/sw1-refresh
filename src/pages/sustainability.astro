@@ -1,7 +1,6 @@
 ---
-/** Sustainability: overview, image gallery, commitment and materials features, impact, related projects. */
+/** Sustainability: overview, image gallery, commitment, materials and partner features, related projects. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ImpactStats from '@/components/sections/ImpactStats.astro';
 import Overview from '@/components/sections/Overview.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import PortraitGallery from '@/components/sections/PortraitGallery.astro';
@@ -10,7 +9,7 @@ import SplitFeature from '@/components/sections/SplitFeature.astro';
 import { getPage } from '@/lib/content';
 
 const page = await getPage('sustainability');
-const { impact, related } = page;
+const { related } = page;
 ---
 
 <BaseLayout title="Sustainability" description={page.intro}>
@@ -25,7 +24,6 @@ const { impact, related } = page;
   {page.features.map((feature, index) => (
     <SplitFeature feature={feature} reverse={index % 2 === 1} />
   ))}
-  {impact && <ImpactStats id="impact" heading={impact.heading} rows={impact.rows} />}
   {related && (
     <RelatedProjects
       id="sustainability-related"

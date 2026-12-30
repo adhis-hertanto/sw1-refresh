@@ -3,7 +3,7 @@
  * SplitFeature: an image with parallax beside a heading and body copy, stacked on phones with the text
  * first and a 4:5 image below. Side by side the text sets the height, with a fixed gap between heading and
  * body, and the image fills it (never flatter than 5:4 on wide screens, 4:5 on tablets). The body is any mix of paragraphs, a bullet list and a closing
- * line (all optional) and is pinned to the bottom of the column beside the image.
+ * line (all optional; <strong> in a paragraph makes a small heading in the regular weight) and is pinned to the bottom of the column beside the image.
  *
  * Props
  *   feature  FeatureBlock: heading, paragraphs (HTML strings), list, closing, image
@@ -35,7 +35,7 @@ const { heading, paragraphs, list, closing, image } = feature;
       </Heading>
       <div class="flex flex-col lg:max-w-5/6">
         {paragraphs.length > 0 && (
-          <div class="flex flex-col gap-(--size-feature-para-gap)">
+          <div class="flex flex-col gap-(--size-feature-para-gap) [&_strong]:font-regular">
             {paragraphs.map((html) => (
               <Text>
                 <Fragment set:html={html} />
