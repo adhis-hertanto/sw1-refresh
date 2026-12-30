@@ -98,7 +98,10 @@ const fonts = ['HKGrotesk-Light', 'HKGrotesk-Regular'];
           // View transition types are not carried over from the old page: the old page leaves a note
           // (islands/page-transition.ts) when it was at its top, so the header holds still on both sides.
           try {
-            if (sessionStorage.getItem('sw1-header-stays')) transition.types.add('header-stays');
+            if (sessionStorage.getItem('sw1-header-stays')) {
+              transition.types.add('header-stays');
+              root.setAttribute('data-header-stays', ''); // its logo is there already (layout/Header.astro)
+            }
             sessionStorage.removeItem('sw1-header-stays');
           } catch {
             // Storage blocked: the header simply goes with the page.

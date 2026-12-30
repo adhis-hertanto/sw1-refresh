@@ -1,7 +1,7 @@
 ---
 /**
  * MegaMenu: one of the header's drop-down panels, white and as wide as the page. On the header's twelve
- * columns: the menu's name (3), then (9) a small line over the links (both grey), lined up
+ * columns: the menu's name (4), then (8) a small line over the links (both grey), lined up
  * with the nav and in columns of five, and a photo as tall as them, the same size in every menu. It
  * follows the pointed-at or focused link, each photo opening over the last from its centre. Every menu
  * keeps room for five rows, so all are equally tall.
@@ -37,9 +37,9 @@ const { id, label, eyebrow, all, links } = Astro.props;
   class="absolute inset-x-0 top-full max-h-[calc(100svh-100%)] overflow-y-auto border-t border-rule bg-white text-ink"
 >
   <div class="grid grid-cols-12 items-start gap-x-sm px-(--size-margin-page) pt-sm pb-md">
-    <p class="col-span-3 m-0 text-label font-regular text-ink-soft">{label}</p>
-    <div class="col-span-9 grid grid-cols-subgrid">
-      <div class="col-span-6">
+    <p class="col-span-4 m-0 text-label font-regular text-ink-soft">{label}</p>
+    <div class="col-span-8 grid grid-cols-subgrid">
+      <div class="col-span-5">
         {all ? (
           <Link href={all} variant="underlined" class="block w-fit text-label font-regular text-ink-soft">
             {eyebrow}
@@ -48,9 +48,9 @@ const { id, label, eyebrow, all, links } = Astro.props;
         ) : (
           <p class="m-0 text-label font-regular text-ink-soft">{eyebrow}</p>
         )}
-        <ul class="m-0 mt-xs grid list-none grid-flow-col grid-cols-6 grid-rows-[repeat(5,1lh)] gap-x-sm p-0 text-mega-link">
-          {links.map((link, index) => (
-            <li class={index < 5 ? 'col-span-4' : 'col-span-2'}>
+        <ul class="m-0 mt-xs grid list-none grid-flow-col grid-cols-[max-content_max-content] grid-rows-[repeat(5,1lh)] gap-x-xs p-0 text-mega-link">
+          {links.map((link) => (
+            <li>
               <a
                 href={link.href ? withBase(link.href) : undefined}
                 data-mega-row
