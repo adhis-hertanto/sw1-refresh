@@ -240,17 +240,17 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
     margin-top: var(--size-header-logo-drop);
   }
   /* The lines beside the mark: each has a mask that grows from the left, as the text of the page
-     (islands/appear.ts). They wait for the page's own entrance, but not when the header holds still between
+     (islands/appear.ts). They wait for the page's own entrance (on Home for the splash), but not when the header holds still between
      two pages. */
   [data-header-logo] :global(.logo-lines svg) {
     mask: linear-gradient(90deg, #000 calc(100% - 0.5rem), transparent) no-repeat 0 0 / calc(100% + 0.5rem) 100%;
   }
   [data-header]:is([data-solid], [data-away], [data-open]) :global(.logo-lines),
-  :global(html[data-js]:not([data-appear-ready], [data-header-stays])) [data-header] :global(.logo-lines) {
+  :global(html:is([data-js]:not([data-appear-ready], [data-header-stays]), [data-splash='load'])) [data-header] :global(.logo-lines) {
     pointer-events: none;
   }
   [data-header]:is([data-solid], [data-away], [data-open]) :global(.logo-lines svg),
-  :global(html[data-js]:not([data-appear-ready], [data-header-stays])) [data-header] :global(.logo-lines svg) {
+  :global(html:is([data-js]:not([data-appear-ready], [data-header-stays]), [data-splash='load'])) [data-header] :global(.logo-lines svg) {
     mask-size: 0 100%;
   }
   [data-header-logo] :global(:is(path, g)) {
@@ -302,6 +302,7 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
     [data-header]:is([data-solid], [data-away], [data-open]) :global(.logo-lines svg) {
       transition: mask-size var(--duration-fast) var(--ease-standard);
     }
+    :global(html[data-header-stays]:not([data-appear-ready])) [data-header] :global(.logo-lines svg),
     [data-header][data-instant] :is([data-header-logo], :global(.logo-lines svg)) {
       transition: none;
     }
