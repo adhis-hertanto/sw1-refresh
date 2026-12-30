@@ -1,7 +1,7 @@
 ---
 /**
  * TeamGrid: "The Team" heading with the member count, a hairline, then photo, name and role for
- * every team member: 2 across, 3 from 1024px. Photos are 5:4 landscape, as in the approved design deck. Crop new ones to 5:4
+ * every team member: 2 across, 4 from 1024px. Members without a new photo yet show a grey placeholder. Photos are 5:4 landscape, as in the approved design deck. Crop new ones to 5:4
  * (1200x960) with some room above the head. Cards are static (no links or hover).
  * The order is shuffled on every page load (without JavaScript: as given).
  *
@@ -32,7 +32,7 @@ const { members } = Astro.props;
   <Rule class="mt-sm mb-(--size-team-rule-bottom)" />
   <ul data-team-grid class="m-0 page-grid list-none gap-y-(--size-team-row-gap) p-0">
     {members.map((member) => (
-      <li class="col-span-2 min-w-0 sm:col-span-4">
+      <li class="col-span-2 min-w-0 sm:col-span-4 lg:col-span-3">
         <figure class="m-0 flex flex-col gap-(--size-team-caption-gap)">
           <Image
             src={member.photo?.src}
@@ -40,7 +40,8 @@ const { members } = Astro.props;
             height={member.photo?.height}
             alt={member.name}
             ratio="5 / 4"
-            sizes="(min-width: 1024px) 31vw, 50vw"
+            placeholderLabel=""
+            sizes="(min-width: 1024px) 23vw, 50vw"
           />
           <figcaption class="flex flex-col">
             <Text as="span" size="team-name">
