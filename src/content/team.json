@@ -216,20 +216,6 @@
     }
   },
   {
-    "id": 316,
-    "slug": "iqmal",
-    "type": "awsm_team_member",
-    "date": "2026-01-01T00:00:00",
-    "title": {
-      "rendered": "Iqmal"
-    },
-    "acf": {
-      "role": "Interior Designer",
-      "bio": "I love playing football and futsal, and I’m a huge Real Madrid fan. When I’m not on the court or at the park, I’m likely managing my fantasy football team on my console. I’m single — offers via email, please! — and live with my friends in Kuala Lumpur.",
-      "photo": null
-    }
-  },
-  {
     "id": 317,
     "slug": "nazneen",
     "type": "awsm_team_member",
@@ -303,20 +289,6 @@
     }
   },
   {
-    "id": 322,
-    "slug": "alif",
-    "type": "awsm_team_member",
-    "date": "2026-01-01T00:00:00",
-    "title": {
-      "rendered": "Alif"
-    },
-    "acf": {
-      "role": "Project Designer",
-      "bio": "If I’m not relaxing in a coffee shop, you’ll find me zipping around town looking for blues and jazz showcases. I’m also a keen traveller who’s obsessed with Japanese culture and a minimalistic lifestyle!",
-      "photo": null
-    }
-  },
-  {
     "id": 323,
     "slug": "cecilia",
     "type": "awsm_team_member",
@@ -327,20 +299,6 @@
     "acf": {
       "role": "Project Designer",
       "bio": "I have a funny obsession with socks — the brighter, the better! In my free time, I love to paint and take spontaneous trips with friends. I live by one simple rule: “Live life to the fullest!”",
-      "photo": null
-    }
-  },
-  {
-    "id": 324,
-    "slug": "wilson",
-    "type": "awsm_team_member",
-    "date": "2026-01-01T00:00:00",
-    "title": {
-      "rendered": "Wilson"
-    },
-    "acf": {
-      "role": "Project Manager",
-      "bio": "I’m a plastic model enthusiast who pursues perfection in detailing. I graduated in interior design and live in a minimalist home in KL with my wife, two children, and three dogs. My life is simple — Yes & No, or Option 1 & 2 only. Enjoy the simplicity and trust yourself!",
       "photo": null
     }
   },
@@ -369,20 +327,6 @@
     "acf": {
       "role": "Project Manager",
       "bio": "I live with my wife and daughter, and we love having family adventures and planning trips whenever we can. Weekends are for spending time with family and friends. I love almost every sport, but F1, football, and rugby are my top picks. My wife and I also love to cook and explore different cuisines.",
-      "photo": null
-    }
-  },
-  {
-    "id": 327,
-    "slug": "choon-chiok",
-    "type": "awsm_team_member",
-    "date": "2026-01-01T00:00:00",
-    "title": {
-      "rendered": "Choon Chiok"
-    },
-    "acf": {
-      "role": "Head of Commercial",
-      "bio": "Talk less, do more. Work hard, stay humble. I’m a simple man with a wonderful wife and two beautiful daughters — they’re my greatest achievement.",
       "photo": null
     }
   },
@@ -505,20 +449,6 @@
     }
   },
   {
-    "id": 336,
-    "slug": "caylen",
-    "type": "awsm_team_member",
-    "date": "2026-01-01T00:00:00",
-    "title": {
-      "rendered": "Caylen"
-    },
-    "acf": {
-      "role": "Project Designer",
-      "bio": "The introverted extrovert! I love balancing creativity with introspection and spend my free time exploring nature — hiking mountains, diving into new oceans, and living for meaningful connections. On-screen or off, I’m always crafting my next adventure.",
-      "photo": null
-    }
-  },
-  {
     "id": 337,
     "slug": "assila",
     "type": "awsm_team_member",
@@ -557,48 +487,6 @@
     "acf": {
       "role": "Senior Commercial Executive",
       "bio": "My mood is powered by caffeine and my soul recharged by island hopping. When I’m not chained to my desk, you’ll find me in the kitchen whipping up culinary masterpieces for my nearest and dearest. These days, my superpower is falling asleep at a reasonable hour — truly living the dream!",
-      "photo": null
-    }
-  },
-  {
-    "id": 340,
-    "slug": "shahrul",
-    "type": "awsm_team_member",
-    "date": "2026-01-01T00:00:00",
-    "title": {
-      "rendered": "Shahrul"
-    },
-    "acf": {
-      "role": "Resident ID",
-      "bio": "Rooted in Javanese heritage and driven by the hustle, I’m an Interior Design Inspector of Work with hands-on site experience. I connect creative vision with precise execution, paying close attention to details others might overlook. For me, it’s more than building — it’s about shaping spaces with structure, soul, and intention.",
-      "photo": null
-    }
-  },
-  {
-    "id": 341,
-    "slug": "hans",
-    "type": "awsm_team_member",
-    "date": "2026-01-01T00:00:00",
-    "title": {
-      "rendered": "Hans"
-    },
-    "acf": {
-      "role": "Site Supervisor",
-      "bio": "Part-time mermaid and flavour chaser, full-time creator of fabulous artwork. Whether diving into the deep blue or diving into deadlines, I’m always up for a wild challenge — because you only live once.",
-      "photo": null
-    }
-  },
-  {
-    "id": 342,
-    "slug": "emily",
-    "type": "awsm_team_member",
-    "date": "2026-01-01T00:00:00",
-    "title": {
-      "rendered": "Emily"
-    },
-    "acf": {
-      "role": "Senior Interior Designer",
-      "bio": "An introverted designer who needs a matcha latte to start the day. Not a morning person, but I make up for it with evening pilates and indoor cycling sessions — that’s when my creativity truly flows.",
       "photo": null
     }
   },
@@ -670,7 +558,7 @@
       "rendered": "Fatin"
     },
     "acf": {
-      "role": "Studio & FFE Manager",
+      "role": "Business Development",
       "bio": "A sweet-toothed creative soul with a love for life’s simple joys — the rhythm of the ocean, glowing skies, comforting coffee, and inspiring art. My love for detail and beautiful things, inspired by my late Tokwan and my Mak, has turned a childhood spark into a lifelong devotion to design.",
       "photo": null
     }
@@ -712,12 +600,40 @@
       "rendered": "Syahmi"
     },
     "acf": {
-      "role": "—",
+      "role": "Interior Designer",
       "bio": "",
       "photo": {
         "url": "/images/studio/syahmi.webp",
         "alt": "Syahmi"
       }
+    }
+  },
+  {
+    "id": 351,
+    "slug": "husiani",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Husiani"
+    },
+    "acf": {
+      "role": "Commercial Assistant",
+      "bio": "",
+      "photo": null
+    }
+  },
+  {
+    "id": 352,
+    "slug": "amira",
+    "type": "awsm_team_member",
+    "date": "2026-01-01T00:00:00",
+    "title": {
+      "rendered": "Amira"
+    },
+    "acf": {
+      "role": "Interior Designer",
+      "bio": "",
+      "photo": null
     }
   }
 ]
