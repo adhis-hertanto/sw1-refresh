@@ -239,7 +239,7 @@ html[data-night] main {
   --color-ink: #ffffff;
   --color-page: #000000;
   --color-card: #141414;
-  --color-stage-name: #6b6b6b;
+  --color-stage-name: #404040;
   --color-grey-50: #000000;
   --color-grey-100: #2a2a2a;
   --color-placeholder-light: #1c1c1c;
@@ -248,7 +248,7 @@ html[data-night] main {
   --color-ink-soft: rgb(255 255 255 / 0.64);
   --color-ink-faint: rgb(255 255 255 / 0.58);
   --color-rule: rgb(255 255 255 / 0.2);
-  --color-grid: rgb(255 255 255 / 0.1);
+  --color-grid: rgb(255 255 255 / 0.05);
 }
 html[data-night] main :is(dialog, [role='dialog']) {
   --color-ink: #000000;
