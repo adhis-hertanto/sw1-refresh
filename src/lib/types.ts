@@ -150,11 +150,6 @@ export interface SiteSettings {
  * Pages (copy that belongs to a single page)
  * ------------------------------------------------------------------------- */
 
-export interface ImpactRow {
-  figure: string;
-  text: string;
-}
-
 export interface FeatureBlock {
   heading: string;
   /** Paragraphs as HTML strings. */
@@ -319,7 +314,6 @@ export interface CapabilitiesPage {
 
 export interface ServiceTemplateCopy {
   overviewEyebrow: string | null;
-  methodologyEyebrow: string | null;
   methodologyHeading: string;
   relatedHeading: string;
 }
@@ -629,7 +623,6 @@ export interface WPInsightsAcf {
 
 export interface WPServiceTemplateAcf {
   overview_eyebrow: string;
-  methodology_eyebrow: string;
   methodology_heading: string;
   related_heading: string;
 }

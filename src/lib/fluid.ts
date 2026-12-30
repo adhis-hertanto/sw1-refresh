@@ -50,7 +50,6 @@ export interface TypeStep {
  */
 export const typeScale = {
   ghost: { size: [120, 260], lineHeight: [120, 260], tracking: [-3, -8], weight: 400 },
-  'numeral-lg': { size: [56, 96], lineHeight: [56, 88], tracking: [-1, -2], weight: 500 },
   display: { size: [44, 72], lineHeight: [48, 76], tracking: [-1, -1.5], weight: 400 },
   'home-title': { size: [36, 72], lineHeight: [40, 76], tracking: [-0.75, -1.5], weight: 400 },
   'hero-title': { size: [42, 112], lineHeight: [46, 112], tracking: [-1.25, -3.5], weight: 400 },
@@ -170,8 +169,6 @@ export const sizeScale = {
   'play-gap': [8, 10],
   'splash-frame': [240, 360],
   'block-gap': [32, 56],
-  'row-top': [20, 28],
-  'row-head-gap': [20, 32],
   'story-row-top': [40, 88],
   'cert-list-top': [32, 72],
   'cert-row-pad': [22, 36],

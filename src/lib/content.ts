@@ -490,7 +490,6 @@ const pageMappers: { [K in PageSlug]: PageMapper<K> } = {
 
   'service-template': (acf) => ({
     overviewEyebrow: orNull(acf.overview_eyebrow),
-    methodologyEyebrow: orNull(acf.methodology_eyebrow),
     methodologyHeading: acf.methodology_heading,
     relatedHeading: acf.related_heading,
   }),

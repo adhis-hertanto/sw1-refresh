@@ -23,10 +23,6 @@ const { slug } = Astro.params;
 const service = slug ? await getService(slug) : undefined;
 if (!service) throw new Error(`Unknown service: ${slug}`);
 const template = await getPage('service-template');
-const steps = service.methodology.map((text, index) => ({
-  figure: String(index + 1).padStart(2, '0'),
-  text,
-}));
 ---
 
 <BaseLayout title={service.pageTitle} description={service.oneLiner}>
@@ -45,13 +41,8 @@ const steps = service.methodology.map((text, index) => ({
   {service.gallery.length > 0 && (
     <PortraitGallery id="service-gallery" label="Service images" images={service.gallery} />
   )}
-  {steps.length > 0 && (
-    <NumberedRows
-      id="methodology"
-      eyebrow={template.methodologyEyebrow}
-      heading={template.methodologyHeading}
-      rows={steps}
-    />
+  {service.methodology.length > 0 && (
+    <NumberedRows id="methodology" heading={template.methodologyHeading} items={service.methodology} />
   )}
   <RelatedProjects
     id="service-related"
