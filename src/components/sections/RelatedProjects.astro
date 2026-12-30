@@ -3,7 +3,7 @@
  * RelatedProjects: "Related projects" heading with a "View all projects" button (the standard
  * light grey one), a hairline rule, then up to three project cards. From 1024px the cards sit in one row
  * in a 2:1:1 grid and the button shares the heading row; below that the first card spans the full
- * width, the other two sit side by side and the button comes last, centred on phones. Cards are the shared ProjectCard
+ * width, the other two sit side by side (two cards alone share the row equally) and the button comes last, centred on phones. Cards are the shared ProjectCard
  * (the project's main image); they link to /projects/<slug>. Renders nothing without projects.
  *
  * Props
@@ -53,14 +53,20 @@ const shown = projects.slice(0, 3);
             <div
               class:list={[
                 'min-w-0',
-                index === 0
-                  ? 'col-span-4 sm:col-span-8 lg:col-span-6'
-                  : 'col-span-2 sm:col-span-4 lg:col-span-3',
+                shown.length === 2
+                  ? 'col-span-4 lg:col-span-6'
+                  : index === 0
+                    ? 'col-span-4 sm:col-span-8 lg:col-span-6'
+                    : 'col-span-2 sm:col-span-4 lg:col-span-3',
               ]}
             >
               <ProjectCard
                 project={project}
-                sizes={index === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'}
+                sizes={
+                  index === 0 || shown.length === 2
+                    ? '(min-width: 1024px) 50vw, 100vw'
+                    : '(min-width: 1024px) 25vw, 50vw'
+                }
               />
             </div>
           ))}

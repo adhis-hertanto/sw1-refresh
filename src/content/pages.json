@@ -341,15 +341,6 @@
             "url": "/images/join/people/aliya.webp",
             "alt": ""
           }
-        },
-        {
-          "quote": "With the right mentors and a solid support system, six years at SW1 has felt like real growth, not just work.",
-          "name": "Alif",
-          "role": "Project Designer",
-          "photo": {
-            "url": "/images/join/people/alif.webp",
-            "alt": ""
-          }
         }
       ],
       "social_handle": "@sw1solutions",
@@ -446,7 +437,7 @@
       ],
       "related": {
         "heading": "Related projects",
-        "projects": ["unilever", "tenaga-nasional-berhad", "kimberly-clark"]
+        "projects": ["unilever", "tenaga-nasional-berhad"]
       }
     }
   },
