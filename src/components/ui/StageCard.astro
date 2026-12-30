@@ -3,7 +3,7 @@
  * StageCard: one floating photo of a scroll stage (Home's All Projects, Join Us' intro), as a list item.
  * It holds a single element, the card itself, which fills it. Live, islands/float-stage.ts moves it up
  * the panel and marks it data-revealed, which scales it up from nothing. While one card is
- * hovered or focused, the other cards fade back; on hover they also shrink.
+ * hovered or focused, the other cards fade back; on hover they also shrink, and a card that is a link grows.
  *
  * It must sit inside [data-stage] > [data-stage-pin], which sets the unit --u its size is drawn in.
  *
@@ -76,6 +76,10 @@ const { style, hideOnPhone, hideOnDesktop } = layOutCard(spots, photo);
       [data-stage-card][data-revealed]
       > :global(:not(:hover)) {
       scale: 0.8;
+    }
+    /* A card that is a link grows while the others shrink. */
+    [data-stage-card][data-revealed] > :global(a:hover) {
+      scale: 1.12;
     }
   }
 </style>

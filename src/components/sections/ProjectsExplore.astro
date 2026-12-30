@@ -3,8 +3,8 @@
  * ProjectsExplore: the Explore view of /projects. A full-viewport, infinitely pannable
  * canvas: light grey ground with a hairline grid, the large ghost "Projects" title and
  * every project card scattered over it, each photo in its own proportions. The explore-canvas island pans it (drag or
- * touch, gliding on when let go, and arrow keys; not the wheel), repeats the tile so the canvas never ends, dims and shrinks the other cards on
- * hover and shows its title in the red site cursor, which between the cards is a hand with "Drag" under it. Cards scale up from nothing as they come into
+ * touch, gliding on when let go, and arrow keys; not the wheel), repeats the tile so the canvas never ends, grows the hovered card while the others dim and
+ * shrink and shows its title in the red site cursor, which between the cards is a hand with "Drag" under it. Cards scale up from nothing as they come into
  * view and drift slightly with the mouse, like Home's projects stage. The
  * "Drag to explore" sits at the bottom right, level with the view toggle (centred above it on phones), in front of the
  * photos: black over light, white over dark. The hovered card steps through the case study's other photos (islands/project-photos.ts).
@@ -163,6 +163,9 @@ const hintLayers = ['grey', 'invert', 'burn', 'dodge'] as const;
       [data-explore-card][data-revealed]:not([data-active])
       [data-explore-frame] {
       scale: 0.8;
+    }
+    [data-explore-card][data-revealed][data-active] [data-explore-frame] {
+      scale: 1.12;
     }
     /* The tile was moved to another place on the canvas: take on the state there without animating. */
     [data-explore-tile][data-snap] [data-explore-frame] {

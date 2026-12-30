@@ -6,6 +6,8 @@
  * rows vary: on tablets every third card (a wide card, then a pair); on desktop a repeating
  * run of 14 cards with the 1st and 10th wide (rows of 2+1+1, 1+1+1+1, 1+1+2, 1+1+1+1).
  *
+ * Hovering a card makes its photo grow while the other photos shrink and fade back.
+ *
  * Every card is in the HTML, so the page needs no JavaScript.
  *
  * Props
@@ -53,6 +55,7 @@ const items = projects.map((project, index) => {
     </Heading>
     <ul
       role="list"
+      data-projects-grid
       class="m-0 mb-(--size-grid-row-gap) page-grid list-none items-start gap-y-(--size-grid-row-gap) p-0"
     >
       {items.map((item) => (
@@ -63,3 +66,24 @@ const items = projects.map((project, index) => {
     </ul>
   </Container>
 </section>
+
+<style>
+  [data-projects-grid] :global([data-project-photos]) {
+    transition:
+      scale 0.9s var(--ease-out-expo),
+      opacity var(--duration-base) var(--ease-out);
+  }
+  @media (hover: hover) {
+    [data-projects-grid]:has(:global(a:hover)) :global(a:not(:hover) [data-project-photos]) {
+      opacity: 0.45;
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-projects-grid]:has(:global(a:hover)) :global(a:not(:hover) [data-project-photos]) {
+      scale: 0.94;
+    }
+    [data-projects-grid] :global(a:hover [data-project-photos]) {
+      scale: 1.04;
+    }
+  }
+</style>
