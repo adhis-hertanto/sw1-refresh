@@ -6,6 +6,7 @@
  * and swings up around a corner as the page scrolls, like Who we are on Home (islands/who-track.ts). Here the
  * eyebrow, hairline and heading stay on screen with the cards, so the cards take the height that is left.
  * The ground fades from the white of the section above to light grey, which it has reached behind the cards.
+ * While the section is on screen the page is black and the cards dark grey (islands/night.ts).
  * Without JavaScript or with reduced motion the cards are a normal row that scrolls sideways.
  * On hover the card turns red with white text through a round mask that follows the mouse, like the buttons
  * (islands/hover-fill); the red cursor dot steps aside.
@@ -36,8 +37,9 @@ const lines = heading.split('\n');
 ---
 
 <section
+  data-night
   aria-labelledby="about-values-title"
-  class="overflow-x-clip bg-[linear-gradient(to_bottom,var(--color-white),var(--color-grey-50)_26rem)] pt-4xl pb-4xl text-ink"
+  class="overflow-x-clip bg-[linear-gradient(to_bottom,var(--color-page),var(--color-grey-50)_26rem)] pt-4xl pb-4xl text-ink"
 >
   <div data-who-outer>
     <div data-who-frame data-who-whole class="stage:sticky">
@@ -70,7 +72,7 @@ const lines = heading.split('\n');
                 data-appear-reveal
                 data-cursor-hide
                 data-scroll-hover-card
-                class="group relative grid h-full min-h-(--card-height) grid-cols-5 grid-rows-[auto_1fr] items-baseline gap-x-sm gap-y-md bg-white p-md"
+                class="group relative grid h-full min-h-(--card-height) grid-cols-5 grid-rows-[auto_1fr] items-baseline gap-x-sm gap-y-md bg-card p-md"
               >
                 <p aria-hidden="true" class="m-0 text-project-body text-ink-faint">
                   {String(index + 1).padStart(2, '0')}

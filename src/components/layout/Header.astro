@@ -218,6 +218,19 @@ const button = 'cursor-pointer border-0 bg-transparent p-0 text-inherit';
       backdrop-filter: none;
     }
   }
+  /* Over a night section (islands/night.ts) the glass is black with white text. */
+  :global(html[data-night]) [data-header][data-solid]:not([data-open]) {
+    --logo-frame: var(--color-white);
+    --logo-letters: var(--color-white);
+    color: var(--color-white);
+  }
+  :global(html[data-night]) [data-header][data-solid]:not([data-open]) [data-header-bar] {
+    background-color: rgb(0 0 0 / 0.6);
+    box-shadow: none;
+    @media (prefers-reduced-transparency: reduce) {
+      background-color: var(--color-black);
+    }
+  }
   :global(html[data-js]) [data-header] {
     position: fixed;
   }

@@ -32,6 +32,13 @@
   /* Colour */
   --color-ink: #000000;
   --color-white: #ffffff;
+  --color-black: #000000; /* scrims and labels on photos: stays black where ink turns white (night) */
+  /* The page's ground, cards on grey, Home's stage title and the grid lines. With ink, the greys and the
+     rule they change in a night section (styles/global.css, islands/night.ts). */
+  --color-page: #ffffff;
+  --color-card: #ffffff;
+  --color-stage-name: #ffffff;
+  --color-grid: rgb(0 0 0 / 0.06);
   --color-grey-50: #f7f7f7;
   --color-grey-75: #f1f1f1;
   --color-grey-100: #ebebeb;

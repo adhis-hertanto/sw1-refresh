@@ -150,6 +150,123 @@
 }
 
 /*
+ * Night: while a [data-night] section is on screen (islands/night.ts sets <html data-night>) the whole page
+ * turns black and back. Only the colour variables change, on <main>; they are registered as colours so
+ * they can fade, and everything drawn with them fades along. Dialogs keep the light colours.
+ */
+@property --color-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000000;
+}
+@property --color-page {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --color-card {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --color-stage-name {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --color-grey-50 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f7f7f7;
+}
+@property --color-grey-100 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ebebeb;
+}
+@property --color-placeholder-light {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e5e5e5;
+}
+@property --color-ink-muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(0 0 0 / 0.64);
+}
+@property --color-ink-body {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(0 0 0 / 0.72);
+}
+@property --color-ink-soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(0 0 0 / 0.6);
+}
+@property --color-ink-faint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(0 0 0 / 0.58);
+}
+@property --color-rule {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(0 0 0 / 0.1);
+}
+@property --color-grid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(0 0 0 / 0.06);
+}
+html[data-js] main {
+  transition:
+    --color-ink 0.7s var(--ease-standard),
+    --color-page 0.7s var(--ease-standard),
+    --color-card 0.7s var(--ease-standard),
+    --color-stage-name 0.7s var(--ease-standard),
+    --color-grey-50 0.7s var(--ease-standard),
+    --color-grey-100 0.7s var(--ease-standard),
+    --color-placeholder-light 0.7s var(--ease-standard),
+    --color-ink-muted 0.7s var(--ease-standard),
+    --color-ink-body 0.7s var(--ease-standard),
+    --color-ink-soft 0.7s var(--ease-standard),
+    --color-ink-faint 0.7s var(--ease-standard),
+    --color-rule 0.7s var(--ease-standard),
+    --color-grid 0.7s var(--ease-standard);
+}
+html[data-night] main {
+  --color-ink: #ffffff;
+  --color-page: #000000;
+  --color-card: #141414;
+  --color-stage-name: #6b6b6b;
+  --color-grey-50: #000000;
+  --color-grey-100: #2a2a2a;
+  --color-placeholder-light: #1c1c1c;
+  --color-ink-muted: rgb(255 255 255 / 0.72);
+  --color-ink-body: rgb(255 255 255 / 0.86);
+  --color-ink-soft: rgb(255 255 255 / 0.64);
+  --color-ink-faint: rgb(255 255 255 / 0.58);
+  --color-rule: rgb(255 255 255 / 0.2);
+  --color-grid: rgb(255 255 255 / 0.1);
+}
+html[data-night] main :is(dialog, [role='dialog']) {
+  --color-ink: #000000;
+  --color-page: #ffffff;
+  --color-card: #ffffff;
+  --color-stage-name: #ffffff;
+  --color-grey-50: #f7f7f7;
+  --color-grey-100: #ebebeb;
+  --color-placeholder-light: #e5e5e5;
+  --color-ink-muted: rgb(0 0 0 / 0.64);
+  --color-ink-body: rgb(0 0 0 / 0.72);
+  --color-ink-soft: rgb(0 0 0 / 0.6);
+  --color-ink-faint: rgb(0 0 0 / 0.58);
+  --color-rule: rgb(0 0 0 / 0.1);
+  --color-grid: rgb(0 0 0 / 0.06);
+}
+
+/*
  * Hover look of the buttons: a round mask centred on the mouse (islands/hover-fill.ts) that grows over the
  * whole button. Only its radius eases, so the centre can follow the mouse without lag. 142% reaches the far
  * corner from any point.

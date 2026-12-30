@@ -1,8 +1,8 @@
 ---
 /**
  * ProjectsStage: the "All Projects" scroll stage. A screen-tall panel with the title centred
- * in white, over the light grey grid of the Projects Explore canvas. The grid scrolls with the page
- * and melds into its neighbours: it fades from white at the top and, at the bottom, its lines fade
+ * over the light grey grid of the Projects Explore canvas. The grid scrolls with the page
+ * (while it is on screen the page is black and the title a quiet grey: islands/night.ts) and melds into its neighbours: it fades from white at the top and, at the bottom, its lines fade
  * into the plain light grey that Who we are opens on. Over it, 15 project thumbnails (each project's own main image, in its own shape) that rise from the bottom edge,
  * scaling up from nothing, at two different speeds, so they drift past the title. The title links to the
  * projects page: on hover or focus it turns red, a line draws out under it and an arrow slides in beside it.
@@ -126,11 +126,11 @@ const items = cards.flatMap((card) => {
 });
 ---
 
-<div data-stage class="relative isolate bg-grey-50 stage:h-[330svh] lg:stage:h-[400svh]">
+<div data-stage data-night class="relative isolate bg-grey-50 stage:h-[330svh] lg:stage:h-[400svh]">
   <GridGround />
   <span
     aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 top-0 h-[40svh] bg-linear-to-b from-white to-white/0"
+    class="pointer-events-none absolute inset-x-0 top-0 h-[40svh] bg-linear-to-b from-page to-page/0"
   ></span>
   <span
     aria-hidden="true"
@@ -144,7 +144,7 @@ const items = cards.flatMap((card) => {
     <h2
       data-stage-title
       id="home-all-projects"
-      class="absolute top-1/2 left-1/2 z-2 m-0 -translate-x-1/2 -translate-y-1/2 text-stage-title whitespace-nowrap text-white"
+      class="absolute top-1/2 left-1/2 z-2 m-0 -translate-x-1/2 -translate-y-1/2 text-stage-title whitespace-nowrap text-stage-name"
     >
       {href ? (
         <a href={withBase(href)} data-appear-words class="relative block">

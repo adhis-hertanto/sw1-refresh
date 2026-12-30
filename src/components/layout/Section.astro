@@ -6,6 +6,7 @@ import Container from './Container.astro';
  * Content goes inside a Container (added automatically unless `contained={false}`).
  *
  * tone    white | grey (#F7F7F7) | black
+ * night   the page fades to black while the section is on screen (islands/night.ts)
  * top / bottom  vertical padding steps from the fluid spacing scale:
  *   none 0 · sm 72→32 · md 96→48 · lg 120→56 · xl 160→72 · page 200→128 (pages with no hero)
  *   section 72→120 (below a hero) · grid 64→120 (below a gallery, grid or feature)
@@ -17,6 +18,7 @@ interface Props {
   tone?: 'white' | 'grey' | 'black';
   top?: Space;
   bottom?: Space;
+  night?: boolean;
   contained?: boolean;
   as?: 'section' | 'div' | 'article' | 'aside';
   id?: string;
@@ -29,6 +31,7 @@ const {
   tone = 'white',
   top = 'lg',
   bottom = 'md',
+  night = false,
   contained = true,
   as: Tag = 'section',
   id,
@@ -61,13 +64,14 @@ const pb: Record<Space, string> = {
   grid: 'pb-(--size-grid-bottom)',
   margin: 'pb-(--size-margin-page)',
 };
-const tones = { white: 'bg-white text-ink', grey: 'bg-grey-50 text-ink', black: 'bg-ink text-white' };
+const tones = { white: 'bg-page text-ink', grey: 'bg-grey-50 text-ink', black: 'bg-ink text-white' };
 ---
 
 <Tag
   id={id}
   aria-labelledby={labelledby}
   aria-label={label}
+  data-night={night ? '' : undefined}
   data-tone={tone === 'black' ? 'dark' : undefined}
   class:list={[tones[tone], pt[top], pb[bottom], className]}
 >

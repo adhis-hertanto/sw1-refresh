@@ -125,7 +125,7 @@ const fonts = ['HKGrotesk-Light', 'HKGrotesk-Regular'];
       Skip to content
     </a>
     <Header current={current} tone={headerTone} />
-    <main id="main" class="flex-1 bg-white">
+    <main id="main" class="flex-1 bg-page">
       <slot />
     </main>
     {footer && (
@@ -137,11 +137,13 @@ const fonts = ['HKGrotesk-Light', 'HKGrotesk-Regular'];
     <script>
       import { initAppear } from '@/islands/appear';
       import { initFooterCurtain } from '@/islands/footer-curtain';
+      import { initNight } from '@/islands/night';
       import { initPageTransition } from '@/islands/page-transition';
       import { initScrollNext } from '@/islands/scroll-next';
       import { initSlowScroll } from '@/islands/slow-scroll';
       initFooterCurtain();
       initAppear();
+      initNight();
       initPageTransition();
       initSlowScroll();
       initScrollNext();
