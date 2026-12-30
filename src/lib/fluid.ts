@@ -167,7 +167,7 @@ export const sizeScale = {
   'play-square': [26, 34],
   'play-icon': [11, 14],
   'play-gap': [8, 10],
-  'splash-frame': [240, 360],
+  'splash-logo': [88, 128],
   'block-gap': [32, 56],
   'story-row-top': [40, 88],
   'cert-list-top': [32, 72],

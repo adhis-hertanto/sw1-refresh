@@ -19,7 +19,7 @@ const [home, projects, services] = await Promise.all([getPage('home'), getProjec
 
 <BaseLayout description={home.projects.body}>
   <SplashBoot slot="head" />
-  <Splash hero={home.hero.image} />
+  <Splash />
   <HomeHero title={home.hero.title} image={home.hero.image} />
   <ProjectsIntro heading={home.projects.heading} body={home.projects.body} video={home.hero.image} film={home.projects.film} />
   <ProjectsStage projects={projects} title={home.projects.cta.label} href={home.projects.cta.href} />

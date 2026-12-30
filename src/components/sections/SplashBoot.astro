@@ -1,11 +1,12 @@
 ---
 /**
- * SplashBoot: the tiny inline script that decides, before first paint, whether the Home intro
- * splash plays. Goes in BaseLayout's head slot. It sets two flags on <html>:
+ * SplashBoot: the tiny inline script that decides, before first paint, whether the Home loader plays. Goes in
+ * BaseLayout's head slot. It sets two flags on <html>:
  *   data-js      JavaScript is running (lets the pinned Home stage and other enhancements opt in).
- *   data-splash  "load" when the splash will play. Hides the header pill and locks scroll via CSS
- *                so there is no flash; src/islands/splash.ts takes over from here.
- * The splash plays once per browser session and never under prefers-reduced-motion.
+ *   data-splash  "load" when the loader will play. Hides the header and locks scroll via CSS so there is no
+ *                flash; src/islands/splash.ts takes over from here.
+ * It plays on a visitor's first arrival, then not again for 30 days in the same browser. Never for someone who
+ * comes to Home from another page of the site, nor under prefers-reduced-motion.
  * A safety timer drops the flag if the island never starts, so content can't stay hidden.
  */
 ---
@@ -15,15 +16,17 @@
     const root = document.documentElement;
     root.setAttribute('data-js', '');
     try {
+      const seen = Number(window.localStorage.getItem('sw1-loader-seen'));
+      if (Date.now() - seen < 30 * 24 * 60 * 60 * 1000) return;
+      window.localStorage.setItem('sw1-loader-seen', String(Date.now()));
+      if (document.referrer.startsWith(window.location.origin + '/')) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (window.sessionStorage.getItem('sw1-splash-seen')) return;
-      window.sessionStorage.setItem('sw1-splash-seen', '1');
     } catch {
       return;
     }
     root.setAttribute('data-splash', 'load');
     window.setTimeout(function () {
       root.removeAttribute('data-splash');
-    }, 12000);
+    }, 6000);
   })();
 </script>

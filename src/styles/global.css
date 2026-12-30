@@ -421,11 +421,11 @@ html[data-night] main :is(dialog, [role='dialog']) {
     outline-color: var(--color-white);
   }
 
-  /* Intro splash: page is locked and the root shows the loader's grey behind any scrollbar gutter */
-  html[data-splash] {
+  /* Intro splash: page is locked and the root shows the loader's white behind any scrollbar gutter */
+  html[data-splash='load'] {
     overflow: hidden;
     scrollbar-gutter: stable;
-    background: var(--color-grey-50);
+    background: var(--color-white);
   }
 
   ::selection {

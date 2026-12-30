@@ -77,7 +77,7 @@ const CLEAN_UP_AFTER = 150;
 const ROOT_MARGIN = '0px 0px -8% 0px';
 const REVEAL_MARGIN = '0px 0px -12% 0px';
 
-/** Arriving from an expanded card, the hero image is already on screen (islands/card-expand.ts). */
+/** Arriving from an expanded card (islands/card-expand.ts) or under Home's loader, the hero image is there already. */
 const ARRIVED = '[data-hero-media]';
 
 const SKIP =
@@ -303,7 +303,7 @@ function setUp(): void {
     return;
   }
 
-  const arrived = root.hasAttribute('data-card-arrival');
+  const arrived = root.hasAttribute('data-card-arrival') || root.hasAttribute('data-splash');
   const items: Item[] = [];
   const byElement = new Map<Element, Item>();
   try {

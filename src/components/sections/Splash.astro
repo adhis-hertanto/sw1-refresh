@@ -1,62 +1,52 @@
 ---
 /**
- * Splash: the Home intro overlay. On a light grey ground, a small landscape frame in the centre with
- * "Loading" and a counter above it. As the counter runs from 0 to 100, project photos open one over the other
- * from the centre of the frame; the last one is the hero's image, the first frame of its video. The frame then
- * grows to the hero's full size and the overlay fades out, so the hero's text and the header come in on top.
+ * Splash: the Home loader. The full logo in the middle of a white screen: the mark fades in, the lines beside it
+ * are wiped in one after another as in the header (layout/Header.astro), then the screen fades away over the
+ * page. Nothing travels. The motion is CSS and starts with the first paint; src/islands/splash.ts ends it.
  *
- * The overlay is hidden unless SplashBoot flagged <html data-splash>, so the page renders
- * normally without JavaScript. src/islands/splash.ts drives it and starts loading the photos, so they are
- * only downloaded when it plays. This file holds the structure and the static styling only.
+ * Hidden unless SplashBoot flagged <html data-splash>, so the page renders normally without JavaScript.
  * Purely decorative: aria-hidden.
- *
- * Props
- *   hero  The hero's image.
  */
-import Image from '@/components/ui/Image.astro';
-import type { Media } from '@/lib/types';
-
-interface Props {
-  hero: Media | null;
-}
-
-const { hero } = Astro.props;
-/** Small 3:2 copies of six project photos (public/images/loader). */
-const photos = [1, 2, 3, 4, 5, 6].map((number) => ({
-  src: `/images/loader/${number}.webp`,
-  width: 840,
-  height: 560,
-}));
-const layers = hero ? [...photos, hero] : photos;
+import Logo from '@/components/ui/Logo.astro';
+import LogoLines from '@/components/ui/LogoLines.astro';
 ---
 
 <div
   data-splash-overlay
   data-appear-skip
   aria-hidden="true"
-  class="fixed inset-0 z-(--z-splash) hidden splash:block"
+  class="fixed inset-0 z-(--z-splash) hidden place-items-center bg-white splash:grid"
 >
-  <div class="absolute inset-0 grid place-items-center bg-grey-50">
-    <div class="relative aspect-3/2 w-(--size-splash-frame)">
-      <p
-        data-splash-label
-        class="absolute inset-x-0 bottom-full m-0 flex justify-between pb-2xs text-body-sm font-regular text-ink"
-      >
-        <span>Loading</span>
-        <span data-splash-counter class="tabular-nums">
-          0
-        </span>
-      </p>
-      <div data-splash-frame class="absolute inset-0 overflow-hidden">
-        {layers.map(({ src, width, height }) => (
-          <div data-splash-layer class="absolute inset-0 [clip-path:inset(50%)]">
-            <Image src={src} width={width} height={height} alt="" fill sizes="100vw" />
-          </div>
-        ))}
-      </div>
-    </div>
+  {/* As wide as the whole logo (339:113), so mark and lines are centred together. */}
+  <div class="relative w-[calc(3*var(--logo-size))]" data-splash-logo>
+    <Logo variant="header" size="var(--logo-size)" />
+    <LogoLines />
   </div>
 </div>
+
+<style>
+  [data-splash-logo] {
+    --logo-size: var(--size-splash-logo);
+    --logo-frame: var(--color-logo-red);
+    --logo-letters: var(--color-logo-ink);
+    animation: splash-in 0.4s var(--ease-standard) backwards;
+  }
+  [data-splash-logo] :global(.logo-lines svg) {
+    mask: linear-gradient(90deg, #000 calc(100% - 0.5rem), transparent) no-repeat 0 0 / calc(100% + 0.5rem)
+      100%;
+    animation: splash-line 0.8s var(--ease-in-out) calc(0.3s + var(--line) * 0.13s) backwards;
+  }
+  @keyframes splash-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes splash-line {
+    from {
+      mask-size: 0 100%;
+    }
+  }
+</style>
 
 <script>
   import { initSplash } from '@/islands/splash';
