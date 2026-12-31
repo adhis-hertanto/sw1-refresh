@@ -7,7 +7,7 @@
       "rendered": "Home"
     },
     "acf": {
-      "hero_title": "We make spaces that work the way you do",
+      "hero_title": "We make spaces work the way you do",
       "hero_image": {
         "url": "/images/home/hero.webp",
         "alt": "",
@@ -402,7 +402,7 @@
             "Collaborating with clients, vendors, and teams to raise the bar"
           ],
           "closing": "Our approach is practical, transparent, and always evolving. We don’t claim perfection — but we’re serious about progress.",
-          "image": { "url": "/images/sustainability/lobby-man-walking.webp", "alt": "" }
+          "image": { "url": "/images/sustainability/unilever-window-booth.webp", "alt": "Window booth at Unilever Kuala Lumpur with a woman working on a laptop" }
         },
         {
           "heading": "Materials & Methods",

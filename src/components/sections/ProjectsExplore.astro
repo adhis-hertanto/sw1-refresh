@@ -99,7 +99,7 @@ const hintLayers = ['grey', 'invert', 'burn', 'dodge'] as const;
                   alt=""
                   placeholderLabel=""
                   fill
-                  sizes="(min-width: 640px) 340px, 160px"
+                  sizes="(min-width: 640px) 440px, 160px"
                 />
               </div>
             </div>
@@ -165,7 +165,10 @@ const hintLayers = ['grey', 'invert', 'burn', 'dodge'] as const;
       scale: 0.8;
     }
     [data-explore-card][data-revealed][data-active] [data-explore-frame] {
-      scale: 1.12;
+      scale: 1.3;
+    }
+    [data-explore-card][data-active] {
+      z-index: 1;
     }
     /* The tile was moved to another place on the canvas: take on the state there without animating. */
     [data-explore-tile][data-snap] [data-explore-frame] {

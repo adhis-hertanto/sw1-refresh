@@ -1555,10 +1555,6 @@
     "width": 1920,
     "height": 933
   },
-  "/images/sustainability/lobby-man-walking.webp": {
-    "width": 720,
-    "height": 900
-  },
   "/images/sustainability/material-samples-book.webp": {
     "width": 576,
     "height": 720
@@ -1570,5 +1566,9 @@
   "/images/sustainability/unilever-moss-wall.webp": {
     "width": 1040,
     "height": 1333
+  },
+  "/images/sustainability/unilever-window-booth.webp": {
+    "width": 1920,
+    "height": 1280
   }
 }

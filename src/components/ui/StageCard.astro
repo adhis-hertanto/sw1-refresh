@@ -79,7 +79,10 @@ const { style, hideOnPhone, hideOnDesktop } = layOutCard(spots, photo);
     }
     /* A card that is a link grows while the others shrink. */
     [data-stage-card][data-revealed] > :global(a:hover) {
-      scale: 1.12;
+      scale: 1.3;
+    }
+    [data-stage-card][data-revealed]:has(> :global(a:hover)) {
+      z-index: 5;
     }
   }
 </style>
