@@ -7,6 +7,7 @@
  * A click grows the photo into the full-bleed hero of its page (islands/card-expand.ts).
  *
  * The photos take the height that is left, up to a set shape; on taller screens the room goes above the rail.
+ * On low desktop screens the space above the headline gives way first, so the names stay in view.
  * Very low screens have a floor, so the section may then be taller. Without JavaScript the row scrolls sideways.
  *
  * Props
@@ -35,7 +36,7 @@ const step =
 
 <section
   aria-labelledby="capabilities-title"
-  class="flex h-svh min-h-[34rem] flex-col overflow-hidden bg-white px-(--size-margin-page) pt-(--size-page-top) pb-sm text-ink lg:min-h-[max(42rem,46vw)]"
+  class="flex h-svh min-h-[36rem] flex-col overflow-hidden bg-white px-(--size-margin-page) pt-(--size-title-top) pb-sm text-ink lg:min-h-[max(42rem,46vw)] lg:pt-[clamp(var(--size-page-top),30svh,var(--size-title-top))]"
 >
   <Heading
     level={1}

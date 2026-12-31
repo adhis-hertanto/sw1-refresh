@@ -365,6 +365,7 @@
   --size-footer-bottom: clamp(1.5rem, calc(2.1857rem + -0.7619vw), 2rem);
   --size-footer-height: clamp(27.5rem, calc(41.3857rem + -15.4286vw), 37.625rem);
   --size-page-top: clamp(7rem, calc(4.9571rem + 8.381vw), 12.5rem);
+  --size-title-top: clamp(9rem, calc(6.6786rem + 9.5238vw), 15.25rem);
   --size-grid-row-gap: clamp(2.5rem, calc(1.2rem + 5.3333vw), 6rem);
   --size-grid-bottom: clamp(4rem, calc(2.7rem + 5.3333vw), 7.5rem);
   --size-grid-caption-gap: clamp(0.625rem, calc(0.5321rem + 0.381vw), 0.875rem);

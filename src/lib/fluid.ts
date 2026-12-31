@@ -146,6 +146,7 @@ export const sizeScale = {
   'footer-bottom': [32, 24],
   'footer-height': [602, 440],
   'page-top': [112, 200],
+  'title-top': [144, 244],
   'grid-row-gap': [40, 96],
   'grid-bottom': [64, 120],
   'grid-caption-gap': [10, 14],
